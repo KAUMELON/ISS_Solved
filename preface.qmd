@@ -1,0 +1,20 @@
+# Preface {.unnumbered}
+
+The Indian Statistical Service examination rewards preparation that is both broad and strategic. Knowing the pattern of the examination is essential to preparing for it well, and this book is built around that idea: for every paper, the questions are reproduced and then solved in full, so that the reader sees not only the answer but the reasoning that leads to it.
+
+This book grew out of the coaching given to postgraduate students of Agricultural Statistics at the College of Agriculture, Vellayani. The solutions are written so that a student can work through a paper under timed conditions and then check each step against a complete worked solution.
+
+The first chapter, **Know Your Exam**, describes the stages of selection, the pattern of the written examination and the structure of the four Statistics papers. The chapters that follow each take one paper and solve it question by question.
+
+### How to use this book
+
+- Attempt each paper yourself, under time, before reading the solutions.
+- Use the worked solutions to check your method, not only your final answer.
+- Pay attention to the recurring techniques -- they reappear across papers and across years.
+
+Dr Pratheesh P. Gopinath\
+Shilpa S. Nair\
+Neethu S. Kumar\
+Department of Agricultural Statistics\
+College of Agriculture, Vellayani\
+Kerala Agricultural University

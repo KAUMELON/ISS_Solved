@@ -6,52 +6,54 @@ site: bookdown::bookdown_site
 documentclass: book
 bibliography: [book.bib]
 biblio-style: apalike
-link-citations: yes
+link-citations: true
 github-repo: https://github.com/KAUMELON/stat3202
 description: "For Post Graduate Students in Agricultural Statistics"
 cover-image: images/cover.PNG
----  
- 
+---
 
-# Welcome {-} 
-<p style="text-align: center;"><a href="https://coavellayani.kau.in/people/dr-pratheesh-p-gopinath"><img src="images/cover.png" class="cover" width="250" height="400"/></a></p>  
+# Welcome {.unnumbered}
+
+<p style="text-align: center;">
+
+<a href="https://coavellayani.kau.in/people/dr-pratheesh-p-gopinath"><img src="images/cover.png" class="cover" width="250" height="400"/></a>
+
+</p>
+
 Welcome to **Indian Staistical Service Question Papers - Solved**.
 
-# Preface {-}  
+# Preface {.unnumbered}
+
 <p style="text-align: justify;">
-The Indian Statistical Service (ISS) is a civil service under Group A of the Central Civil Services of the executive branch of the Government of India.  Indian Statistical Service (ISS) is the All India Exam that is conducted annually by the UPSC.  
 
-Final year Post graduate students of Agricultural Statistics is also eligible for appearing in the exam. Agricultural Statistics plays an important role in shaping policies and planning for economic growth in the country. Students of Agricultural Statistics entering into this service is an asset for the nation.  
+The Indian Statistical Service (ISS) is a civil service under Group A of the Central Civil Services of the executive branch of the Government of India. Indian Statistical Service (ISS) is the All India Exam that is conducted annually by the UPSC.
 
-Preparing for ISS also helps you to deepen your knowledge in Statistics and also you will be able to clear other competitive examinations like ICAR-ARS and SRF examinations.  
+Final year Post graduate students of Agricultural Statistics is also eligible for appearing in the exam. Agricultural Statistics plays an important role in shaping policies and planning for economic growth in the country. Students of Agricultural Statistics entering into this service is an asset for the nation.
 
-This entire session is devoted for solved question papers of all ISS papers from 2017. Practicing these papers will enable you to understand the question pattern and improve your ability to answer questions in time. Make maximum use of this resource.  
+Preparing for ISS also helps you to deepen your knowledge in Statistics and also you will be able to clear other competitive examinations like ICAR-ARS and SRF examinations.
 
-In case of any errors or issues please report it to techasststat@gmail.com.
+This entire session is devoted for solved question papers of all ISS papers from 2017. Practicing these papers will enable you to understand the question pattern and improve your ability to answer questions in time. Make maximum use of this resource.
+
+In case of any errors or issues please report it to techasststat\@gmail.com.
 
 Thank You,
 
 Dr Pratheesh P Gopinath
 
+</p>
 
+<p style="text-align: justify;">
 
+**Note**: This book is published in MeLoN (Module for e-Learning & Online Notes) . The online version of this book is free to read here.
 
-</p>  
+</p>
 
-
-
-<p style="text-align: justify;"> **Note**: This book is published in MeLoN (Module for e-Learning & Online Notes) . The online version of this book is free to read here.</p> 
-````{=html}
+```{=html}
 <a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-nd/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License</a>.
-````
-<p>If you have any feedback, please feel free to contact [Dr.Pratheesh P. Gopinath](https://coavellayani.kau.in/people/dr-pratheesh-p-gopinath). E-mail: `pratheesh.pg@kau.in` Thank you!</p>  
+```
 
+<p>If you have any feedback, please feel free to contact [Dr.Pratheesh P. Gopinath](https://coavellayani.kau.in/people/dr-pratheesh-p-gopinath). E-mail: `pratheesh.pg@kau.in` Thank you!</p>
 
 ```{r logo, echo=FALSE,out.width="30%", fig.align='center'}
 knitr::include_graphics(rep("docs/logo.png"))
 ```
-
-
-
-
-

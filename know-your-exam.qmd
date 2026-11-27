@@ -1,0 +1,38 @@
+# Know Your Exam {.unnumbered}
+
+## Strategy
+
+For the ISS examination, knowing the pattern of the examination is very important in order to prepare strategically. The candidate has to undergo two stages of selection: the first stage is a written examination and the second stage is a viva-voce or interview. The written examination is conducted for 1000 marks. ISS candidates have to write both objective and descriptive papers; the descriptive papers consist of short-answer-type and long-answer-type questions. The viva-voce or interview is conducted for 200 marks. Candidates who qualify in both rounds are recruited.
+
+## ISS Exam Pattern
+
+| Sl. No | Paper | Marks | Duration |
+|:---:|:---|:---:|:---:|
+| 1 | General English | 100 | 3 hours |
+| 2 | General Studies | 100 | 3 hours |
+| 3 | Statistics-I (Objective) | 200 | 2 hours |
+| 4 | Statistics-II (Objective) | 200 | 2 hours |
+| 5 | Statistics-III (Descriptive) | 200 | 3 hours |
+| 6 | Statistics-IV (Descriptive) | 200 | 3 hours |
+
+The written examination is conducted for 1000 marks across the six papers listed above.
+
+## Notification and Syllabus
+
+The notification for the exam is usually issued around April. All female candidates and candidates belonging to SC/ST are not required to pay any fee. The exam is usually held in the month of June over three consecutive days.
+
+Statistics I & II are of the Objective Type (80 questions, maximum 200 marks in each paper) to be attempted in 120 minutes.
+
+Statistics III is of the Descriptive Type, with Short Answer / Small Problem questions (50%) and Long Answer and Comprehension problem questions (50%). At least one Short Answer and one Long Answer question from each section are compulsory.
+
+In Statistics IV there are **fourteen** questions divided under **seven** sections. A candidate has to choose any **two** sections and attempt the questions therein. All the sections carry equal marks. That is, in Statistics IV the candidate can choose any two of the following subjects and prepare for them:
+
+- Operations Research and Reliability
+- Demography and Vital Statistics
+- Survival Analysis and Clinical Trials
+- Quality Control
+- Multivariate Analysis
+- Design and Analysis of Experiments
+- Computing with C and R
+
+Plan and prepare well for the exam accordingly!
