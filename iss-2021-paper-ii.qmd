@@ -1,0 +1,1146 @@
+# ISS 2021 (Paper II) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.
+:::
+
+**1.** Let $X$ be a discrete random variable with $P(X=-1)=\theta$ and $P(X=x)=(1-\theta)^2\theta^x$ for $x=0,1,2,\dots$ ($0<\theta<1$). Then
+
+(a) $X$ is minimal sufficient and complete.
+(b) $X$ is minimal sufficient only.
+(c) $X$ is complete only.
+(d) $X$ is unbiased estimator for $\theta$.
+
+:::: {.callout-note collapse="true" title="Solution"}
+A single observation is always (minimal) sufficient. For completeness, seek $g$ with $E[g(X)]=0\ \forall\theta$. Taking $g(-1)=-1,\ g(x)=x\ (x\ge0)$: $E[g]=-\theta+\sum_{x\ge0}x(1-\theta)^2\theta^x=-\theta+(1-\theta)^2\dfrac{\theta}{(1-\theta)^2}=-\theta+\theta=0$. A non-zero $g$ has zero expectation, so $X$ is **not complete** — only minimal sufficient.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**2.** $X_i\sim U(0,\theta)$. $U=2\bar X$, $T=X_{(1)}=\min$. Then $E[U\mid T=t]$ is
+
+(a) independent of $\theta$. (b) most efficient for $\theta$. (c) a function of $\theta$. (d) MVUE for $\theta$.
+
+:::: {.callout-note collapse="true" title="Solution"}
+Given $X_{(1)}=t$, the remaining $n-1$ are $U(t,\theta)$, so $E[\sum X_i\mid t]=t+(n-1)\frac{t+\theta}{2}$ and $E[U\mid t]=\frac{(n+1)t+(n-1)\theta}{n}$, which **contains $\theta$**. ($X_{(1)}$ is not the complete sufficient statistic — that is $X_{(n)}$ — so no Rao–Blackwell simplification.)
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**3.** $X\sim\frac1\theta e^{-x/\theta}$, $Y\sim\frac1{2\theta}e^{-y/2\theta}$, independent. Which statement is correct?
+
+(a) $X+2Y$ sufficient, left-tail UMP by $X+2Y<C$. (b) $X+2Y$ sufficient, right-tail UMP by $X+2Y>C$. (c) $Y+2X$ sufficient, left-tail UMP by $Y+2X<C$. (d) $Y+2X$ sufficient, right-tail UMP by $Y+2X<C$.
+
+:::: {.callout-note collapse="true" title="Solution"}
+Joint $\propto\exp\{-(2x+y)/2\theta\}$, so $T=2X+Y=Y+2X$ is sufficient. As $\theta$ increases $T$ grows stochastically; for the left-tail alternative ($\theta<\theta_0$) the UMP test rejects for small $T$, i.e. $Y+2X<C$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**4.** SPRT with $a_m=0.90+0.05m$, $r_m=2.25+0.05m$, $s_m=\sum_1^m X_i$; continue while $a_m<s_m<r_m$. Data $\{1,1,0,1,0,0\}$. Decision:
+
+(a) may accept $H_1$ at 6th stage. (b) reject $H_0$ at 4th stage. (c) may accept $H_1$ at 3rd stage. (d) reject $H_1$ at 3rd stage.
+
+:::: {.callout-note collapse="true" title="Solution"}
+$s_1=1,s_2=2,s_3=2,s_4=3$. At $m=4$, $r_4=2.45$ and $s_4=3\ge r_4$ → cross the upper boundary → **reject $H_0$ at the 4th stage**.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**5.** $X_i$ iid $f(x)=\frac1\alpha e^{-x/\alpha}$, $x>0$. UMVUE of $\alpha$ is
+
+(a) $n\bar X$ (b) $\bar X/n$ (c) $\bar X$ (d) $\bar X/(n+1)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\bar X$ is unbiased ($E\bar X=\alpha$) and a function of the complete sufficient statistic $\sum X_i$, hence UMVUE.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**6.** $N(0,\sigma^2)$. Large-sample 95% central CI for $\sigma^2$:
+
+(a) $\left(\dfrac{\frac1n\sum X_i^2}{1+1.96\sqrt{2/n}},\dfrac{\frac1n\sum X_i^2}{1-1.96\sqrt{2/n}}\right)$ (b) with $\sqrt{2/\pi}$ (c) with $\sum X_i^2$ unscaled (d) with $1.645$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\widehat{\sigma^2}=\frac1n\sum X_i^2$, $\mathrm{Var}=2\sigma^4/n$, so $\frac{\widehat{\sigma^2}-\sigma^2}{\sigma^2\sqrt{2/n}}\approx N(0,1)$; inverting gives option (a).
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**7.** Statements on an estimator $T$ for $\theta$: (1) $T$ unbiased $\Rightarrow T^2$ unbiased for $\theta^2$; (2) $T$ consistent $\Rightarrow T^2$ consistent for $\theta^2$; (3) $T$ sufficient $\Rightarrow T^2$ sufficient. Correct:
+
+(a) 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) false ($E T^2=\mathrm{Var}+\theta^2$); (2) true (continuous mapping); (3) false ($T^2$ loses the sign of $T$).
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**8.** $T_1,T_2$ consistent for $\theta_1,\theta_2$: (1) $T_1+T_2$ consistent for $\theta_1+\theta_2$; (2) $T_1T_2$ consistent for $\theta_1\theta_2$.
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+Both follow from the continuous-mapping theorem for consistency.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**9.** $x$ a single sample from Poisson$(\theta)$. $5^x$ is an unbiased estimator of
+
+(a) $5^\theta$ (b) $e^{5\theta}$ (c) $e^{4\theta}$ (d) $\theta^5$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(5^X)=e^{-\theta}\sum\frac{(5\theta)^x}{x!}=e^{-\theta}e^{5\theta}=e^{4\theta}$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**10.** Sample $4,3,6,3,6,2,3,4,4,3,5,5$ from geometric $f(x)=\theta(1-\theta)^{x-1}$. Method-of-moments estimate of $\theta$:
+
+(a) 0.25 (b) 4 (c) 48 (d) does not exist
+
+:::: {.callout-note collapse="true" title="Solution"}
+Mean $=1/\theta$; $\bar x=48/12=4$, so $\hat\theta=1/4=0.25$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**11.** $X\sim N(0,1)$. $E(|X|)=$
+
+(a) $\sqrt{2\pi}$ (b) $\sqrt\pi/\sqrt2$ (c) $\sqrt2/\sqrt\pi$ (d) $\sqrt2/\pi$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E|X|=\sqrt{2/\pi}=\sqrt2/\sqrt\pi$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**12.** $X\sim b(1,p)$, $p\in\left[\frac a{a+b},\frac b{a+b}\right]$. MLE of $p$:
+
+(a) $\frac{X+b}{a+b}$ (b) $\frac{(b-a)X-1}{a+b}$ (c) $\frac{(b-a)X+a}{a+b}$ (d) $\frac{(b-a)X+b}{a+b}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The unconstrained MLE ($X$) is clipped to the interval: $X=0\mapsto a/(a+b)$, $X=1\mapsto b/(a+b)$. Only $\frac{(b-a)X+a}{a+b}$ reproduces both.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**13.** (1) An unbiased estimator is always unique; (2) sufficient statistic is always a function of MLE; (3) consistent estimator need not be unique; (4) UMP test is not unique. Correct:
+
+(a) 1 and 2 only (b) 3 and 4 only (c) 1, 3 and 4 only (d) 1 and 4 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) false, (2) false (MLE is a function of the sufficient statistic, not conversely), (3) true, (4) true.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**14.** Every similar test for testing $H_0$ has a Neyman structure under which condition?
+
+(a) Sufficient statistic (b) Consistent statistic (c) Boundedly complete (d) Boundedly complete sufficient statistic
+
+:::: {.callout-note collapse="true" title="Solution"}
+Similar tests have Neyman structure w.r.t. a **boundedly complete sufficient statistic**.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**15.** (1) Unbiased estimators may not always exist; (2) unbiased estimators are always unique if they exist.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) true; (2) false (e.g. many unbiased estimators for a normal mean).
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**16.** (1) If $t$ unbiased for $\theta$, it need not be consistent; (2) if $t$ consistent, it is also unbiased.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) true; (2) false (consistency does not imply unbiasedness).
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**17.** $f(x,\theta)=\frac x\theta\exp(-x^2/2\theta)$, $x>0$. Method-of-moments estimator of $\theta$:
+
+(a) $\bar x$ (b) $\bar x^2$ (c) $2\bar x/\pi$ (d) $2\bar x^2/\pi$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Rayleigh with $\sigma^2=\theta$: $E(X)=\sqrt{\theta\pi/2}$, so $\bar x^2=\theta\pi/2\Rightarrow\hat\theta=2\bar x^2/\pi$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**18.** (1) MLE is always unique; (2) MLE may not be consistent; (3) MLE may not be unbiased. Correct:
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) false; (2) true (pathological cases); (3) true.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**19.** $x_i$ from Poisson$(\theta)$. The unbiased estimate of $e^{-\theta}$ that does **not** attain the CR lower bound is
+
+(a) $\sum x_i$ (b) $2^{\sum x_i}$ (c) $\left(1-\frac1n\right)^{\sum x_i}$ (d) $2\sum x_i$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\left(1-\frac1n\right)^{\sum x_i}$ is the UMVUE of $e^{-\theta}=P(X=0)$; its variance exceeds the CRLB.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**20.** $N(\theta,100)$; $P(\text{accept }H_0\mid H_1)=0.01$, size $0.05$, $H_0:\theta=90$ vs $H_1:\theta=100$. Required $n$:
+
+(a) 14 (b) 15 (c) 16 (d) 17
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sqrt n=(z_{.05}+z_{.01})\dfrac{10}{10}=1.645+2.326=3.97\Rightarrow n=15.8\to16$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**21.** Model $y_{ij}=\mu+\alpha_i+\beta_j+\varepsilon_{ij}$, $\beta'=(\mu,\alpha_1,\alpha_2,\beta_1,\beta_2)$. For which $\lambda'$ is $\lambda'\beta$ **not** estimable?
+
+(a) $(1,1,0,1,0)$ (b) $(0,0,0,-1,1)$ (c) $(0,-1,1,0,0)$ (d) $(1,1,1,1,1)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+(a)=$E(y_{11})$, (b)=$\beta_2-\beta_1$, (c)=$\alpha_2-\alpha_1$ are all estimable. $(1,1,1,1,1)=\mu+\alpha_1+\alpha_2+\beta_1+\beta_2$ is not estimable.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**22.** Model $y_{ij}=\mu+\tau_i+\varepsilon_{ij}$: (1) $\mu+\tau_1$ estimable; (2) $\tau_1+\tau_2$ estimable.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mu+\tau_1=E(y_{1j})$ estimable; only contrasts $\tau_1-\tau_2$ (not the sum) are estimable.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**23.** Nine independent obs, $E(X_i)=\theta_1,E(Y_i)=\theta_2,E(Z_i)=\theta_1-\theta_2$, common variance; $X=\sum X_i$, etc. BLUE of $\theta_1$:
+
+(a) $\frac19[2X+Y-Z]$ (b) $\frac19[X+2Y-Z]$ (c) $\frac19[X+2Y-2Z]$ (d) $\frac19[X+3Y-2Z]$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Minimising $a^2+b^2+c^2$ under unbiasedness gives weights $(2,1,1)/9$. The printed key is **(a)**; note that with $E(Z_i)=\theta_1-\theta_2$ exactly as stated the algebra yields $\frac19(2X+Y+Z)$, so the $Z$-sign in the options reflects $E(Z_i)=\theta_2-\theta_1$. *(verify sign convention)*
+
+::: {.answer}
+**✓ Correct answer: (a)** *(verify)*
+:::
+::::
+
+* * *
+
+**24.** $Y=X\beta+\varepsilon$, $\varepsilon\sim N(0,\sigma^2 I)$, residuals $e=Y-\hat Y$. Distribution of $e'e/\sigma^2$:
+
+(a) $N(0,\sigma^2\rho)$ (b) $N(X\beta,\sigma^2)$ (c) $\chi^2_{n-k}$ (d) $\chi^2_{n-1}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$e'e/\sigma^2=\mathrm{RSS}/\sigma^2\sim\chi^2_{n-k}$ (rank of residual projection $=n-k$).
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**25.** $Y_1=A+B+C+D$, $Y_2=A+C-B-D$, $Y_3=A+B-C-D$, $Y_4=A+D-B-C$ (+errors). Then $(X'X)^{-1}=$
+
+(a) $\frac13 I_4$ (b) $\frac12 I_4$ (c) $\frac15 I_4$ (d) $\frac14 I_4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The design columns are mutually orthogonal with norm$^2=4$, so $X'X=4I_4$ and $(X'X)^{-1}=\frac14 I_4$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**26.** (1) Tukey's test of multiple comparisons reduces Type-I error; (2) Student–Newman–Keuls uses a stepwise procedure.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+Both are correct.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**27.** Symmetric matrix $X$: (1) a generalized inverse of $X$ is not necessarily symmetric; (2) a symmetric inverse of $X$ can always be determined.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) true; (2) false ($X$ may be singular).
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**28.** Five packing methods, six observations each. Error degrees of freedom:
+
+(a) 26 (b) 25 (c) 24 (d) 20
+
+:::: {.callout-note collapse="true" title="Solution"}
+One-way ANOVA, $N-k=30-5=25$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**29.** Two-way, one observation per cell, $y_{ij}=\mu+\alpha_i+\beta_j+e_{ij}$. Estimable parameter:
+
+(a) $\alpha$ (b) $\beta$ (c) $\alpha_i-\alpha_u$ (d) $\alpha_1+\alpha_2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Only treatment **contrasts** $\alpha_i-\alpha_u$ are estimable.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**30.** $A$ is $4\times7$. Any generalized inverse of $A$ is of order
+
+(a) $4\times4$ (b) $7\times4$ (c) $4\times7$ (d) $7\times7$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$A^-$ has transposed order $7\times4$ (so that $AA^-A=A$ conforms).
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**31.** $N(\theta,4)$: (1) MLE of $\theta$ is $\frac1n\sum x_i$; (2) MLE of $\theta^2$ is $\frac1n\sum x_i^2$.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+MLE of $\theta$ is $\bar x$; by invariance MLE of $\theta^2$ is $\bar x^2$, not $\frac1n\sum x_i^2$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**32.** $X_i$ iid $U(0,\theta)$, $Y=\max$. Unbiased estimator of $\theta^3$:
+
+(a) $y^3$ (b) $\frac{n+3}{n}y^3$ (c) $\frac{y^3}{n}$ (d) $\frac{n}{n+3}y^3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(Y^3)=\frac{n}{n+3}\theta^3$, so $\frac{n+3}{n}Y^3$ is unbiased.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**33.** $U(0,\theta)$ order statistics: (1) $x_{(n)}$ is MLE for $\theta$; (2) $x_{(n)}$ is consistent for $\theta$.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+Both are correct.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**34.** Poisson$(\theta)$: (1) $\frac1n\sum x_i$ is MLE of $\theta$; (2) $\frac1n\sum x_i$ is sufficient for $\theta$.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\bar x$ is the MLE and (being a one-to-one function of $\sum x_i$) sufficient.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**35.** (1) Cramér–Rao gives a lower bound to the variance of a *sufficient* estimator for $\gamma(\theta)$; (2) an MVB estimator exists iff a sufficient estimator for $\gamma(\theta)$ exists.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) is imprecise — CR bounds the variance of *unbiased* estimators; (2) is the standard attainment result. *(verify — booklet key marks (b))*
+
+::: {.answer}
+**✓ Correct answer: (b)** *(verify)*
+:::
+::::
+
+* * *
+
+**36.** $f(x,\theta)=\frac1\theta e^{-x/\theta}$, $x>0$. CRLB for the variance of an unbiased estimator of $\theta$:
+
+(a) $\theta^2$ (b) $\theta^2/n$ (c) $n\theta^2$ (d) $\theta^2/n^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$I_1(\theta)=1/\theta^2$, so CRLB $=1/(nI_1)=\theta^2/n$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**37.** $P[X=x]=\binom2x(1-\theta)^{2-x}\theta^x$, $x=0,1,2$, $T=\sum x_i$: (1) $T$ complete sufficient; (2) $\frac{T^2-T}{2n(2n-1)}$ is UMVUE of $\theta^2$.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+$T\sim\mathrm{Bin}(2n,\theta)$ is complete sufficient; $E[T(T-1)]=2n(2n-1)\theta^2$, so (2) is the UMVUE of $\theta^2$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**38.** Poisson$(\lambda)$, $n=64$, $\sum x_i=256$. 95% CI for $\lambda$:
+
+(a) $(3.51,4.49)$ (b) $(0.08,7.92)$ (c) $(3.76,4.25)$ (d) $(3.02,4.98)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\bar x=4$, $\bar x\pm1.96\sqrt{\bar x/n}=4\pm1.96(0.25)=4\pm0.49$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**39.** Likelihood ratio $\lambda$: (1) $0\le\lambda\le1$; (2) $-2\log\lambda$ is asymptotically $\chi^2$; (3) the LRT is consistent.
+
+(a) 1 and 2 only (b) 1 and 3 only (c) 2 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three standard properties hold.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**40.** $f(x,\mu)=\frac1{2\sqrt\pi}\exp\{-\frac14(x-\mu)^2\}$ (i.e. $N(\mu,2)$). SPRT for $H_0:\mu=4$ vs $H_1:\mu=6$, $\alpha=\beta=0.05$, rejects $H_0$ when
+
+(a) $\sum x_i\ge5n+\log19$ (b) $\sum x_i\ge5n$ (c) $\sum x_i\ge n$ (d) $\sum x_i\ge n+\log19$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\log\frac{f_1}{f_0}=\sum(x_i-5)$; reject when $\ge\log A=\log\frac{0.95}{0.05}=\log19$, i.e. $\sum x_i\ge5n+\log19$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q41–Q42):** The OC function for $H_0:\theta=\theta_0$ vs $H_1:\theta=\theta_1(>\theta_0)$ using SPRT for $N(\theta,1)$ is $L(\theta)=\dfrac{A^{h(\theta)}-1}{A^{h(\theta)}-B^{h(\theta)}}$; $\alpha,\beta$ are the Type-I and Type-II error probabilities.
+:::
+
+**41.** $A$ and $B$ are respectively
+
+(a) $\frac{1-\beta}\alpha,\ \frac\beta{1-\alpha}$ (b) $\frac{1-\alpha}\beta,\ \frac\alpha{1-\beta}$ (c) $\frac\alpha{1-\beta},\ \frac{1-\alpha}\beta$ (d) $\frac\beta{1-\alpha},\ \frac{1-\beta}\alpha$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Wald's boundaries: $A=\frac{1-\beta}\alpha$, $B=\frac\beta{1-\alpha}$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**42.** $h(\theta)=$
+
+(a) $\frac{\theta_1-\theta_0-2\theta}{\theta_1-\theta_0}$ (b) $\frac{\theta_1+\theta_0-2\theta}{\theta_1-\theta_0}$ (c) $\frac{\theta_1-\theta_0+2\theta}{\theta_1-\theta_0}$ (d) $\frac{\theta_1-\theta_0+2\theta}{\theta_0-\theta_1}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Solving $E[(f_1/f_0)^h]=1$ for $N(\theta,1)$ gives $h(\theta)=\dfrac{\theta_1+\theta_0-2\theta}{\theta_1-\theta_0}$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q43–Q44):** $X\sim\mathrm{Bin}(n,\theta)$, prior $\theta\sim\mathrm{Beta}(\alpha,\beta)$; posterior $\theta\mid X=x\sim\mathrm{Beta}(p_1,p_2)$.
+:::
+
+**43.** $p_1=$
+
+(a) $n-\alpha-\beta$ (b) $x+\alpha$ (c) $n-x+\beta$ (d) $x-\alpha$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Posterior $\propto\theta^{x+\alpha-1}(1-\theta)^{n-x+\beta-1}$, so $p_1=x+\alpha$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**44.** $p_2=$
+
+(a) $n+\alpha+\beta$ (b) $x-\alpha$ (c) $n-x+\beta$ (d) $x+\alpha$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$p_2=n-x+\beta$. (Option (c) is read as $n-x+\beta$.)
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q45–Q46):** $X\sim U(\mu-\sqrt3\sigma,\ \mu+\sqrt3\sigma)$ with density $\frac1{2\sqrt3\sigma}$.
+:::
+
+**45.** MLE of $\mu$:
+
+(a) $x_{(1)}$ (b) $x_{(1)}+x_{(n)}$ (c) $[x_{(1)}+x_{(n)}]/2$ (d) $2[x_{(1)}+x_{(n)}]$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mu$ is the midrange; MLE $=\tfrac12(x_{(1)}+x_{(n)})$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**46.** MLE of $\sigma$:
+
+(a) $x_{(n)}$ (b) $x_{(n)}-x_{(1)}$ (c) $[x_{(n)}-x_{(1)}]/(2\sqrt3)$ (d) $[x_{(n)}-x_{(1)}]/2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Range $=2\sqrt3\sigma$, so $\hat\sigma=(x_{(n)}-x_{(1)})/(2\sqrt3)$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q47–Q48):** $X_i$ iid $U(\theta_1,\theta_2)$, order statistics $X_{(1)},\dots,X_{(n)}$.
+:::
+
+**47.** UMVUE of $\theta_1$:
+
+(a) $\frac{nX_{(n)}-X_{(1)}}{n-1}$ (b) $\frac{nX_{(1)}-X_{(n)}}{n}$ (c) $\frac{nX_{(1)}-X_{(n)}}{n-2}$ (d) $\frac{nX_{(1)}-X_{(n)}}{n-1}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+From $E(X_{(1)})=\frac{n\theta_1+\theta_2}{n+1}$, $E(X_{(n)})=\frac{\theta_1+n\theta_2}{n+1}$: $\theta_1=\frac{nX_{(1)}-X_{(n)}}{n-1}$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**48.** UMVUE of $\theta_2$:
+
+(a) $\frac{nX_{(n)}-X_{(1)}}{n-1}$ (b) $\frac{nX_{(n)}-X_{(1)}}{n}$ (c) $\frac{nX_{(1)}-X_{(n)}}{n-2}$ (d) $\frac{nX_{(1)}-X_{(n)}}{n-1}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\theta_2=\frac{nX_{(n)}-X_{(1)}}{n-1}$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q49–Q50):** $X_i$ iid $N(\mu,\mu)$, $\mu>0$ (mean $=$ variance $=\mu$).
+:::
+
+**49.** (1) $\sum x_i^2$ is sufficient for $\mu$; (2) MLE of $\mu$ is $\frac{-1+\sqrt{1+4m_2}}2$, $m_2=\frac{\sum x_i^2}n$.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+Density $\propto\exp\{-\sum x_i^2/2\mu-n\mu/2\}\times e^{\sum x_i}$, so $\sum x_i^2$ is sufficient. Setting the score to zero gives $\mu^2+\mu-m_2=0\Rightarrow\mu=\frac{-1+\sqrt{1+4m_2}}2$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**50.** (1) $(\sum x_i, x_n)$ is sufficient for $\mu$; (2) moment estimator of $\mu$ is $\bar X$.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+The sufficient statistic is $\sum x_i^2$, so (1) is false; $E(X)=\mu$ gives moment estimator $\bar X$, so (2) is true.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**51.** DGCI&S merchandise trade statistics (from importers'/exporters' bills) is an example of
+
+(a) survey (b) administrative statistics (c) census (d) mixed mode
+
+:::: {.callout-note collapse="true" title="Solution"}
+Compiled from administrative records (trade documents).
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**52.** Output of agricultural crops in Indian official statistics is estimated as
+
+(a) Market arrivals + farmers' retention (b) Area under crop $\times$ productivity $\times$ prices (c) Sample surveys of farmers' production (d) Village-level compilation
+
+:::: {.callout-note collapse="true" title="Solution"}
+Value of crop output $=$ Area $\times$ yield $\times$ price.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**53.** Which (Index, Base Year) is **not** correctly matched?
+
+(a) CPI-IW, 2016 (b) CPI(R&U), 2012 (c) CPI-AL/RL, 2015 (d) WPI, 2011–12
+
+:::: {.callout-note collapse="true" title="Solution"}
+CPI-AL/RL has base year **1986–87**, not 2015.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**54.** Which is known as National Income?
+
+(a) GDP at market price (b) GVA at basic price (c) GNI at basic price (d) NNI at basic price
+
+:::: {.callout-note collapse="true" title="Solution"}
+National Income $=$ Net National Income (NNI) at basic prices.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**55.** Among GDP, IMR, Dropout rate, CPI, WPI — which are official statistics?
+
+(a) 2,4,5 only (b) 1,2,4,5 only (c) 1,3 only (d) 1,2,3,4,5
+
+:::: {.callout-note collapse="true" title="Solution"}
+GDP, IMR, CPI and WPI are compiled as official statistics; the dropout rate is departmental/administrative.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**56.** Who are authorised to compile official statistics in India? (1) Central Govt (2) State Govt (3) Panchayat Raj/Urban Local Bodies.
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three, under the Collection of Statistics Act, 2008.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**57.** Collection of statistics for subject-specific areas (Agriculture, Labour, Health, Commerce) vests with
+
+(a) MoSPI (b) NITI Aayog (c) Ministry of Finance (d) Corresponding Administrative Ministry
+
+:::: {.callout-note collapse="true" title="Solution"}
+Each subject area is handled by its corresponding administrative ministry.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**58.** The National Statistical Commission (NSC) was set up in 2005 through
+
+(a) Constitutional Amendment (b) Government Resolution (c) executive order (d) internal MoSPI notification
+
+:::: {.callout-note collapse="true" title="Solution"}
+Set up by a **Government Resolution** (June 2005).
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**59.** For which purpose is NSSO data **not** used?
+
+(a) Poverty estimation (b) Unorganised-sector contribution (c) Fixing MSP of major crops (d) Employment–unemployment
+
+:::: {.callout-note collapse="true" title="Solution"}
+MSP is recommended by CACP, not derived from NSSO.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**60.** CPI statements: (1) average price change for a basket over time; (2) computed from a sample of representative items priced periodically; (3) may measure both inflation and deflation.
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three are correct.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**61.** $f(x,\theta)=\frac1\theta$ on $[-\theta/2,\theta/2]$: (1) the full order statistic is sufficient; (2) $(X_{(1)},X_{(n)})$ is sufficient.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+The likelihood depends on the data only through $\max|x_i|$, i.e. through $(X_{(1)},X_{(n)})$; both statements hold.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**62.** $f(x,\theta)=e^{-(x-\theta)}$, $x>\theta$; $X_{(1)}=\min$, $T(X)=X_{(1)}+k$. MSE-minimising member:
+
+(a) $X_{(1)}-n$ (b) $X_{(1)}+1$ (c) $X_{(1)}+\frac1n$ (d) $X_{(1)}-\frac1n$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X_{(1)})=\theta+\frac1n$, $\mathrm{Var}=\frac1{n^2}$; MSE$=\frac1{n^2}+(\frac1n+k)^2$ is minimised at $k=-\frac1n$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**63.** $U(\alpha,\beta)$. MLE of $\alpha$ and $\beta$:
+
+(a) $\sum x_i,\ \sum x_i^2$ (b) $\prod x_i,\ \prod x_i^2$ (c) $\min,\ \max$ (d) $\frac{x_{(n)}-x_{(1)}}2,\ \frac{x_{(n)}+x_{(1)}}2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\hat\alpha=x_{(1)}$, $\hat\beta=x_{(n)}$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**64.** (1) An MVBUE is always a UMVUE; (2) an MVBUE must be a sufficient statistic; (3) a UMVUE is always an MVBUE.
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) and (2) true; (3) false (a UMVUE need not attain the CR bound).
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**65.** Cauchy $f(x,\theta)=\frac1{\pi[1+(x-\theta)^2]}$: (1) sample mean is sufficient for $\theta$; (2) sample mean is an MVB estimator.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+The Cauchy sample mean is neither sufficient nor consistent (it is again Cauchy); both false.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**66.** Poisson$(\lambda)$, large $n$. 95% CI for $\lambda$:
+
+(a) $\bar x\pm1.96\frac{\bar x}n$ (b) $\bar x\pm1.96\frac{\sqrt x}n$ (c) $\bar x\pm1.96\frac{\bar x}{\sqrt n}$ (d) $\bar x\pm1.96\sqrt{\frac{\bar x}n}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Var}(\bar x)=\lambda/n$ estimated by $\bar x/n$, so the half-width is $1.96\sqrt{\bar x/n}$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**67.** For a simple-vs-simple test, the test is unbiased if
+
+(a) $\alpha\le\beta$ (b) $\alpha+\beta<1$ (c) $\alpha+\beta\ge1$ (d) $\alpha\ge\beta$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Unbiasedness requires power $\ge$ size: $1-\beta\ge\alpha$, i.e. $\alpha+\beta\le1$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**68.** $X,Y$ independent $U(0,\theta)$; $H_0:\theta=1$ vs $H_1:\theta=2$, critical region $\{X/Y>0.65\}$. (Type-I error, power):
+
+(a) $(0.675,0.675)$ (b) $(0.625,0.625)$ (c) $(0.675,0.625)$ (d) $(0.625,0.675)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(X/Y>0.65)=1-0.65/2=0.675$, and the ratio $X/Y$ is scale-free, so the probability is the same under both $\theta$ — hence $(0.675,0.675)$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**69.** Testing $N(0,1)$ against the double-exponential, the critical region is
+
+(a) $\{k_1<x<k_2\}$ (b) $\{x:k_1<x\text{ or }k_2>x\}$ (c) $\{|x|\ge k_1\text{ or }|x|\le k_2\}$ (d) $\{|x|>k_1\text{ or }|x|<k_2\}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\log\frac{f_{\text{Lap}}}{f_{\text{Norm}}}\propto\frac{x^2}2-|x|$, minimised at $|x|=1$; it exceeds a constant for both small and large $|x|$, giving a region of the form $\{|x|\le k_1\}\cup\{|x|\ge k_2\}$. *(verify open/closed labelling of the options)*
+
+::: {.answer}
+**✓ Correct answer: (c)** *(verify)*
+:::
+::::
+
+* * *
+
+**70.** Failed satellite launches $\sim$ Poisson$(\lambda)$, 12 months, $H_0:\lambda=2$ vs $H_1:\lambda=3$. Likelihood ratio:
+
+(a) $1.5e^{-24}$ (b) $1.5e^{-12}$ (c) $(1.5)^{\sum_{1}^{12}x_i}e^{-12}$ (d) $(1.5)^{\sum_{1}^{24}x_i}e^{-24}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\frac{L(3)}{L(2)}=e^{-12(3-2)}(3/2)^{\sum x_i}=(1.5)^{\sum x_i}e^{-12}$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**71.** MoSPI survey (2019) for measuring paid and unpaid work of men and women:
+
+(a) PLFS (b) Time Use Survey (c) NSSO Employment–Unemployment (d) Population Census
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **Time Use Survey** measures time spent on paid and unpaid activities.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**72.** Major sources of health indicators in India: (1) NFHS (2) PLFS (3) Population Census (4) NSSO 71st Round (Social Consumption: Education & Health).
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1, 2 and 3 only (d) 1, 3 and 4 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+PLFS is a labour survey; the health sources are NFHS, Census and NSSO 71st Round.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**73.** (1) Most compilers use the Laspeyres formula despite its upward bias; (2) the base period should be revised as frequently as possible.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) true; (2) false — the base should be revised *periodically*, not as frequently as possible.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**74.** SDGs: (1) UNDP formulated these goals; (2) there are 17 goals; (3) to be completed by 2030.
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+The SDGs were adopted by the UN General Assembly (not "formulated by UNDP"); statements (2) and (3) are correct.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**75.** "Wages and salaries" earned by a resident of country A from a resident enterprise of country B is included in
+
+(a) GDP of A (b) GDP of B (c) GNI of A (d) GNI of B
+
+:::: {.callout-note collapse="true" title="Solution"}
+It is factor income of a resident of A received from abroad, hence part of the **GNI of country A**.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**76.** Which is **not** a component of the UN Human Development Index?
+
+(a) Life expectancy at birth (b) Infant mortality rate (c) Expected and mean years of schooling (d) Per-capita income
+
+:::: {.callout-note collapse="true" title="Solution"}
+HDI uses life expectancy, education and income; the IMR is not a component.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**77.** Gross Domestic Product reflects the
+
+(a) industrial growth (b) agricultural trend (c) size of the economy at market price (d) unduplicated output at basic price
+
+:::: {.callout-note collapse="true" title="Solution"}
+GDP measures the **size of the economy at market prices**.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**78.** Poverty line in India was based on data from: (1) Consumer Expenditure Surveys of NSSO (2) Health Surveys of NSSO (3) NFHS.
+
+(a) 1 and 3 only (b) 2 and 3 only (c) 1 only (d) 3 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+Poverty estimates are based on the NSSO **Consumer Expenditure Surveys**.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**79.** "Growth rate of the quarterly estimate of GDP is 10%" means the economy has grown by 10%
+
+(a) from the last month of the year (b) over the same month of the previous year (c) over the same quarter of the previous year (d) over the previous quarter of the same year
+
+:::: {.callout-note collapse="true" title="Solution"}
+Quarterly GDP growth is reported year-on-year — over the **same quarter of the previous year**.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**80.** Divisions of the National Sample Survey Office: (1) SDRD (2) FOD (3) DPD (4) Survey Coordination Division.
+
+(a) 1 and 2 only (b) 3 and 4 only (c) 1, 2 and 3 only (d) 1, 2, 3 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+NSSO comprises four divisions — SDRD, FOD, DPD and the Coordination division. *(verify — some sources name the 4th as the Coordination & Publication Division)*
+
+::: {.answer}
+**✓ Correct answer: (d)** *(verify)*
+:::
+::::

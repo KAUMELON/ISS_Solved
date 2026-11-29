@@ -11,8 +11,6 @@ book:
   favicon: images/cover.png
   author:
     - Dr Pratheesh P Gopinath
-    - Shilpa S Nair
-    - Neethu S Kumar
   date: "2026-11-27"
   date-format: "D MMMM YYYY"
   reader-mode: true
@@ -33,6 +31,27 @@ book:
     - part: "Solved Papers"
       chapters:
         - iss-2021-paper-i.qmd
+        - iss-2021-paper-ii.qmd
+        - iss-2021-paper-iii.qmd
+        - iss-2021-paper-iv.qmd
+        - iss-2020-paper-i.qmd
+        - iss-2020-paper-ii.qmd
+        - iss-2020-paper-iii.qmd
+        - iss-2020-paper-iv.qmd
+        - iss-2025-paper-i.qmd
+        - iss-2025-paper-ii.qmd
+        - iss-2024-paper-i.qmd
+        - iss-2024-paper-ii.qmd
+        - iss-2024-paper-iii.qmd
+        - iss-2024-paper-iv.qmd
+        - iss-2023-paper-i.qmd
+        - iss-2023-paper-ii.qmd
+        - iss-2023-paper-iii.qmd
+        - iss-2023-paper-iv.qmd
+        - iss-2022-paper-i.qmd
+        - iss-2022-paper-ii.qmd
+        - iss-2022-paper-iii.qmd
+        - iss-2022-paper-iv.qmd
   appendices:
     - references.qmd
   twitter-card:

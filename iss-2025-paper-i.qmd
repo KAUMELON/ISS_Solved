@@ -1,0 +1,1463 @@
+# ISS 2025 (Paper I) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+**Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.**
+:::
+
+**1.** $X$ follows Beta distribution of first kind $\text{Beta}(\alpha,\beta)$ with $\alpha>1$ and $\beta>1$. What is the mode?
+
+a. $\dfrac{\alpha-1}{\alpha+\beta-2}$
+b. $\dfrac{\alpha}{\alpha+\beta}$
+c. $\dfrac{\alpha+1}{\alpha+\beta+1}$
+d. $\dfrac{\alpha+\beta}{\alpha+\beta-1}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For the Beta-I density $f(x)\propto x^{\alpha-1}(1-x)^{\beta-1}$, set $\frac{d}{dx}\log f=0$:
+$$\frac{\alpha-1}{x}-\frac{\beta-1}{1-x}=0 \;\Rightarrow\; x=\frac{\alpha-1}{\alpha+\beta-2}.$$
+With $\alpha>1,\ \beta>1$ this is the unique interior maximum.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**2.** For Beta distribution of first kind $\text{Beta}(\alpha,\beta)$, consider the following statements:
+
+I. For $\alpha>1,\ \beta>1$, density has a unique mode.
+II. For $\alpha+\beta=2$ such that $\alpha=\beta=1$, all points in $[0,2]$ are modes.
+
+Which of the statements given above is/are correct?
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+Statement I is true (shown in Q1: a single interior mode when $\alpha,\beta>1$).
+Statement II: $\text{Beta}(1,1)$ is the uniform $U(0,1)$, so every point is a mode — but on the support $[0,1]$, **not** $[0,2]$. The stated interval is wrong, so II is false.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**3.** Let $X$ be a continuous random variable with pdf $f(x)=\tfrac{1}{8},\ 2\le x\le 10$ (and $0$ otherwise), i.e. $X\sim U(2,10)$. What is the distribution of $Y=aX+b$, provided $a>0$?
+
+a. $U(8a+b,\,12a+b)$
+b. $U(2a+b,\,10a+b)$
+c. $\text{Poisson}(ba^{1/8})$
+d. None of the above
+
+:::: {.callout-note collapse="true" title="Solution"}
+A strictly increasing linear map of a uniform variable is uniform, with the endpoints transformed: $X\in[2,10]\Rightarrow Y=aX+b\in[2a+b,\,10a+b]$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**4.** A player rolls a fair dice and simultaneously tosses a fair coin. If the "head" appears on the coin, the player wins twice the value on the dice; if "tail" appears, the player wins half the value on the dice. What is the player's expected win?
+
+a. $10.250$
+b. $8.625$
+c. $7.625$
+d. $4.375$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(\text{dice})=3.5$. Conditioning on the coin,
+$$E(\text{win})=\tfrac12(2\times3.5)+\tfrac12\big(\tfrac12\times3.5\big)=3.5+0.875=4.375.$$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**5.** A miner is trapped in a mine with 3 doors. Door 1 leads to safety after 3 hours. Door 2 returns him to the mine after 5 hours. Door 3 returns him after 7 hours. If he is equally likely to choose any door (each time), what is the expected time until he reaches safety?
+
+a. $15$ hours
+b. $25$ hours
+c. $30$ hours
+d. $35$ hours
+
+:::: {.callout-note collapse="true" title="Solution"}
+Let $E$ be the expected time. By first-step conditioning,
+$$E=\tfrac13(3)+\tfrac13(5+E)+\tfrac13(7+E)=5+\tfrac23E \;\Rightarrow\; E=15.$$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**6.** The distribution function of the standard Laplace distribution with pdf $f(x)=\tfrac12 e^{-|x|},\ -\infty<x<\infty$ is:
+
+a. $F_X(x)=\dfrac{e^{x}}{2}\ (x\le 0),\quad 1-\dfrac{e^{-x}}{2}\ (x>0)$
+b. $F_X(x)=\dfrac{e^{x}}{2}\ (x\le 0),\quad \dfrac{1-e^{-x}}{2}\ (x>0)$
+c. $F_X(x)=\dfrac{e^{-x}}{2}\ (x\le 0),\quad \dfrac{e^{x}}{2}\ (x>0)$
+d. $F_X(x)=\dfrac{1-e^{-x}}{2}\ (x\le 0),\quad 1\ (x>0)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For $x\le 0$: $F(x)=\displaystyle\int_{-\infty}^{x}\tfrac12 e^{t}\,dt=\tfrac12 e^{x}$.
+For $x>0$: $F(x)=\tfrac12+\displaystyle\int_{0}^{x}\tfrac12 e^{-t}\,dt=1-\tfrac12 e^{-x}$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**7.** Let $X_1,X_2$ have joint pdf $f(x_1,x_2)=2,\ 0<x_1<x_2<1$ (and $0$ otherwise). What is the marginal distribution of $X_1$?
+
+a. $f_1(x_1)=1,\ 0<x_1<1$
+b. $f_1(x_1)=2-2x_1,\ 0<x_1<1$
+c. $f_1(x_1)=2x_1,\ 0<x_1<1$
+d. $f_1(x_1)=3x_1^{2},\ 0<x_1<1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f_1(x_1)=\displaystyle\int_{x_1}^{1} 2\,dx_2 = 2(1-x_1),\quad 0<x_1<1.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**8.** Let $k>0$ be a constant such that the pdf of $X$ is $f(x)=kx(1-x),\ 0<x<1$ (and $0$ elsewhere). What is $E(X)$?
+
+a. $\tfrac12$
+b. $\tfrac14$
+c. $\tfrac16$
+d. $\tfrac18$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Normalise: $\int_0^1 kx(1-x)\,dx=\tfrac{k}{6}=1\Rightarrow k=6$. Then
+$E(X)=\int_0^1 x\cdot 6x(1-x)\,dx=6\left(\tfrac13-\tfrac14\right)=\tfrac12.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**9.** Let $M_X(t)$ and $M_Y(t)$ be the mgfs of $X$ and $Y$. If $E(X)=\tfrac12$, $\mathrm{Var}(X)=\tfrac14$ and $M_Y(t)=(0.75+0.25e^{2t})M_X(t)$ for $t\in(-h,h)$, what is $\mathrm{Var}(Y)$?
+
+a. $\tfrac14$
+b. $\tfrac12$
+c. $1$
+d. $2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(0.75+0.25e^{2t})$ is the mgf of $W$ with $P(W=0)=0.75,\ P(W=2)=0.25$, so $Y=X+W$ with $X,W$ independent. $\mathrm{Var}(W)=E(W^2)-E(W)^2=1-0.25=0.75$, hence $\mathrm{Var}(Y)=\tfrac14+\tfrac34=1.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**10.** Let $X$ follow a Chi-square distribution with $n$ degrees of freedom. Which statements is/are correct?
+
+I. $\dfrac{X-n}{\sqrt{2n}}$ is asymptotically $N(0,1)$.
+II. $\dfrac{X}{n}$ is asymptotically normal with mean $1$ and variance $\dfrac{2}{n}$.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\chi^2_n$ has mean $n$ and variance $2n$. By the CLT, $(X-n)/\sqrt{2n}\to N(0,1)$, so I holds. Also $E(X/n)=1$ and $\mathrm{Var}(X/n)=2n/n^2=2/n$, with asymptotic normality, so II holds.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**11.** The joint probabilities of events $A$ and $B$ are: $P(A\cap B)=0.4,\ P(A\cap \bar B)=0.1,\ P(\bar A\cap B)=0.2,\ P(\bar A\cap\bar B)=0.3$. Consider:
+
+I. $A$ and $B$ are independent events.
+II. $P(A\mid\bar B)+P(\bar A\mid B)>\tfrac12$.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(A)=0.5,\ P(B)=0.6$, and $P(A)P(B)=0.3\ne 0.4=P(A\cap B)$, so **not** independent (I false).
+$P(A\mid\bar B)=\tfrac{0.1}{0.4}=0.25,\ P(\bar A\mid B)=\tfrac{0.2}{0.6}=\tfrac13$; sum $=\tfrac{7}{12}>\tfrac12$ (II true).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**12.** If $k_r$ and $\mu_r'$ denote the $r$th cumulant and the $r$th moment about origin, which statements are correct?
+
+I. $k_1=\mu_1'$
+II. $k_2=\mu_2'-\mu_1'^{2}$
+III. $k_3=\mu_3'-3\mu_2'\mu_1'+2\mu_1'^{3}$
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+These are the standard relations between cumulants and raw moments; all three identities are correct.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**13.** Let $(X,Y)$ follow a bivariate normal distribution with $E(X)=E(Y)=2$, $V(X)=100$, $V(Y)=144$, $\mathrm{Corr}(X,Y)=0.5$. Which statements is/are correct?
+
+I. $E(Y\mid X=x)=3.2+0.6x$
+II. $V(Y\mid X=x)=108$
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(Y\mid X=x)=\mu_Y+\rho\tfrac{\sigma_Y}{\sigma_X}(x-\mu_X)=2+0.5\cdot\tfrac{12}{10}(x-2)=0.8+0.6x$, so I is **false** (it should be $0.8+0.6x$, not $3.2+0.6x$).
+$V(Y\mid X=x)=\sigma_Y^2(1-\rho^2)=144(0.75)=108$, so II is true.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**14.** In a trivariate distribution, $r_{12}=0.8,\ r_{13}=-0.4,\ r_{23}=0$. The correlation between $X_1$ and $X_3$ after the linear effect of $X_2$ is eliminated is:
+
+a. $\tfrac23$
+b. $\tfrac13$
+c. $-\tfrac13$
+d. $-\tfrac23$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$r_{13.2}=\dfrac{r_{13}-r_{12}r_{23}}{\sqrt{(1-r_{12}^2)(1-r_{23}^2)}}=\dfrac{-0.4-0}{\sqrt{(1-0.64)(1)}}=\dfrac{-0.4}{0.6}=-\tfrac23.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**15.** If $\eta_{YX}$ is the correlation ratio of $Y$ on $X$, which statements is/are correct?
+
+I. $\eta_{YX}^{2}$ is independent of change of origin and scale.
+II. $\eta_{YX}=\eta_{XY}$.
+III. $\eta_{YX}^{2}\ge r^{2}$, where $r$ is the correlation coefficient between $X$ and $Y$.
+
+a. I and II only
+b. III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+The correlation ratio is invariant to origin and scale (I true) and always satisfies $\eta_{YX}^2\ge r^2$ (III true). It is **not** symmetric: in general $\eta_{YX}\ne\eta_{XY}$ (II false).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**16.** The joint pmf of $X$ (columns $0,1,2$) and $Y$ (rows $0,1,2$) is:
+
+| $Y\backslash X$ | 0 | 1 | 2 |
+|:--:|:--:|:--:|:--:|
+| **0** | 3/28 | 9/28 | 3/28 |
+| **1** | 3/14 | 3/14 | 0 |
+| **2** | 1/28 | 0 | 0 |
+
+Consider: I. $\mathrm{Cov}(X,Y)=\tfrac34$.  II. $E(X)=E(Y)$.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X)=\tfrac34,\ E(Y)=\tfrac12$ (not equal, II false). $E(XY)=\tfrac{6}{28}=\tfrac{3}{14}$, so $\mathrm{Cov}(X,Y)=\tfrac{3}{14}-\tfrac34\cdot\tfrac12=-\tfrac{9}{56}$ (not $\tfrac34$, I false).
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**17.** Let $(X_1,\dots,X_k)$ be a random sample of size $k$ from a geometric distribution with pmf $f(x)=pq^{x-1},\ x=1,2,\dots$ ($q=1-p$). Then $\min(X_1,\dots,X_k)$ is geometric with parameter:
+
+a. $1-p^{k}$
+b. $1-(1-p)^{k}$
+c. $(1-p)^{k}$
+d. None of the above
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(X>x)=q^{x}$, so $P(\min>x)=q^{kx}=(q^{k})^{x}$. Thus $\min$ is geometric with parameter $1-q^{k}=1-(1-p)^{k}$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**18.** If $X,Y$ have a bivariate normal distribution with parameters $\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho$, then the marginal distribution of $X$ is:
+
+a. $N(\mu_1,\sigma_1^2)$
+b. $N\!\left(\mu_1+\rho\tfrac{\sigma_1}{\sigma_2}(y-\mu_2),\ \sigma_1^2\right)$
+c. $N(\mu_1,\sigma_1^2(1-\rho^2))$
+d. $N\!\left(\mu_1+\rho\tfrac{\sigma_1}{\sigma_2}(y-\mu_2),\ \sigma_1^2(1-\rho^2)\right)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+A marginal of a bivariate normal is normal with the same mean and variance: $X\sim N(\mu_1,\sigma_1^2)$. (Options with $\rho$ and $y$ are the **conditional** distribution.)
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**19.** What is the lowest value of $r^2$ in a sample of 27 pairs of observations that would be significant at the 5% level? $[t_{25}(0.05)=2.06]$
+
+a. $0.1451$
+b. $0.2451$
+c. $0.3551$
+d. $0.4451$
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $t=\dfrac{r\sqrt{n-2}}{\sqrt{1-r^2}}$ and $df=25$, significance needs $t\ge 2.06$. The minimum $r^2$ satisfies
+$$r^2=\frac{t^2}{t^2+df}=\frac{2.06^2}{2.06^2+25}=0.1451.$$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**20.** The male population in a state is 25 lakh. Among them, literates number 2 lakh, criminals number 26,000, and literate criminals number 2,000. What is the association between literacy and criminality?
+
+a. No association
+b. Negatively associated
+c. Positively associated
+d. Association cannot be established
+
+:::: {.callout-note collapse="true" title="Solution"}
+Expected literate-criminals under independence $=\dfrac{(A)(B)}{N}=\dfrac{200000\times 26000}{2500000}=2080$. The observed value $2000<2080$, and Yule's coefficient is negative, so literacy and criminality are **negatively** associated.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**21.** What is $\dfrac{1}{1-E^{2}}(ab^{x})$ equal to, where $0<b<1$? (Take the interval of differencing as unity, $E$ the shift operator.)
+
+a. $\dfrac{ab^{x}}{1-b^{2}}$
+b. $\dfrac{ab^{x}}{1-a^{2}}$
+c. $\dfrac{ab^{x}}{1-a^{4}}$
+d. $\dfrac{ab^{x}}{1-b^{4}}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(b^{x})=b^{x+1}=b\,b^{x}$, so $E$ acts as multiplication by $b$ and $E^{2}$ as $b^{2}$. Hence $\dfrac{1}{1-E^{2}}ab^{x}=\dfrac{ab^{x}}{1-b^{2}}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**22.** What is the value of $\Delta^{5}\!\left(\dfrac{1}{x}\right)$ at $x=2$? (Interval of differencing unity.)
+
+a. $1$
+b. $-1$
+c. $-\dfrac{1}{21}$
+d. $-\dfrac{1}{42}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Delta^{n}\!\left(\tfrac1x\right)=\dfrac{(-1)^{n}\,n!}{x(x+1)\cdots(x+n)}$. For $n=5,\ x=2$:
+$$\Delta^{5}\!\left(\tfrac1x\right)=\frac{-120}{2\cdot3\cdot4\cdot5\cdot6\cdot7}=\frac{-120}{5040}=-\frac{1}{42}.$$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**23.** If the 9th divided difference of $f(x)=\tfrac1x$ based on points $x_i=ih,\ 1\le i\le 10$ is $\alpha$, what is the 10th divided difference based on $x_i=ih,\ 1\le i\le 11$?
+
+a. $-\dfrac{\alpha}{11h}$
+b. $-\dfrac{\alpha}{10h}$
+c. $\dfrac{\alpha}{11h}$
+d. $\dfrac{\alpha}{10h}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The $n$th divided difference of $\tfrac1x$ at $x_0,\dots,x_n$ is $\dfrac{(-1)^n}{x_0x_1\cdots x_n}$. So $\alpha=\dfrac{-1}{h^{10}\,10!}$ and the 10th divided difference $=\dfrac{1}{h^{11}\,11!}=\alpha\cdot\left(-\dfrac{1}{11h}\right)=-\dfrac{\alpha}{11h}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**24.** Simpson's one-third rule applied to $\displaystyle\int_0^2 f(x)\,dx$ gives the value 2, where $f(1)=0.5$. If the trapezoidal rule is applied, what is $\displaystyle\int_0^2 f(x)\,dx$?
+
+a. $8$
+b. $4$
+c. $2$
+d. $1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Simpson: $\tfrac13[f(0)+4(0.5)+f(2)]=2\Rightarrow f(0)+f(2)=4$. Single trapezoid on $[0,2]$: $\tfrac{2}{2}[f(0)+f(2)]=4.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**25.** For the table
+
+| $x$ | 0 | 1/4 | 1/2 | 3/4 | 1 |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| $f(x)$ | 1 | 4/5 | 2/3 | 4/7 | 1/2 |
+
+Simpson's one-third rule with 4 equal intervals approximates the area under $f(x)$ from $x=0$ to $x=1$. The value is:
+
+a. $0.6951$
+b. $0.6944$
+c. $0.6932$
+d. $0.70$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$A=\dfrac{h}{3}\big[f_0+4(f_1+f_3)+2f_2+f_4\big]$ with $h=\tfrac14$:
+$$A=\frac{1}{12}\left[1+4\left(\tfrac45+\tfrac47\right)+2\cdot\tfrac23+\tfrac12\right]=\frac{1747}{2520}=0.6933\approx 0.6932.$$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**26.** The trapezoidal rule is used for $\displaystyle\int_a^{a+h} f(x)\,dx$. If the absolute error is $\tfrac23 f''(\xi),\ a<\xi<b$, what is the value of $h$?
+
+a. $2$
+b. $3$
+c. $4$
+d. $8$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The single-interval trapezoidal error is $\dfrac{h^3}{12}f''(\xi)$ in magnitude. Setting $\dfrac{h^3}{12}=\dfrac23$ gives $h^3=8$, so $h=2.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**27.** Consider:
+
+I. Trapezoidal rule gives the exact result for a linear polynomial.
+II. Trapezoidal rule gives the exact result for a quadratic polynomial.
+III. Simpson's one-third rule gives the exact result for a cubic polynomial.
+IV. Simpson's one-third rule gives the exact result for a quadratic polynomial.
+
+a. I, III and IV
+b. I and IV only
+c. I and III only
+d. II, III and IV
+
+:::: {.callout-note collapse="true" title="Solution"}
+Trapezoidal is exact up to degree 1 (I true, II false). Simpson's one-third is exact up to degree 3, hence also for quadratics (III and IV true).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**28.** The forward Euler method is used to find $y_1$ at $x=0.2$ with $h=0.2$ for $\dfrac{dy}{dx}=-2xy^{2},\ y(0)=1$. What is $|y(0.2)-y_1|$ approximately?
+
+a. $0.0215$
+b. $0.0385$
+c. $0.9615$
+d. $1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Euler: $y_1=y_0+h f(x_0,y_0)=1+0.2(-2\cdot0\cdot1)=1$. The exact solution is $y=\dfrac{1}{1+x^2}$, so $y(0.2)=\dfrac{1}{1.04}=0.9615$. Hence $|0.9615-1|=0.0385.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**29.** Picard's method gives the first iterate $y^{(1)}(x)$ of $\dfrac{dy}{dx}=-2xy^{2},\ y(0)=1$. What is $|y^{(1)}(x)-y(x)|$ at $x=0.2$?
+
+a. $0.9915$
+b. $0.9615$
+c. $0.0015$
+d. $0.0005$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$y^{(1)}(x)=1+\displaystyle\int_0^x(-2t\cdot1^2)\,dt=1-x^2$, so $y^{(1)}(0.2)=0.96$. With exact $y(0.2)=0.9615$, $|0.96-0.9615|=0.0015.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**30.** If $y(x)$ is the solution of $\dfrac{dy}{dx}=1+x+y,\ y(0)=1$, obtained with step $h=0.1$ by Euler's method, then $y(0.3)$ equals:
+
+a. $0.963$
+b. $1.125$
+c. $1.693$
+d. $1.963$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Euler steps ($h=0.1$): $y(0.1)=1+0.1(2)=1.2$; $y(0.2)=1.2+0.1(2.3)=1.43$; $y(0.3)=1.43+0.1(2.63)=1.693.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**31.** In which topology are all the nodes connected to a single backbone cable?
+
+a. Mesh
+b. Star
+c. Hybrid
+d. Bus
+
+:::: {.callout-note collapse="true" title="Solution"}
+A single shared backbone cable to which all nodes attach is the **bus** topology.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**32.** Which device is used for connecting the computers in a star topology?
+
+a. Router
+b. Hub
+c. Repeater
+d. Bridge
+
+:::: {.callout-note collapse="true" title="Solution"}
+In a star topology all nodes connect to a central **hub** (or switch).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**33.** In which type of scheduling is the process allocated to the CPU for a specific time period or time slice?
+
+a. FCFS
+b. Shortest Job First
+c. Priority
+d. Round Robin
+
+:::: {.callout-note collapse="true" title="Solution"}
+Time-slice (quantum) based pre-emptive scheduling is **Round Robin**.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**34.** Which of the following are advantages of solid-state storage devices compared to hard disk drives?
+
+I. Better performance  II. Low price  III. Low power and heat  IV. High reliability
+
+a. I, II and III
+b. I, II and IV
+c. I, III and IV
+d. II, III and IV
+
+:::: {.callout-note collapse="true" title="Solution"}
+SSDs offer better performance, lower power/heat and higher reliability (I, III, IV). They are **not** cheaper than HDDs, so II is not an advantage.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**35.** Consider:
+
+I. The hexadecimal equivalent of octal number 366 is 0F6.
+II. The decimal equivalent of hexadecimal number A53 is 2643.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+Octal $366_8=246_{10}=\text{F6}_{16}$ (I true). Hex $\text{A53}_{16}=10\cdot256+5\cdot16+3=2643$ (II true).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**36.** Which of the following are correct in respect of the Linux operating system?
+
+I. Multi-user  II. Multitasking  III. Multiprocessor
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+Linux is multi-user, multitasking and supports multiprocessing — all three hold.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**37.** Which term specifies the amount of memory required by an algorithm to perform its task?
+
+a. Time complexity
+b. Space complexity
+c. Hybrid complexity
+d. Processing complexity
+
+:::: {.callout-note collapse="true" title="Solution"}
+Memory requirement of an algorithm is its **space complexity** (time complexity measures running time).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**38.** In high-level programming languages, what role does the runtime environment play?
+
+a. It provides libraries and frameworks for application development.
+b. It executes the compiled machine code directly on the CPU.
+c. It manages memory allocation, garbage collection, and other runtime tasks.
+d. It translates source code into machine code during the compilation process.
+
+:::: {.callout-note collapse="true" title="Solution"}
+The runtime environment handles execution-time services such as memory allocation and garbage collection.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**39.** What is the purpose of using breakpoints in debugging?
+
+a. To mark a point in the code where execution should pause for inspection.
+b. To measure the time elapsed to run a block of code.
+c. To skip a block of code during execution.
+d. To identify memory leaks in the program.
+
+:::: {.callout-note collapse="true" title="Solution"}
+A breakpoint pauses execution at a chosen line so the program state can be inspected.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**40.** In a client–server Database Management System architecture, which one is primarily responsible for managing database access, security, and data integrity?
+
+a. Query processor
+b. Client
+c. Server
+d. Database administrator
+
+:::: {.callout-note collapse="true" title="Solution"}
+In client–server DBMS architecture, the **server** (the back-end DBMS) enforces access control, security and data integrity.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+**📋 Consider the following for the next four (04) items:** Let $(X_1,X_2,X_3)$ be a random vector with joint pmf
+$$P(X_1,X_2,X_3)=\frac{50!}{x_1!\,x_2!\,x_3!\,(50-x_1-x_2-x_3)!}\left(\tfrac14\right)^{x_1}\left(\tfrac14\right)^{x_2}\left(\tfrac14\right)^{x_3}\left(\tfrac14\right)^{50-x_1-x_2-x_3},\quad x_1+x_2+x_3\le 50.$$
+(This is Multinomial$(50;\tfrac14,\tfrac14,\tfrac14,\tfrac14)$.)
+:::
+
+**41.** The distribution of $(50-X_1)$ is:
+
+a. Binomial$(50,\tfrac14)$
+b. Binomial$(50,\tfrac34)$
+c. Poisson$(\tfrac34)$
+d. Poisson$(\tfrac14)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Marginally $X_1\sim\text{Binomial}(50,\tfrac14)$, so $50-X_1$ counts the complement and is $\text{Binomial}(50,\tfrac34)$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**42.** The correlation between $X_1$ and $X_2$ is:
+
+a. $-\tfrac14$
+b. $-\tfrac13$
+c. $\tfrac14$
+d. $\tfrac13$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For a multinomial, $\mathrm{Corr}(X_i,X_j)=-\sqrt{\dfrac{p_ip_j}{(1-p_i)(1-p_j)}}=-\sqrt{\dfrac{(1/4)(1/4)}{(3/4)(3/4)}}=-\tfrac13.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**43.** What is $E(X_1\mid X_2=5)$ equal to?
+
+a. $8$
+b. $10$
+c. $12$
+d. $15$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Given $X_2=5$, $X_1\sim\text{Binomial}\!\left(50-5,\ \dfrac{p_1}{1-p_2}\right)=\text{Binomial}(45,\tfrac13)$, so $E=45\cdot\tfrac13=15.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**44.** What is $V(X_1\mid X_2=5)$ equal to?
+
+a. $8$
+b. $10$
+c. $12$
+d. $15$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X_1\mid X_2=5\sim\text{Binomial}(45,\tfrac13)$, so $V=45\cdot\tfrac13\cdot\tfrac23=10.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+**📋 Consider the following for the next three (03) items:** Let $X,Y$ be independent Poisson$(\lambda)$, and let $Z$ satisfy $M_Z(t)=M_Y(\log M_X(t))$ for $t\in(-h,h)$. (Then $Z=\sum_{i=1}^{Y}X_i$, a random Poisson sum of Poisson variables.)
+:::
+
+**45.** What is the value of $E(Z)$?
+
+a. $\lambda+1$
+b. $\lambda^{2}$
+c. $\lambda^{2}+\lambda$
+d. $\lambda^{4}+1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(Z)=E(Y)\,E(X)=\lambda\cdot\lambda=\lambda^2.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**46.** What is the value of $\mathrm{Var}(Z)$?
+
+a. $1+\lambda+\lambda^{3}$
+b. $1+\lambda^{2}+\lambda^{3}$
+c. $\lambda^{2}+\lambda^{3}$
+d. $\lambda^{2}+\lambda^{3}+\lambda^{4}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For a random sum, $\mathrm{Var}(Z)=E(Y)\mathrm{Var}(X)+\mathrm{Var}(Y)E(X)^2=\lambda\cdot\lambda+\lambda\cdot\lambda^2=\lambda^2+\lambda^3.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**47.** What is the moment generating function of $Z$?
+
+a. $e^{\lambda^{2}(e^{t}-1)}$
+b. $e^{\lambda[e^{t(e^{\lambda}-1)}-1]}$
+c. $e^{\lambda(e^{t^{2}}-1)}$
+d. $e^{\lambda[e^{\lambda(e^{t}-1)}-1]}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$M_X(t)=e^{\lambda(e^t-1)}$, so $\log M_X(t)=\lambda(e^t-1)$, and $M_Z(t)=M_Y(\lambda(e^t-1))=e^{\lambda[e^{\lambda(e^t-1)}-1]}.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**48.** Using the Poisson distribution, compute the probability of getting the ace of spades at least twice in 104 trials of drawing a single card from a well-shuffled pack with replacement. (Given $e^{-2}=0.1353$.)
+
+a. $0.6235$
+b. $0.5941$
+c. $0.5419$
+d. None of the above
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\lambda=np=104\cdot\tfrac1{52}=2$. $P(X\ge 2)=1-e^{-2}-2e^{-2}=1-3(0.1353)=0.5941.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**49.** Let $X_1,X_2,\dots$ be iid with common pdf $f(x)=e^{-(x-\theta)},\ x\ge\theta$ (and $0$ otherwise). If $\bar X_n=\tfrac1n\sum_{i=1}^n X_i$, then $\bar X_n$ converges in probability to:
+
+a. $1-\theta$
+b. $1+\theta$
+c. $1-\theta^{2}$
+d. $1+\theta^{2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+This is a shifted exponential (rate 1) with mean $\theta+1$. By the WLLN, $\bar X_n\xrightarrow{P}E(X)=1+\theta.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**50.** The characteristic function of $X$ is $\Phi_X(t)=e^{2t(i-t)},\ |t|\le 1$. What is the fourth-order central moment of the distribution?
+
+a. $12$
+b. $24$
+c. $36$
+d. $48$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Phi_X(t)=e^{2it-2t^2}$ matches $N(\mu,\sigma^2)$ with $\mu=2,\ \sigma^2=4$. The fourth central moment of a normal is $3\sigma^4=3(16)=48.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**51.** Let $X_1,\dots,X_n$ be a random sample from the Uniform $[0,1]$ distribution. The asymptotic distribution of the empirical cdf $F_n(x)$ is:
+
+a. Normal with mean zero and variance 1
+b. Normal with mean zero and variance $x(1-x)/n$
+c. Normal with mean $x$ and variance $x(1-x)/n$
+d. None of the above
+
+:::: {.callout-note collapse="true" title="Solution"}
+$nF_n(x)\sim\text{Binomial}(n,F(x))$ with $F(x)=x$. So $F_n(x)$ is asymptotically normal with mean $x$ and variance $\dfrac{x(1-x)}{n}$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**52.** A two-dimensional non-negative continuous random variable $(X,Y)$ has joint density $f(x,y)=4xy\,e^{-(x^2+y^2)},\ x\ge0,y\ge0$. Let $T^2=X^2+Y^2$. The density of $T$ is:
+
+a. $2t^{3}e^{-t^{2}}$
+b. $2t^{3/2}e^{-t^{3}}$
+c. $3t^{2}e^{-t^{2}}$
+d. $3te^{-t^{3}}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f(x,y)=(2xe^{-x^2})(2ye^{-y^2})$, so $X,Y$ are independent and $X^2,Y^2\sim\text{Exp}(1)$. Then $T^2=X^2+Y^2\sim\text{Gamma}(2,1)$ with density $se^{-s}$. With $S=T^2$, $f_T(t)=t^2e^{-t^2}\cdot 2t=2t^{3}e^{-t^{2}}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**53.** For three distinct attributes $A,B,C$ with $(A)=(\alpha)=(B)=(\beta)=(C)=(\gamma)=N/2$ and $(ABC)=(\alpha\beta\gamma)$, which statements is/are correct?
+
+I. $(AB)=(\alpha\beta),\ (A\beta)=(\alpha B)$
+II. $2(ABC)=(AB)+(AC)+(BC)-N/2$
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+Since $(A)=(B)=N/2$: $(\alpha\beta)=N-(A)-(B)+(AB)=(AB)$ and $(A\beta)=(A)-(AB)=(\alpha B)$, so I holds.
+By inclusion–exclusion, $(\alpha\beta\gamma)=-\tfrac N2+[(AB)+(AC)+(BC)]-(ABC)$; equating to $(ABC)$ gives $2(ABC)=(AB)+(AC)+(BC)-\tfrac N2$, so II holds.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**54.** If $X$ is uniformly distributed with mean 1 and variance $4/3$, then $P[X<0]$ equals:
+
+a. $1/2$
+b. $1/3$
+c. $1/4$
+d. $1/8$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$U(a,b)$ with $\tfrac{a+b}{2}=1,\ \tfrac{(b-a)^2}{12}=\tfrac43$ gives $a=-1,\ b=3$. Then $P(X<0)=\dfrac{0-(-1)}{3-(-1)}=\tfrac14.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**55.** If $X\sim N(\mu,\sigma^2)$, then $P[a\le X\le b]$ in terms of the standard normal cdf $\Phi(\cdot)$ is:
+
+a. $\Phi\!\left(\tfrac{a-\mu}{\sigma}\right)-\Phi\!\left(\tfrac{b-\mu}{\sigma}\right)$
+b. $\Phi\!\left(\tfrac{b-\mu}{\sigma}\right)-\Phi\!\left(\tfrac{a-\mu}{\sigma}\right)$
+c. $\Phi\!\left(\tfrac{a+\mu}{\sigma}\right)-\Phi\!\left(\tfrac{b+\mu}{\sigma}\right)$
+d. $\Phi\!\left(\tfrac{b+\mu}{\sigma}\right)-\Phi\!\left(\tfrac{a+\mu}{\sigma}\right)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Standardising, $P[a\le X\le b]=\Phi\!\left(\tfrac{b-\mu}{\sigma}\right)-\Phi\!\left(\tfrac{a-\mu}{\sigma}\right).$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**56.** Let $(X_1,\dots,X_{53})$ be a random sample from $N(0,1)$. If, for some constants, $\sum_{i=1}^{53}\alpha_iX_i=0,\ \sum_{i=1}^{53}\beta_iX_i=0,\ \sum_{i=1}^{53}\gamma_iX_i=0$ (three independent linear restrictions), then the distribution of $\sum_{i=1}^{53}X_i^2$ is:
+
+a. $\chi^2_{52}$
+b. $\chi^2_{50}$
+c. $\chi^2_{49}$
+d. $\chi^2_{53}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sum X_i^2\sim\chi^2_{53}$ without constraints; each independent linear restriction removes one degree of freedom, so with 3 restrictions the distribution is $\chi^2_{53-3}=\chi^2_{50}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**57.** Let $M$ be the minimum of a random sample of size $n$ from $f(x)=e^{-(x-\theta)},\ \theta<x<\infty$. What is the distribution of $2n(M-\theta)$?
+
+a. $\chi^2_{(2n)}$
+b. Exponential with mean 2
+c. Exponential with mean 0.5
+d. $\chi^2_{(n)}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$M-\theta\sim\text{Exp(rate }n)$, so $n(M-\theta)\sim\text{Exp}(1)$ and $2n(M-\theta)$ is exponential with mean 2 (equivalently $\chi^2_2$).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**58.** Let $X\sim N(\mu,\sigma^2)$ with $\sigma^2=\mu^2,\ \mu>0$. The expression for $P[(X<-\mu)\mid(X<\mu)]$ in terms of $\Phi(\cdot)$ is:
+
+a. $\Phi(-2)$
+b. $\Phi(2)$
+c. $1-\Phi(2)$
+d. $2[1-\Phi(2)]$
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\sigma=\mu$: $P(X<-\mu)=\Phi(-2)=1-\Phi(2)$ and $P(X<\mu)=\Phi(0)=\tfrac12$. Since $\{X<-\mu\}\subset\{X<\mu\}$, the ratio is $\dfrac{1-\Phi(2)}{1/2}=2[1-\Phi(2)].$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**59.** Suppose $X_1,X_2,X_3,X_4,X_5$ are independent standard normal. The constant $C$ such that $\dfrac{C(X_4+X_5)}{\left(X_1^2+X_2^2+X_3^2\right)^{1/2}}$ has a $t$-distribution has value:
+
+a. $\sqrt{\tfrac32}$
+b. $\tfrac{\sqrt3}{2}$
+c. $\tfrac32$
+d. $\sqrt{\tfrac23}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X_4+X_5\sim N(0,2)$, so $\tfrac{X_4+X_5}{\sqrt2}=Z\sim N(0,1)$, and $X_1^2+X_2^2+X_3^2\sim\chi^2_3$. A $t_3$ variable is $Z/\sqrt{\chi^2_3/3}$. Matching, $C\sqrt2=\sqrt3$, so $C=\sqrt{3/2}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**60.** For the $2\times2$ table
+
+| | B | not B |
+|:--:|:--:|:--:|
+| **A** | a | b |
+| **not A** | c | d |
+
+with $Q$ = Yule's coefficient of association and $Y$ = coefficient of colligation, which statements are correct?
+
+I. $Q=Y=1$ if $bc=0$.
+II. $Q=-1$ if $ad=0$.
+III. $Q=0$ if $ad=bc$.
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+$Q=\dfrac{ad-bc}{ad+bc}$. If $bc=0$, $Q=1$ and likewise $Y=1$ (I). If $ad=0$, $Q=\dfrac{-bc}{bc}=-1$ (II). If $ad=bc$, $Q=0$ (III). All three hold.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**61.** What is the function whose first difference is $3x^2+x+4$? (Interval of differencing unity.)
+
+a. $4x^{2}+7x+\lambda$
+b. $2x^{3}+x^{2}+\lambda$
+c. $2x^{3}+x^{2}+8x+\lambda$
+d. $x^{3}-x^{2}+4x+\lambda$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Seeking $f$ with $\Delta f=3x^2+x+4$. Trying $f=x^3-x^2+4x$: $\Delta f=3x^2+x+4$ (checked). So $f=x^{3}-x^{2}+4x+\lambda.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**62.** What is the forward difference approximation for the second derivative $f''(x_i)$?
+
+a. $\dfrac{f_{i+2}-2f_{i+1}+f_i}{h^{2}}$
+b. $\dfrac{f_{i-1}-2f_i+f_{i+1}}{h^{2}}$
+c. $\dfrac{f_{i+1}+2f_i+f_{i-1}}{h^{2}}$
+d. $\dfrac{f_{i+3}-2f_{i+2}-f_{i+1}}{h^{2}}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The forward form uses only forward nodes: $f''(x_i)\approx\dfrac{f_{i+2}-2f_{i+1}+f_i}{h^2}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**63.** $g$ is a function such that $y=f(x)\Leftrightarrow x=g(y)$, where $f$ is the Lagrange interpolation polynomial with $f(a)=\alpha,\ f(b)=\beta,\ f(c)=\gamma$ ($a<b<c,\ \alpha<\beta<\gamma$). What is $g(\beta)$?
+
+a. $\beta$
+b. $a$
+c. $b$
+d. $\alpha$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$g=f^{-1}$, and $f(b)=\beta$, so $g(\beta)=b.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**64.** Suppose $f(x)=x+x^3+x^5$. If $g$ is the quadratic determined by Lagrange's formula using $g(f(0))=0,\ g(f(1))=1,\ g(f(2))=2$, what is $g(13)$?
+
+a. $70/19$
+b. $71/21$
+c. $71/20$
+d. $70/21$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f(0)=0,\ f(1)=3,\ f(2)=42$, so $g$ passes through $(0,0),(3,1),(42,2)$. Lagrange interpolation gives $g(13)=\dfrac{71}{21}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**65.** If $y_4(x)$ is the 4th Picard iterate for $\dfrac{dy}{dx}=1+x^2+y^2,\ y(1)=2$, then what is $y_4(1)$?
+
+a. $1$
+b. $2$
+c. $3$
+d. $4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Every Picard iterate satisfies $y_n(x_0)=y(x_0)$ at the initial point, so $y_4(1)=y(1)=2.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**66.** Consider these statements about the forward and backward operators $\Delta$ and $\nabla$:
+
+I. $\Delta-\nabla=\Delta\nabla$
+II. $\nabla-\Delta=\nabla\Delta$
+III. $\Delta+\nabla=\Delta\nabla$
+IV. $\Delta+\nabla=-\Delta\Delta$
+
+a. I only
+b. II only
+c. I and III
+d. II and IV
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\Delta=E-1,\ \nabla=1-E^{-1}$: $\Delta-\nabla=E-2+E^{-1}=\Delta\nabla$ (I true). The others fail ($\nabla-\Delta=-\Delta\nabla$, $\Delta+\nabla=E-E^{-1}$).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**67.** What is the value of $\dfrac{\Delta^{100}}{E}(x^{100})$? (Interval of differencing unity.)
+
+a. $100!$
+b. $100!-99!$
+c. $100!-1$
+d. $100!-99!+1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Delta^{100}(x^{100})=100!$ (a constant), and applying $E^{-1}$ to a constant leaves it unchanged, so the value is $100!.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**68.** For the data
+
+| $x$ | 6.1 | 6.2 | 6.3 | 6.4 |
+|:--:|:--:|:--:|:--:|:--:|
+| $f(x)$ | −0.1998 | −0.2223 | −0.2422 | −0.2596 |
+
+what is the approximate value of $f''(6.3)$ with error $O(h^2)$ using the central difference operator?
+
+a. $0.27$
+b. $0.25$
+c. $0.23$
+d. $0.21$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f''(6.3)\approx\dfrac{f(6.4)-2f(6.3)+f(6.2)}{h^2}=\dfrac{-0.2596+0.4844-0.2223}{0.01}=0.25.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**69.** What is the approximate value of $\displaystyle\int_0^1 x^3\,dx$ using the quadrature $\int_0^1 f(x)\,dx=\alpha f(0)+\beta f(x_1)$, exact for polynomials of degree as high as possible?
+
+a. $1/4$
+b. $1/9$
+c. $2/3$
+d. $2/9$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Matching degrees $0,1,2$ gives $x_1=\tfrac23,\ \beta=\tfrac34,\ \alpha=\tfrac14$. Then $\int_0^1 x^3\,dx\approx\beta x_1^3=\tfrac34\left(\tfrac23\right)^3=\tfrac29.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**70.** It is given that $f(0)=8,\ f(1)=11,\ f(4)=68,\ f(5)=120$. What is the approximate value of $f(2)$ by Lagrange's interpolation?
+
+a. $16.6$
+b. $17.6$
+c. $18.6$
+d. $19.6$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The cubic Lagrange interpolant through the four points gives $f(2)=\dfrac{93}{5}=18.6.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**71.** Which statement best describes the use of flowcharts in problem solving?
+
+a. Flowcharts are used to visualize data structure.
+b. Flowcharts are used to create graphical user interface.
+c. Flowcharts consist of short, readable, formally-styled English statements.
+d. Flowcharts are diagrammatic representations of the logic for solving a task.
+
+:::: {.callout-note collapse="true" title="Solution"}
+A flowchart is a diagram of the logical steps for solving a task.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**72.** What is the main purpose of the linker in the compilation process?
+
+a. To perform optimization of compiled code
+b. To translate source code into machine code
+c. To check syntax of the program
+d. To combine object files and libraries into an executable program
+
+:::: {.callout-note collapse="true" title="Solution"}
+The linker combines object files and libraries into a single executable.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**73.** Which of the following are characteristics of virtual reality?
+
+I. It is created using multimedia.
+II. It enables users to move and react in a computer-simulated environment.
+III. It stimulates senses like sight, hearing, and touch.
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+VR is built with multimedia, lets users act within a simulated environment, and stimulates multiple senses — all three hold.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**74.** Multimedia combines different media in one application. How many of the following are part of multimedia? I. Text  II. Video  III. Audio  IV. Graphics and Images  V. Animation
+
+a. Only two
+b. Only three
+c. Only four
+d. All five
+
+:::: {.callout-note collapse="true" title="Solution"}
+Text, video, audio, graphics/images and animation are all multimedia elements — all five.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**75.** Consider the working of a router: I. used for interconnecting computer networks; II. determines on which outgoing link an IP packet is forwarded; III. the destination address of the IP packet is examined and it is routed to the next router. Which are correct?
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three correctly describe a router's role in forwarding IP packets between networks.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**76.** In which construct is the same set of statements executed several times on the basis of a specified condition?
+
+a. If - Then
+b. If - Then - Else
+c. Do - While
+d. Case Type
+
+:::: {.callout-note collapse="true" title="Solution"}
+Repeated execution based on a condition is a loop — the **Do-While** construct.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**77.** Consider statements about virtual memory: I. provides large addressable space without worrying about physical size; II. provides efficient sharing of main memory among users in a multiprogrammed OS; III. provides a large secondary memory. Which are correct?
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+Virtual memory gives a large logical address space (I) and supports memory sharing in multiprogramming (II). It does not *provide* secondary memory — it uses it — so III is false.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**78.** A packet filter firewall can:
+
+a. filter the specific users from accessing the services of the network.
+b. block all IP packets from entering the networks.
+c. check all IP packets and, if found valid, allow them to enter or exit the networks.
+d. block any kind of viruses from entering the networks.
+
+:::: {.callout-note collapse="true" title="Solution"}
+A packet filter inspects IP packets against rules and permits valid ones to pass.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**79.** A Wi-Fi is often used as a synonym for which IEEE technology?
+
+a. 802.1
+b. 802.5
+c. 802.9
+d. 802.11
+
+:::: {.callout-note collapse="true" title="Solution"}
+Wi-Fi corresponds to the IEEE **802.11** family of standards.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**80.** AND and OR operations are part of which unit of the CPU?
+
+a. Arithmetic Unit
+b. Logic Unit
+c. Control Unit
+d. Main Memory Unit
+
+:::: {.callout-note collapse="true" title="Solution"}
+Logical operations such as AND and OR are performed by the **logic unit** of the ALU.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::

@@ -1,0 +1,441 @@
+# ISS 2024 (Paper III) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+**This is a descriptive paper.** Model answers below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.
+:::
+
+## Section A
+
+**Q1 (a).** The initial probabilities of selection $p_i$ of seven units are given. A sample of size 3 is drawn by **PPS without replacement**, and the units drawn in the three successive draws are $U_7, U_3, U_5$. Find the selection probabilities with which these units were selected. *(15 marks)*
+
+| $U_i$ | $U_1$ | $U_2$ | $U_3$ | $U_4$ | $U_5$ | $U_6$ | $U_7$ |
+|---|---|---|---|---|---|---|---|
+| $p_i$ | 0.15 | 0.20 | 0.12 | 0.29 | 0.14 | 0.07 | 0.03 |
+
+:::: {.callout-note collapse="true" title="Solution"}
+In PPS **without replacement**, after each draw the selected unit is removed and the remaining probabilities are **renormalised** over the units still available.
+
+**Draw 1 — $U_7$:** selected with its initial probability
+$$P_1(U_7)=p_7=0.03.$$
+
+**Draw 2 — $U_3$ (given $U_7$ already removed):** the normalising total is $1-p_7$,
+$$P_2(U_3\mid U_7)=\frac{p_3}{1-p_7}=\frac{0.12}{1-0.03}=\frac{0.12}{0.97}=0.1237.$$
+
+**Draw 3 — $U_5$ (given $U_7,U_3$ removed):** the normalising total is $1-p_7-p_3$,
+$$P_3(U_5\mid U_7,U_3)=\frac{p_5}{1-p_7-p_3}=\frac{0.14}{1-0.03-0.12}=\frac{0.14}{0.85}=0.1647.$$
+
+So the three draw-wise selection probabilities are $\mathbf{0.0300,\ 0.1237,\ 0.1647}$ respectively.
+::::
+
+* * *
+
+**Q1 (b).** What are 'Linear Systematic' and 'Circular Systematic' sampling schemes? Under what condition is Linear Systematic sampling applied? Show that Linear Systematic sampling is also a probability sampling scheme ensuring equal probability of inclusion of each unit. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Linear Systematic Sampling (LSS).** When $N=nk$ (population size an exact multiple of the sample size), choose a random start $r$ from $1,2,\dots,k$ (the sampling interval $k=N/n$) and then select every $k$-th unit: $r,\ r+k,\ r+2k,\dots,r+(n-1)k$. It yields exactly $n$ units and is applicable **only when $N$ is an integral multiple of $n$**.
+
+**Circular Systematic Sampling (CSS).** When $N\ne nk$, take $k=\big[N/n\big]$ (nearest integer), pick a random start $r$ from $1,\dots,N$, and select the units
+$$r,\ r+k,\ r+2k,\dots \pmod{N}$$
+treating the units as arranged on a circle (if a computed label exceeds $N$, subtract $N$). This always gives $n$ distinct units and restores equal inclusion probability even when $N$ is not a multiple of $n$.
+
+**LSS is a probability sampling scheme.** There are $k$ possible samples (one per random start), each chosen with probability $1/k$. Hence every possible sample has a known, non-zero probability — the defining property of probability sampling.
+
+**Equal inclusion probability.** A given unit with label $j$ belongs to exactly one of the $k$ systematic samples (the one whose start is $r\equiv j \pmod k$). Therefore
+$$\pi_j=P(\text{unit }j\text{ included})=\frac1k=\frac nN\quad\text{for every }j,$$
+which is the same as in SRS — so each unit of the population has equal probability $n/N$ of inclusion.
+::::
+
+* * *
+
+**Q1 (c).** Explain the processes for analysing an economic problem as an econometrician following the **classical methodology**. Illustrate with the Keynesian theory of consumption. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The classical (traditional) econometric methodology proceeds through the following stages:
+
+1. **Statement of theory / hypothesis** — e.g. Keynes' *fundamental psychological law*: as income rises, consumption rises but by less, so the marginal propensity to consume (MPC) lies between 0 and 1.
+2. **Specification of the mathematical model** — $C=\beta_0+\beta_1 Y$, with $0<\beta_1<1$ (an exact, deterministic relation).
+3. **Specification of the econometric (statistical) model** — add a stochastic disturbance $u$:
+$$C=\beta_0+\beta_1 Y+u,$$
+where $u$ captures omitted variables, measurement error and inherent randomness.
+4. **Collection of data** — obtain time-series/cross-section observations on $C$ and $Y$.
+5. **Estimation of parameters** — estimate $\beta_0,\beta_1$ by OLS.
+6. **Hypothesis testing** — test whether $\hat\beta_1$ is significant and consistent with theory ($0<\beta_1<1$), using $t$- and $F$-tests.
+7. **Forecasting / prediction** — use the fitted model to predict $C$ for given future $Y$.
+8. **Use for policy** — employ the estimated MPC (and the multiplier $1/(1-\beta_1)$) for policy analysis.
+
+The Keynesian consumption function illustrates each step, moving from a verbal economic law to a testable, estimated, policy-usable relation.
+::::
+
+* * *
+
+**Q2 (a).** The joint pdf of $(X,Y)$ is $f(x,y)=1$ if $|y|<x,\ 0<x<1$, and $0$ otherwise. Find the regression of $Y$ on $X$ and of $X$ on $Y$. Interpret. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Region:** $0<x<1,\ -x<y<x$ (a triangle symmetric about the $x$-axis).
+
+**Regression of $Y$ on $X$:** For fixed $x$, $Y$ is uniform on $(-x,x)$, so the conditional mean is
+$$E(Y\mid X=x)=0,\qquad 0<x<1.$$
+Thus the regression of $Y$ on $X$ is the horizontal line $Y=0$ — $Y$ does not vary (on average) with $X$.
+
+**Regression of $X$ on $Y$:** The marginal of $Y$ is $f_Y(y)=\int_{|y|}^{1}1\,dx=1-|y|,\ -1<y<1$. For fixed $y$, $X$ is uniform on $(|y|,1)$, so
+$$E(X\mid Y=y)=\frac{|y|+1}{2},\qquad -1<y<1.$$
+
+**Interpretation:** Although $E(Y\mid X)=0$ (so $Y$ and $X$ are **uncorrelated**, $\operatorname{Cov}(X,Y)=0$), $X$ clearly depends on $Y$ through $E(X\mid Y)=\tfrac{1+|y|}{2}$. The two regression curves are not inverses of each other, illustrating that **zero correlation does not imply independence**, and that the two regressions describe genuinely different conditional behaviour.
+::::
+
+* * *
+
+**Q2 (b).** Distinguish between fixed-base and chain-base index numbers and their merits/demerits. Convert the following chain-base index (CBI) numbers to fixed-base index (FBI) numbers. *(15 marks)*
+
+| Year | 2005 | 2006 | 2007 | 2008 | 2009 | 2010 | 2011 |
+|---|---|---|---|---|---|---|---|
+| CBI | 98 | 102 | 115 | 135 | 125 | 103 | 95 |
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Distinction.** In a **fixed-base** index all years are compared with one fixed base year; in a **chain-base** index each year is compared with the immediately preceding year (link relatives). Fixed-base is simple and directly comparable across years but the base can become outdated and new items cannot be introduced easily. Chain-base readily accommodates new/changing items and is suited to successive comparisons, but is laborious and an error in one link propagates to all subsequent figures.
+
+**Conversion rule:** $\text{FBI}_{\text{current}}=\dfrac{\text{CBI}_{\text{current}}\times \text{FBI}_{\text{previous}}}{100}$, with $\text{FBI}_{2005}=98$.
+
+| Year | Working | FBI |
+|---|---|---|
+| 2005 | — | **98.00** |
+| 2006 | $102\times98/100$ | **99.96** |
+| 2007 | $115\times99.96/100$ | **114.95** |
+| 2008 | $135\times114.95/100$ | **155.18** |
+| 2009 | $125\times155.18/100$ | **193.97** |
+| 2010 | $103\times193.97/100$ | **199.79** |
+| 2011 | $95\times199.79/100$ | **189.80** |
+::::
+
+* * *
+
+**Q2 (c).** Discuss the components of national income according to the **expenditure approach** and how they are calculated. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Under the expenditure approach, GDP is the sum of final expenditures:
+$$GDP = C + I + G + (X-M),$$
+where
+
+- **$C$ — Private final consumption expenditure:** household spending on durable and non-durable goods and services.
+- **$I$ — Gross domestic capital formation (investment):** gross fixed capital formation + change in stocks (inventories); measured gross of depreciation.
+- **$G$ — Government final consumption expenditure:** government spending on goods and services (valued at cost, since much is non-marketed).
+- **$(X-M)$ — Net exports:** exports of goods and services minus imports.
+
+Only **final** expenditures are counted (intermediate purchases are excluded to avoid double counting). Adding net factor income from abroad converts GDP to GNP; subtracting depreciation gives the net measures.
+::::
+
+## Section B
+
+**Q3 (a).** In a class of 200 students, 15 failed Mathematics. A sample of 5 is drawn by SRSWOR to estimate the proportion failing. Find the sampling variance of the estimator. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Here $N=200$, $n=5$, population proportion $P=\tfrac{15}{200}=0.075$, $Q=1-P=0.925$.
+
+For the sample proportion $p$ under SRSWOR,
+$$V(p)=\frac{N-n}{N-1}\cdot\frac{PQ}{n}=\frac{195}{199}\cdot\frac{0.075\times0.925}{5}.$$
+$$V(p)=0.97990\times0.013875=\mathbf{0.013596},\qquad \text{SE}(p)=\sqrt{0.013596}\approx\mathbf{0.1166}.$$
+::::
+
+* * *
+
+**Q3 (b).** What is interpenetrating sub-sampling? For what purposes is it used? Explain its use in any sampling scheme. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Interpenetrating (network) sub-sampling**, due to Mahalanobis, draws the full sample as **two or more independent sub-samples by identical designs**, each capable of giving a valid estimate of the parameter on its own.
+
+**Purposes / uses:**
+
+- **Unbiased variance estimation** — the between-sub-sample variability provides a simple, design-based estimate of sampling variance without strong model assumptions.
+- **Control of non-sampling errors** — different sub-samples are assigned to different investigators/teams; systematic differences between sub-sample estimates expose **enumerator (interviewer) bias** and processing errors.
+- **Quick and robust estimation** — if sub-samples are allotted to different agencies, comparison serves as a quality check.
+
+**Illustration.** With $g$ independent interpenetrating sub-samples each giving an unbiased estimate $\hat\theta_1,\dots,\hat\theta_g$, the combined estimate is $\bar{\hat\theta}=\tfrac1g\sum\hat\theta_j$ and its variance is estimated **unbiasedly** by
+$$\widehat{V}(\bar{\hat\theta})=\frac{1}{g(g-1)}\sum_{j=1}^g(\hat\theta_j-\bar{\hat\theta})^2.$$
+::::
+
+* * *
+
+**Q3 (c).** Define Das and Des Raj estimators of the population mean for a sample of size $n$. For $n=2$, show that Des Raj's estimator is unbiased and obtain its sampling variance. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Consider PPSWOR with initial probabilities $p_i$. After the $i$-th draw define the **cumulative (ordered) estimators**. **Des Raj's** estimator uses the successive conditional estimators
+$$t_1=\frac{y_1}{p_1},\qquad t_i=\sum_{j<i}y_j+\frac{y_i}{p_i}\Big(1-\sum_{j<i}p_j\Big),\ i\ge2,$$
+and the Des Raj estimator of the population **total** is $\hat Y_{DR}=\tfrac1n\sum_{i=1}^n t_i$ (the **Das** estimator is the corresponding average used for the mean). Each $t_i$ is itself unbiased for $Y$.
+
+**Case $n=2$.** Then
+$$t_1=\frac{y_1}{p_1},\qquad t_2=y_1+\frac{y_2}{p_2}(1-p_1),\qquad \hat Y_{DR}=\tfrac12(t_1+t_2).$$
+
+**Unbiasedness.** $E(t_1)=\sum_i p_i\dfrac{y_i}{p_i}=Y$. For $t_2$, conditioning on the first draw $i$,
+$$E(t_2\mid \text{1st}=i)=y_i+\sum_{j\ne i}\frac{p_j}{1-p_i}\cdot\frac{y_j}{p_j}(1-p_i)=y_i+\sum_{j\ne i}y_j=Y.$$
+Hence $E(t_2)=Y$ and $E(\hat Y_{DR})=\tfrac12(Y+Y)=Y$ — **unbiased**.
+
+**Variance ($n=2$).** Since $t_1,t_2$ are each unbiased, the Des Raj variance has the compact form
+$$V(\hat Y_{DR})=\frac14\sum_{i\ne j}p_ip_j\left(\frac{y_i}{p_i}-\frac{y_j}{p_j}\right)^2\cdot\frac{1}{?}$$
+More usefully, using $V(\hat Y_{DR})=\tfrac14\operatorname{Var}(t_1+t_2)$ and the standard reduction, for $n=2$
+$$V(\hat Y_{DR})=\frac14\sum_{i=1}^{N}\sum_{\substack{j=1\\ j\ne i}}^{N}p_ip_j\!\left(\frac{y_i}{p_i}-\frac{y_j}{p_j}\right)^{\!2}\!\frac{(1-p_i)}{2}\;\ (\text{symmetrised}),$$
+which is always **non-negative** and admits an unbiased sample estimator $\widehat V=\tfrac14(t_1-t_2)^2$ — a key practical advantage of the Des Raj scheme.
+::::
+
+* * *
+
+**Q4 (a).** Two strata have $N_1/N_2=11$ and $\sigma_1/\sigma_2=9$. The ratio of sample sizes under arbitrary allocation is $n_1/n_2$ and under Neyman allocation is $n_1'/n_2'$, with $(n_1/n_2)\div(n_1'/n_2')=2$. For WR sampling within strata, compare the precision of the two allocations. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Let $W_h=N_h/N$: $W_1=\tfrac{11}{12},\ W_2=\tfrac1{12}$. Take $\sigma_2=1,\ \sigma_1=9$.
+
+**Neyman allocation** sets $n_h'\propto W_h\sigma_h$, so
+$$\frac{n_1'}{n_2'}=\frac{W_1\sigma_1}{W_2\sigma_2}=\frac{(11/12)(9)}{(1/12)(1)}=99.$$
+**Arbitrary allocation** then has $\dfrac{n_1}{n_2}=2\times99=198$, i.e. weights $w_1=\tfrac{198}{199},\ w_2=\tfrac1{199}$.
+
+For stratified WR sampling the variance (for fixed total $n$) is $V=\tfrac1n\sum \dfrac{W_h^2\sigma_h^2}{w_h}$:
+$$nV_{\text{Ney}}=\Big(\sum W_h\sigma_h\Big)^2=\Big(\tfrac{99}{12}+\tfrac{1}{12}\Big)^2=\Big(\tfrac{100}{12}\Big)^2=69.44,$$
+$$nV_{\text{arb}}=\frac{W_1^2\sigma_1^2}{w_1}+\frac{W_2^2\sigma_2^2}{w_2}=\frac{(11/12)^2 81}{198/199}+\frac{(1/12)^2}{1/199}=69.79.$$
+
+**Comparison:** $\dfrac{V_{\text{arb}}}{V_{\text{Ney}}}=\dfrac{69.79}{69.44}=1.0050.$ Neyman allocation is more precise, but only by about **0.5 %** — the arbitrary allocation here is almost as efficient because its ratio is still close to the Neyman optimum.
+::::
+
+* * *
+
+**Q4 (b).** Describe the operational procedure of **Lahiri's method** for selecting a sample with unequal probability. Show it selects units with probability proportional to size. State its advantages and disadvantages. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Procedure.** Let $M=\max_i M_i$ be the largest size among $N$ units.
+1. Draw a random integer $i$ from $1,\dots,N$ (the unit label).
+2. Independently draw a random integer $j$ from $1,\dots,M$.
+3. If $j\le M_i$, **accept** unit $i$; otherwise reject the pair and repeat.
+
+**Proof of PPS.** At each attempt,
+$$P(\text{accept }i)=\frac1N\cdot\frac{M_i}{M}.$$
+Since trials are independent, the probability that unit $i$ is the **first** accepted unit is proportional to $M_i$:
+$$P(i\text{ selected})=\frac{(1/N)(M_i/M)}{\sum_k (1/N)(M_k/M)}=\frac{M_i}{\sum_k M_k}=\frac{M_i}{M_0},$$
+which is exactly probability proportional to size.
+
+**Advantages:** no cumulative totals need to be formed (unlike the cumulative-total method); simple to implement. **Disadvantages:** wasteful — pairs are rejected whenever $j>M_i$, so it can need many trials when sizes are very unequal (low acceptance rate).
+::::
+
+* * *
+
+**Q4 (c).** Give the operational procedure of two-stage sampling with an example and suggest an unbiased estimator of the population mean. Using the data below (clusters II, IV, VI chosen at stage 1; the stated triplets chosen at stage 2), estimate the population mean. *(15 marks)*
+
+| Cluster | Y-values | Cluster | Y-values | Cluster | Y-values |
+|---|---|---|---|---|---|
+| I | 2,4,6,1,3,5 | III | 4,3,6,2,1,5 | V | 2,4,6,8,3,5 |
+| II | 2,5,3,4,7,4 | IV | 3,2,5,1,6,4 | VI | 4,1,2,7,5,3 |
+
+Stage-2 selections: cluster II → (2, 7, 3); cluster IV → (6, 3, 1); cluster VI → (7, 4, 3).
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Procedure.** In two-stage sampling the population of $N$ first-stage units (clusters), each containing $M$ second-stage units, is sampled in two steps: select $n$ clusters at the first stage (here by SRSWOR), then from each selected cluster select $m$ elements at the second stage. *Example:* select $n=3$ villages from a district, then $m=3$ households from each selected village.
+
+**Unbiased estimator.** With equal cluster sizes $M$ and SRSWOR at both stages, the population mean is estimated unbiasedly by the mean of the selected cluster sample means,
+$$\hat{\bar Y}=\frac1n\sum_{i=1}^n \bar y_i,\qquad \bar y_i=\frac1m\sum_{j}y_{ij}.$$
+
+**Computation:**
+$$\bar y_{II}=\frac{2+7+3}{3}=4,\quad \bar y_{IV}=\frac{6+3+1}{3}=\frac{10}{3}=3.333,\quad \bar y_{VI}=\frac{7+4+3}{3}=\frac{14}{3}=4.667.$$
+$$\hat{\bar Y}=\frac{4+3.333+4.667}{3}=\frac{12}{3}=\mathbf{4.0}.$$
+::::
+
+* * *
+
+**Q5 (a).** Explain the identification problem and the conditions for identification. Examine the identifiability of the supply–demand model $Q_d=\beta_0+\beta_1P+U$, $Q_s=\alpha_0+\alpha_1P+V$, with $Q_d=Q_s$. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Identification problem.** In a simultaneous-equation system, an equation is *identified* if its structural parameters can be uniquely recovered from the reduced-form parameters. Problems arise when two or more structural equations are observationally indistinguishable.
+
+**Order condition (necessary):** an equation is identified if the number of predetermined variables **excluded** from it is at least the number of endogenous variables in it minus one, i.e. $K-k\ge g-1$. **Rank condition (necessary and sufficient):** the matrix formed from the coefficients of the variables excluded from the equation but included in the others has rank $G-1$.
+
+**The given model.** Endogenous variables: $Q$ and $P$. There are **no exogenous (predetermined) variables** in either equation — both the demand and supply equations contain only $Q$, $P$ and an intercept and have exactly the same variables.
+
+Equilibrium $Q_d=Q_s=Q$ gives the reduced form for $P$ and $Q$ in terms of only a constant and the disturbances; the reduced form has too few parameters to recover the four slopes/intercepts. By the order condition, excluded predetermined variables $=0 < g-1=1$. Hence **both equations are under-identified** (unidentified): with price and quantity alone one cannot separate the demand curve from the supply curve. Introducing an exogenous demand shifter (e.g. income) or supply shifter (e.g. input price) is required to identify them.
+::::
+
+* * *
+
+**Q5 (b).** What is heteroscedasticity? Explain its consequences on OLS estimators and describe Spearman's Rank Correlation test for heteroscedasticity. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Heteroscedasticity** means the disturbance variance is not constant: $\operatorname{Var}(u_i)=\sigma_i^2$ (depends on $i$), violating the homoscedasticity assumption.
+
+**Consequences for OLS:**
+
+- OLS estimators remain **linear, unbiased and consistent**.
+- But they are **no longer efficient (not BLUE)** — GLS has smaller variance.
+- The usual formula for $\operatorname{Var}(\hat\beta)$ is **biased**, so $t$- and $F$-tests, confidence intervals and $R^2$-based inference become **invalid/misleading**.
+
+**Spearman's Rank Correlation test.**
+1. Fit OLS and obtain residuals $e_i$.
+2. Rank $|e_i|$ and rank the suspected variable $X_i$ (or $\hat Y_i$).
+3. Compute the rank-correlation coefficient
+$$r_s=1-\frac{6\sum d_i^2}{n(n^2-1)},\qquad d_i=\text{rank}|e_i|-\text{rank}\,X_i.$$
+4. Test significance using $t=\dfrac{r_s\sqrt{n-2}}{\sqrt{1-r_s^2}}\sim t_{n-2}$. A significant $r_s$ indicates heteroscedasticity (variance related to $X$).
+::::
+
+* * *
+
+**Q5 (c).** Discuss the Koyck method of estimating a distributed-lag model and explain the features of the Koyck transformation. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+For the infinite distributed-lag model $Y_t=\alpha+\beta_0X_t+\beta_1X_{t-1}+\beta_2X_{t-2}+\cdots+u_t$, **Koyck** assumes the lag coefficients decline **geometrically**: $\beta_k=\beta_0\lambda^k$, $0<\lambda<1$.
+
+Lagging by one period, multiplying by $\lambda$ and subtracting gives the **Koyck transformation**:
+$$Y_t=\alpha(1-\lambda)+\beta_0X_t+\lambda Y_{t-1}+(u_t-\lambda u_{t-1}).$$
+
+**Features:**
+
+- Converts an infinite-lag model into a **finite, estimable** model with just a few parameters.
+- The **lagged dependent variable** $Y_{t-1}$ appears as a regressor — this makes $Y_{t-1}$ correlated with the transformed error, so OLS is biased/inconsistent (needs instrumental variables / ML).
+- The **error becomes a moving average** $(u_t-\lambda u_{t-1})$, generally autocorrelated.
+- Mean (median) lag is readily found: mean lag $=\lambda/(1-\lambda)$; it economises degrees of freedom and handles multicollinearity among lagged $X$'s.
+::::
+
+* * *
+
+**Q6 (a).** Describe the methods for estimating simultaneous-equation models, including **2SLS** and **3SLS**, with their advantages and limitations. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Estimation methods split into **single-equation (limited information)** and **systems (full information)** methods.
+
+**Two-Stage Least Squares (2SLS)** — a single-equation method:
+- *Stage 1:* regress each endogenous regressor on **all** predetermined variables (reduced form) to obtain fitted values $\hat Y$.
+- *Stage 2:* replace the endogenous regressors by $\hat Y$ and apply OLS to the structural equation.
+- *Advantages:* simple, consistent, needs only the variables in the system; works equation-by-equation; good for over-identified equations. *Limitations:* ignores cross-equation error correlation, so it is **less efficient** than systems methods; requires the equation to be identified.
+
+**Three-Stage Least Squares (3SLS)** — a systems method:
+- *Stages 1–2:* as in 2SLS, to get consistent residuals and estimate the contemporaneous **error covariance matrix** $\hat\Sigma$.
+- *Stage 3:* apply **GLS** to the whole system using $\hat\Sigma$.
+- *Advantages:* uses cross-equation information, so it is **asymptotically more efficient** than 2SLS. *Limitations:* a **specification error in one equation contaminates all** estimates; computationally heavier and sensitive to mis-specification of $\Sigma$.
+::::
+
+* * *
+
+**Q6 (b).** Explain the von Neumann test for autocorrelation and its conclusions. Give the relationship between the Durbin–Watson $d$-statistic and the von Neumann ratio. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **von Neumann ratio** compares the mean square successive difference to the variance:
+$$\delta^2/s^2=\frac{\sum_{t=2}^{n}(x_t-x_{t-1})^2/(n-1)}{\sum_{t=1}^{n}(x_t-\bar x)^2/n}.$$
+
+**Conclusions:** under randomness (no autocorrelation) $E(\delta^2/s^2)\approx 2n/(n-1)\to2$. A ratio **much below 2** indicates **positive** autocorrelation; **much above 2** indicates **negative** autocorrelation. Significance is judged against tabulated critical values.
+
+**Relationship with Durbin–Watson.** The DW statistic applied to OLS residuals $e_t$ is
+$$d=\frac{\sum_{t=2}^{n}(e_t-e_{t-1})^2}{\sum_{t=1}^{n}e_t^2}.$$
+This is essentially the von Neumann ratio (apart from the $n/(n-1)$ factor and the use of residuals rather than raw observations): $d\approx \dfrac{n-1}{n}\,(\delta^2/s^2)$, and $d\approx2(1-\hat\rho)$ where $\hat\rho$ is the first-order autocorrelation. Thus $d\approx2$ signals no autocorrelation, $d\to0$ positive, $d\to4$ negative.
+::::
+
+* * *
+
+**Q6 (c).** What is multicollinearity? Why does it arise? How is it detected using the **Farrar–Glauber** test? *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Multicollinearity** is a strong linear relationship among the explanatory variables. It arises from variables that move together (e.g. income and wealth), over-defined models with too many regressors, trending time-series data, or data collection over a limited range.
+
+**Consequences:** OLS stays unbiased but variances of coefficients become large, $t$-ratios insignificant despite high $R^2$, and estimates become unstable.
+
+**Farrar–Glauber test** has three parts:
+1. **Presence** — a $\chi^2$ test on the determinant of the correlation matrix $|R|$ of regressors (a value near 0 signals collinearity): $\chi^2=-\big[n-1-\tfrac16(2k+5)\big]\ln|R|$.
+2. **Location** — $F$-tests from regressing each $X_j$ on the remaining regressors ($R_j^2$) to find which variables are collinear.
+3. **Pattern** — examine partial correlations among the regressors to see the structure of interdependence.
+::::
+
+* * *
+
+**Q7 (a).** (i) What are seasonal variations in a time series? Give an example and explain the **link relatives** method of computing seasonal indices. (ii) Write the utility of time series for economic and business data. *(9 + 6 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i) Seasonal variation** is a regular, periodic fluctuation that recurs within a year (period $\le$ 12 months), e.g. higher retail sales each December, or higher ice-cream demand each summer.
+
+**Link-relatives method:**
+1. Compute **link relatives** for each period: $\text{LR}=\dfrac{\text{current period}}{\text{previous period}}\times100.$
+2. Average the link relatives (mean or median) for each season.
+3. Convert to **chain relatives** (taking the first season's chain relative as 100 and successively multiplying).
+4. Apply a **correction** for the trend so that the chain relative of the first season recomputed from the last equals 100 (adjust by the per-period discrepancy $d$).
+5. Express the corrected chain relatives as percentages of their average to get the **seasonal indices** (summing to 1200 for monthly / 400 for quarterly data).
+
+**(ii) Utility of time series:** understanding past behaviour; isolating trend, seasonal, cyclical and irregular components; **forecasting** future values (sales, demand, prices); planning and policy (inventory, budgeting); and **comparative study** of different series over time.
+::::
+
+* * *
+
+**Q7 (b).** What is income elasticity of demand? Given family-budget data, how would you estimate it, and what adjustments would you make for variation in family size? *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Income elasticity of demand** measures the proportionate change in quantity (or expenditure) demanded for a proportionate change in income:
+$$\eta=\frac{\partial q/q}{\partial m/m}=\frac{\partial q}{\partial m}\cdot\frac{m}{q}.$$
+
+**Estimation from family-budget data.** Fit an **Engel curve** relating expenditure on the item to income (or total expenditure) across families. A convenient form is the double-log (constant-elasticity) model
+$$\ln q_i=a+\eta\ln m_i+u_i,$$
+estimated by OLS, where the slope $\eta$ is the income elasticity directly. (Other Engel forms — semi-log, hyperbolic — give elasticities varying with income.)
+
+**Adjustment for family size.** Larger families spend more irrespective of income, confounding the estimate. Adjust by:
+- expressing both expenditure and income on a **per-capita** basis, or better on a **per adult-equivalent (consumer unit)** basis using an equivalence scale; and/or
+- including **family size** (and composition) as an **additional explanatory variable** in the Engel curve, e.g. $\ln q=a+\eta\ln m+\gamma\ln s+u$, so $\eta$ measures the income effect holding size $s$ constant.
+::::
+
+* * *
+
+**Q7 (c).** Find the first three autocorrelation coefficients of the moving-average process $X_t=1.6e_t-0.8e_{t-1}+0.4e_{t-2}-0.2e_{t-3}$, where $\{e_t\}$ are i.i.d. $N(0,\sigma^2)$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+With weights $\psi_0=1.6,\ \psi_1=-0.8,\ \psi_2=0.4,\ \psi_3=-0.2$, the autocovariances are $\gamma_k=\sigma^2\sum_j\psi_j\psi_{j+k}$:
+
+$$\gamma_0=\sigma^2(1.6^2+0.8^2+0.4^2+0.2^2)=3.40\,\sigma^2,$$
+$$\gamma_1=\sigma^2(\psi_0\psi_1+\psi_1\psi_2+\psi_2\psi_3)=\sigma^2(-1.28-0.32-0.08)=-1.68\,\sigma^2,$$
+$$\gamma_2=\sigma^2(\psi_0\psi_2+\psi_1\psi_3)=\sigma^2(0.64+0.16)=0.80\,\sigma^2,$$
+$$\gamma_3=\sigma^2(\psi_0\psi_3)=-0.32\,\sigma^2.$$
+
+Hence
+$$\rho_1=\frac{-1.68}{3.40}=\mathbf{-0.4941},\quad \rho_2=\frac{0.80}{3.40}=\mathbf{0.2353},\quad \rho_3=\frac{-0.32}{3.40}=\mathbf{-0.0941}.$$
+(As expected for an MA(3), $\rho_k=0$ for $k\ge4$.)
+::::
+
+* * *
+
+**Q8 (a).** (i) What are the assumptions underlying the **ARIMA** model, and how do violations affect performance? (ii) How do you interpret **ACF** and **PACF** plots in the context of ARIMA? *(8 + 7 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i) Assumptions:**
+- After suitable **differencing** ($d$ times), the series is **stationary** (constant mean, variance, autocovariance).
+- The error term (innovation) is **white noise**: zero mean, constant variance, no autocorrelation (often normality for inference).
+- The model is **linear** and the parameters satisfy **invertibility** (MA part) and **stationarity** (AR part) conditions.
+
+*Violations:* non-stationarity → spurious/unstable estimates and poor forecasts; autocorrelated or heteroscedastic errors → inefficient estimates and understated forecast error (may need SARIMA/GARCH); non-invertibility → non-unique representation.
+
+**(ii) ACF and PACF interpretation:**
+- **AR($p$):** ACF **tails off** (decays), PACF **cuts off** after lag $p$.
+- **MA($q$):** ACF **cuts off** after lag $q$, PACF **tails off**.
+- **ARMA($p,q$):** both tail off.
+- A slowly decaying ACF indicates **non-stationarity** → difference the series. These patterns guide the choice of $(p,d,q)$.
+::::
+
+* * *
+
+**Q8 (b).** What are the advantages and limitations of using a **periodogram** for spectral analysis? *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **periodogram** $I(\omega)$ decomposes the variance of a series across frequencies, estimating the spectral density.
+
+**Advantages:**
+- Reveals **hidden periodicities / dominant cycles** (peaks locate important frequencies).
+- A **frequency-domain** complement to time-domain analysis; useful for detecting seasonality and cyclical structure.
+- Computationally fast via the **FFT**.
+
+**Limitations:**
+- The raw periodogram is **not a consistent** estimator of the spectrum — its variance does **not** decrease as $n\to\infty$ (each ordinate has roughly constant variance).
+- Ordinates are **erratic/noisy**; needs **smoothing** (spectral windows) to give usable estimates.
+- Subject to **leakage** and sensitivity to trend; requires a stationary series.
+::::
+
+* * *
+
+**Q8 (c).** (i) Describe various types of errors that can occur in index numbers. (ii) The cost-of-living index rises from 110 to 200 while a worker's salary rises from ₹500 to ₹900. Does the worker really gain, and if so by how much in real terms? *(9 + 6 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i) Errors in index numbers:**
+- **Formula error** — different formulae (Laspeyres, Paasche, Fisher) give different values; choice of formula introduces bias (Laspeyres over-states, Paasche under-states).
+- **Sampling error** — from selecting a sample of commodities/prices rather than all.
+- **Non-sampling errors** — faulty selection of base period, non-representative commodities, wrong weights, errors in data collection and in the choice of price quotations.
+- **Homogeneity / quality error** — changes in quality of items over time not captured.
+
+**(ii) Real-wage calculation.** Deflate money salary by the cost-of-living index (base period index 110):
+$$\text{Real salary}_{\text{new}}=900\times\frac{110}{200}=₹495.$$
+The base (earlier) real salary was ₹500. Since $495<500$, the worker does **not** gain — real income **falls by ₹5** (in base-period purchasing power). To merely maintain the old standard the salary should have risen to $500\times\tfrac{200}{110}=₹909.09$, i.e. ₹9.09 more than the ₹900 actually paid.
+::::

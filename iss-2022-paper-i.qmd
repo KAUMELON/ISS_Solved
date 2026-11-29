@@ -1,0 +1,1369 @@
+# ISS 2022 (Paper I) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+**Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.**
+:::
+
+**1.** $X_1,X_2,X_3,X_4$ independent; $X_1,X_2,X_3\sim$ Bernoulli$(\tfrac13)$ and $X_4\sim B(3,\tfrac23)$. The distribution of $X_1+X_2+X_3+3-X_4$ is:
+
+a. $B(5,\tfrac13)$
+b. $B(6,\tfrac13)$
+c. $B(6,\tfrac23)$
+d. not a Binomial
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X_1+X_2+X_3\sim B(3,\tfrac13)$, and $3-X_4\sim B(3,\tfrac13)$ (complement of $B(3,\tfrac23)$). The sum of two independent $B(3,\tfrac13)$ is $B(6,\tfrac13).$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**2.** 10 candidates selected from States A, B, C with $X,Y,Z$ from each. A candidate from A has twice the chance of one from B or C. Then $\mathrm{Cov}(Y,Z)$ equals:
+
+a. $-\tfrac54$
+b. $-\tfrac58$
+c. 0
+d. $\tfrac{15}{8}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$p_A=\tfrac12,\ p_B=p_C=\tfrac14$, so $(X,Y,Z)\sim$ Multinomial$(10;\tfrac12,\tfrac14,\tfrac14)$ and $\mathrm{Cov}(Y,Z)=-np_Yp_Z=-10\cdot\tfrac14\cdot\tfrac14=-\tfrac58.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**3.** $X_n$ takes $-\tfrac{3n}{2},-n,\tfrac n2,n$ with probability $\tfrac14$ each. $Y_n=\tfrac{1}{n^\alpha}\sum_{i=1}^n\tfrac{x_i}{i}\xrightarrow{P}0$ iff:
+
+a. $\alpha>1$
+b. $\alpha=1$
+c. $\alpha\ge1$
+d. $\alpha>\tfrac32$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(x_i/i)=-\tfrac14$, so $E(Y_n)=-\tfrac{n^{1-\alpha}}{4}\to0$ requires $\alpha>1$; the variance $\propto n^{1-2\alpha}\to0$ needs only $\alpha>\tfrac12$. The binding condition is $\alpha>1.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**4.** Readers: A 50%, B 30%, C 20% (no one reads more than one). Among 6 random readers, $P(3\text{ read A},2\text{ read B},1\text{ read C})$ is:
+
+a. $\tfrac14$
+b. $\tfrac18$
+c. $\tfrac{27}{100}$
+d. $\tfrac{27}{200}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Multinomial: $\dfrac{6!}{3!2!1!}(0.5)^3(0.3)^2(0.2)=60\times0.00225=0.135=\dfrac{27}{200}.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**5.** For Poisson $X$ with $P(X=1)=P(X=2)$, $V(X)$ equals:
+
+a. 0
+b. 1
+c. 2
+d. 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\lambda e^{-\lambda}=\tfrac{\lambda^2}{2}e^{-\lambda}\Rightarrow\lambda=2$, so $V(X)=\lambda=2.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**6.** $X\sim B(3,\tfrac13)$. What is $E((X-1)^3)$?
+
+a. $\tfrac19$
+b. $\tfrac29$
+c. $\tfrac49$
+d. $\tfrac59$
+
+:::: {.callout-note collapse="true" title="Solution"}
+With pmf $(\tfrac{8}{27},\tfrac{12}{27},\tfrac{6}{27},\tfrac{1}{27})$ and $(X-1)^3=(-1,0,1,8)$: $E=\dfrac{-8+0+6+8}{27}=\dfrac{6}{27}=\dfrac29.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**7.** $p(x,y)=\dfrac{x+y}{21}$, $x=1,2,3$, $y=1,2$. What is $P(X-Y\le0.5)$?
+
+a. $\tfrac23$
+b. $\tfrac47$
+c. $\tfrac37$
+d. $\tfrac{17}{21}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X-Y\le0.5\iff X\le Y$: pairs $(1,1),(1,2),(2,2)$ give $\dfrac{2+3+4}{21}=\dfrac{9}{21}=\dfrac37.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**8.** $2n$ boys and $2n$ girls are split at random into two equal batches. The probability each batch has equal boys and girls is:
+
+a. $\dfrac{C(2n,n)}{C(4n,n)}$
+b. $\dfrac{\{C(2n,n)\}^2}{C(4n,2n)}$
+c. $\dfrac{\{C(2n,n)\}^2}{\{C(4n,n)\}^2}$
+d. $\dfrac{C(2n,n)}{\{C(4n,2n)\}^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Choosing a batch of $2n$ from $4n$ gives $C(4n,2n)$ ways; favourable = choose $n$ boys from $2n$ and $n$ girls from $2n$: $\{C(2n,n)\}^2$. Probability $=\dfrac{\{C(2n,n)\}^2}{C(4n,2n)}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q9–Q10):**
+
+Joint density $f(x,y)=\dfrac{y}{(1+x)^4}\exp\!\left(-\dfrac{y}{1+x}\right)$, $x\ge0,\ y\ge0$. (Here $Y\mid X=x\sim$ Gamma$(2,\ \text{scale }1+x)$ and $f_X(x)=(1+x)^{-2}$.)
+:::
+
+**9.** What is $E[Y\mid X=10]$?
+
+a. 22
+b. 25
+c. 30
+d. 32
+
+:::: {.callout-note collapse="true" title="Solution"}
+$Y\mid X=x\sim$ Gamma$(2,1+x)$, so $E(Y\mid X=x)=2(1+x)$; at $x=10$ this is $2(11)=22.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**10.** What is the equation of regression of $Y$ on $X$?
+
+a. $Y=2X+2$
+b. $Y=3X+5$
+c. $Y=(X/2)+5$
+d. $Y=3X+(5/2)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(Y\mid X=x)=2(1+x)=2x+2$, so the regression of $Y$ on $X$ is $Y=2X+2.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**11.** For $X=1,2,3,4,5$ and $Y=4,1,0,1,4$, the correlation coefficient is:
+
+a. 0
+b. $-\tfrac12$
+c. $-1$
+d. 1
+
+:::: {.callout-note collapse="true" title="Solution"}
+$Y=(X-3)^2$ is symmetric about $X=3$; $\sum(X-\bar X)(Y-\bar Y)=0$, so $r=0$ (perfect quadratic but zero linear correlation).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**12.** $X_1,\dots,X_5$ i.i.d. $N(0,1)$, $\bar X=\tfrac15\sum X_i$, $T=\sum(x_i-\bar X)^2$. What is $E(T^2+\bar X^2)$?
+
+a. 4.0
+b. 4.2
+c. 24.2
+d. 25.2
+
+:::: {.callout-note collapse="true" title="Solution"}
+$T\sim\chi^2_4$: $E(T^2)=\mathrm{Var}(T)+[E(T)]^2=8+16=24$. $\bar X\sim N(0,\tfrac15)$: $E(\bar X^2)=0.2$. Sum $=24.2.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**13.** $(X,Y)\sim$ BVN$(10,20,100,100,0.5)$. What is $E(e^{X+Y})$?
+
+a. $e^{150}$
+b. $e^{180}$
+c. $e^{100}$
+d. $e^{220}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X+Y\sim N(30,\ 100+100+2(50))=N(30,300)$, so $E(e^{X+Y})=e^{30+300/2}=e^{180}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**14.** $n=4$, $\sum x^2=164$, $\sum y^2=572$, $\sum x=24$, $\sum y=44$, $\sum xy=300$. The estimated $X$ when $Y=10$ is:
+
+a. 2.59
+b. 3.59
+c. 4.59
+d. 5.59
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\bar x=6,\bar y=11$, $b_{xy}=\dfrac{300-264}{572-484}=\dfrac{36}{88}=0.409$. $\hat X=6+0.409(10-11)=5.59.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**15.** $(X_1,X_2)\sim$ BVN with zero means, unit variances, correlation $\rho$. What is $E(X_1^2X_2^2)$?
+
+a. $\rho^2+\tfrac12$
+b. $\tfrac{\rho^2}{2}+\tfrac23$
+c. $3\rho^2+4$
+d. $2\rho^2+1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For the standard bivariate normal, $E(X_1^2X_2^2)=1+2\rho^2.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**16.** For a trivariate distribution with $r_{12}=r_{13}=r_{23}=r$, the expression for $(1-R^2_{1.23})$ is:
+
+a. $(1-r)(1-2r)(1+r)^{-1}$
+b. $(1-r)(1+2r)(1+r)^{-1}$
+c. $(1-r)(1-2r)(1-r)^{-1}$
+d. $(1-r)(1+2r)(1-r)^{-1}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$1-R^2_{1.23}=\dfrac{|R|}{|R_{22}|}=\dfrac{(1-r)^2(1+2r)}{1-r^2}=\dfrac{(1-r)(1+2r)}{1+r}=(1-r)(1+2r)(1+r)^{-1}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**17.** $X\sim N(\mu,1)$, $Y^2\sim\chi^2_f$ independently. What is $\displaystyle\int_{-\infty}^\infty\!\int_0^\infty y^{f-2}e^{-\frac{x^2+y^2}{2}+\mu x}\,d(y^2)\,dx$?
+
+a. $\Gamma(\tfrac f2)2^{\frac{\mu+1}{2}}$
+b. $\Gamma(\tfrac f2)2^{\frac{f+1}{2}}\sqrt\pi\,e^{\mu^2/2}$
+c. $\sqrt\pi\,e^{\mu^2/2}$
+d. $\Gamma(\tfrac f2)2^{\frac{f+1}{2}}\sqrt\pi\,e^{-\mu^2/2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\int e^{-x^2/2+\mu x}dx=\sqrt{2\pi}\,e^{\mu^2/2}$ and $\int_0^\infty (y^2)^{(f-2)/2}e^{-y^2/2}d(y^2)=2^{f/2}\Gamma(\tfrac f2)$. Their product is $\Gamma(\tfrac f2)2^{(f+1)/2}\sqrt\pi\,e^{\mu^2/2}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**18.** $(X,Y)\sim$ BVN$(0,0,1,1,\rho)$. Which are correct? (1) $(X+Y)$ and $(X-Y)$ are independent; (2) $(X+Y)\sim N(0,2(1+\rho))$; (3) $(X-Y)\sim N(0,2(1-\rho))$.
+
+a. 1 only
+b. 1 and 2 only
+c. 2 and 3 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Cov}(X+Y,X-Y)=\mathrm{Var}(X)-\mathrm{Var}(Y)=0$, so (being jointly normal) they are independent (1). Variances $1+1\pm2\rho=2(1\pm\rho)$ give (2) and (3). All three hold.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**19.** For the sample correlation $r$ from a bivariate normal with $\rho=0$ ($n$ observations), the distribution of $r^2$ is:
+
+a. $\beta(1,n-2)$
+b. $\beta(\tfrac12,\tfrac{n-2}{2})$
+c. $\beta(2,n-3)$
+d. $\beta(\tfrac13,\tfrac{n-3}{3})$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Under $\rho=0$, $r^2\sim\beta\!\left(\tfrac12,\tfrac{n-2}{2}\right)$ (equivalently $\dfrac{(n-2)r^2}{1-r^2}\sim F_{1,n-2}$).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**20.** If $R_{1.23}=0$, which statements are correct? (1) $X_1$ is uncorrelated with $X_2$ and $X_3$; (2) $X_2$ is uncorrelated with $X_3$; (3) $(1-r_{12}^2)(1-r_{13.2}^2)=1$.
+
+a. 1 only
+b. 1 and 2
+c. 1 and 3
+d. 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+For $|r_{23}|<1$, $R_{1.23}=0\Rightarrow r_{12}=r_{13}=0$ (1 true). It says nothing about $r_{23}$ (2 false). Since $1-R^2_{1.23}=(1-r_{12}^2)(1-r_{13.2}^2)=1$, (3) is true.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**21.** $\int_0^2 f(x)\,dx$ computed by the trapezoidal rule with 10 equal subintervals has error:
+
+a. $-\tfrac{2}{25}f'(t)$
+b. $-\tfrac{1}{150}f''(t)$
+c. $-\tfrac{1}{300}f''(t)$
+d. $-\tfrac{1}{150}f'''(t)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Composite trapezoidal error $=-\dfrac{(b-a)}{12}h^2f''(t)=-\dfrac{2}{12}(0.2)^2f''(t)=-\dfrac{1}{150}f''(t)$ for some $t\in[0,2].$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**22.** Euler's method for $\tfrac{dy}{dt}=\sin y$, $y(0)=1$. The local truncation error is bounded by:
+
+a. $\tfrac h2$
+b. $\tfrac{h^2}{2}$
+c. $\tfrac{h^2}{4}$
+d. $\tfrac{3h}{2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+LTE $=\tfrac{h^2}{2}y''(\xi)$ with $y''=\cos y\sin y=\tfrac12\sin2y$, so $|y''|\le\tfrac12$ and $|\text{LTE}|\le\tfrac{h^2}{4}.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**23.** What is $\left(\dfrac{\Delta^2}{E}\right)e^x\times\dfrac{Ee^x}{\Delta^2e^x}$ (interval $h$)?
+
+a. 0
+b. $e^{-x}$
+c. $e^{2x}$
+d. $e^x$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\dfrac{\Delta^2}{E}e^x=e^{x-h}(e^h-1)^2$ and $\dfrac{Ee^x}{\Delta^2e^x}=\dfrac{e^{x+h}}{e^x(e^h-1)^2}=\dfrac{e^h}{(e^h-1)^2}$. Their product is $e^{x-h}\cdot e^h=e^x.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**24.** For the data $x=0,1.0,1.5,2.0$, $f=1.1,2.4,5.7,8.1$, applying the trapezoidal rule on $[0,1]$ and Simpson's one-third on $[1,2]$ gives $I=\int_0^2 f\,dx=$:
+
+a. 7.30
+b. 5.55
+c. 3.65
+d. 3.33
+
+:::: {.callout-note collapse="true" title="Solution"}
+Trapezoidal $[0,1]$: $\tfrac12(1.1+2.4)=1.75$. Simpson $[1,2]$: $\tfrac{0.5}{3}(2.4+4(5.7)+8.1)=5.55$. Total $=7.30.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**25.** What is $\dfrac{1}{E-8}(x^2\,2^x)$ (interval 1)?
+
+a. $-\tfrac{2^x}{54}(9x^2-6x-1)$
+b. $\tfrac{2^x}{54}(9x^2-6x-1)$
+c. $-\tfrac{2^x}{54}(9x^2+6x+5)$
+d. $\tfrac{2^x}{54}(9x^2+6x+5)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Seek $u=2^x g(x)$ with $(E-8)u=x^2 2^x$; this gives $g(x+1)-4g(x)=x^2/2$, solved by $g=-\tfrac{1}{54}(9x^2+6x+5)$, so $u=-\dfrac{2^x}{54}(9x^2+6x+5).$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**26.** Bessel's interpolation formula is most appropriate when $p=(x-x_0)/h$:
+
+a. lies between −0.25 and +0.25
+b. lies between 0.25 and 0.75
+c. lies between 0.75 and 1
+d. is greater than 1
+
+:::: {.callout-note collapse="true" title="Solution"}
+Bessel's formula is best near the middle of the interval, $0.25\le p\le0.75.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**27.** By inverse Lagrange interpolation with $y_1=4,y_3=12,y_4=19$, the value of $x$ where $y=7$ is approximately:
+
+a. 1.86
+b. 1.98
+c. 2.16
+d. 2.36
+
+:::: {.callout-note collapse="true" title="Solution"}
+Treating $x$ as a function of $y$ through the nodes $(4,1),(12,3),(19,4)$ and evaluating at $y=7$ gives $x\approx0.5+1.93-0.57=1.86.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**28.** The central finite-difference approximation for the second derivative of $f$ at $x_i$ (step $h$) is:
+
+a. $\dfrac{f_{i-1}+f_i+f_{i+1}}{h^2}$
+b. $\dfrac{f_{i+1}-f_{i-1}}{2h^2}$
+c. $\dfrac{f_{i-1}-2f_i+f_{i+1}}{h^2}$
+d. $\dfrac{f_i-2f_{i-1}+f_{i-2}}{h^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f''(x_i)\approx\dfrac{f_{i-1}-2f_i+f_{i+1}}{h^2}.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**29.** If $f(x)=\dfrac1x$, the divided difference $f(x_1,x_2,\dots,x_n)$ equals:
+
+a. $(-1)^n\dfrac{1}{x_1x_2\cdots x_n}$
+b. $(-1)^{n-1}\dfrac{1}{x_1x_2\cdots x_n}$
+c. $\dfrac{n}{x_1x_2\cdots x_n}$
+d. $\dfrac{1}{x_1x_2\cdots x_n}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For $f(x)=1/x$, the $(n-1)$-th divided difference over $n$ nodes is $(-1)^{n-1}\dfrac{1}{x_1x_2\cdots x_n}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**30.** What is $E(\Delta^n e^{ax+b})$ (step $h=1$)?
+
+a. $e^{ax+b}(e^a-1)^{n+1}$
+b. $e^{ax+b}e^a(e^a-1)^n$
+c. $e^{ax+b}(e^a-1)^n$
+d. $e^{ax+b}e^a(e^a-1)^{n+1}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Delta^n e^{ax+b}=(e^a-1)^ne^{ax+b}$; applying $E$ multiplies by $e^a$: $E(\Delta^n e^{ax+b})=e^{ax+b}e^a(e^a-1)^n.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**31.** Which register keeps track of the next instruction to be executed?
+
+a. Program counter
+b. Instruction register
+c. Accumulator RAM
+d. Memory Address Register
+
+:::: {.callout-note collapse="true" title="Solution"}
+The program counter holds the address of the next instruction.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**32.** The highest digit possible in any number system is:
+
+a. equal to the base
+b. equal to one less than the base
+c. one more than the radix
+d. two less than the base
+
+:::: {.callout-note collapse="true" title="Solution"}
+Digits run $0$ to $(\text{base}-1)$, so the highest digit is one less than the base.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**33.** Under which conditions may a deadlock arise? (1) Mutual exclusion; (2) Hold and wait; (3) No pre-emption.
+
+a. 1 and 2 only
+b. 1 and 3 only
+c. 2 and 3 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Mutual exclusion, hold-and-wait and no-preemption (with circular wait) are the Coffman conditions — all three are necessary for deadlock.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**34.** Which refers to associative memory?
+
+a. The address is generated by the CPU
+b. The address is supplied by the users
+c. The data are accessed sequentially
+d. There is no need for an address because the data is used as an address
+
+:::: {.callout-note collapse="true" title="Solution"}
+Associative (content-addressable) memory is accessed by content — the data itself serves as the address.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**35.** The 2's-complement representation of $-59$ in an 8-bit word is:
+
+a. 11000100
+b. 11000101
+c. 00111011
+d. 11011010
+
+:::: {.callout-note collapse="true" title="Solution"}
+$59=00111011$; invert $\to11000100$, add 1 $\to11000101.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**36.** Which are raster image formats? (1) JPEG; (2) GIF; (3) PNG; (4) SVG.
+
+a. 1, 2 and 3
+b. 1, 2 and 4
+c. 1, 3 and 4
+d. 2, 3 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+JPEG, GIF and PNG are raster formats; SVG is a vector format.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**37.** The Data Encryption Standard (DES) is:
+
+a. Asymmetric-key cryptographic algorithm
+b. Symmetric-key cryptographic algorithm
+c. High-speed data-transmission algorithm
+d. Low-speed data-transmission algorithm
+
+:::: {.callout-note collapse="true" title="Solution"}
+DES is a symmetric-key (single shared key) block cipher.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**38.** A dedicated phone line connecting a computer to the internet is a:
+
+a. Dial-up access
+b. Digital subscriber line
+c. Integrated Services Digital Network
+d. Leased line
+
+:::: {.callout-note collapse="true" title="Solution"}
+A leased line is a dedicated, always-on connection.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**39.** In octal, the hexadecimal number $(32FC.75)$ is equivalent to:
+
+a. $(31375.452)_8$
+b. $(73256.732)_8$
+c. $(31374.352)_8$
+d. $(26753.175)_8$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$32FC_{16}=13052_{10}=31374_8$; $.75_{16}=0.45703_{10}=.352_8$, giving $(31374.352)_8.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**40.** Batch-processing OS statements: (1) all jobs processed by priority; (2) execution-time debugging is not possible; (3) the next job is fetched automatically after one finishes. Which are correct?
+
+a. 1 and 2 only
+b. 2 and 3 only
+c. 1 and 3 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Batch jobs run in submission/batch order (not by priority), so (1) is false; (2) and (3) correctly describe batch processing.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**41.** An i.i.d. sequence $\{X_k\}$ obeys the Strong Law of Large Numbers if:
+
+a. $\mathrm{Var}(X_k)<\infty$
+b. $\mathrm{Var}(X_k)=\infty$
+c. $E(X_k)<\infty$
+d. Information is insufficient
+
+:::: {.callout-note collapse="true" title="Solution"}
+By Kolmogorov's SLLN, an i.i.d. sequence obeys the SLLN iff the mean exists finitely, $E|X_k|<\infty.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**42.** An urn has 3 white and 4 black balls. A ball is drawn, its colour noted, and returned with 2 more of the same colour. What is the probability the second draw is white?
+
+a. $\tfrac37$
+b. $\tfrac47$
+c. $\tfrac13$
+d. $\tfrac59$
+
+:::: {.callout-note collapse="true" title="Solution"}
+By the exchangeability of the Pólya urn, $P(\text{2nd white})=P(\text{1st white})=\tfrac37.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**43.** $X$ has density $f(x)=\tfrac12 e^{-|x|}$, $-\infty<x<\infty$. What is $P(-1<X<2)$?
+
+a. $\tfrac12(2-e^{-1}-e^{-2})$
+b. $\tfrac12(2+e^{-1}-e^{-2})$
+c. $\tfrac12(2-e^{-1}+e^{-2})$
+d. $\tfrac12(2+e^{-1}+e^{-2})$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\int_{-1}^0\tfrac12 e^{x}dx+\int_0^2\tfrac12 e^{-x}dx=\tfrac12(1-e^{-1})+\tfrac12(1-e^{-2})=\tfrac12(2-e^{-1}-e^{-2}).$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**44.** A box has a fair coin and a two-headed coin. One is chosen at random and tossed twice, giving two heads. What is the probability it was the two-headed coin?
+
+a. $\tfrac12$
+b. $\tfrac13$
+c. $\tfrac14$
+d. $\tfrac45$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(\text{2H}\mid\text{fair})=\tfrac14$, $P(\text{2H}\mid\text{2-headed})=1$. By Bayes, $P=\dfrac{1\cdot\tfrac12}{\tfrac14\cdot\tfrac12+1\cdot\tfrac12}=\dfrac{1/2}{5/8}=\tfrac45.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**45.** The limiting distribution of $F_n(x)=0$ for $x<-n$, $\tfrac{x+n}{2n}$ for $-n\le x\le n$, $1$ for $x>n$, is:
+
+a. degenerate at 0
+b. degenerate at 1
+c. $U(0,1)$
+d. The limiting distribution function does not exist
+
+:::: {.callout-note collapse="true" title="Solution"}
+For every fixed $x$, $F_n(x)=\tfrac{x+n}{2n}\to\tfrac12$ — a constant $\tfrac12$ is not a valid CDF (it does not rise from 0 to 1), so no limiting distribution exists.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**46.** The probability that in Bernoulli trials the pattern SFSF appears infinitely often is:
+
+a. 1
+b. $\tfrac12$
+c. $\tfrac14$
+d. 0
+
+:::: {.callout-note collapse="true" title="Solution"}
+For $0<p<1$, any fixed finite pattern recurs infinitely often with probability 1 (second Borel–Cantelli / renewal argument).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**47.** $f(x)=\dfrac{kx^3}{(1+2x)^6}$, $x>0$. What is $k$?
+
+a. 80
+b. 160
+c. 240
+d. 320
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\int_0^\infty\dfrac{x^3}{(1+2x)^6}dx=\dfrac1{16}B(4,2)=\dfrac1{16}\cdot\dfrac1{20}=\dfrac1{320}$, so $k=320.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**48.** A Beta (type I) with parameters $m,n$ has mean $\tfrac13$ and variance $\tfrac{2}{63}$. The values of $m,n$ are:
+
+a. 2, 4
+b. 4, 2
+c. 2, 2
+d. 3, 6
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\dfrac{m}{m+n}=\tfrac13\Rightarrow n=2m$; then $\dfrac{2}{9(3m+1)}=\dfrac2{63}\Rightarrow m=2,\ n=4.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**49.** $f(x,y)=2$, $0<x<y<1$. The marginal pdf of $Y$ is:
+
+a. $1-y$
+b. $2y$
+c. $1-2y$
+d. $2-3y$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f_Y(y)=\int_0^y 2\,dx=2y$, $0<y<1.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**50.** For $F(x)=\tfrac x5$ on $[0,5]$, what is $P[1.5\le X\le2.5]$?
+
+a. 1
+b. $\tfrac35$
+c. $\tfrac25$
+d. $\tfrac15$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$F(2.5)-F(1.5)=0.5-0.3=0.2=\tfrac15.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**51.** Which ratio statements are correct? (1) $R=\dfrac{\sum|x_i-M|}{\sum|x_i-\bar x|}<1$ ($M$=median); (2) $R=\dfrac{\sum(x_i-A)^2}{\sum(x_i-\bar x)^2}>1$ ($A$=assumed mean); (3) $R=\dfrac{\sum(x_i-M)^2}{\sum(x_i-\bar x)^2}>1$ ($M$=median).
+
+a. 1 and 2 only
+b. 2 and 3 only
+c. 1 and 3 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Absolute deviations are least about the median, so (1) holds. Squared deviations are least about the mean, so $\sum(x_i-A)^2$ and $\sum(x_i-M)^2$ both exceed $\sum(x_i-\bar x)^2$, giving (2) and (3). All three hold.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**52.** $X_i$ i.i.d. with cdf $F$ and pdf $f$. The pdf of $Z=\min\{X_1,\dots,X_n\}$ is:
+
+a. $n[F(x)]^{n-1}f(x)$
+b. $n[1-F(x)]^{n-1}f(x)$
+c. $[1-F(x)]^{n-1}f(x)$
+d. $[F(x)]^{n-1}f(x)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(Z>x)=[1-F(x)]^n$, so $g_Z(x)=-\dfrac{d}{dx}[1-F(x)]^n=n[1-F(x)]^{n-1}f(x).$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**53.** Which non-parametric test is analogous to the Chi-square goodness-of-fit test?
+
+a. Mann-Whitney test
+b. Kolmogorov-Smirnov test
+c. Wilcoxon test
+d. Median test
+
+:::: {.callout-note collapse="true" title="Solution"}
+The Kolmogorov–Smirnov test (comparing an empirical CDF to a hypothesised one) is the non-parametric analogue of the Chi-square goodness-of-fit test.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**54.** To test $H_0:\sigma^2=\sigma_0^2$ in $N(0,\sigma^2)$, the appropriate test is:
+
+a. t-test
+b. Chi-square test
+c. F-test
+d. Normal test
+
+:::: {.callout-note collapse="true" title="Solution"}
+With known mean 0, $\dfrac{\sum x_i^2}{\sigma_0^2}\sim\chi^2_n$ under $H_0$ — a chi-square test.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**55.** $\beta_n=E[|x|^n]$. (1) $\beta_k^{1/k}>\beta_{k+1}^{1/(k+1)}$; (2) $\beta_1\le\beta_2^{1/2}\le\beta_3^{1/3}\le\cdots\le\beta_n^{1/n}$. Which is/are correct?
+
+a. 1 only
+b. 2 only
+c. Both 1 and 2
+d. Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+By Lyapunov's inequality $\beta_k^{1/k}$ is **non-decreasing** in $k$, so (2) is correct and (1) (which claims the opposite) is false.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**56.** 1482 exposed, 368 attacked; 343 vaccinated, of whom 35 attacked. (1) Vaccination and attack are positively associated; (2) vaccination may be a preventive measure. Which is/are correct?
+
+a. 1 only
+b. 2 only
+c. Both 1 and 2
+d. Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+Attack rate overall $=368/1482=24.8\%$, but among the vaccinated $=35/343=10.2\%$ — lower, so vaccination and attack are **negatively** associated (1 false), and vaccination appears preventive (2 true).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**57.** Which is correct about non-parametric methods?
+
+a. Sign test uses rank only
+b. Wilcoxon test uses both sign and rank
+c. Mann-Whitney test is a one-sample test
+d. Kruskal-Wallis test is a two-sample test
+
+:::: {.callout-note collapse="true" title="Solution"}
+The Wilcoxon signed-rank test uses both the signs and the ranks of the differences. The sign test uses only signs; Mann-Whitney is two-sample; Kruskal-Wallis is a $k$-sample ($>2$) test.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**58.** Balls: 10 black, 8 red, 5 green, 12 orange, 15 blue (total 50). The $\chi^2$ for testing equal frequency is:
+
+a. 6.9
+b. 5.8
+c. 5.6
+d. 5.4
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E=10$ each; $\chi^2=\dfrac{0+4+25+4+25}{10}=\dfrac{58}{10}=5.8.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**59.** 95% CI for the mean from $n=100$, $N(\mu,25)$, $\bar x=5.96$ ($Z=1.96$):
+
+a. [5.47, 6.45]
+b. [4.98, 6.94]
+c. [5, 6]
+d. [4.1, 6.99]
+
+:::: {.callout-note collapse="true" title="Solution"}
+$5.96\pm1.96\cdot\dfrac{5}{\sqrt{100}}=5.96\pm0.98=[4.98,\ 6.94].$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**60.** If $X\sim U[0,1]$, the pdf of $-2\log X$ is:
+
+a. Uniform
+b. $\beta(\tfrac12,\tfrac12)$
+c. $\chi^2_{n/2}$
+d. Exponential with $\theta=\tfrac12$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(-2\log X\le y)=1-e^{-y/2}$, so $-2\log X\sim$ Exponential with rate $\tfrac12$ (equivalently $\chi^2_2$).
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**61.** How many of these are correct? (1) $E^2x^2=(Ex)^2$; (2) $E^n=(1+\Delta)^n$; (3) $E^nE^mf(x)=E^{n+m}f(x)$; (4) $\Delta^n\Delta^mf(x)=\Delta^{n+m}f(x)$.
+
+a. Only one
+b. Only two
+c. Only three
+d. All four
+
+:::: {.callout-note collapse="true" title="Solution"}
+(2), (3), (4) are standard operator identities. (1) fails: $E^2x^2=(x+2)^2\ne(Ex)^2=(x+1)^2$. Three are correct.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**62.** $f(0)=5,f(1)=1,f(2)=9,f(3)=25,f(4)=55$. The approximate $f(5)$ by Newton–Gregory forward interpolation is:
+
+a. 108
+b. 110
+c. 112
+d. 115
+
+:::: {.callout-note collapse="true" title="Solution"}
+With forward differences $\Delta f_0=-4,\Delta^2=12,\Delta^3=-4,\Delta^4=10$ and $p=5$: $f(5)=5-20+120-40+50=115.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**63.** $y_{10}=3,y_{11}=6,y_{12}=11,y_{13}=18,y_{14}=27$. What is $y_4$?
+
+a. 3
+b. 4
+c. 9
+d. 27
+
+:::: {.callout-note collapse="true" title="Solution"}
+Second differences are constant ($=2$), so $y_n=3+3(n-10)+(n-10)(n-11)$; at $n=4$: $3-18+42=27.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**64.** If $\Delta$ and $\nabla$ are the forward and backward difference operators, what is $\Delta-\nabla$?
+
+a. $-\Delta\nabla$
+b. $\Delta\nabla$
+c. $\Delta+\nabla$
+d. $\dfrac{\Delta}{\nabla}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Delta-\nabla=(E-1)-(1-E^{-1})=E-2+E^{-1}=(E-1)(1-E^{-1})=\Delta\nabla.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**65.** $f(1)=12,f(2)=40,f(3)=90,f(4)=168,f(5)=280,f(6)=432$. The conforming polynomial is:
+
+a. $x^3+5x^2+5x+1$
+b. $x^3+4x^2+6x+1$
+c. $x^3+5x^2+4x+2$
+d. $x^3+5x^2+6x$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f(x)=x^3+5x^2+6x=x(x+2)(x+3)$ reproduces all values ($f(1)=12,\dots$).
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**66.** With interval 1, $u=\Delta[f(x-1)\Delta g(x-1)]$, $v=\nabla[f(x)\Delta g(x)]$, $w=\Delta[f(x-1)\nabla g(x)]$. Which is correct?
+
+a. Only $u=v$
+b. Only $v=w$
+c. Only $u=w$
+d. $u=v=w$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Evaluating the three expressions (e.g. numerically for arbitrary $f,g$) gives the same value, so $u=v=w.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**67.** How many are correct? (1) $\mu=\sqrt{1+\tfrac{\delta^2}{4}}$; (2) $\Delta=\tfrac{\delta^2}{2}+\delta\sqrt{1+\tfrac{\delta^2}{4}}$; (3) $\nabla=-\tfrac{\delta^2}{2}+\sqrt{1+\tfrac{\delta^2}{4}}$.
+
+a. Only one
+b. Only two
+c. All three
+d. No expression
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) and (2) are standard ($\Delta=\tfrac{\delta^2}{2}+\delta\mu$). But $\nabla=\delta\mu-\tfrac{\delta^2}{2}$, not $\mu-\tfrac{\delta^2}{2}$ — expression (3) is missing the $\delta$ factor, so only two are correct.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**68.** $f(20)=512,f(30)=439,f(40)=346,f(50)=243$. (1) $f$ can be approximated by a degree-2 polynomial; (2) $f(25)\approx477$ by Newton–Gregory forward interpolation. Which is/are correct?
+
+a. 1 only
+b. 2 only
+c. Both 1 and 2
+d. Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+Second differences are $-20,-10$ (not constant), so $f$ is cubic, not quadratic (1 false). Newton forward gives $f(25)\approx478.6$, not $477$ (2 false).
+
+::: {.answer}
+**✓ Correct answer: d** *(verify)*
+:::
+::::
+
+* * *
+
+**69.** What is $\Delta^2\left[\dfrac{a^{4x}}{(a^2-1)^2}\right]$ (interval 1)?
+
+a. $(a^2+1)^4a^{4x}$
+b. $\dfrac{a^{4x}}{(a^2+1)^2}$
+c. $(a^2+1)^2a^{4x}$
+d. $\dfrac{a^{4x}}{(a^2+1)^4}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Delta^2 a^{4x}=a^{4x}(a^4-1)^2$; dividing by $(a^2-1)^2$ and using $a^4-1=(a^2-1)(a^2+1)$ gives $(a^2+1)^2a^{4x}.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**70.** What is $\Delta E^2[(3x-3)^{(-2)}]$ at $x=1$ (interval 1)?
+
+a. $-\tfrac{1}{30}$
+b. $\tfrac{1}{30}$
+c. $-\tfrac{1}{270}$
+d. $\tfrac{1}{270}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Here $(3x-3)^{(-2)}=\dfrac{1}{9x(x+1)}$; $\Delta E^2$ gives $\dfrac{1}{9(4)(5)}-\dfrac{1}{9(3)(4)}=\dfrac1{180}-\dfrac1{108}=-\dfrac1{270}.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**71.** On which ROM can data be written only once?
+
+a. PROM
+b. EPROM
+c. EEPROM
+d. EROM
+
+:::: {.callout-note collapse="true" title="Solution"}
+PROM (Programmable ROM) is one-time programmable; EPROM/EEPROM are erasable and reprogrammable.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**72.** The correct sequence of a cycle of a process in execution is:
+
+a. Ready → Waiting → Executing → Terminated → Blocked
+b. Ready → Waiting → Executing → Blocked
+c. Waiting → Ready → Executing → Blocked
+d. Waiting → Ready → Executing → Terminated
+
+:::: {.callout-note collapse="true" title="Solution"}
+A process cycles Ready → (dispatched) Executing → Blocked (and back to Ready); option (b) captures this cycle.
+
+::: {.answer}
+**✓ Correct answer: b** *(verify)*
+:::
+::::
+
+* * *
+
+**73.** Data processing is performed by which units? (1) Monitor; (2) Memory unit; (3) CPU.
+
+a. 1 and 2 only
+b. 2 and 3 only
+c. 1 and 3 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Processing is done by the CPU working with the memory unit; the monitor is an output device.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**74.** On the machine cycle: (1) four phases — fetch, decode, execute, store; (2) it executes machine-language instructions; (3) 6 instructions need 6 machine cycles. Which are correct?
+
+a. 1 and 2 only
+b. 2 and 3 only
+c. 1 and 3 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three describe the basic machine cycle (fetch–decode–execute–store, one cycle per machine instruction).
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**75.** Which provides application-independent security and privacy over the internet?
+
+a. IP security protocol
+b. Secure socket layer
+c. Internet protocol
+d. Transmission control protocol
+
+:::: {.callout-note collapse="true" title="Solution"}
+IPsec operates at the network layer, providing security independent of the application (unlike SSL, which is application-level).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**76.** Which is/are non-volatile? (1) DRAM; (2) SRAM; (3) EPROM.
+
+a. 1 only
+b. 3 only
+c. 1 and 3
+d. 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+DRAM and SRAM are volatile (lose data on power-off); EPROM is non-volatile.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**77.** In which topologies does the failure of one computer not affect the others? (1) Bus; (2) Star; (3) Ring; (4) Mesh.
+
+a. 1, 2 and 4
+b. 1, 3 and 4
+c. 3 and 4 only
+d. 1 and 2 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+In bus, star and mesh, a single node's failure does not disrupt the others; in a ring, one node's failure breaks the loop and affects the network.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**78.** Which terms relate to interprocess communication? (1) Shared region; (2) Cache memory; (3) Message passing; (4) Shared memory.
+
+a. 1 and 2 only
+b. 1, 2 and 3
+c. 2 and 4 only
+d. 3 and 4 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+The two principal IPC mechanisms are message passing and shared memory; cache memory is unrelated to IPC.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**79.** Which are goals of an operating system? (1) Efficient use of CPU; (2) efficient use of memory; (3) efficient use of I/O devices.
+
+a. 1 and 2 only
+b. 2 and 3 only
+c. 1 and 3 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+An OS manages and makes efficient use of all system resources — CPU, memory and I/O devices.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**80.** Which transaction properties (ACID) are correct? (1) Atomicity; (2) Durability; (3) Isolation; (4) Security.
+
+a. 1, 2 and 3
+b. 1, 2 and 4
+c. 1, 3 and 4
+d. 2, 3 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+The ACID properties are Atomicity, Consistency, Isolation and Durability — security is not one of them.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::

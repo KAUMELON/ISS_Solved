@@ -1,0 +1,231 @@
+# ISS 2020 (Paper III) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+**This is a descriptive paper.** Model answers below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.
+:::
+
+## Section A *(both compulsory)*
+
+**Q1 (a).** Advantages of sampling over complete enumeration, and when complete enumeration is preferred. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Advantages of sampling:** lower cost, speed, less manpower, greater scope and depth, and often greater accuracy (better supervision, fewer non-sampling errors), with a measurable margin of error. **Complete enumeration (census) is preferred** when the population is small, when information is required for every unit (e.g. a population census, electoral rolls), when extreme accuracy for each unit is essential, or when the characteristic is highly variable/rare so sampling would miss units.
+::::
+
+* * *
+
+**Q1 (b).** $y_i=\alpha+\beta x_i+u_i$, $u_i\sim N(0,\sigma^2)$. If $\bar x=0$, show $\mathrm{Cov}(\hat\alpha,\hat\beta)=0$. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\hat\beta=\dfrac{\sum(x_i-\bar x)y_i}{S_{xx}}$ and $\hat\alpha=\bar y-\hat\beta\bar x$. In general $\mathrm{Cov}(\hat\alpha,\hat\beta)=-\dfrac{\sigma^2\bar x}{S_{xx}}$. When $\bar x=0$, $\hat\alpha=\bar y$ and
+$$\mathrm{Cov}(\bar y,\hat\beta)=\mathrm{Cov}\Big(\tfrac1n\sum y_i,\ \tfrac{\sum x_jy_j}{S_{xx}}\Big)=\frac{\sigma^2}{nS_{xx}}\sum x_j=\frac{\sigma^2\bar x}{S_{xx}}=0.$$
+So $\hat\alpha$ and $\hat\beta$ are uncorrelated (and, being jointly normal, independent).
+::::
+
+* * *
+
+**Q1 (c).** Define a stationary time-series process and the autocovariance function; show $\gamma(h)$ is even, positive semi-definite, and (if continuous at $h=0$) uniformly continuous. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A process $\{X_t\}$ is **(weakly) stationary** if $E(X_t)=\mu$ (constant) and $\mathrm{Cov}(X_t,X_{t+h})=\gamma(h)$ depends only on the lag $h$.
+
+- **Even:** $\gamma(-h)=\mathrm{Cov}(X_t,X_{t-h})=\mathrm{Cov}(X_{t-h},X_t)=\gamma(h)$.
+- **Positive semi-definite:** for any $a_1,\dots,a_n$ and times $t_1,\dots,t_n$, $\sum_i\sum_j a_ia_j\gamma(t_i-t_j)=\mathrm{Var}\big(\sum_i a_iX_{t_i}\big)\ge0$.
+- **Uniform continuity:** $|\gamma(h+\delta)-\gamma(h)|^2\le\mathrm{Var}(X_t)\,\{2\gamma(0)-2\gamma(\delta)\}\to0$ as $\delta\to0$ if $\gamma$ is continuous at 0 (Cauchy–Schwarz), uniformly in $h$.
+::::
+
+* * *
+
+**Q2 (a).** Correlation function $\rho(t)=ae^{-b|t|}$, $a,b>0$. Find the spectral density and comment. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$$f(\omega)=\frac1{2\pi}\int_{-\infty}^{\infty}ae^{-b|t|}e^{-i\omega t}\,dt=\frac{a}{2\pi}\cdot\frac{2b}{b^2+\omega^2}=\frac{ab}{\pi(b^2+\omega^2)}.$$
+This is a Cauchy/Lorentzian shape peaked at $\omega=0$. A **small $b$** (slowly decaying correlation) gives a sharp, narrow peak concentrated at low frequencies; a **large $b$** gives a broad, flat spectrum (more high-frequency power).
+::::
+
+* * *
+
+**Q2 (b).** Define SRSWR and SRSWOR. In SRSWOR show $\bar y$ is unbiased for $\bar Y$, derive its variance, and find the SE of the estimated population total. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**SRSWR**: units drawn one by one, each selection from the full population (repeats allowed). **SRSWOR**: selected units not replaced.
+
+By symmetry $E(\bar y)=\bar Y$ (unbiased). Using indicator variables,
+$$V(\bar y)=\frac{N-n}{Nn}S^2,\qquad S^2=\frac1{N-1}\sum(Y_i-\bar Y)^2.$$
+The estimated total is $\hat Y=N\bar y$, so $V(\hat Y)=N^2V(\bar y)=\dfrac{N^2(N-n)}{Nn}S^2=\dfrac{N(N-n)}{n}S^2$, and
+$$\text{SE}(\hat Y)=N\sqrt{\frac{N-n}{Nn}}\,S.$$
+::::
+
+* * *
+
+**Q2 (c).** Describe heteroscedasticity, its detection, and the effect on OLS estimators. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Heteroscedasticity** is non-constant error variance, $\mathrm{Var}(u_i)=\sigma_i^2$. **Detection:** residual plots vs fitted/regressor, Park, Glejser, Goldfeld–Quandt, Breusch–Pagan, White, and Spearman's rank tests. **Effect on OLS:** estimators remain **unbiased and consistent** but are **no longer efficient (not BLUE)**; the usual variance formulas are biased, so $t$- and $F$-tests become invalid. Remedies: weighted least squares or heteroscedasticity-consistent (White) standard errors.
+::::
+
+## Section B *(answer any three)*
+
+**Q3 (a).** Explain interpenetrating sub-sampling. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Interpenetrating (network) sub-sampling** (Mahalanobis) draws two or more independent sub-samples by the same design, each processed by a separate team/enumerator. Comparing the sub-sample estimates gives an **unbiased, assumption-free estimate of the sampling variance** and helps detect and control non-sampling (enumerator/processing) errors.
+::::
+
+* * *
+
+**Q3 (b).** Define the ratio estimator of $R$, obtain its bias, and (SRSWOR, large $n$) its variance; deduce the variance of the estimated total. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\hat R=\bar y/\bar x$. To first order, $\mathrm{Bias}(\hat R)\approx\dfrac{1-f}{n\bar X^2}\big(R S_x^2-\rho S_xS_y\big)$. The large-sample variance is
+$$V(\hat R)\approx\frac{1-f}{n\bar X^2}\big(S_y^2+R^2S_x^2-2R\rho S_xS_y\big).$$
+For the ratio estimator of the total $\hat Y_R=\hat R\,X$ (with $X$ the known auxiliary total),
+$$V(\hat Y_R)=X^2V(\hat R)=N^2\frac{1-f}{n}\big(S_y^2+R^2S_x^2-2R\rho S_xS_y\big).$$
+::::
+
+* * *
+
+**Q3 (c).** Define the Des Raj ordered estimator for the mean when $n=2$; show it is unbiased and derive its variance. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+For PPSWOR with $n=2$ (selection probabilities $p_i$), Des Raj's estimators are $t_1=\dfrac{y_1}{p_1}$ and $t_2=y_1+\dfrac{y_2}{p_2}(1-p_1)$; the ordered estimator is $\hat Y_{DR}=\tfrac12(t_1+t_2)$. Since $E(t_1)=E(t_2)=Y$ (total), $\hat Y_{DR}$ is **unbiased**. Its variance is $V(\hat Y_{DR})=\tfrac14 V(t_1-t_2)+\dots=\tfrac14\sum_i\sum_{j}p_ip_j\Big(\dfrac{y_i}{p_i}-\dfrac{y_j}{p_j}\Big)^2\cdot(\text{scheme factor})$, i.e. a Yates–Grundy-type nonnegative form; the mean estimator is $\hat Y_{DR}/N$.
+::::
+
+* * *
+
+**Q4 (a).** $Y=\beta_1+\beta_2X+\beta_3Z+U$, $X=\alpha_1+\alpha_2Y+V$ ($U,V$ uncorrelated, $Z$ exogenous). Show the OLS estimator of $\alpha_2$ is asymptotically biased. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+In the second equation $X=\alpha_1+\alpha_2Y+V$, the regressor $Y$ is correlated with $V$: from the first equation $Y$ depends on $U$, and $X$ (hence $Y$ through simultaneity) is correlated with $V$. So $\mathrm{Cov}(Y,V)\ne0$ and
+$$\text{plim}\,\hat\alpha_2^{OLS}=\alpha_2+\frac{\mathrm{Cov}(Y,V)}{\mathrm{Var}(Y)}\ne\alpha_2,$$
+i.e. OLS is **inconsistent (asymptotically biased)** — the classic simultaneous-equations bias; IV/2SLS (using $Z$) is needed.
+::::
+
+* * *
+
+**Q4 (b).** Practical reasons for lags in distributed-lag models, and the Koyck approach. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Reasons for lags:** psychological (habit), technological, and institutional (contracts) inertia; gestation lags in investment; expectations formed on past values. **Koyck:** assume geometrically declining weights $\beta_i=\beta_0\lambda^i$ ($0<\lambda<1$) in $Y_t=\alpha+\beta_0\sum_i\lambda^iX_{t-i}+u_t$. Applying the Koyck transformation ($Y_t-\lambda Y_{t-1}$) gives
+$$Y_t=\alpha(1-\lambda)+\beta_0X_t+\lambda Y_{t-1}+(u_t-\lambda u_{t-1}),$$
+reducing an infinite lag to a model with $X_t$ and one lagged dependent variable (estimated by IV because of the autocorrelated error and lagged $Y$).
+::::
+
+* * *
+
+**Q4 (c).** Salary regression $y=\alpha+\beta_1x_1+\beta_2x_2+u$, $n=23$, with $\bar x_1=10,\bar x_2=5,\bar y=12$, $S_{11}=12,S_{12}=8,S_{22}=12$, $S_{1y}=10,S_{2y}=8,S_{yy}=10$. (i) Estimate $\hat\alpha,\hat\beta_1,\hat\beta_2$; (ii) RSS and $R^2$; (iii) test $\beta_2=0$ at 5%. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** Solve $\begin{pmatrix}12&8\\8&12\end{pmatrix}\begin{pmatrix}\hat\beta_1\\\hat\beta_2\end{pmatrix}=\begin{pmatrix}10\\8\end{pmatrix}$: $\hat\beta_1=0.7$, $\hat\beta_2=0.2$; $\hat\alpha=12-0.7(10)-0.2(5)=\mathbf4$. Equation: $\hat y=4+0.7x_1+0.2x_2$.
+
+**(ii)** RSS $=S_{yy}-\hat\beta_1S_{1y}-\hat\beta_2S_{2y}=10-7-1.6=\mathbf{1.4}$; $R^2=\dfrac{8.6}{10}=\mathbf{0.86}$.
+
+**(iii)** $\hat\sigma^2=\dfrac{\text{RSS}}{n-3}=\dfrac{1.4}{20}=0.07$; $\mathrm{Var}(\hat\beta_2)=\hat\sigma^2\dfrac{S_{11}}{S_{11}S_{22}-S_{12}^2}=0.07\cdot\dfrac{12}{80}=0.0105$, SE $=0.1025$. $t=\dfrac{0.2}{0.1025}=1.95<t_{20,0.025}=2.086$ → **do not reject $\beta_2=0$**.
+::::
+
+* * *
+
+**Q5 (a).** From the price–quantity table (2015 base), compute (i) Laspeyres, (ii) Paasche, (iii) Fisher index for 2016. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $q_0,q_1,p_0,p_1$ for A–D:
+$$L=\frac{\sum p_1q_0}{\sum p_0q_0}\times100=\mathbf{82.40},\quad P=\frac{\sum p_1q_1}{\sum p_0q_1}\times100=\mathbf{82.27},$$
+$$F=\sqrt{L\cdot P}=\mathbf{82.33}.$$
+(Prices fell overall, so all three indices are below 100.)
+::::
+
+* * *
+
+**Q5 (b).** What is a correlogram? Obtain the general correlograms of AR(1) and MA($q$). *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A **correlogram** plots the autocorrelation $\rho_k$ against the lag $k$. **AR(1)** $X_t=\phi X_{t-1}+\varepsilon_t$: $\rho_k=\phi^{|k|}$ — exponential decay (oscillating if $\phi<0$). **MA($q$)** $X_t=\varepsilon_t+\sum_{j=1}^q\theta_j\varepsilon_{t-j}$: $\rho_k=\dfrac{\sum_{j=0}^{q-k}\theta_j\theta_{j+k}}{\sum_{j=0}^q\theta_j^2}$ for $k\le q$ (with $\theta_0=1$) and $\rho_k=0$ for $k>q$ — a sharp cut-off after lag $q$.
+::::
+
+* * *
+
+**Q5 (c).** State the ergodicity property; define ergodicity of $\mu$ and show a process with $\gamma(h)\to0$ as $h\to\infty$ is ergodic for $\mu$. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A stationary process is **ergodic for the mean** if the time average $\bar X_T=\frac1T\sum_{t=1}^T X_t\xrightarrow{\text{m.s.}}\mu$. Now
+$$\mathrm{Var}(\bar X_T)=\frac1{T^2}\sum_{t}\sum_{s}\gamma(t-s)=\frac1T\sum_{|h|<T}\Big(1-\frac{|h|}T\Big)\gamma(h).$$
+If $\gamma(h)\to0$, then by Cesàro convergence $\frac1T\sum_{|h|<T}\gamma(h)\to0$, so $\mathrm{Var}(\bar X_T)\to0$ and $\bar X_T\to\mu$ in mean square — the process is **ergodic for $\mu$**.
+::::
+
+* * *
+
+**Q6 (a).** Distinguish two-stage and two-phase sampling, and when each is used. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Two-stage sampling** selects primary units (clusters) at the first stage and sub-samples elements within chosen clusters at the second — used when a frame of elements is unavailable but a frame of clusters exists. **Two-phase (double) sampling** takes a large first-phase sample to estimate an auxiliary variable cheaply, then a smaller second-phase sample for the study variable — used in ratio/regression/stratification when auxiliary information ($\bar X$, strata) is unknown and must be estimated.
+::::
+
+* * *
+
+**Q6 (b).** Systematic sampling when $N=nk$: procedure, advantages, and comparison with stratified and cluster sampling. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Procedure:** choose a random start $r\in\{1,\dots,k\}$ and take units $r,r+k,\dots,r+(n-1)k$. **Advantages:** simple to draw and spread evenly over the population (good with a trend/ordering), needs no full frame. **Comparisons:** a systematic sample is like one cluster of $n$ units (so $V$ depends on the intraclass correlation $\rho_{wsy}$); it resembles stratified sampling with one unit per stratum of size $k$ — more efficient than SRS when the population is ordered/linearly trended, but can be badly biased if the ordering has a period equal to $k$.
+::::
+
+* * *
+
+**Q6 (c).** In stratified sampling with cost $C=c_0+\sum c_hn_h$, show $V(\bar y_{st})$ is minimised for fixed $C$ (and $C$ minimised for fixed $V$) when $n_h\propto W_hS_h/\sqrt{c_h}$. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Minimise $V(\bar y_{st})=\sum\dfrac{W_h^2S_h^2}{n_h}$ subject to $\sum c_hn_h=C-c_0$ (Lagrange / Cauchy–Schwarz). Setting $\dfrac{\partial}{\partial n_h}\big[\sum\frac{W_h^2S_h^2}{n_h}+\lambda\sum c_hn_h\big]=0$ gives $n_h\propto\dfrac{W_hS_h}{\sqrt{c_h}}$ — **optimum (Neyman–Tschuprow) allocation**: sample more where a stratum is large, variable, or cheap to sample. The same condition minimises cost for a fixed variance.
+::::
+
+* * *
+
+**Q7 (a).** Define multicollinearity; detection methods; effect on OLS when $X_1,X_2$ are perfectly collinear in $Y=\alpha+\beta_1X_1+\beta_2X_2+U$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Multicollinearity** is a (near-)linear dependence among regressors. **Detection:** high $R^2$ with few significant $t$'s, high pairwise correlations, large Variance Inflation Factors ($\text{VIF}=1/(1-R_j^2)$), small eigenvalues/large condition number of $X'X$. **Perfect collinearity** ($X_2=cX_1$): $X'X$ is singular, $(X'X)^{-1}$ does not exist, so $\hat\beta_1,\hat\beta_2$ are **not uniquely estimable** and their variances are infinite (only a combination of them is identified).
+::::
+
+* * *
+
+**Q7 (b).** Explain the identification problem, its connection with multicollinearity, and the rank and order conditions. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Identification** asks whether structural parameters can be recovered from the reduced form; it is distinct from multicollinearity (a data/sample problem) — identification is a problem of model *structure* (prior restrictions), though both prevent unique estimation. **Order condition** (necessary): $K-k\ge g-1$. **Rank condition** (necessary and sufficient): the matrix of coefficients of the variables excluded from the equation but appearing elsewhere has rank $G-1$.
+::::
+
+* * *
+
+**Q7 (c).** Estimate $Y_i=\beta_1+\beta_2X_{2i}+\beta_3X_{3i}+U_i$ under $\beta_2+\beta_3=1$ ($n=25$), given $X'X=\begin{pmatrix}20&0\\0&40\end{pmatrix}$, $X'\underline Y=\begin{pmatrix}15\\25\end{pmatrix}$. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Impose $\beta_3=1-\beta_2$: $Y-X_3=\beta_1+\beta_2(X_2-X_3)+U$, a two-parameter regression whose normal equations are the given $X'X,\ X'\underline Y$. Then
+$$\begin{pmatrix}\hat\beta_1\\\hat\beta_2\end{pmatrix}=(X'X)^{-1}X'\underline Y=\begin{pmatrix}1/20&0\\0&1/40\end{pmatrix}\begin{pmatrix}15\\25\end{pmatrix}=\begin{pmatrix}0.75\\0.625\end{pmatrix}.$$
+Hence $\hat\beta_1=0.75$, $\hat\beta_2=0.625$, and $\hat\beta_3=1-0.625=\mathbf{0.375}$.
+::::
+
+* * *
+
+**Q8 (a).** State Pareto's law of income distribution and derive the density of income $X$, $a<X<b$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Pareto's law:** the number of persons with income $\ge x$ is $N(\ge x)=Ax^{-\alpha}$ ($\alpha>0$). The survival function is $S(x)=(a/x)^\alpha$ for $x\ge a$ (lower income $a$); truncating at the maximum $b$, the density is
+$$f(x)=\frac{\alpha a^\alpha x^{-(\alpha+1)}}{1-(a/b)^\alpha},\qquad a<x<b.$$
+::::
+
+* * *
+
+**Q8 (b).** State the general spectral density of a stationary process; derive it for MA(1) and AR(1). *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+General form: $f(\omega)=\dfrac1{2\pi}\sum_{k=-\infty}^\infty\gamma_k e^{-ik\omega}$. **MA(1)** $X_t=\varepsilon_t+\theta\varepsilon_{t-1}$: $\gamma_0=\sigma^2(1+\theta^2)$, $\gamma_{\pm1}=\sigma^2\theta$, so
+$$f(\omega)=\frac{\sigma^2}{2\pi}\big(1+2\theta\cos\omega+\theta^2\big).$$
+**AR(1)** $X_t=\phi X_{t-1}+\varepsilon_t$, $|\phi|<1$: $\gamma_k=\dfrac{\sigma^2\phi^{|k|}}{1-\phi^2}$, giving
+$$f(\omega)=\frac{\sigma^2}{2\pi}\cdot\frac1{1-2\phi\cos\omega+\phi^2}.$$
+::::
+
+* * *
+
+**Q8 (c).** Principal stages of a Box–Jenkins forecasting model; note on the Box–Pierce $Q$-statistic. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Box–Jenkins stages:** (1) **Identification** — difference to stationarity ($d$), then read $p,q$ from ACF/PACF; (2) **Estimation** — fit the ARIMA$(p,d,q)$ by (conditional) maximum likelihood; (3) **Diagnostic checking** — examine residual ACF and the portmanteau test; (4) **Forecasting** once the model is adequate (iterate if not). The **Box–Pierce $Q$-statistic** $Q=n\sum_{k=1}^m r_k^2$ (Ljung–Box refinement $Q^*=n(n+2)\sum \frac{r_k^2}{n-k}$) tests whether the first $m$ residual autocorrelations are jointly zero; under adequacy $Q\sim\chi^2_{m-p-q}$ — a large $Q$ signals model inadequacy.
+::::

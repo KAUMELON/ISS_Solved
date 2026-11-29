@@ -1,0 +1,1127 @@
+# ISS 2020 (Paper II) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.
+:::
+
+**1.** pmf under $\theta_0$: $(0.01,0.04,0.50,0.45)$; under $\theta_1$: $(0.02,0.08,0.40,0.50)$ for $x=0,1,2,3$. Test $\varphi=1$ for $x=0,1$, else 0. For $H_0:\theta_0$ vs $H_1:\theta_1$, $\varphi$ is
+
+(a) a most powerful test at level 0.05 (b) a biased test (c) test with power 0.90 (d) test of size 0.01
+
+:::: {.callout-note collapse="true" title="Solution"}
+Size $=0.01+0.04=0.05$, power $=0.02+0.08=0.10$. The likelihood ratio is largest ($=2$) at $x=0,1$, so rejecting $\{0,1\}$ is the Neyman–Pearson MP test at level 0.05.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**2.** $f(x,\theta)=1/\theta$, $0\le x\le\theta$. Critical region $1\le X\le1.5$ for $H_0:\theta=1.5$ vs $H_1:\theta=2$. Then
+
+(a) size 0, unbiased (b) size $\tfrac12$, unbiased (c) size $\tfrac13$, biased (d) size $\tfrac13$, unbiased
+
+:::: {.callout-note collapse="true" title="Solution"}
+Size $=0.5\cdot\tfrac1{1.5}=\tfrac13$; power $=0.5\cdot\tfrac12=0.25<\tfrac13$, so power $<$ size — **biased**.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**3.** pmf tables ($p_{\theta_0},p_{\theta_1}$ over $X=1,\dots,6$); $\varphi=1$ for $X=1,2$, $0.25$ for $X=3$, else 0.
+
+(a) MP of level $\alpha=0.03$ (b) MP of level 0.03 with power 0.0975 (c) size 0.0225, power 0.0975, but not MP at level 0.03 (d) not MP of level 0.0225
+
+:::: {.callout-note collapse="true" title="Solution"}
+Size $=0.02+0.25(0.01)=0.0225$; power $=0.09+0.25(0.03)=0.0975$. $\varphi$ is MP at its own size 0.0225, but at level 0.03 a more powerful test exists (unused budget), so it is **not** MP at level 0.03.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**4.** Which is correct for the Likelihood Ratio Test?
+
+(a) control of type-I not affected by $\lambda_0$ (b) LRT always unbiased (c) LR critical region always similar for composite $H_0$ (d) under certain assumptions an LRT is consistent
+
+:::: {.callout-note collapse="true" title="Solution"}
+LRTs are consistent under regularity conditions; the other statements are false.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**5.** A good estimator
+
+(a) efficient not necessarily unbiased (b) consistent not necessarily efficient (c) unbiased not necessarily sufficient (d) unbiased, consistent, sufficient and efficient
+
+:::: {.callout-note collapse="true" title="Solution"}
+Ideally it possesses all four properties.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**6.** Cauchy: (1) sample mean is consistent for the median; (2) sample median is consistent for the median.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+The Cauchy sample mean is itself Cauchy (not consistent); the sample median is consistent for the location.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**7.** $X\sim$ Poisson$(\lambda)$. Unbiased estimator of $e^{-(k+1)\lambda}$ ($k>0$):
+
+(a) $k^X$ (b) $X^k$ (c) $(-k)^X$ (d) $k^{-X}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E[(-k)^X]=e^{-\lambda}\sum\frac{(-k\lambda)^x}{x!}=e^{-\lambda}e^{-k\lambda}=e^{-(k+1)\lambda}$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**8.** Fisher information $I_\theta=$
+
+(a) $E\left(\frac{\partial^2\log f}{\partial\theta^2}\right)$ (b) $E\left(-\frac{\partial^2\log f}{\partial\theta^2}\right)^2$ (c) $E\left(\frac{\partial\log f}{\partial\theta}\right)^2$ (d) none
+
+:::: {.callout-note collapse="true" title="Solution"}
+$I_\theta=E\left(\frac{\partial\log f}{\partial\theta}\right)^2=-E\left(\frac{\partial^2\log f}{\partial\theta^2}\right)$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**9.** $f(x,\theta)=\theta x^{\theta-1}$, $0<x<1$. Sufficient statistic for $\theta$:
+
+(a) $\sum X_i$ (b) $\prod X_i$ (c) $\sum(X_i-\bar X)^2$ (d) $\sum X_i^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Joint $=\theta^n(\prod x_i)^{\theta-1}$, so $\prod X_i$ is sufficient.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**10.** Estimation of $\theta$ under absolute-error loss $L=|\theta-d|$. The Bayes rule is the
+
+(a) mean (b) mode (c) median (d) MLE of the posterior
+
+:::: {.callout-note collapse="true" title="Solution"}
+Absolute-error loss is minimised by the posterior **median**.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**11.** $X_i\sim U(0,\theta)$. Consistent estimator of $\theta/e$:
+
+(a) $X_{(1)}$ (b) $\left(\prod\sqrt[n]{X_i}\right)^n$ (c) $\left(\prod X_i\right)^{1/n}$ (d) $X_{(n)}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(\log X)=\log\theta-1$, so the geometric mean $(\prod X_i)^{1/n}\to e^{\log\theta-1}=\theta/e$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**12.** SPRT for $N(\theta,1)$, $H_0:\theta=0$ vs $\theta=2$, $\alpha=0.05,\beta=0.1$. In the ASN formula,
+
+(a) $A=18,B=\tfrac{19}2,E(Z)=4(1-\theta)$ (b) $A=18,B=\tfrac2{19},E(Z)=4(\theta-1)$ (c) $A=\tfrac2{19},B=18,E(Z)=4(1-\theta)$ (d) $A=\tfrac2{19},B=18,E(Z)=4-\theta$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$A=\tfrac{1-\beta}\alpha=18$, $B=\tfrac\beta{1-\alpha}=\tfrac2{19}$ — these uniquely identify (b). *(The per-observation drift is $E(Z)=2(\theta-1)$; the printed $4(\theta-1)$ differs by a factor, but $A,B$ fix the answer.)*
+
+::: {.answer}
+**✓ Correct answer: (b)** *(verify E(Z))*
+:::
+::::
+
+* * *
+
+**13.** $f(x)=\theta e^{-x\theta}$. Large-sample 95% confidence limits for $\theta$:
+
+(a) $(1\pm\tfrac{1.96}{\sqrt n})\bar X$ (b) $(1\pm\tfrac{1.96}{\sqrt n})\tfrac1{\bar X}$ (c) $(1\pm\tfrac{1.96}{n})\tfrac1{\bar X}$ (d) $(1\pm\tfrac{1.96}{n})\bar X$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\hat\theta=1/\bar X$, $\mathrm{Var}(\hat\theta)\approx\theta^2/n$, giving limits $\tfrac1{\bar X}(1\pm\tfrac{1.96}{\sqrt n})$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**14.** $X\sim N(\theta,\sigma_1^2)$, $Y\sim N(\theta,\sigma_2^2)$ ($\sigma$'s known). Sufficient statistic for $\theta$:
+
+(a) $\bar x+\bar y$ (b) $\tfrac x{\sigma_1}+\tfrac y{\sigma_2}$ (c) $\tfrac{x^2}{\sigma_1^2}+\tfrac{y^2}{\sigma_2^2}$ (d) $\tfrac x{\sigma_1^2}+\tfrac y{\sigma_2^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The $\theta$-dependent exponent is $\theta(x/\sigma_1^2+y/\sigma_2^2)$, so $\tfrac x{\sigma_1^2}+\tfrac y{\sigma_2^2}$ is sufficient.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**15.** $T_n$ is consistent for $\theta$ (all $\varepsilon>0,\eta>0$, $n\ge m$) if
+
+(a) $E(T_n)=\theta$ (b) $\lim_n V(T_n)=0$ (c) $P(|T_n-\theta|<\varepsilon)>1-\eta$ (d) $P(|T_n-\theta|<\varepsilon)<1-\eta$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Consistency is convergence in probability: $P(|T_n-\theta|<\varepsilon)>1-\eta$ for large $n$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**16.** $X_i\sim U(0,5\theta)$. MLE of $\theta$:
+
+(a) $\tfrac15 X_{(1)}$ (b) $X_{(1)}$ (c) $X_{(n)}$ (d) $\tfrac15 X_{(n)}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X_{(n)}$ is the MLE of the upper limit $5\theta$, so $\hat\theta=\tfrac15 X_{(n)}$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**17.** iid Poisson$(\lambda)$. MLE of $\lambda$:
+
+(a) $\bar X$ (b) $\tfrac1n\sum(X_i-\bar X)^2$ (c) $\bar X-X_{(1)}$ (d) $\sum X_i$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\hat\lambda=\bar X$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**18.** $N(\mu,1)$. UMVUE of $\mu^2$:
+
+(a) $(\bar X)^2$ (b) $n(\bar X)^2$ (c) $(\bar X)^2-\tfrac1n$ (d) $n\{(\bar X)^2-1\}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(\bar X^2)=\mu^2+\tfrac1n$, so $\bar X^2-\tfrac1n$ is unbiased and (function of complete sufficient $\bar X$) UMVUE.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**19.** With Fisher information $I(\theta)$ and $T$ unbiased for $\psi(\theta)$, $\mathrm{Var}(T)$ satisfies
+
+(a) $\ge\frac{(\psi')^2}{I(\theta)}$ (b) $\le\frac{(\psi')^2}{I(\theta)}$ (c) $\ge\frac1{I(\theta)}$ (d) $\le\frac1{I(\theta)}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Cramér–Rao: $\mathrm{Var}(T)\ge\dfrac{(\psi'(\theta))^2}{I(\theta)}$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**20.** The Bhattacharya bound generalises the
+
+(a) Cramér–Rao inequality (b) Rao–Blackwell theorem (c) Neyman–Pearson lemma (d) Chapman–Robbins–Kiefer bound
+
+:::: {.callout-note collapse="true" title="Solution"}
+It extends the Cramér–Rao bound using higher-order derivatives.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**21.** Efficiency of the sample median relative to the sample mean (normal, known variance):
+
+(a) $\pi$ (b) $\tfrac\pi2$ (c) $\tfrac2\pi$ (d) $2\pi$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{eff}=\dfrac{\sigma^2/n}{\pi\sigma^2/2n}=\dfrac2\pi$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**22.** $N(\mu,\sigma^2)$, $\mu$ known. MVUE of $\sigma^2$:
+
+(a) $\frac{\sum(X_i-\mu)^2}{n-1}$ (b) $\sum\left(\frac{X_i-\mu}n\right)^2$ (c) $\frac{\sum(X_i-\bar X)^2}{n-1}$ (d) $\frac{\sum(X_i-\mu)^2}{n}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\mu$ known, $\sum(X_i-\mu)^2$ is complete sufficient with mean $n\sigma^2$, so $\frac1n\sum(X_i-\mu)^2$ is the MVUE.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**23.** Sample $\{8,4,\tfrac12,1\}$ from $f(x,\theta)=\left(\frac x\theta\right)^{\theta A'(\theta)}\exp[A(\theta)+C(x)]$. MLE of $\theta$:
+
+(a) $\tfrac{27}8$ (b) 2 (c) $\tfrac{32}{27}$ (d) $\tfrac52$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The score reduces to $\sum(\log x_i-\log\theta)=0$, so $\hat\theta$ is the geometric mean $(8\cdot4\cdot\tfrac12\cdot1)^{1/4}=16^{1/4}=2$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**24.** Sample from $U(\theta-\tfrac12,\theta+\tfrac12)$: $\{7.05,6.89,6.62,7.32,7.48,6.93,7.17,6.78\}$. An MLE of $\theta$:
+
+(a) 6.99 and 7.10 (b) 6.87 and 7.10 (c) 7.54 and 6.92 (d) 6.92 and 6.87
+
+:::: {.callout-note collapse="true" title="Solution"}
+Any $\theta\in[\max-\tfrac12,\min+\tfrac12]=[6.98,7.12]$ is an MLE; both 6.99 and 7.10 lie in it.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**25.** $A$ most efficient, $B$ less efficient (efficiency $e$). $\mathrm{Cov}(A,B-A)=$
+
+(a) 0 (b) $e$ (c) $e^2$ (d) $1-e$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For the most efficient (MVUE) $A$, $\mathrm{Cov}(A,B)=\mathrm{Var}(A)$, so $\mathrm{Cov}(A,B-A)=0$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**26.** Poisson$(\lambda)$, $s^2=\frac{\sum(X_i-\bar X)^2}{n-1}$. $\mathrm{Var}(s^2)\ge$
+
+(a) $\tfrac\lambda n$ (b) $\tfrac{(n-1)\lambda}n$ (c) $\tfrac{n\lambda}{n-1}$ (d) $\tfrac\lambda{n+1}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$s^2$ is unbiased for $\lambda$; its variance is bounded below by the CRLB $\lambda/n$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**27.** $X_1,X_2,X_3$ iid $N(\theta,1)$, $T=X_1-X_2-X_3$. Fisher information in $T$:
+
+(a) 3 (b) $\tfrac13$ (c) $-3$ (d) $-\tfrac13$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$T\sim N(-\theta,3)$; $I(T)=\dfrac{(\mu'(\theta))^2}{\sigma^2}=\dfrac{(-1)^2}3=\dfrac13$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**28.** $f(x,\theta)=e^{-(x-\theta)}$, $x>\theta$. By factorisation,
+
+(a) $\sum X_i$ is the only sufficient statistic (b) $\{X_{(1)},\sum X_i\}$ jointly sufficient (c) $X_{(n)}$ sufficient (d) $\{X_{(n)},\sum X_i\}$ jointly sufficient
+
+:::: {.callout-note collapse="true" title="Solution"}
+Joint $=e^{-\sum x_i}\,e^{n\theta}\mathbf1\{X_{(1)}>\theta\}$: the $\theta$-part depends on $X_{(1)}$. So $X_{(1)}$ is sufficient and $\{X_{(1)},\sum X_i\}$ is (jointly) sufficient.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**29.** $N(\theta,1)$. The complete statistic for $\theta$:
+
+(a) $X_1$ (b) $X_1-X_2$ (c) $2X_1-X_2-X_3$ (d) $X_1+X_2+X_3+X_4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X_1-X_2$ and $2X_1-X_2-X_3$ have mean 0 (ancillary, not complete). The sum $X_1+X_2+X_3+X_4\sim N(4\theta,4)$ is a complete (normal-location) statistic. *(verify — $X_1$ alone is also complete; the intended "complete sufficient" form is the sum.)*
+
+::: {.answer}
+**✓ Correct answer: (d)** *(verify)*
+:::
+::::
+
+* * *
+
+**30.** BVN with unknown parameters. Checking $\sigma_1=\sigma_2$ is equivalent to verifying the independence of
+
+(a) $X$ and $Y$ (b) $X$ and $X-Y$ (c) $X+Y$ and $Y$ (d) $X+Y$ and $X-Y$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Cov}(X+Y,X-Y)=\sigma_1^2-\sigma_2^2$; under normality independence of $X+Y,X-Y$ holds iff $\sigma_1=\sigma_2$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**31.** $X_i\sim N(\theta,1)$. Bhattacharya bound for $g(\theta)=\theta^2$:
+
+(a) $\tfrac{4\theta^2}n+\tfrac2{n^2}$ (b) $\tfrac{4\theta^2}n$ (c) $\tfrac2{n^2}$ (d) $\tfrac{2\theta^2}n+\tfrac1{n^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The UMVUE $\bar X^2-\tfrac1n$ has variance $\tfrac{4\theta^2}n+\tfrac2{n^2}$, which the (2nd-order) Bhattacharya bound attains.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**32.** $X_1,\dots,X_m$ iid $B(n,P)$. MLE of $P$:
+
+(a) $\tfrac{\bar X}n$ (b) $\bar X$ (c) $\tfrac{\bar X}m$ (d) $\tfrac{\bar X}{mn}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\hat P=\dfrac{\sum X_i}{mn}=\dfrac{\bar X}n$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**33.** $f(x,\theta)=3x^2/\theta^3$, $0<x<\theta$. UMVUE of $\theta^r$:
+
+(a) $X_{(n)}^r\left[\tfrac{r+3}3\right]$ (b) $X_{(n)}^r\left[\tfrac{r+3n}{3n}\right]$ (c) $X_{(1)}^r\left[\tfrac{r+3n}{3n}\right]$ (d) $X_{(n)}^r\left[\tfrac{3n}{r+3n}\right]$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X_{(n)}^r)=\dfrac{3n}{3n+r}\theta^r$, so $X_{(n)}^r\cdot\dfrac{3n+r}{3n}$ is the UMVUE (function of the complete sufficient $X_{(n)}$).
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**34.** 500 apples, 60 bad. 98% confidence limits for the percentage of bad apples ($z=2.33$):
+
+(a) (7.62, 13.58) (b) (8.61, 15.38) (c) (4.38, 9.13) (d) (3.08, 6.14)
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\hat p=0.12$, SE $=\sqrt{0.12(0.88)/500}=0.01453$; $12\%\pm2.33(1.453\%)=(8.61,15.38)\%$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**35.** $H_0:\theta\in\Theta_0$ is composite if: (1) $\Theta_0$ has more than one point; (2) the joint distribution is completely specified; (3) the critical region $w$ satisfies $P_\theta(w)\le\alpha$ for all $\theta\in\Theta_0$.
+
+(a) 1,2 only (b) 2,3 only (c) 1,3 only (d) 1,2,3
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) is the definition; (2) describes a *simple* hypothesis; (3) is the correct size condition for a composite null.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**36.** $U(\theta,\theta+1)$: (1) $\bar X-\tfrac12$ is the best unbiased estimator of $\theta$; (2) the joint pdf is $f=1$ for $\max x_i-1<\theta<\min x_i$.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+(2) is the correct support condition. (1) is false — $\bar X-\tfrac12$ is unbiased but not "best" (the family has no complete sufficient statistic).
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**37.** $U(0,\theta)$. Unbiased estimators of $\theta$: (1) $\tfrac{\bar X}2$; (2) $2\bar X$; (3) $\tfrac{n+1}n X_{(n)}$; (4) $\tfrac n{n+1}X_{(n)}$.
+
+(a) 1 and 2 (b) 2 and 3 (c) 3 and 4 (d) 1 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(\bar X)=\theta/2\Rightarrow2\bar X$ unbiased; $E(X_{(n)})=\tfrac n{n+1}\theta\Rightarrow\tfrac{n+1}n X_{(n)}$ unbiased.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**38.** $U(0,\theta)$. Efficiency of $2\bar X$ relative to $\tfrac{n+1}n X_{(n)}$:
+
+(a) $\tfrac3n$ (b) $\tfrac n3$ (c) $\tfrac{n+2}3$ (d) $\tfrac3{n+2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Var}(2\bar X)=\tfrac{\theta^2}{3n}$, $\mathrm{Var}(\tfrac{n+1}n X_{(n)})=\tfrac{\theta^2}{n(n+2)}$, ratio $=\tfrac3{n+2}$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**39.** $\hat\theta_1=X/n$ ($X\sim B(n,\theta)$), $\hat\theta_2=\tfrac13$, $\theta=\tfrac12$. Values of $n$ for which $\mathrm{MSE}(\hat\theta_2)<\mathrm{Var}(\hat\theta_1)$:
+
+(a) $2\le n<7$ (b) $1\le n\le6$ (c) $1\le n\le8$ (d) $1\le n\le4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{MSE}(\hat\theta_2)=(\tfrac13-\tfrac12)^2=\tfrac1{36}$, $\mathrm{Var}(\hat\theta_1)=\tfrac1{4n}$; $\tfrac1{36}<\tfrac1{4n}\Rightarrow n<9$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**40.** $f(x,\theta)=\dfrac{2(\theta-x)}{\theta^2}$, $0<x<\theta$. Moment estimator of $\theta$:
+
+(a) $\bar X$ (b) $3\bar X$ (c) $\tfrac{\bar X}3$ (d) $\bar X+3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X)=\theta/3$, so $\hat\theta=3\bar X$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+*Items 41–44 use the fish ANOVA (3 lakes): Treatment SS $=17.04$, Total SS $=35.04$, Total df $=11$, Error df $=9$.*
+
+**41.** The null hypothesis is
+
+(a) $\mu_1=\cdots=\mu_9(=\mu)$ (b) $\mu_1=\mu_2=\mu_3=0$ (c) $\mu_1=\mu_2=\mu_3(=\mu)$ (d) at least one pair equal
+
+:::: {.callout-note collapse="true" title="Solution"}
+Treatment df $=2\Rightarrow3$ groups: $H_0:\mu_1=\mu_2=\mu_3$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**42.** Critical $F=4.2565$. Interpretation:
+
+(a) reject; all means differ (b) reject; exactly two differ (c) reject; at least one mean differs (d) insufficient evidence
+
+:::: {.callout-note collapse="true" title="Solution"}
+$F=\tfrac{17.04/2}{18/9}=4.26>4.2565$, so reject $H_0$ — at least one population mean differs.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**43.** The $F$ statistic equals
+
+(a) 2.46 (b) 4.26 (c) 6.24 (d) 8.52
+
+:::: {.callout-note collapse="true" title="Solution"}
+$F=8.52/2.00=4.26$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**44.** Pooling all observations into one group, the standard deviation equals
+
+(a) 2.000 (b) 1.414 (c) 4.128 (d) 5.919
+
+:::: {.callout-note collapse="true" title="Solution"}
+The statistically correct pooled SD is $\sqrt{35.04/11}=1.785$, which is not among the options; the printed key corresponds to $\sqrt{\text{Total SS}}=\sqrt{35.04}=5.919$. *(verify — options appear to be $\sqrt{\text{SS}}$ values rather than true standard deviations.)*
+
+::: {.answer}
+**✓ Correct answer: (d)** *(verify)*
+:::
+::::
+
+* * *
+
+*Items 45–47 use the two-way teaching-methods ANOVA (3 methods × 3 instructors, 12 students each; Methods SS $=162$, Instructors $=90$, Interaction $=600$, Error $=900$).*
+
+**45.** df for methods, instructors, interaction, error:
+
+(a) 2, 2, 95, 107 (b) 3, 3, 101, 107 (c) 2, 2, 4, 27 (d) none
+
+:::: {.callout-note collapse="true" title="Solution"}
+$36$ students, Total df 35: methods 2, instructors 2, interaction 4, error $35-8=27$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**46.** Mean sums of squares (methods, instructors, interaction, error):
+
+(a) 81, 45, 150, 33.33 (b) 81, 45, 6.5, 8.41 (c) 54, 30, 5.94, 8.41 (d) none
+
+:::: {.callout-note collapse="true" title="Solution"}
+$162/2=81$, $90/2=45$, $600/4=150$, $900/27=33.33$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**47.** $F$ ratios (methods, instructors, interaction):
+
+(a) 9.63, 5.35, 0.77 (b) 2.43, 1.35, 4.50 (c) 6.42, 3.57, 0.71 (d) none
+
+:::: {.callout-note collapse="true" title="Solution"}
+$81/33.33=2.43$, $45/33.33=1.35$, $150/33.33=4.50$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**48.** $y_i\sim N(\mu,\sigma^2/x_i^2)$ (uncorrelated, $x_i\ne0$). LS (WLS) estimate of $\mu$:
+
+(a) $\frac{\sum x_i^2 y_i}{\sum x_i^2}$ (b) $\frac{\sum x_i y_i}{\sum x_i^2}$ (c) $\frac{\sum x_i y_i}{(\sum x_i)^2}$ (d) $\frac{\sum x_i^2 y_i}{(\sum x_i)^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Weights $w_i\propto x_i^2$, so $\hat\mu=\dfrac{\sum x_i^2 y_i}{\sum x_i^2}$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**49.** Two-way, one observation per cell, interaction present, $i=1,\dots,5$, $j=1,\dots,4$. Error df:
+
+(a) 4 (b) 5 (c) 12 (d) 0
+
+:::: {.callout-note collapse="true" title="Solution"}
+With one observation per cell and an interaction term, no df remain for error: $\text{df}_e=0$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**50.** Linear model $Y=X\beta+e$, $P=X(X'X)^-X'$. Then $(I_n-P)X=$
+
+(a) null matrix (b) some $n\times n$ matrix (c) $X$ (d) $I_n$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$PX=X$ (projection onto column space of $X$), so $(I-P)X=0$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**51.** CPI for Agricultural Labour / Rural Labour (CPI-AL/RL) is compiled by
+
+(a) CSO (b) Office of Economic Adviser (c) DES, Ministry of Agriculture (d) Labour Bureau, Ministry of Labour and Employment
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **Labour Bureau** compiles CPI-AL/RL.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**52.** Vital statistics in India are compiled and released regularly by
+
+(a) CSO (b) Registrar General of India (c) DGHS (d) IIPS
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **Registrar General of India** (Civil Registration System / SRS).
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**53.** General Fertility Rate (GFR) is
+
+(a) live births per 1000 mid-year female population (b) per 100 female population (c) per 1000 mid-year female population in the productive age-group (d) per 100 in the productive age-group
+
+:::: {.callout-note collapse="true" title="Solution"}
+GFR relates births to women of reproductive age, per 1000.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**54.** Sampling design most commonly used in NSSO household surveys:
+
+(a) SRSWOR (b) Systematic (c) Cluster (d) Two-stage stratified sampling
+
+:::: {.callout-note collapse="true" title="Solution"}
+NSSO uses a **stratified two-stage** design (villages/blocks then households).
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**55.** Subject matter of the 78th round of the NSSO survey:
+
+(a) Drinking water, Sanitation, Hygiene and Housing (b) Situation Assessment of Agricultural Households (c) Domestic Tourism Expenditure (d) Household Consumption Expenditure
+
+:::: {.callout-note collapse="true" title="Solution"}
+*(verify — the printed options do not include the 78th round's Multiple Indicator Survey; (a) describes the 76th round and (b) the 77th round. Confirm against the official answer key.)*
+
+::: {.answer}
+**✓ Correct answer: (a)** *(verify)*
+:::
+::::
+
+* * *
+
+**56.** Most common survey period of NSSO household surveys:
+
+(a) January–December (b) April–March (c) July–June (d) January–June
+
+:::: {.callout-note collapse="true" title="Solution"}
+NSS rounds traditionally run **July–June**.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**57.** Gross Value Added (GVA) by an enterprise is
+
+(a) output minus final consumption (b) output minus exports (c) output minus inventory (d) output minus intermediate consumption
+
+:::: {.callout-note collapse="true" title="Solution"}
+GVA $=$ value of output $-$ intermediate consumption.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**58.** In National Accounts, the domestic economy is based on the concept of
+
+(a) resident units (b) currency (c) nationality (d) all of the above
+
+:::: {.callout-note collapse="true" title="Solution"}
+It rests on **resident units** (residence, not nationality).
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**59.** SASA is associated with
+
+(a) Agricultural Statistics (b) Wholesale Price Indices (c) Scheduled Tribe Welfare (d) Land Ceilings and Reforms
+
+:::: {.callout-note collapse="true" title="Solution"}
+SASA relates to **Agricultural Statistics**.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**60.** Basic unit of data collection in the Agriculture Census:
+
+(a) Operational holding (b) Ownership holding (c) Household (d) none
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **operational holding** is the statistical unit.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**61.** If the population variance is doubled, the width of the confidence interval for the mean is
+
+(a) multiplied by 2 (b) divided by 2 (c) multiplied by $\sqrt2$ (d) divided by $\sqrt2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Width $\propto\sigma$; doubling the variance scales $\sigma$ by $\sqrt2$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**62.** 95% CI for $\mu$ ($\sigma$ known) is $(18000,22000)$. The sample mean is
+
+(a) 18000 (b) 20000 (c) 22000 (d) 40000
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\bar x=$ midpoint $=20000$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**63.** The factorization theorem for sufficiency is also known as
+
+(a) Rao–Blackwell (b) Fisher–Neyman (c) Bernoulli (d) Cramér–Rao
+
+:::: {.callout-note collapse="true" title="Solution"}
+It is the **Fisher–Neyman** factorization theorem.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**64.** $T=t(x_1,\dots,x_n)$ is sufficient iff the joint pdf/pmf factors as
+
+(a) $g(\theta,t)h(x;\theta)$ (b) $g(t,\theta)h(x_1,\dots,x_n)$ (c) $g(t,x_i)h(x;\theta)$ (d) $g(x;\theta)h(x)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$=g(t,\theta)\cdot h(\text{data})$ with $h$ free of $\theta$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**65.** The expectation of the loss function is
+
+(a) the risk function (b) the power function (c) the error function (d) the convex loss function
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E[\text{loss}]=$ the **risk function**.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**66.** $f(x,\theta)=\theta e^{-\theta x}$, critical region $x\ge1$, $H_0:\theta=2$ vs $H_1:\theta=1$. Size of type-II error:
+
+(a) $\tfrac{e-1}e$ (b) $\tfrac1{e^2}$ (c) $\tfrac{e+1}e$ (d) $\tfrac1e$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\beta=P(X<1\mid\theta=1)=1-e^{-1}=\dfrac{e-1}e$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**67.** $N(\mu,\sigma^2)$, $\sigma^2$ unknown. Shortest confidence interval for $\mu$:
+
+(a) $\bar X\pm t_{n-1,\alpha}\frac{\alpha s}{2\sqrt n}$ (b) $\bar X\pm t_{n-1,\alpha}\frac s{\sqrt n}$ (c) $\bar X\pm t_{n-1,\alpha}\frac{\alpha s}{2\sqrt{n-1}}$ (d) $\bar X\pm t_{n,\alpha}\frac{\alpha s}{2\sqrt n}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The symmetric $t$-interval $\bar X\pm t_{n-1}\,s/\sqrt n$ (denominator $\sqrt n$, df $n-1$) is the shortest.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**68.** A critical region is unbiased if
+
+(a) $\alpha+\beta<1$ (b) $\alpha+\beta>1$ (c) $\alpha>\beta$ (d) $\alpha<\beta$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Unbiasedness: power $\ge$ size, i.e. $1-\beta\ge\alpha\Rightarrow\alpha+\beta\le1$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**69.** Paired $t$-test with 10 pairs. Degrees of freedom:
+
+(a) 18 (b) 10 (c) 9 (d) 5
+
+:::: {.callout-note collapse="true" title="Solution"}
+$n-1=9$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**70.** $X\sim N(\mu,\sigma^2)$, both unknown. Which is **not** composite?
+
+(a) $\mu\le\mu_0,\sigma^2>\sigma_0^2$ (b) $\mu=\mu_0,\sigma^2<\sigma_0^2$ (c) $\mu=\mu_0,\sigma^2=\sigma_0^2$ (d) $\mu>\mu_0,\sigma^2>\sigma_0^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+(c) fixes both parameters → a single point → **simple** (not composite).
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**71.** Which is **not** a Sustainable Development Goal?
+
+(a) inclusive economic growth and decent work (b) end poverty everywhere (c) promote regulated use of AI (d) affordable, reliable, sustainable energy
+
+:::: {.callout-note collapse="true" title="Solution"}
+"Regulated use of AI" is not an SDG.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**72.** NSSO survey employing a rotational panel design:
+
+(a) Periodic Labour Force Survey (PLFS) (b) EUS (c) Survey on Disability (d) 71st Round Health and Education
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **PLFS** uses a rotational panel for urban households.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**73.** For a women/child well-being survey, the least preferred stratifying variable for selecting villages:
+
+(a) female literacy rate (b) child mortality rate (c) number of units with 100+ workers (d) sex ratio
+
+:::: {.callout-note collapse="true" title="Solution"}
+Industrial employment (100+ workers) is least relevant to women/child well-being.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**74.** Who may be engaged as census enumerators/supervisors in India? (1) school teachers (2) central government officials (3) local government officials.
+
+(a) 1,2 only (b) 2,3 only (c) 1,3 only (d) 1,2,3
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three categories can be deployed.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**75.** Which can be derived from population census data? (1) sampling frame (household ultimate unit) (2) literacy rate (3) MPCE (4) sex ratio.
+
+(a) 1, 2 and 4 (b) 2, 3 and 4 (c) 1, 2 and 3 (d) 1, 3 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+MPCE comes from consumption surveys, not the census; the rest are census-derived.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**76.** Organisation responsible for employing field enumerators for All-India NSSO surveys:
+
+(a) SDRD (b) DPD (c) CPD (d) FOD
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **Field Operations Division (FOD)** conducts fieldwork.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**77.** GDP is measured by which equivalent approaches? (1) Production (2) Income (3) Expenditure.
+
+(a) 1,2 only (b) 2,3 only (c) 1,3 only (d) 1,2,3
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three approaches give the same GDP.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**78.** Components of the Physical Quality of Life Index (PQLI): (1) literacy (2) infant mortality (3) life expectancy (4) per-capita income.
+
+(a) 1, 2 and 3 (b) 2, 3 and 4 (c) 1, 3 and 4 (d) 1, 2 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+PQLI uses literacy, IMR and life expectancy (not per-capita income).
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**79.** Point-to-point inflation of a monthly index number is
+
+(a) $\left(\tfrac{\text{Current}}{\text{Base}}-1\right)100$ (b) $\left(\tfrac{\text{Current}}{\text{Last Month}}-1\right)100$ (c) $\left(\tfrac{\text{Current}}{\text{First Month of year}}-1\right)100$ (d) $\left(\tfrac{\text{Current}}{\text{Same Month last year}}-1\right)100$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Point-to-point (year-on-year) inflation compares with the **same month of the previous year**.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**80.** Who designed the "Ten Fundamental Principles of Official Statistics"?
+
+(a) World Bank (b) IMF (c) United Nations (d) OECD
+
+:::: {.callout-note collapse="true" title="Solution"}
+Adopted by the **United Nations** Statistical Commission.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::

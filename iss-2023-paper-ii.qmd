@@ -1,0 +1,1418 @@
+# ISS 2023 (Paper II) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+**Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.**
+:::
+
+**1.** The radius of a circle is measured with error $\sim N(0,\sigma^2)$; $x_1,\dots,x_n$ are measurements with mean $\bar x$ and sample variance $S^2$. What is the unbiased estimate of the area?
+
+a. $\pi(\bar x)^2$
+b. $\pi\dfrac{\sum x_i^2}{n}$
+c. $\pi\left(\dfrac{\sum x_i^2}{n}-S^2\right)$
+d. $\pi[(\bar x)^2-S^2]$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E\!\left(\tfrac1n\sum x_i^2\right)=\sigma^2+r^2$ and $E(S^2)=\sigma^2$, so $E\!\left(\tfrac1n\sum x_i^2-S^2\right)=r^2$. Hence $\pi\!\left(\tfrac1n\sum x_i^2-S^2\right)$ is unbiased for the area $\pi r^2.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**2.** Observations $2.5,-2.0,1.5,3.5,0.5$ come from $f(x)=\tfrac18 e^{-|x-2|}+\tfrac{3}{4\sqrt{2\pi}}e^{-\frac12(x-\theta)^2}$. The method-of-moments estimator of $\theta$ lies in:
+
+a. (0.60, 0.70)
+b. (0.70, 0.80)
+c. (0.80, 0.90)
+d. (0.90, 0.99)
+
+:::: {.callout-note collapse="true" title="Solution"}
+This is a mixture $\tfrac14\,\mathrm{Laplace}(2)+\tfrac34\,N(\theta,1)$, so $E(X)=\tfrac12+\tfrac34\theta$. With $\bar x=1.2$: $\tfrac34\theta=0.7\Rightarrow\hat\theta=0.933\in(0.90,0.99).$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**3.** Statement-I: the method of moments gives consistent estimators of population moments. Statement-II: by the WLLN, $\tfrac1n\sum x_i^j\xrightarrow{P}E(X_j)$ when $E(X_j)$ exists.
+
+a. Both correct, II explains I
+b. Both correct, II does not explain I
+c. I correct, II incorrect
+d. I incorrect, II correct
+
+:::: {.callout-note collapse="true" title="Solution"}
+Both are true, and the WLLN convergence of sample moments to population moments is precisely why the method of moments is consistent — so II correctly explains I.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**4.** $X$ takes values 1, 0 with $p(\theta)=\theta$ if $\theta$ rational, $1-\theta$ if $\theta$ algebraic irrational. $T=\tfrac1n\sum x_i$. Which is correct?
+
+a. $T$ is MLE and consistent for $\theta$
+b. $T$ is unbiased and consistent for $\theta$
+c. $T$ is MLE but not consistent for $\theta$
+d. $T$ is consistent but not MLE, tending to $\theta$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$T$ is the MLE of the Bernoulli success probability and $T\xrightarrow{P}p(\theta)$. But $p(\theta)=\theta$ only for rational $\theta$ (and $1-\theta$ otherwise), so $T$ is **not** consistent for $\theta$ itself.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**5.** Sample $\{6,11,4,13,5\}$ from $f(x,\theta)=e^{-(x-\theta)},\ x\ge\theta$, with $\theta\in(-\infty,3]$. The MLE of $e^\theta$ is:
+
+a. $e^3$
+b. $e^4$
+c. $e^{7.8}$
+d. $e^6$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The likelihood $e^{-\sum x_i+n\theta}$ increases in $\theta$ up to $\theta=x_{(1)}=4$, but the constraint caps $\theta$ at 3, so $\hat\theta=3$ and the MLE of $e^\theta$ is $e^3.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**6.** Sample $\{1,0,0,0,1,1\}$ from $b(1,\theta)$. The UMVUE of $\theta(1+\theta)$ is:
+
+a. 0.7
+b. 0.6
+c. 0.5
+d. 0.3
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $T=\sum x_i=3,\ n=6$: UMVUE of $\theta$ is $T/n$ and of $\theta^2$ is $\dfrac{T(T-1)}{n(n-1)}$. Sum $=\tfrac36+\tfrac{3\cdot2}{6\cdot5}=0.5+0.2=0.7.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**7.** On unbiased estimators: (1) if $T_0$ is UMVUE and $T_1$ is another unbiased estimator with efficiency 0.64, then $\mathrm{corr}(T_0,T_1)=0.8$; (2) if $T_0$ is MVUE of $g(\theta)$ and $T_1$ another unbiased estimator with efficiency $<1$, then any unbiased linear combination of $T_0,T_1$ is also MVUE. Which is/are correct?
+
+a. 1 only
+b. 2 only
+c. Both 1 and 2
+d. Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+The correlation between the UMVUE and any unbiased estimator equals $\sqrt{\text{efficiency}}=\sqrt{0.64}=0.8$ (1 true). An unbiased linear combination $aT_0+bT_1$ ($a+b=1$) is MVUE only when $b=0$, so (2) is false.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**8.** Sample from $U(\theta-0.5,\theta+0.5)$. (1) $(X_{(1)},X_{(n)})$ is sufficient and complete; (2) $\dfrac{X_{(1)}+X_{(n)}}{2}$ is an MLE for $\theta$. Which is/are correct?
+
+a. 1 only
+b. 2 only
+c. Both 1 and 2
+d. Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(X_{(1)},X_{(n)})$ is sufficient but **not complete** (the range $X_{(n)}-X_{(1)}$ has constant expectation), so (1) fails. The likelihood is flat over $[x_{(n)}-0.5,\ x_{(1)}+0.5]$, and the midrange lies in it, so the midrange is a valid MLE (2 true).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**9.** Sample $\{4.5,3.8,2.5,5.2\}$ from $N(\mu,1)$ with $\mu\in\Omega=\{-2,-1,1,2\}$. The MLE of $\mu$ is:
+
+a. 5.2
+b. 4
+c. −2
+d. 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+The unrestricted MLE is $\bar x=4$; over the discrete space $\Omega$ the likelihood is maximised at the point nearest $\bar x$, namely $\mu=2.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**10.** Sample $\{2.5,4.0,7.1,6.3,8.9,5.1\}$ from $f(x,\theta)=\theta\,2^\theta x^{-(\theta+1)}$, $x>2$. The Cramér–Rao lower bound for the variance of an unbiased estimate of $\ln\theta$ is:
+
+a. 6
+b. $\dfrac{\theta^2}{6}$
+c. $\dfrac{6}{\theta^2}$
+d. $\dfrac16$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\ln f=\ln\theta+\theta\ln2-(\theta+1)\ln x$, so $I(\theta)=-E(\partial^2_\theta\ln f)=1/\theta^2$. With $g(\theta)=\ln\theta$, $g'=1/\theta$: CRLB $=\dfrac{(1/\theta)^2}{n/\theta^2}=\dfrac1n=\dfrac16.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**11.** $X\sim U(7,7+\theta)$, $\theta>0$; $T=a(X-b)^2$. $T$ is unbiased for $\theta^2$ if:
+
+a. $a=3,b=0$
+b. $a=7,b=0$
+c. $a=3,b=7$
+d. $a=7,b=7$
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $b=7$, $X-7\sim U(0,\theta)$ and $E((X-7)^2)=\theta^2/3$, so $a=3$ gives $E(T)=\theta^2.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**12.** $X_1,\dots,X_n$ i.i.d. exponential with mean $\lambda$; $T=\sum x_i$. The pivotal statistic for a confidence interval for $\lambda$ is:
+
+a. $2\lambda+T$
+b. $\dfrac{2T}{\lambda}$
+c. $\dfrac{2\lambda}{T^2}$
+d. $\dfrac{\lambda}{2T^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For exponential mean $\lambda$, $\dfrac{2T}{\lambda}=\dfrac{2\sum x_i}{\lambda}\sim\chi^2_{2n}$, a distribution free of $\lambda$ — the required pivot.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**13.** For a sample of size $n=5$, the number of distinct bootstrap samples (with replacement) of size 5 is:
+
+a. 625
+b. 306
+c. 252
+d. 126
+
+:::: {.callout-note collapse="true" title="Solution"}
+Distinct resamples = combinations with repetition $\binom{2n-1}{n}=\binom{9}{5}=126.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**14.** How many of these possess the Monotone Likelihood Ratio property? (1) Bernoulli $b(1,\theta)$; (2) Poisson $P(\theta)$; (3) Cauchy $C(\theta,1)$; (4) Logistic with location $\theta$.
+
+a. Only one
+b. Only two
+c. Only three
+d. All four
+
+:::: {.callout-note collapse="true" title="Solution"}
+Bernoulli and Poisson are one-parameter exponential families (MLR), and the logistic location family is log-concave (MLR). The Cauchy location family is **not** log-concave, so it lacks MLR — three in all.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**15.** $X\sim N(\mu,\sigma^2)$; test $H_0:\mu=2$ vs $H_1:\mu=3$. Which is correct?
+
+a. $H_0$ simple, $H_1$ composite
+b. Both simple
+c. $H_0$ composite, $H_1$ simple
+d. Both composite
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sigma^2$ is an unspecified nuisance parameter, so neither hypothesis fully specifies the distribution — both $H_0$ and $H_1$ are composite.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**16.** In which case need the MLE of $\theta$ not be unique?
+
+a. $U(0,\theta)$
+b. $U(\theta-0.5,\theta+0.5)$
+c. $f(x,\theta)=e^{-(x-\theta)},\ x\ge\theta$
+d. $f(x,\theta)=(1+\theta)x^\theta,\ 0<x<1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For $U(\theta-0.5,\theta+0.5)$ the likelihood is flat over $[x_{(n)}-0.5,\ x_{(1)}+0.5]$, so every point there is an MLE — the MLE is not unique. The others give unique MLEs.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**17.** $X$ has pdf $f(x,\theta)=2\theta x+1-\theta$, $0<x<1$, $-1\le\theta\le1$. For a sample of size one, the UMP critical region for $H_0:\theta=0$ vs $H_1:\theta>0$ at $\alpha=0.05$ is:
+
+a. $x\ge\dfrac{1}{20}$
+b. $x\le\dfrac{1}{20}$
+c. $x\le\dfrac{19}{20}$
+d. $x\ge\dfrac{19}{20}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Under $H_0$, $X\sim U(0,1)$. The likelihood ratio $2\theta x+1-\theta$ is increasing in $x$ for $\theta>0$, so the UMP test rejects for large $x$: $P(X\ge c)=1-c=0.05\Rightarrow c=\tfrac{19}{20}.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**18.** Statement-I: if $T$ is MLE of $\theta$, then $\log T$ is MLE of $\log\theta$. Statement-II: if $T$ is MLE of $\theta$, the distribution of $T$ is normal for large samples. The MLE properties associated with I and II are:
+
+a. Asymptotic and consistency
+b. Invariance and asymptotic
+c. Consistency and efficiency
+d. Invariance and consistency
+
+:::: {.callout-note collapse="true" title="Solution"}
+Statement-I is the **invariance** property; Statement-II is the **asymptotic** (asymptotic normality) property of the MLE.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**19.** In a runs test of randomness of $\{7,19,3,1,8,5,10,4\}$, the expected number of runs $U$ and its variance (under $H_0$) are:
+
+a. $4,\ \tfrac{12}{7}$
+b. $5,\ \tfrac{12}{7}$
+c. $4,\ \tfrac{20}{7}$
+d. $5,\ \tfrac{20}{7}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+About the median (6), $n_1=n_2=4$. $E(U)=\dfrac{2n_1n_2}{n_1+n_2}+1=5$ and $\mathrm{Var}(U)=\dfrac{2n_1n_2(2n_1n_2-n_1-n_2)}{(n_1+n_2)^2(n_1+n_2-1)}=\dfrac{12}{7}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**20.** For $f(x,\theta)=e^{-(x-\theta)}$, $x>\theta$: (1) $\min(x_i)$ is sufficient for $\theta$; (2) $\bar x$ is a minimum-variance-bound estimator of $\theta$. Which is/are correct?
+
+a. 1 only
+b. 2 only
+c. Both 1 and 2
+d. Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X_{(1)}$ is sufficient (1 true). The support depends on $\theta$, so the Cramér–Rao regularity fails and no MVB estimator exists; $\bar x$ is not the MVB estimator (2 false).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**21.** Sample from $N(\mu,\sigma^2)$ with $\mu$ known. $T=k\sqrt{\tfrac1n\sum(x_i-\mu)^2}$. The $k$ making $T$ unbiased for $\sigma$ is:
+
+a. $\sqrt2\,\dfrac{\Gamma(n/2)}{\Gamma((n+1)/2)}$
+b. $\sqrt{\tfrac n2}\,\dfrac{\Gamma((n+1)/2)}{\Gamma(n/2)}$
+c. 1
+d. $\sqrt{\tfrac n2}\,\dfrac{\Gamma(n/2)}{\Gamma((n+1)/2)}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sum(x_i-\mu)^2/\sigma^2\sim\chi^2_n$ and $E\sqrt{\chi^2_n}=\sqrt2\,\dfrac{\Gamma((n+1)/2)}{\Gamma(n/2)}$. Setting $E(T)=\sigma$ gives $k=\sqrt{\tfrac n2}\,\dfrac{\Gamma(n/2)}{\Gamma((n+1)/2)}.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**22.** Sample from $N(\mu,\sigma^2)$, both unknown. Which are jointly sufficient for $(\mu,\sigma)$? (1) $\{\sum x_i,\sum x_i^2\}$; (2) $\{\sum x_i,\sum(x_i-\bar x)^2\}$; (3) $\{\sum x_i^2,\sum(x_i-\bar x)^2\}$.
+
+a. 1 and 2 only
+b. 2 and 3 only
+c. 1 and 3 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) and (2) are equivalent jointly sufficient statistics. (3) determines only $(\sum x_i)^2$, not the sign of $\sum x_i$, so it loses information about $\mu$ — not sufficient.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**23.** Sample from Cauchy $C(\theta,1)$. (1) $\bar X$ is unbiased for $\theta$ but not consistent; (2) the sample median is a consistent estimator for $\theta$. Which is/are correct?
+
+a. 1 only
+b. 2 only
+c. Both 1 and 2
+d. Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\bar X\sim C(\theta,1)$ (same as one observation): the Cauchy mean does not exist, so $\bar X$ is neither unbiased nor consistent — (1) is false. The sample median is consistent for the location $\theta$ — (2) true.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**24.** Sample from Poisson$(\theta)$. The MVUE for $P(X=k)$ is:
+
+a. $T_1=1$ if $x=k$, else 0
+b. $T_2=k$ if $x=0$, else 0
+c. $T_3=\dbinom{\sum x_i}{k}\dfrac{(n-1)^{\sum x_i-k}}{n^{\sum x_i}}$
+d. $T_4=\dbinom{\sum x_i}{k}\left(1-\tfrac1n\right)^{\sum x_i-k}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Rao–Blackwellising the indicator $I(x_1=k)$ on $T=\sum x_i$ gives $P(X_1=k\mid T)=\dbinom{T}{k}\left(\tfrac1n\right)^k\left(\tfrac{n-1}{n}\right)^{T-k}=\dbinom{T}{k}\dfrac{(n-1)^{T-k}}{n^{T}}$, which is $T_3$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**25.** For $f(x,\theta)=\theta e^{-\theta x}$, $x>0$, the best critical region for $H_0:\theta=\theta_0$ vs $H_1:\theta=\theta_1(>\theta_0)$ is:
+
+a. $x:\sum x_i\le\dfrac{1}{2\theta_0}\chi^2_{1-\alpha,2n}$
+b. $x:\sum x_i\ge\dfrac{1}{2\theta_0}\chi^2_{1-\alpha,2n}$
+c. $x:\sum x_i\ge\dfrac{1}{2\theta_0}\chi^2_{\alpha,2n}$
+d. $x:\sum x_i\le\dfrac{1}{2\theta_0}\chi^2_{\alpha,2n}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The likelihood ratio $(\theta_1/\theta_0)^n e^{-(\theta_1-\theta_0)\sum x}$ is large when $\sum x$ is **small**, so reject for small $\sum x_i$. Since $2\theta_0\sum x_i\sim\chi^2_{2n}$, the size-$\alpha$ region is $\sum x_i\le\dfrac{1}{2\theta_0}\chi^2_{1-\alpha,2n}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**26.** $X\sim N(\theta,1+a\theta^2)$, $a>0$. The locally most powerful test for $H_0:\theta=0$ vs $H_1:\theta>0$ is:
+
+a. $\varphi=1$ if $\sum x_i>Z_\alpha/\sqrt n$
+b. $\varphi=1$ if $\bar X>Z_{1-\alpha}/n$
+c. $\varphi=1$ if $\bar X>Z_\alpha/n$
+d. $\varphi=1$ if $\bar X>Z_\alpha/\sqrt n$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\partial_\theta\log f|_{\theta=0}=\sum x_i$, so the LMP test rejects for large $\sum x_i$. Under $H_0$, $\sum x_i\sim N(0,n)$, giving $\bar X>Z_\alpha/\sqrt n.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**27.** For $N(\mu,\sigma^2)$, the MSE of $T=\sum(x_i-\bar x)^2$ for estimating $\sigma^2$ is:
+
+a. $(n^2-1)\sigma^4$
+b. $(n^2+1)\sigma^4$
+c. $((n-1)^2+1)\sigma^4$
+d. $((n+1)^2+1)\sigma^4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(T)=(n-1)\sigma^2$ (bias $(n-2)\sigma^2$) and $\mathrm{Var}(T)=2(n-1)\sigma^4$, so MSE $=[2(n-1)+(n-2)^2]\sigma^4=(n^2-2n+2)\sigma^4=((n-1)^2+1)\sigma^4.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**28.** Sample from $N(\theta,\theta^2)$. The sufficient statistic for $\theta$ is:
+
+a. $\sum x_i$ only
+b. $\sum x_i^2$ only
+c. $\sum x_i+\sum x_i^2$
+d. $(\sum x_i,\ \sum x_i^2)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The exponent $-\dfrac{1}{2\theta^2}\sum x_i^2+\dfrac1\theta\sum x_i-\dfrac n2$ depends on the data through both $\sum x_i$ and $\sum x_i^2$, which are jointly sufficient.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**29.** For Poisson$(\lambda)$, which LRT statements are correct? (1) one-sided $H_1:\lambda>\lambda_0$ gives UMP = NP test; (2) one-sided $H_1:\lambda<\lambda_0$ gives UMP = NP test; (3) two-sided $H_1:\lambda\ne\lambda_0$ gives UMPU = NP test.
+
+a. 1 and 2 only
+b. 2 and 3 only
+c. 1 and 3 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+For the one-parameter exponential family (MLR), the one-sided LRTs coincide with the UMP tests, and the two-sided LRT coincides with the UMPU test — all three correspondences hold.
+
+::: {.answer}
+**✓ Correct answer: d** *(verify)*
+:::
+::::
+
+* * *
+
+**30.** In SPRT with $Z=\log\dfrac{f(x,\theta_1)}{f(x,\theta_0)}$ and $h(\theta)$ the non-zero root of $E(e^{Zh(\theta)})=1$, the OC function $L(\theta)$ under $H_0$ becomes:
+
+a. $\alpha$
+b. $\beta$
+c. $1-\alpha$
+d. $1-\beta$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The OC function is the probability of accepting $H_0$; under $H_0$ this equals $1-\alpha.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q31–Q32):**
+
+$P(X=1)=\dfrac{3+2\theta+\mu}{15}$, $P(X=2)=\dfrac{5+\theta-2\mu}{15}$, $P(X=3)=\dfrac{7-3\theta+\mu}{15}$, with $\theta,\mu\ge0$, $\theta+\mu\le2$. Test $H_0:\theta+\mu=1$ vs $H_1:\theta=\mu=0$; reject if $x=2$ or $3$.
+:::
+
+**31.** The size of the test (single observation) is:
+
+a. 2/5
+b. 11/15
+c. 4/5
+d. 13/15
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(\text{reject})=P(X=2)+P(X=3)=\dfrac{12-2\theta-\mu}{15}$. Under $H_0$ ($\mu=1-\theta$) this is $\dfrac{11-\theta}{15}$; its supremum over $0\le\theta\le1$ is at $\theta=0$: size $=\dfrac{11}{15}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**32.** The test is:
+
+a. biased with power 3/5
+b. biased with power 2/5
+c. unbiased with power 4/5
+d. unbiased with power 13/15
+
+:::: {.callout-note collapse="true" title="Solution"}
+Under $H_1$ ($\theta=\mu=0$), power $=\dfrac{5+7}{15}=\dfrac{12}{15}=\dfrac45$. Since power $\tfrac45>\tfrac{11}{15}=$ size, the test is unbiased.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q33–Q34):**
+
+Sample from $f(x,\theta)=3\theta^3(x+\theta)^{-4}$, $0<x<\infty$, $\theta>0$.
+:::
+
+**33.** What is $E\!\left(\dfrac{\partial^2\ln f}{\partial\theta^2}\right)$?
+
+a. $-\dfrac{3}{5\theta^2}$
+b. $-\dfrac{4}{5\theta^2}$
+c. $\dfrac{3}{5\theta^2}$
+d. $\dfrac{4}{5\theta^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\partial_\theta\ln f=\tfrac3\theta-\tfrac{4}{x+\theta}$, $\partial^2_\theta\ln f=-\tfrac3{\theta^2}+\tfrac4{(x+\theta)^2}$. Using $E\!\left[\tfrac1{(x+\theta)^2}\right]=\tfrac{3}{5\theta^2}$, $E(\partial^2_\theta\ln f)=-\tfrac3{\theta^2}+\tfrac{12}{5\theta^2}=-\tfrac{3}{5\theta^2}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**34.** The Cramér–Rao bound for an unbiased estimator of $\theta^3$ will be:
+
+a. $\dfrac{3n}{5\theta^2}$
+b. $\dfrac{5\theta^5}{3n}$
+c. $\dfrac{5\theta^4}{n}$
+d. $\dfrac{5n}{\theta^4}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$I(\theta)=\tfrac{3}{5\theta^2}$, so with $\tau(\theta)=\theta^3$, $\tau'=3\theta^2$: CRLB $=\dfrac{(3\theta^2)^2}{nI(\theta)}=\dfrac{9\theta^4\cdot5\theta^2}{3n}=\dfrac{15\theta^6}{n}$. *(None of the printed options equals $15\theta^6/n$ — the source's options appear to carry a transcription error; the derivation above is correct.)*
+
+::: {.answer}
+**Worked value: $\dfrac{15\theta^6}{n}$** *(verify — printed options erroneous)*
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q35–Q36):**
+
+$x_1=\tfrac{17}{3},\ x_2=\tfrac{10}{3},\ x_3=\tfrac{13}{3},\ x_4=4$ from $f(x,\theta)=\tfrac13\!\left[\tfrac{1}{2\theta}e^{-x/2\theta}+\tfrac{1}{\theta^2}e^{-x/\theta^2}+e^{-x}\right]$, a mixture of exponentials with means $2\theta$, $\theta^2$, $1$.
+:::
+
+**35.** What is $E(X)$?
+
+a. $\dfrac{\theta^2+\theta+1}{3}$
+b. $\dfrac{\theta^2+2\theta+1}{3}$
+c. $\dfrac{\theta^2+2\theta+2}{3}$
+d. $\dfrac{\theta^2+3\theta+1}{3}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X)=\tfrac13(2\theta+\theta^2+1)=\dfrac{\theta^2+2\theta+1}{3}=\dfrac{(\theta+1)^2}{3}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**36.** The method-of-moments estimate of $\theta$ is:
+
+a. $\sqrt{13}-1$
+b. $\sqrt{13}+1$
+c. 1
+d. 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\bar x=\tfrac{17/3+10/3+13/3+4}{4}=\tfrac{13}{3}$. Setting $\dfrac{(\theta+1)^2}{3}=\dfrac{13}{3}$ gives $(\theta+1)^2=13$, so $\hat\theta=\sqrt{13}-1.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q37–Q38):**
+
+$x_1,\dots,x_4$ from Poisson$(\lambda)$; test $H_0:\lambda=1$ vs $H_1:\lambda=1.5$ with $\varphi=1$ if $\sum x_i>2$, $0.1$ if $\sum x_i=2$, $0$ if $\sum x_i<2$. ($e^{-4}\approx0.0183$, $e^{-6}\approx0.0025$.)
+:::
+
+**37.** The size of the randomized test is within:
+
+a. (0.05, 0.20)
+b. (0.30, 0.50)
+c. (0.60, 0.80)
+d. (0.80, 0.90)
+
+:::: {.callout-note collapse="true" title="Solution"}
+Under $H_0$, $\sum x_i\sim$ Poisson(4). Size $=[1-13e^{-4}]+0.1(8e^{-4})=0.762+0.015=0.777\in(0.60,0.80).$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**38.** The power of the randomized test is within:
+
+a. (0.50, 0.70)
+b. (0.60, 0.75)
+c. (0.70, 0.85)
+d. (0.80, 0.99)
+
+:::: {.callout-note collapse="true" title="Solution"}
+Under $H_1$, $\sum x_i\sim$ Poisson(6). Power $=[1-25e^{-6}]+0.1(18e^{-6})=0.9375+0.0045=0.942\in(0.80,0.99).$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q39–Q40):**
+
+| $x$ | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| $P(x\mid H_0)$ | 0.1 | 0.2 | 0.3 | 0.3 | 0.1 |
+| $P(x\mid H_1)$ | 0.2 | 0.3 | 0.1 | 0.2 | 0.2 |
+
+Reject $H_0$ if $X=0$; also reject on a head of an unbiased coin when $X=4$.
+:::
+
+**39.** The size of the test is:
+
+a. 0.15
+b. 0.20
+c. 0.30
+d. 0.60
+
+:::: {.callout-note collapse="true" title="Solution"}
+Size $=P(X=0\mid H_0)+\tfrac12 P(X=4\mid H_0)=0.1+0.5(0.1)=0.15.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**40.** The power of the test is:
+
+a. 0.15
+b. 0.30
+c. 0.40
+d. 0.70
+
+:::: {.callout-note collapse="true" title="Solution"}
+Power $=P(X=0\mid H_1)+\tfrac12 P(X=4\mid H_1)=0.2+0.5(0.2)=0.30.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q41–Q42):** Sample from Poisson$(\lambda)$.
+:::
+
+**41.** If $T_1=\sum_{i=1}^n x_i$ and $T_2=(x_1,\sum_{i=2}^n x_i)$, which is/are sufficient for $\lambda$?
+
+a. $T_1$ only
+b. $T_2$ only
+c. Both $T_1$ and $T_2$
+d. Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+$T_1$ is the standard complete sufficient statistic. $T_2$ determines $T_1$ and, given $T_2$, the within-group split is parameter-free (binomial) — so $T_2$ is also sufficient.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**42.** If $T_3=(x_1,x_2+x_3,\sum_{i=4}^n x_i)$ and $T_4=(x_1+x_2,x_3+x_4,\sum_{i=5}^n x_i)$, which is/are sufficient for $\lambda$?
+
+a. $T_3$ only
+b. $T_4$ only
+c. Both $T_3$ and $T_4$
+d. Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+Both group the observations into sums that recover $\sum x_i$; given either statistic the within-group distribution is parameter-free, so both are sufficient.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q43–Q44):** Sample from $N(0,\theta)$, $\theta>0$ (variance $\theta$).
+:::
+
+**43.** About $x_1$: (1) unbiased for $\theta$; (2) complete for $\theta$; (3) sufficient for $\theta$. How many are correct?
+
+a. Only one
+b. Only two
+c. All three
+d. None
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(x_1)=0\ne\theta$ (not unbiased); the odd function $g(x)=x$ gives $E(x_1)=0$ for all $\theta$ (not complete); and one observation out of $n$ is not sufficient. All three fail.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**44.** About $x_1^2$: (1) complete for $\theta$; (2) sufficient for $\theta$. Which is/are correct?
+
+a. 1 only
+b. 2 only
+c. Both 1 and 2
+d. Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+$x_1^2\sim\theta\chi^2_1$, a Gamma scale family — complete (1 true). But $x_1^2$ uses only one observation, so it is not sufficient for the whole sample (2 false).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**45.** $X_i\sim N(\theta,1)$. The size-$\alpha$ UMPU test of $H_0:\theta=\theta_0$ vs $H_1:\theta\ne\theta_0$ is $\varphi=1$ if $\sum x_i<c_1$ or $\sum x_i>c_2$. The values $(c_1,c_2)$ are:
+
+a. $\left(n\theta_0-\sqrt n Z_{\alpha/2},\ n\theta_0+\sqrt n Z_{\alpha/2}\right)$
+b. $\left(n\theta_0-\sqrt n Z_{\alpha},\ n\theta_0+\sqrt n Z_{1-\alpha}\right)$
+c. $\left(n\theta_0-\sqrt n Z_{1-\alpha},\ n\theta_0+\sqrt n Z_{\alpha}\right)$
+d. $\left(n\theta_0-\sqrt n Z_{1-\alpha/2},\ n\theta_0+\sqrt n Z_{\alpha/2}\right)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Under $H_0$, $\sum x_i\sim N(n\theta_0,n)$. The symmetric two-sided UMPU limits are $n\theta_0\pm\sqrt n\,Z_{\alpha/2}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**46.** $n=9$ from $N(\mu,\sigma^2)$, $\bar x=9.8$, $\tfrac18\sum(x_i-\bar x)^2=1.69$. The LRT statistic for $H_0:\mu=8.8$ vs $H_1:\mu>8.8$ is:
+
+a. 1.86
+b. 2.31
+c. 2.90
+d. 3.36
+
+:::: {.callout-note collapse="true" title="Solution"}
+$t=\dfrac{\bar x-\mu_0}{s/\sqrt n}=\dfrac{9.8-8.8}{1.3/3}=\dfrac{3}{1.3}=2.31.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**47.** Sample from $e^{-(x-\theta)}$, $x\ge\theta$. The confidence coefficient of $\left(x_{(1)}-\tfrac{\ln4}{n},\ x_{(1)}+\tfrac{\ln2}{n}\right)$ for $\theta$ is:
+
+a. 0.5
+b. 0.75
+c. 0.95
+d. 0.99
+
+:::: {.callout-note collapse="true" title="Solution"}
+$Y=n(x_{(1)}-\theta)\sim\text{Exp}(1)$. The upper bound always exceeds $\theta$ (since $x_{(1)}\ge\theta$), and the lower bound holds iff $Y<\ln4$. Coverage $=P(Y<\ln4)=1-e^{-\ln4}=1-\tfrac14=0.75.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**48.** Consider: (1) if an MVB estimator $T$ exists for $\theta$, the likelihood equation has a solution equal to $T$; (2) the MVB estimator for the Cauchy location parameter does not exist. Which is/are correct?
+
+a. 1 only
+b. 2 only
+c. Both 1 and 2
+d. Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+When an MVB (CRLB-attaining) estimator exists, the score is proportional to $(T-\theta)$, so the likelihood equation's root is $T$ (1 true). The Cauchy location family is not of the exponential form needed, so no MVB estimator exists (2 true).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**49.** Consider: (1) if a sufficient estimator exists, it is a function of the MLE; (2) if a sufficient estimator exists, it is always unique. Which is/are correct?
+
+a. 1 only
+b. 2 only
+c. Both 1 and 2
+d. Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+The relation runs the other way — the **MLE is a function of the sufficient statistic**, not vice versa (1 false). Sufficient statistics are not unique (any 1–1 function of one is sufficient) (2 false).
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**50.** On the LRT: (1) it is generally UMP if a UMP test exists; (2) under certain conditions it is consistent. Which is/are correct?
+
+a. 1 only
+b. 2 only
+c. Both 1 and 2
+d. Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+When a UMP test exists (e.g. one-sided MLR) the LRT coincides with it (1 true), and under regularity conditions the LRT is consistent (2 true).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**51.** $\mathbf Y\sim N_3(\mu,\Sigma)$ with $\mu'=(3,-2,1)$, $\Sigma=\mathrm{diag}(2,4,3)$. The distribution of $\mathbf Y'\Sigma^{-1}\mathbf Y$ is:
+
+a. $\chi^2(3,2.9167)$
+b. $\chi^2(3,5.8333)$
+c. $\chi^2(3,1.45835)$
+d. $\chi^2(3,1.9445)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathbf Y'\Sigma^{-1}\mathbf Y\sim$ non-central $\chi^2_3$ with non-centrality $\mu'\Sigma^{-1}\mu=\tfrac92+\tfrac44+\tfrac13=5.8333.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**52.** Two-way layout (5 analysts × 3 methods, one obs each): TSS $=97.6$, SSA(Analysts) $=4.27$, SSB(Methods) $=79.6$. The error mean square (MSE) is:
+
+a. 2.89
+b. 1.96
+c. 1.72
+d. 1.53
+
+:::: {.callout-note collapse="true" title="Solution"}
+$SSE=97.6-4.27-79.6=13.73$ with error df $=14-4-2=8$, so MSE $=13.73/8=1.72.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**53.** $\mathbf Y\sim N_3(\mathbf0,I_3)$, $A=\tfrac13\begin{pmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{pmatrix}$. What is $\mathrm{Var}(\mathbf Y'A\mathbf Y)$?
+
+a. 1
+b. 2
+c. 4
+d. 6
+
+:::: {.callout-note collapse="true" title="Solution"}
+$A=I-\tfrac13J$ is idempotent of rank 2, so $\mathbf Y'A\mathbf Y\sim\chi^2_2$ with variance $2\times2=4.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**54.** $\mathbf Y\sim N_3(\mathbf0,I_3)$, $A=\begin{pmatrix}1/3&0&-\sqrt2/3\\0&0&0\\-\sqrt2/3&0&2/3\end{pmatrix}$. The distribution of $\mathbf Y'A\mathbf Y$ is:
+
+a. Exp(1)
+b. $N(0,3)$
+c. $\chi^2_{(1)}$
+d. $\chi^2_{(3)}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$A$ is idempotent of rank 1 (eigenvalues $1,0,0$), so $\mathbf Y'A\mathbf Y\sim\chi^2_1.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**55.** $\mathbf Y\sim N_n(\mathbf0,I)$. If $\mathbf Y'A_1\mathbf Y$ and $\mathbf Y'A_2\mathbf Y$ are independently chi-square distributed, then:
+
+a. $A_1A_2=I$
+b. $A_1A_2=0$
+c. $A_1A_2=nI$
+d. $A_1A_2=n^{-1}I$
+
+:::: {.callout-note collapse="true" title="Solution"}
+By Craig's theorem, two quadratic forms in a standard normal vector are independent iff $A_1A_2=0.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q56–Q57):**
+
+Nine independent observations $X_i,Y_i,Z_i$ ($i=1,2,3$) with common variance $\sigma^2$, $E(X_i)=\theta_1$, $E(Y_i)=\theta_2$, $E(Z_i)=\theta_1-\theta_2$. $X=\sum X_i$, $Y=\sum Y_i$, $Z=\sum Z_i$.
+:::
+
+**56.** What is the BLUE of $\theta_1$?
+
+a. $\tfrac19[2X+3Y-Z]$
+b. $\tfrac19[3X+Y-2Z]$
+c. $\tfrac19[2X+Y+Z]$
+d. $\tfrac19[2X+Y-Z]$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Solving the normal equations $6\theta_1-3\theta_2=X+Z$, $-3\theta_1+6\theta_2=Y-Z$ gives $\hat\theta_1=\tfrac19(2X+Y+Z).$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**57.** What is the BLUE of $\theta_2$?
+
+a. $\tfrac19[X+3Y-2Z]$
+b. $\tfrac19[3X+Y-2Z]$
+c. $\tfrac19[2X+Y-Z]$
+d. $\tfrac19[X+2Y-Z]$
+
+:::: {.callout-note collapse="true" title="Solution"}
+From the same normal equations, $\hat\theta_2=\tfrac19(X+2Y-Z).$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 3 items (Q58–Q60):**
+
+Simple linear regression $y_i=\beta_0+\beta_1x_i+\varepsilon_i$ with $E(\varepsilon_i)=0$, $\mathrm{Var}(\varepsilon_i)=\sigma^2$, $\mathrm{Cov}(\varepsilon_i,\varepsilon_j)=0$. (Write $S_{xx}=\sum(x_i-\bar x)^2$.)
+:::
+
+**58.** What is $\mathrm{Var}(\hat\beta_0)$?
+
+a. $\dfrac{\sigma^2}{S_{xx}}$
+b. $\dfrac{n\sigma^2}{S_{xx}}$
+c. $n\sigma^2+\dfrac{\sigma^2\bar x^2}{S_{xx}}$
+d. $\dfrac{\sigma^2}{n}+\dfrac{\sigma^2\bar x^2}{S_{xx}}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\hat\beta_0=\bar y-\hat\beta_1\bar x$, so $\mathrm{Var}(\hat\beta_0)=\sigma^2\!\left(\dfrac1n+\dfrac{\bar x^2}{S_{xx}}\right).$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**59.** What is $\mathrm{Cov}(\hat\beta_0,\hat\beta_1)$?
+
+a. $\dfrac{\bar x\sigma^2}{S_{xx}}$
+b. $-\dfrac{\bar x\sigma^2}{S_{xx}}$
+c. $\sigma^2 S_{xx}$
+d. 0
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Cov}(\hat\beta_0,\hat\beta_1)=-\dfrac{\bar x\sigma^2}{S_{xx}}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**60.** What is $\mathrm{Var}(\hat\beta_1)$?
+
+a. $\dfrac{\sigma^2}{S_{xx}}$
+b. $\dfrac{n\sigma^2}{S_{xx}}$
+c. $\dfrac{(n-1)\sigma^2}{S_{xx}}$
+d. $\sigma^2 S_{xx}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Var}(\hat\beta_1)=\dfrac{\sigma^2}{S_{xx}}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**61.** For a two-way classification with one observation per cell and levels $p,q$ of factors A, B, the error degrees of freedom are:
+
+a. $pq-1$
+b. $p(q-1)$
+c. $q(p-1)$
+d. $(p-1)(q-1)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+With one observation per cell, error df $=(p-1)(q-1)$ (the interaction space).
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**62.** If $A$ is of order $n\times p$, then any generalized inverse of $A$ is of order:
+
+a. $p\times n$
+b. $n\times n$
+c. $n\times p$
+d. $p\times p$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$A^-$ must satisfy $AA^-A=A$, which requires $A^-$ to be $p\times n.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**63.** For a symmetric matrix $A$: (1) a g-inverse is not necessarily symmetric; (2) a symmetric g-inverse can always be found. Which is/are correct?
+
+a. 1 only
+b. 2 only
+c. Both 1 and 2
+d. Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+A g-inverse of a symmetric matrix need not be symmetric, but a symmetric g-inverse always exists (via the spectral decomposition). Both hold.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**64.** $A$ is $n\times p$ of rank $r$, $A^-$ any g-inverse. (1) $\mathrm{rank}(AA^-)=\mathrm{rank}(A^-A)=\mathrm{rank}(A)=r$; (2) $(A^-)'$ is a g-inverse of $A'$. Which is/are correct?
+
+a. 1 only
+b. 2 only
+c. Both 1 and 2
+d. Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+Both are standard: the idempotents $AA^-$, $A^-A$ have rank $r$, and transposing $AA^-A=A$ shows $(A^-)'$ is a g-inverse of $A'$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**65.** ANOVA table — Treatments: df $m$, SS $p$, MSS $r$, $F=5.22$; Error: df 12, SS $q$, MSS 25; Total: df 14, SS 561. Find $p,q,r$.
+
+a. 261, 300, 130.5
+b. 300, 261, 130.5
+c. 250, 300, 128.5
+d. 261, 300, 128.5
+
+:::: {.callout-note collapse="true" title="Solution"}
+$m=14-12=2$; $q=25\times12=300$; $p=561-300=261$; $r=p/m=130.5$ (and $F=130.5/25=5.22$).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**66.** Which is **not** a fundamental principle of official statistics?
+
+a. Professional standards and ethics
+b. Accountability and transparency
+c. Confidentiality and coordination
+d. Pricing and advertisement
+
+:::: {.callout-note collapse="true" title="Solution"}
+Pricing and advertisement is not among the UN Fundamental Principles of Official Statistics.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**67.** Regarding the conduct of the Census under the Census Act 1948, which is correct?
+
+a. The Census must be conducted every ten years
+b. The Central Government may notify whenever it considers it necessary or desirable to take a Census
+c. The Central Government may conduct after amending the periodicity clause
+d. The RGI's decision is final
+
+:::: {.callout-note collapse="true" title="Solution"}
+The Census Act 1948 does not fix a ten-year periodicity; it empowers the Central Government to notify its intention to take a census whenever it considers necessary.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**68.** How many pairs are correctly matched? (1) Marine Hospital – Union List; (2) Public Health – State List; (3) Sanitation – State List; (4) Population Control – Concurrent List.
+
+a. Only one
+b. Only two
+c. Only three
+d. All four
+
+:::: {.callout-note collapse="true" title="Solution"}
+Marine/seamen's hospitals are in the Union List; public health and sanitation in the State List; population control and family planning in the Concurrent List — all four are correctly matched.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**69.** Which agencies generate labour-force data? (1) NSSO; (2) Labour Bureau and the DGET; (3) Office of the Registrar General of India.
+
+a. 1 and 2 only
+b. 2 and 3 only
+c. 1 and 3 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Labour-force data come from the NSSO (PLFS/EUS) and the Labour Bureau/DGET. The RGI conducts the Census, not labour-force surveys.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**70.** Which index numbers are prepared and published by the Government of India? (1) agricultural production; (2) foreign trade; (3) annual indices of industrial production.
+
+a. 1 and 2 only
+b. 2 and 3 only
+c. 1 and 3 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three — agricultural-production indices (Ministry of Agriculture), foreign-trade indices (DGCIS) and industrial-production indices (MoSPI) — are official GoI index numbers.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**71.** On GDP: (1) GDP is composed of goods and services produced for sale in the market; (2) GDP includes some non-market production (defence, education); (3) not all productive work is included in GDP; (4) voluntary work is not included. How many are correct?
+
+a. Only one
+b. Only two
+c. Only three
+d. All four
+
+:::: {.callout-note collapse="true" title="Solution"}
+GDP includes non-market output (government services, imputed rent) as well as marketed output, so statement 1 — restricting GDP to goods "produced for sale in the market" — is incomplete, while statements 2, 3 and 4 are correct.
+
+::: {.answer}
+**✓ Correct answer: c** *(verify)*
+:::
+::::
+
+* * *
+
+**72.** The Marshall–Edgeworth price index uses weights equal to:
+
+a. Base-year quantities only
+b. Given-year quantities only
+c. Combined quantities of the base year and given year
+d. Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+The Marshall–Edgeworth index weights prices by $(q_0+q_1)$ — the sum of base- and current-year quantities.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**73.** NSSO-survey pairs: (1) collecting data – Field Operations Division; (2) sample design – Survey Design & Research Division; (3) disseminating data to public – Field Operations Division; (4) preparing survey reports – Survey Coordination Division. How many are correctly matched?
+
+a. Only one pair
+b. Only two pairs
+c. Only three pairs
+d. All four pairs
+
+:::: {.callout-note collapse="true" title="Solution"}
+Collection (FOD), sample design (SDRD) and report work (Coordination Division) are correctly matched; dissemination to the public is **not** done by the Field Operations Division, so pair 3 is wrong.
+
+::: {.answer}
+**✓ Correct answer: c** *(verify)*
+:::
+::::
+
+* * *
+
+**74.** The Periodic Labour Force Survey is conducted by:
+
+a. Labour Bureau, Ministry of Labour and Employment
+b. Office of Economic Adviser, Ministry of Commerce and Industry
+c. National Statistical Office
+d. None of the above
+
+:::: {.callout-note collapse="true" title="Solution"}
+The PLFS is conducted by the National Statistical Office (NSO), MoSPI.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**75.** Which Census tables are covered in the Census of India? (1) social and cultural; (2) migration; (3) fertility.
+
+a. 1 and 2 only
+b. 2 and 3 only
+c. 1 and 3 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+The Census of India publishes social & cultural, migration and fertility tables — all three.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**76.** Which are International Statistical Organizations? (1) ESCAP; (2) NATO; (3) Asian Development Bank; (4) ILO.
+
+a. 1, 2 and 3
+b. 1, 2 and 4
+c. 1, 3 and 4
+d. 2, 3 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+ESCAP, the Asian Development Bank and the ILO all compile international statistics; NATO is a military alliance, not a statistical organization.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**77.** On the Global Hunger Index (GHI): (1) GHI is a 100-point scale where 0 is best and 100 worst; (2) GHI uses four indicators capturing the multidimensional nature of hunger. Which is/are correct?
+
+a. 1 only
+b. 2 only
+c. Both 1 and 2
+d. Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+GHI is scored 0 (best) to 100 (worst) and is built from four indicators — undernourishment, child wasting, child stunting and child mortality. Both statements are correct.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**78.** Consider: (1) the population census is a Union subject listed at serial number 69 of the **Eighth** Schedule; (2) conducting the census rests with the Office of the Registrar General & Census Commissioner, Ministry of Home Affairs. Which is/are correct?
+
+a. 1 only
+b. 2 only
+c. Both 1 and 2
+d. Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+Census is entry 69 of the **Union List (Seventh Schedule)**, not the Eighth Schedule (which lists languages) — so (1) is wrong. The RGI & Census Commissioner (MHA) conducts the census — (2) is correct.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**79.** Which are monthly High-Frequency Indicators (HFIs)? (1) Consumer Price Index; (2) Rail Freight Traffic; (3) E-way Bills; (4) Population.
+
+a. 1, 2 and 3
+b. 1, 2 and 4
+c. 1, 3 and 4
+d. 2, 3 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+CPI, rail-freight traffic and e-way bills are monthly high-frequency indicators; population is a decadal census count, not an HFI.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**80.** Which goods and services are omitted from GDP? (1) household production (meals, gardening); (2) leisure-time activities; (3) helping children with homework.
+
+a. 1 and 2 only
+b. 2 and 3 only
+c. 1 and 3 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Non-market household and personal activities — household production, leisure, and helping with homework — are all excluded from GDP.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
