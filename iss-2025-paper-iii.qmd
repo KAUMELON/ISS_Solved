@@ -1,0 +1,247 @@
+# ISS 2025 (Paper III) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+**Descriptive paper.** Section A is compulsory; attempt any three of Section B. Model answers follow the standard references (Cochran/Sukhatme for sampling; Johnston & Johnston–DiNardo for econometrics; Kendall–Stuart for time series) and are being verified. Report discrepancies to `pratheesh.pg@kau.in`.
+:::
+
+## Section A (compulsory)
+
+**Q1 (a).** Cost $C=C_0+\sum t_i\sqrt{n_i}$. Minimising $V(\bar y_{st})$ for fixed cost, show $n_i\propto\big(\tfrac{W_i^2S_i^2}{t_i}\big)^{2/3}$. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Minimise $V=\sum\dfrac{W_i^2S_i^2}{n_i}$ (ignoring the fpc constant) subject to $\sum t_i\sqrt{n_i}=C-C_0$. With Lagrange multiplier $\lambda$,
+$$\frac{\partial}{\partial n_i}\Big[\sum\frac{W_i^2S_i^2}{n_i}+\lambda\sum t_i\sqrt{n_i}\Big]=-\frac{W_i^2S_i^2}{n_i^2}+\frac{\lambda t_i}{2\sqrt{n_i}}=0,$$
+so $\dfrac{W_i^2S_i^2}{n_i^2}=\dfrac{\lambda t_i}{2n_i^{1/2}}$, giving $n_i^{3/2}\propto\dfrac{W_i^2S_i^2}{t_i}$, i.e.
+$$\boxed{\,n_i\propto\Big(\tfrac{W_i^2S_i^2}{t_i}\Big)^{2/3}\,}.$$
+::::
+
+* * *
+
+**Q1 (b).** Simultaneous equations model — general form, identification from the likelihood, just/under/over-identified, order condition. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**General form:** $\mathbf y_t'B+\mathbf x_t'\Gamma=\mathbf u_t'$ ($M$ structural equations, $G=M$ endogenous, $K$ predetermined variables), $\mathbf u_t\sim(0,\Sigma)$. The reduced form is $\mathbf y_t'=\mathbf x_t'(-\Gamma B^{-1})+\mathbf v_t'=\mathbf x_t'\Pi+\mathbf v_t'$. The likelihood depends on the structure only through the reduced-form parameters $\Pi$ and $\Omega$; **identification** is the question of whether the structural $(B,\Gamma)$ can be recovered uniquely from $(\Pi,\Omega)$. An equation is **just-identified** when the restrictions determine its coefficients uniquely, **over-identified** when they are more than enough (and testable), **under-identified** when they are insufficient. **Order condition** (necessary): for an equation excluding $k^*$ predetermined and $m^*$ endogenous variables, $K-k\ge m-1$, i.e. the number of predetermined variables excluded from the equation is at least the number of included endogenous variables minus one.
+::::
+
+* * *
+
+**Q1 (c).** Demand curve with constant price elasticity is a hyperbola; for elasticity 1 it is an equilateral (rectangular) hyperbola. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Constant elasticity $\eta$ means $\dfrac{p}{q}\dfrac{dq}{dp}=-\eta$ (constant). Integrating $\dfrac{dq}{q}=-\eta\dfrac{dp}{p}$ gives $\log q=-\eta\log p+\text{const}$, i.e. $q=A\,p^{-\eta}$ — a power (hyperbolic) curve whose curvature depends on $\eta$. For $\eta=1$, $q=A/p$, i.e. $pq=A$ (total expenditure constant) — a **rectangular (equilateral) hyperbola** with the axes as asymptotes.
+::::
+
+* * *
+
+**Q2 (a).** Population $\{110,60,80,20,30\}$, $n=2$. Show SRSWOR is more efficient than SRSWR for the mean. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\bar Y=60$. $S^2=\dfrac{\sum(y_i-\bar Y)^2}{N-1}=\dfrac{6750}{4}=1350$, $\sigma^2=\dfrac{6750}{5}=1080$.
+$$V_{\text{WOR}}(\bar y)=\frac{N-n}{Nn}S^2=\frac{3}{10}(1350)=\mathbf{405},\qquad V_{\text{WR}}(\bar y)=\frac{\sigma^2}{n}=\frac{1080}{2}=\mathbf{540}.$$
+Since $405<540$, SRSWOR gives the more efficient (smaller-variance) estimator — the factor $\dfrac{V_{WOR}}{V_{WR}}=\dfrac{N-n}{N-1}=\dfrac34$.
+::::
+
+* * *
+
+**Q2 (b).** Multicollinearity and the squared length of OLS $\hat\beta$; multicollinearity index and VIF. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(\hat\beta'\hat\beta)=\beta'\beta+\sigma^2\mathrm{tr}(X'X)^{-1}=\beta'\beta+\sigma^2\sum_j\dfrac{1}{\lambda_j}$, where $\lambda_j$ are the eigenvalues of $X'X$. Near-collinearity makes some $\lambda_j\to0$, so $E(\hat\beta'\hat\beta)$ is **inflated** — the OLS vector is pulled far from $\beta$ in length. **Detection:** the **multicollinearity index** (condition number) $\sqrt{\lambda_{\max}/\lambda_{\min}}$ (large $\Rightarrow$ severe), and the **Variance Inflation Factor** $\text{VIF}_j=\dfrac{1}{1-R_j^2}$ (regressing $X_j$ on the others); $\text{VIF}_j>10$ signals a problem.
+::::
+
+* * *
+
+**Q2 (c).** Define (i) autocovariance function, (ii) autocorrelation function, (iii) spectral density; and for $Z_t=10+a_t+0.7a_{t-1}$ and $Z_t=10+a_t-0.7a_{t-1}$ obtain the covariance and spectral density functions. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** $\gamma(k)=\mathrm{Cov}(Z_t,Z_{t+k})$; **(ii)** $\rho(k)=\gamma(k)/\gamma(0)$; **(iii)** $f(\omega)=\dfrac1{2\pi}\sum_k\gamma(k)e^{-ik\omega}$.
+
+Both are MA(1) with $\theta=\pm0.7$, $\mathrm{Var}(a_t)=1$:
+$$\gamma(0)=(1+\theta^2)=1.49,\quad \gamma(\pm1)=\theta=\pm0.7,\quad \gamma(k)=0\ (|k|\ge2).$$
+Spectral density $f(\omega)=\dfrac1{2\pi}\big(1.49+2\theta\cos\omega\big)=\dfrac1{2\pi}\big(1.49\pm1.4\cos\omega\big)$. For $\theta=+0.7$ power concentrates at low frequencies; for $\theta=-0.7$ at high frequencies.
+::::
+
+## Section B
+
+**Q3 (a).** Product estimator of the total — bias and variance to first order. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **product estimator** of the mean is $\bar y_P=\dfrac{\bar y\,\bar x}{\bar X}$ (used when $y,x$ are **negatively** correlated), with total estimator $\hat Y_P=N\bar y_P$. Writing $\bar y=\bar Y(1+e_0)$, $\bar x=\bar X(1+e_1)$ with $E(e_0)=E(e_1)=0$:
+$$\mathrm{Bias}(\bar y_P)\approx\bar Y\,E(e_0e_1)=\frac{1-f}{n}\,\frac{R\,S_{yx}}{\bar X}\quad(R=\bar Y/\bar X),$$
+$$\mathrm{MSE}(\bar y_P)\approx\frac{1-f}{n}\big(S_y^2+R^2S_x^2+2R\,S_{yx}\big).$$
+The product estimator beats the mean per unit when $\rho<-\tfrac12\dfrac{C_x}{C_y}$ (negative correlation).
+::::
+
+* * *
+
+**Q3 (b).** Mixed regression estimator with stochastic linear restrictions — derivation, unbiasedness, and that $V(\hat\beta_{OLS})-V(\hat\beta_{mixed})$ is positive definite. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Model $y=X\beta+u$, $u\sim(0,\sigma^2I)$, plus stochastic restrictions $r=R\beta+v$, $v\sim(0,\sigma^2\Psi)$, $\mathrm{Cov}(u,v)=0$. Stacking and applying GLS gives the **mixed (Theil–Goldberger) estimator**
+$$\hat\beta_{m}=\big(X'X+R'\Psi^{-1}R\big)^{-1}\big(X'y+R'\Psi^{-1}r\big),$$
+which is unbiased: $E(\hat\beta_m)=\beta$ (since $E(y)=X\beta,\ E(r)=R\beta$). Its covariance is $V(\hat\beta_m)=\sigma^2(X'X+R'\Psi^{-1}R)^{-1}$. Because $R'\Psi^{-1}R$ is positive semi-definite, $(X'X+R'\Psi^{-1}R)^{-1}\preceq(X'X)^{-1}$, so
+$$V(\hat\beta_{OLS})-V(\hat\beta_m)=\sigma^2\big[(X'X)^{-1}-(X'X+R'\Psi^{-1}R)^{-1}\big]\succ0,$$
+i.e. the extra (even stochastic) information strictly reduces variance.
+::::
+
+* * *
+
+**Q3 (c).** Define time series and stationarity; check stationarity of $y_t=y_{t-1}+u_t$. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A **time series** is a sequence of observations ordered in time. It is (weakly) **stationary** if $E(y_t)=\mu$ (constant), $\mathrm{Var}(y_t)$ finite and constant, and $\mathrm{Cov}(y_t,y_{t+k})$ depends only on $k$. Example: white noise, or a stationary AR(1) with $|\phi|<1$.
+
+$y_t=y_{t-1}+u_t$ is a **random walk**: $y_t=y_0+\sum_{i=1}^t u_i$, so $\mathrm{Var}(y_t)=t\sigma^2$ grows with $t$ — **not stationary** (unit root $\phi=1$).
+::::
+
+* * *
+
+**Q4 (a).** PPS by cumulative-total: orchards $150,80,50,200,100,40,160,60,140,220$; random numbers $850,300,650$. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Cumulative totals: $150,230,280,480,580,620,780,840,980,1200$. Each random number selects the orchard at whose cumulative total it first falls:
+
+| Random no. | falls in | **Orchard selected** |
+|---|---|---|
+| 850 | $840<850\le980$ | **Orchard 9** (140 trees) |
+| 300 | $280<300\le480$ | **Orchard 4** (200 trees) |
+| 650 | $620<650\le780$ | **Orchard 7** (160 trees) |
+::::
+
+* * *
+
+**Q4 (b).** 2SLS estimator of the first equation; show it reduces to ILS when just identified. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+First equation $y_1=Y_1\beta+X_1\gamma+u_1=Z\delta+u_1$ with $Z=[Y_1\ X_1]$, $Z$ correlated with $u_1$. Using all predetermined variables $X$ as instruments, stage 1 regresses $Y_1$ on $X$: $\hat Y_1=X(X'X)^{-1}X'Y_1$; stage 2 regresses $y_1$ on $\hat Z=[\hat Y_1\ X_1]$:
+$$\hat\delta_{2SLS}=\big(\hat Z'\hat Z\big)^{-1}\hat Z'y_1=\big(Z'P_XZ\big)^{-1}Z'P_Xy_1,\quad P_X=X(X'X)^{-1}X'.$$
+When the equation is **just identified**, the number of excluded predetermined variables equals the number of included endogenous ones, the instrument matrix is square and invertible, and $\hat\delta_{2SLS}$ coincides with the **ILS** estimator obtained by solving the reduced form for the structural parameters (both equal the simple IV estimator).
+::::
+
+* * *
+
+**Q4 (c).** Box–Jenkins steps; interpret $\hat y_t^*=23.08+0.34y_{t-1}^*-0.29y_{t-8}^*-0.26y_{t-12}^*$ with $y_t^*=(y_t-y_{t-1})$. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Box–Jenkins:** (1) **identification** — make the series stationary (differencing), inspect ACF/PACF to choose $(p,d,q)$; (2) **estimation** of the ARMA parameters (ML/least squares); (3) **diagnostic checking** — residual ACF, Ljung–Box test; (4) **forecasting** once the model is adequate.
+
+The model is fitted to the **first-differenced** series $y_t^*=y_t-y_{t-1}$ (so $d=1$), with an intercept and autoregressive terms at lags 1, 8 and 12: the lag-12 (and lag-8) terms indicate a **seasonal** structure (monthly data), and the negative seasonal coefficients show mean-reverting seasonal behaviour. It is thus a seasonal ARIMA on the differenced series, used to forecast future changes $y_t^*$ and hence $y_t$.
+::::
+
+* * *
+
+**Q5 (a).** Non-sampling errors and their sources. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Non-sampling errors** occur at every stage of a survey (and in a census), do not reduce with $n$, and are often non-random. Sources: (i) **coverage/frame** errors — incomplete or duplicated frame; (ii) **non-response** — not-at-homes, refusals; (iii) **measurement/response** errors — ambiguous questions, interviewer and respondent bias, prestige/recall error; (iv) **processing** errors — editing, coding, data entry, tabulation; (v) **estimation** errors — wrong procedure or weights. They are controlled by better frames, pilot testing, interviewer training, call-backs, and editing.
+::::
+
+* * *
+
+**Q5 (b).** $y_i=\beta_1x_{1i}+\beta_2x_{2i}+u_i$ with $\sum x_{1i}=\sum x_{2i}=0$, $\sum x_{1i}^2=\sum x_{2i}^2=1$, $\sum x_{1i}x_{2i}=\rho$. OLS $\hat\beta$, its covariance, and effect of multicollinearity. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X'X=\begin{pmatrix}1&\rho\\\rho&1\end{pmatrix}$, so $\hat\beta=(X'X)^{-1}X'y$ with
+$$V(\hat\beta)=\sigma^2(X'X)^{-1}=\frac{\sigma^2}{1-\rho^2}\begin{pmatrix}1&-\rho\\-\rho&1\end{pmatrix}.$$
+Thus $\mathrm{Var}(\hat\beta_1)=\mathrm{Var}(\hat\beta_2)=\dfrac{\sigma^2}{1-\rho^2}$ and $\mathrm{Cov}(\hat\beta_1,\hat\beta_2)=\dfrac{-\rho\sigma^2}{1-\rho^2}$. As $\rho\to\pm1$ (strong multicollinearity) the variances **explode** and the estimators become highly (negatively) correlated and unstable, though still unbiased.
+::::
+
+* * *
+
+**Q5 (c).** Weighted index methods; Ahmedabad worker earns ₹45,000, CLI $=130$; find clothing and house-rent expenditure. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Weighted index methods:** Laspeyres (base-year weights), Paasche (current-year weights), Fisher (geometric mean of the two), Marshall–Edgeworth, and the family-budget (weighted-average-of-relatives) method $\text{CLI}=\dfrac{\sum WI}{\sum W}$ used here with expenditure weights $W$.
+
+Let clothing $=c$, house rent $=h$. Total expenditure $=45000$: $14000+c+h+6600+7500=45000\Rightarrow c+h=16900$. CLI condition $\dfrac{\sum WI}{\sum W}=130$:
+$$14000(180)+150c+100h+6600(110)+7500(80)=130(45000)=5{,}850{,}000,$$
+$$150c+100h=2{,}004{,}000.$$
+Solving: $\mathbf{c=₹6{,}280}$ (clothing), $\mathbf{h=₹10{,}620}$ (house rent).
+::::
+
+* * *
+
+**Q6 (a).** Horvitz–Thompson estimator of the mean — unbiasedness, variance, drawback and remedy. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\hat{\bar Y}_{HT}=\dfrac1N\sum_{i\in s}\dfrac{y_i}{\pi_i}$ with inclusion probabilities $\pi_i$. Unbiased: $E(\hat{\bar Y}_{HT})=\dfrac1N\sum_{i=1}^N\pi_i\dfrac{y_i}{\pi_i}=\bar Y$. Variance (Yates–Grundy, fixed $n$):
+$$V=\frac1{N^2}\sum_{i<j}(\pi_i\pi_j-\pi_{ij})\Big(\frac{y_i}{\pi_i}-\frac{y_j}{\pi_j}\Big)^2.$$
+**Drawback:** the variance estimator can be **negative** for some designs (and $\pi_{ij}$ are hard to compute). **Remedy:** use designs satisfying the Yates–Grundy condition $\pi_i\pi_j\ge\pi_{ij}$ (e.g. Midzuno–Sen, Brewer's scheme), which guarantees a non-negative variance estimator.
+::::
+
+* * *
+
+**Q6 (b).** Structural model (two equations); (i) reduced form, (ii) identifiability by rank and order conditions. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+System: $y_{1t}+\beta_{12}y_{2t}+\gamma_{11}x_{1t}+\gamma_{12}x_{2t}=u_{1t}$; $y_{2t}+\beta_{21}y_{1t}+\gamma_{23}x_{3t}=u_{2t}$. Solving the two equations for $(y_{1t},y_{2t})$ in terms of $(x_{1t},x_{2t},x_{3t})$ gives the **reduced form** $y_{jt}=\sum_k\pi_{jk}x_{kt}+v_{jt}$.
+
+**Order condition** ($G=2$, $K=3$): *Equation 1* excludes $x_3$ (one predetermined), $K-k=1=G-1$ → just identified. *Equation 2* excludes $x_1,x_2$ (two predetermined), $K-k=2>G-1=1$ → over-identified. **Rank condition:** each equation is identified iff the matrix formed from the coefficients (in the *other* equation) of the variables excluded from it has rank $G-1=1$ — here non-zero $\gamma_{23}$ (for eq. 1) and non-zero $(\gamma_{11},\gamma_{12})$ (for eq. 2) secure identification.
+::::
+
+* * *
+
+**Q6 (c).** Mathematical tests for index numbers; show Fisher's index fails the circular test. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Tests:** unit test, time-reversal ($P_{01}P_{10}=1$), factor-reversal ($P_{01}Q_{01}=\dfrac{\sum p_1q_1}{\sum p_0q_0}$), and circular ($P_{01}P_{12}P_{20}=1$). Fisher's index satisfies time- and factor-reversal but **not** the circular test: in general $P_{01}^F P_{12}^F P_{20}^F\ne1$ because the geometric averaging of Laspeyres and Paasche does not telescope across three periods — a numerical example with three price/quantity sets gives a product $\ne1$.
+::::
+
+* * *
+
+**Q7 (a).** Stratified sampling, cost $\sum C_in_i$; strata (400, 600), $C_i=(4,9)$, $S_i=(10,20)$, $n=264$. Optimum $n_1,n_2$ and total field cost. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Optimum (minimum-variance for fixed $n$ under cost) allocation $n_h\propto\dfrac{N_hS_h}{\sqrt{C_h}}$:
+$$\frac{N_1S_1}{\sqrt{C_1}}=\frac{4000}{2}=2000,\quad \frac{N_2S_2}{\sqrt{C_2}}=\frac{12000}{3}=4000\ \Rightarrow\ n_1:n_2=1:2.$$
+$$n_1=264\cdot\tfrac{1}{3}=\mathbf{88},\quad n_2=264\cdot\tfrac23=\mathbf{176}.$$
+Total field cost $=\sum C_hn_h=4(88)+9(176)=352+1584=\mathbf{₹1936}$.
+::::
+
+* * *
+
+**Q7 (b).** $y=X\beta+u$, $E(uu')=\sigma^2I$. (i) OLS $\hat\beta$ and its covariance; (ii) unbiased point prediction for a forecast period and its variance. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** $\hat\beta=(X'X)^{-1}X'y$, $E(\hat\beta)=\beta$, $V(\hat\beta)=\sigma^2(X'X)^{-1}$. **(ii)** For a future period with regressors $x_f$, $y_f=x_f'\beta+u_f$; the point prediction $\hat y_f=x_f'\hat\beta$ is unbiased ($E(\hat y_f-y_f)=0$). Its prediction variance is
+$$V(\hat y_f-y_f)=\sigma^2\big[1+x_f'(X'X)^{-1}x_f\big],$$
+the "1" being the irreducible error $u_f$ and the second term the estimation uncertainty.
+::::
+
+* * *
+
+**Q7 (c).** Cobb–Douglas utility $U=CX^\alpha Y^\beta$; derive the demands and show unit elasticity. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Maximise $U$ s.t. $p_xX+p_yY=m$. The first-order (tangency) conditions $\dfrac{\alpha U/X}{p_x}=\dfrac{\beta U/Y}{p_y}$ give $\dfrac{\alpha}{X p_x}=\dfrac{\beta}{Y p_y}$, i.e. $p_yY=\dfrac{\beta}{\alpha}p_xX$. Substituting in the budget line:
+$$X=\frac{\alpha}{\alpha+\beta}\cdot\frac{m}{p_x},\qquad Y=\frac{\beta}{\alpha+\beta}\cdot\frac{m}{p_y}.$$
+Hence **income elasticity** $\dfrac{\partial X}{\partial m}\dfrac mX=1$ and **own-price elasticity** $\dfrac{\partial X}{\partial p_x}\dfrac{p_x}{X}=-1$ — both unity in absolute value (Cobb–Douglas spends fixed income shares).
+::::
+
+* * *
+
+**Q8 (a).** Double sampling; double-sampling ratio estimator of the mean and its first-order variance. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+When $\bar X$ is unknown, a large first-phase sample ($n'$) estimates it by $\bar x_{n'}$, and a second-phase sample ($n\subset n'$) measures both $y$ and $x$. The **double-sampling ratio estimator** is $\hat{\bar Y}_{Rd}=\dfrac{\bar y_n}{\bar x_n}\bar x_{n'}$, with first-order variance
+$$V(\hat{\bar Y}_{Rd})\approx\Big(\frac1n-\frac1{n'}\Big)\big(S_y^2+R^2S_x^2-2RS_{yx}\big)+\Big(\frac1{n'}-\frac1N\Big)S_y^2,\quad R=\frac{\bar Y}{\bar X}.$$
+The first term is the extra cost of estimating $\bar X$; the scheme pays off when $x$ is cheap and well-correlated with $y$.
+::::
+
+* * *
+
+**Q8 (b).** Linear model with AR(1) errors $u_t=\rho u_{t-1}+\varepsilon_t$: OLS $\hat\beta$, its variance, comparison with the no-autocorrelation case, effect of ignoring autocorrelation. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+OLS $\hat\beta=\dfrac{\sum x_ty_t}{\sum x_t^2}$ is still **unbiased**, but its true variance (with $E(u_tu_{t+s})=\sigma^2\rho^{|s|}/(1-\rho^2)$) is
+$$V(\hat\beta)=\frac{\sigma_u^2}{\sum x_t^2}\Big[1+2\sum_{s=1}^{n-1}\rho^{s}\frac{\sum_t x_tx_{t+s}}{\sum x_t^2}\Big],$$
+versus $\dfrac{\sigma_u^2}{\sum x_t^2}$ when $\rho=0$. For positively autocorrelated errors and positively autocorrelated $x$, the bracket $>1$, so the **conventional OLS variance understates** the true variance — ignoring autocorrelation makes OLS inefficient and produces too-narrow confidence intervals and inflated $t$-ratios. GLS (Cochrane–Orcutt/Prais–Winsten) should be used.
+::::
+
+* * *
+
+**Q8 (c).** Demand and supply functions; price elasticities; effect of a price change on total expenditure via elasticity. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Demand** $q_d=f(p)$ (downward-sloping), **supply** $q_s=g(p)$ (upward-sloping); **price elasticity** $\eta=\dfrac{dq}{dp}\dfrac pq$ (negative for demand, positive for supply). Total expenditure $E=pq$; $\dfrac{dE}{dp}=q(1+\eta)$ (using $\eta<0$, write $|\eta|$): if demand is **elastic** ($|\eta|>1$) a price rise **reduces** total expenditure; if **inelastic** ($|\eta|<1$) a price rise **increases** expenditure; if **unit elastic** ($|\eta|=1$) expenditure is **unchanged**. This is the basis of pricing decisions for different commodities.
+::::

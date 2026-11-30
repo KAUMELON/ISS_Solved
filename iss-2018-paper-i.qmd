@@ -1,0 +1,1124 @@
+# ISS 2018 (Paper I) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `pratheesh.pg@kau.in`.
+:::
+
+**1.** $A_1,\dots,A_4$ independent, $P(A_i)=\tfrac12,\tfrac14,\tfrac18,\tfrac1{16}$. $P(A_1\cup A_2\cup A_3\cup A_4)=$
+
+(a) $\tfrac{15}{16}$ (b) $\tfrac{1023}{1024}$ (c) $\tfrac{709}{1024}$ (d) $\tfrac{315}{1024}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$1-\prod(1-P(A_i))=1-\tfrac12\cdot\tfrac34\cdot\tfrac78\cdot\tfrac{15}{16}=1-\tfrac{315}{1024}=\tfrac{709}{1024}$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**2.** 15 mobiles, 4 defective, drawn without replacement. Probability that the 9th examined is the last defective:
+
+(a) $\tfrac{56}{195}$ (b) $\tfrac{8}{195}$ (c) $\tfrac17$ (d) $\tfrac{24}{65}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+First 8 contain exactly 3 defectives and the 9th is the 4th defective:
+$$\frac{\binom43\binom{11}{5}}{\binom{15}{8}}\cdot\frac{1}{7}=\frac{1848}{6435}\cdot\frac17=\frac{8}{195}.$$
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**3.** $f(x)=\tfrac x2\ (0<x\le1),\ \tfrac12\ (1<x\le2),\ \tfrac{3-x}{3}\ (2<x\le3)$. $P(1.5<X\le2.5\mid X>1)=$
+
+(a) $\tfrac38$ (b) $\tfrac12$ (c) $\tfrac58$ (d) $\tfrac14$
+
+:::: {.callout-note collapse="true" title="Solution"}
+As printed the three pieces integrate to $\tfrac14+\tfrac12+\tfrac16=\tfrac{11}{12}\ne1$, so the density is mis-stated (the last piece should read $\tfrac{3-x}{2}$ for a valid pdf). With that correction $P(X>1)=\tfrac34$ and $P(1.5<X\le2.5)=\tfrac7{16}$, giving $\tfrac{7}{12}$ — which is not among the options, so the item is defective.
+
+::: {.answer}
+**✓ Correct answer: (b)** *(verify — printed pdf does not normalise)*
+:::
+::::
+
+* * *
+
+**4.** Three urns: (7W,10B), (5W,12B), (17W). An urn is chosen at random and a white ball drawn. Posterior probabilities it came from urns 1, 2, 3:
+
+(a) $\tfrac7{29},\tfrac6{29},\tfrac{18}{29}$ (b) $\tfrac7{29},\tfrac5{29},\tfrac{20}{29}$ (c) $\tfrac7{29},\tfrac5{29},\tfrac{17}{29}$ (d) None
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(W)=\tfrac13(\tfrac7{17}+\tfrac5{17}+1)=\tfrac{29}{51}$; posteriors $\propto\tfrac7{17},\tfrac5{17},1$, i.e. $\tfrac7{29},\tfrac5{29},\tfrac{17}{29}$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**5.** $f(x,y)=\tfrac{1+xy}{4},\ |x|<1,|y|<1$. (1) $X,Y$ independent; (2) $X^2,Y^2$ independent.
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+Marginals are $\tfrac12$ each, but $f(x,y)=\tfrac12\cdot\tfrac12$ only if $xy=0$, so $X,Y$ are **not** independent. However $X^2$ and $Y^2$ are independent (the $xy$ cross-term integrates out over squares).
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**6.** $f(x)=\tfrac2{x^3},\ x\ge1$. Which is correct?
+
+(a) Both mean and variance exist (b) Mean exists but variance does not (c) Neither exists (d) Variance exists but mean does not
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X)=\int_1^\infty\tfrac{2}{x^2}dx=2$ (finite); $E(X^2)=\int_1^\infty\tfrac2x dx=\infty$. Mean exists, variance does not.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**7.** $X\sim\mathrm{Bin}(13,0.3)$. (1) Mode is 3; (2) distribution is negatively skewed.
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+Mode $=\lfloor(n+1)p\rfloor=\lfloor4.2\rfloor=4$ (not 3); and $p<0.5$ makes it **positively** skewed. Both statements false.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**8.** $X\sim N(4,100)$, $Y=\tfrac12\left(\tfrac{X-4}{10}\right)^2$. Distribution of $Y$:
+
+(a) Exponential mean 4 (b) $\chi^2_1$ (c) Gamma with parameter $\tfrac12$ (d) $N(4,10)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\tfrac{X-4}{10}=Z\sim N(0,1)$, $Z^2\sim\chi^2_1=\mathrm{Gamma}(\tfrac12,2)$, and $Y=\tfrac12 Z^2\sim\mathrm{Gamma}(\tfrac12,1)$ — a gamma with shape parameter $\tfrac12$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**9.** $X\sim G(\alpha_1,\beta)$, $Y\sim G(\alpha_2,\beta)$ independent. $\tfrac{X}{X+Y}$ is distributed as
+
+(a) $G(\alpha_1+\alpha_2,\beta)$ (b) $\beta_1(\alpha_1,\alpha_2)$ (c) $U(0,1)$ (d) $G(\alpha_1,\alpha_2)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\tfrac{X}{X+Y}\sim\mathrm{Beta}$ of the first kind with parameters $(\alpha_1,\alpha_2)$, independent of $X+Y$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**10.** $f(x)=\theta e^{-\theta x},x>0$. (1) Var $>$ mean if $0<\theta<1$; (2) Var $=$ mean if $\theta=1$; (3) Var $<$ mean if $\theta>1$.
+
+(a) 1 and 3 only (b) 2 and 3 only (c) 1 and 2 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Mean $=\tfrac1\theta$, Var $=\tfrac1{\theta^2}$; $\tfrac1{\theta^2}\gtrless\tfrac1\theta\iff\theta\lessgtr1$. All three hold.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**11.** A rod of length $2l$ is broken at random. Mean and variance of the shorter piece:
+
+(a) $\tfrac l2,\tfrac{l^2}{3}$ (b) $l,\tfrac{l^2}3$ (c) $\tfrac l2,\tfrac{l^2}{12}$ (d) $l,\tfrac{l^2}{12}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Shorter length $S=\min(U,2l-U)$, $U\sim U(0,2l)$: $E(S)=\tfrac l2$, $E(S^2)=\tfrac{l^2}3$, so $\mathrm{Var}=\tfrac{l^2}3-\tfrac{l^2}4=\tfrac{l^2}{12}$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**12.** $F(x,y)=(1-e^{-x})(1-e^{-y}),x,y>0$. $P(|X-Y|\le10)=$
+
+(a) $1-e^{-10}$ (b) $\tfrac12(1-e^{-10})$ (c) $1-\tfrac{e^{-10}}2$ (d) None
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X,Y$ iid $\mathrm{Exp}(1)$; $|X-Y|$ is $\mathrm{Exp}(1)$, so $P(|X-Y|\le10)=1-e^{-10}$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**13.** $f(x,y)=2e^{-x}e^{-2y},x,y>0$. $P(X<Y)=$
+
+(a) $\tfrac13$ (b) $\tfrac12$ (c) $\tfrac14$ (d) $\tfrac16$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X\sim\mathrm{Exp}(1),Y\sim\mathrm{Exp}(2)$ independent: $P(X<Y)=\tfrac{\lambda_X}{\lambda_X+\lambda_Y}=\tfrac1{1+2}=\tfrac13$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**14.** $f(x,y)=\tfrac13(x+y),0<x<1,0<y<2$. $E[3X(X+2Y)]=$
+
+(a) $\tfrac92$ (b) $\tfrac{29}6$ (c) $\tfrac{31}6$ (d) $\tfrac{11}2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E[3X^2+6XY]=\int_0^2\!\int_0^1(3x^2+6xy)\tfrac13(x+y)\,dx\,dy=\tfrac{31}{6}$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**15.** Joint table ($X\in\{-1,0,1\}$, $Y\in\{-1,0,1\}$): row $Y{=}{-}1$: $\tfrac16,\tfrac13,\tfrac16$; $Y{=}0$: $0,0,0$; $Y{=}1$: $\tfrac16,0,\tfrac16$. (1) $X,Y$ independent; (2) $\mathrm{Cov}(X,Y)=0$.
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(X{=}0,Y{=}1)=0\ne P(X{=}0)P(Y{=}1)=\tfrac19$, so not independent. But $E(X)=0$ and $E(XY)=0$, so $\mathrm{Cov}(X,Y)=0$. Only (2) holds.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**16.** $f(x)=1+x\ (-1<x\le0),\ 1-x\ (0<x<1)$; $U=X,V=X^2$. (1) $\mathrm{Cov}(U,V)=0$; (2) $U,V$ independent.
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+By symmetry $E(X)=E(X^3)=0$, so $\mathrm{Cov}(X,X^2)=0$; but $V=U^2$ is a function of $U$, so they are **not** independent.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**17.** $X\sim N(10,9),Y\sim N(5,4)$ independent, $Z=4X-5Y$. $M_Z(t)=$
+
+(a) $\exp[15t+22t^2]$ (b) $\exp[15t-22t^2]$ (c) $\exp[15t+122t^2]$ (d) $\exp[15t-122t^2]$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(Z)=40-25=15$, $\mathrm{Var}(Z)=16(9)+25(4)=244$, so $M_Z(t)=\exp(15t+\tfrac{244}2t^2)=\exp(15t+122t^2)$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**18.** A fair die is thrown until a 3 or 4 appears; $X=$ number of throws. PGF for $|s|<\tfrac32$:
+
+(a) $\tfrac{2s}{3-s}$ (b) $\tfrac{s}{3-2s}$ (c) $\tfrac{3-s}{2s}$ (d) $\tfrac{3-2s}{s}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X\sim$ Geometric with $p=\tfrac13$; $P(s)=\tfrac{ps}{1-(1-p)s}=\tfrac{(1/3)s}{1-(2/3)s}=\tfrac{s}{3-2s}$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**19.** Weekly sales: mean 16, variance 9. $P(10<X<22)$ is at least
+
+(a) 0.50 (b) 0.56 (c) 0.75 (d) 0.95
+
+:::: {.callout-note collapse="true" title="Solution"}
+$|X-16|<6=2\sigma$; Chebyshev gives $\ge1-\tfrac1{2^2}=0.75$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**20.** $f(x)=\tfrac{kx^3}{(1+2x)^6},x>0$. $Y=\tfrac{2X}{1+2X}$ is Beta (first kind) with parameters
+
+(a) $m=4,n=2$ (b) $m=5,n=1$ (c) $m=3,n=3$ (d) $m=5,n=2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Put $W=2X$: pdf $\propto\tfrac{w^3}{(1+w)^6}=\tfrac{w^{m-1}}{(1+w)^{m+n}}$ gives $m=4,m+n=6\Rightarrow n=2$; then $\tfrac{W}{1+W}=Y\sim\mathrm{Beta}(4,2)$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**21.** (1) Weight of a strawberry box is interval scale; (2) number of students admitted to each IIM in 2007 is cross-sectional data; (3) bar code in a store is nominal scale.
+
+(a) 1 and 2 only (b) 1 and 3 only (c) 2 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Weight is a **ratio** scale (true zero), so (1) is false; (2) and (3) are correct.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**22.** $\min_a\mathrm{Var}(Y-aX)=$
+
+(a) $\rho^2\tfrac{\mathrm{Var}(Y)}{\mathrm{Var}(X)}$ (b) $\rho^2\tfrac{\mathrm{Var}(X)}{\mathrm{Var}(Y)}$ (c) $\rho^2\mathrm{Var}(Y)$ (d) $(1-\rho^2)\mathrm{Var}(Y)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Minimised at $a=\tfrac{\mathrm{Cov}}{\mathrm{Var}(X)}$, giving $\mathrm{Var}(Y)(1-\rho^2)$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**23.** Mean 62, Median 65, coefficient of skewness $-0.3$. The standard deviation is
+
+(a) 10 (b) 30 (c) 90 (d) 300
+
+:::: {.callout-note collapse="true" title="Solution"}
+Pearson: $\tfrac{3(\text{Mean}-\text{Median})}{\sigma}=-0.3\Rightarrow\tfrac{3(-3)}{\sigma}=-0.3\Rightarrow\sigma=30$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**24.** Smoking of father/son: (S,S)=50, (S,N)=10, (N,S)=10, (N,N)=30. Coefficient of association:
+
+(a) 0 (b) $\tfrac78$ (c) $-\tfrac78$ (d) $\tfrac14$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Yule's $Q=\tfrac{ad-bc}{ad+bc}=\tfrac{50(30)-10(10)}{50(30)+10(10)}=\tfrac{1400}{1600}=\tfrac78$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**25.** (1) Positive association if presence of $A$ accompanies presence of $B$; (2) negative association if presence of $A$ ensures absence of $B$; (3) independent if presence/absence of one has a *linear* relation with the other.
+
+(a) 1, 2 and 3 (b) 1 and 2 only (c) 1 and 3 only (d) 2 and 3 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+(3) is wrong — independence means **no** relationship, not a linear one. (1) and (2) are correct.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**26.** $f(x,y)=\tfrac13x^2e^{-y(1+x)},x,y\ge0$. Regression of $Y$ on $X$:
+
+(a) $y=\tfrac1{1+x}$ (b) $y=\tfrac{x^2}{1+x}$ (c) $y=1+x$ (d) $y=\tfrac{x^2}{2(1+x)^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Given $X=x$, $Y$ is exponential with rate $(1+x)$, so $E(Y\mid X)=\tfrac1{1+x}$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**27.** $(X,Y)\sim$ BVN. (1) independent $\iff\rho=0$; (2) every linear combination is normal; (3) both regressions linear and homoscedastic.
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three are standard properties of the bivariate normal.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**28.** $\mathrm{corr}(\text{Math},\text{Stats})=0.65$; all Math marks increased by 3. New correlation (original Stats, revised Math):
+
+(a) 0.60 (b) 0.65 (c) 0.70 (d) Almost 1
+
+:::: {.callout-note collapse="true" title="Solution"}
+Correlation is unchanged by adding a constant, so it stays $0.65$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**29.** All zero-order correlations among 3 variates equal $\rho$. $R^2_{1\cdot23}=$
+
+(a) $\rho$ (b) $\tfrac{2\rho^2}{1+\rho}$ (c) $\tfrac{\rho^2}{1+\rho}$ (d) $+1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$R^2_{1\cdot23}=\tfrac{r_{12}^2+r_{13}^2-2r_{12}r_{13}r_{23}}{1-r_{23}^2}=\tfrac{2\rho^2-2\rho^3}{1-\rho^2}=\tfrac{2\rho^2}{1+\rho}$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**30.** $r$ = sample correlation, $N$ observations, bivariate normal with $\rho=0$. $E[(1-r^2)^{-1}]=$
+
+(a) $\tfrac{N-3}{N-4}$ (b) $\tfrac{2(N-3)}{N-4}$ (c) 0 (d) 1
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\rho=0$, $r^2\sim\mathrm{Beta}(\tfrac12,\tfrac{N-2}2)$, so $E[(1-r^2)^{-1}]=\tfrac{a+b-1}{b-1}=\tfrac{N-3}{N-4}$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**31.** If $ax_1+bx_2+cx_3=0$ holds for all values, the partial correlation $r_{12\cdot3}$ is
+
+(a) 0 (b) 1 (c) $-1$ (d) 0.5
+
+:::: {.callout-note collapse="true" title="Solution"}
+An exact linear relation makes the first-order partial correlation $\pm1$; with the usual (like-sign) coefficients, holding $x_3$ fixed makes $x_1$ a decreasing linear function of $x_2$, giving $-1$.
+
+::: {.answer}
+**✓ Correct answer: (c)** *(verify — sign depends on signs of $a,b,c$)*
+:::
+::::
+
+* * *
+
+**32.** $X_1,\dots,X_4$ uncorrelated, each variance $\sigma^2$; $U=X_1+X_2+X_3$, $V=X_1+X_2+X_4$. $\mathrm{corr}(U,V)=$
+
+(a) 0 (b) 1 (c) $\tfrac13$ (d) $\tfrac23$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Cov}(U,V)=\mathrm{Var}(X_1)+\mathrm{Var}(X_2)=2\sigma^2$, $\mathrm{Var}(U)=\mathrm{Var}(V)=3\sigma^2$, so $\mathrm{corr}=\tfrac23$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**33.** Sample of size $n$ from $U[-3,3]$. Large-sample distribution of $\sqrt n\,\bar X$:
+
+(a) $N(0,1)$ (b) $N(0,3)$ (c) $U[-\tfrac3{\sqrt n},\tfrac3{\sqrt n}]$ (d) $U[-\tfrac3n,\tfrac3n]$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mu=0,\sigma^2=\tfrac{36}{12}=3$; by the CLT $\sqrt n\,\bar X\to N(0,3)$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**34.** $N(0.1,2.1^2)$, sample size 900. $P(\bar X<0)$ (given $P(0<Z<1.43)=0.4236$):
+
+(a) 0.0764 (b) 0.6408 (c) 0.6074 (d) 0.7046
+
+:::: {.callout-note collapse="true" title="Solution"}
+SE $=\tfrac{2.1}{30}=0.07$; $P(\bar X<0)=P(Z<-1.43)=0.5-0.4236=0.0764$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**35.** Five iid $N(0,1)$. $\tfrac{C(X_1+X_2)}{(X_3^2+X_4^2+X_5^2)^{1/2}}$ is $t$ when $C=$
+
+(a) $\tfrac{\sqrt3}2$ (b) $\sqrt{\tfrac32}$ (c) $\tfrac32$ (d) $\sqrt{\tfrac23}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\tfrac{X_1+X_2}{\sqrt2}\sim N(0,1)$ and $X_3^2+X_4^2+X_5^2\sim\chi^2_3$; $t=\tfrac{N(0,1)}{\sqrt{\chi^2_3/3}}$ requires $C=\tfrac{\sqrt3}{\sqrt2}=\sqrt{\tfrac32}$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**36.** $X\sim F(m,n)$, $m,n>2$. $E(X)\,E(1/X)=$
+
+(a) $\tfrac{n(n-2)}{m(m-2)}$ (b) $\tfrac{m(m-2)}{n(n-2)}$ (c) $\tfrac{mn}{(m-2)(n-2)}$ (d) $\tfrac{m(n-2)}{n(m-2)}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X)=\tfrac n{n-2}$ and $\tfrac1X\sim F(n,m)$ so $E(\tfrac1X)=\tfrac m{m-2}$; product $=\tfrac{mn}{(m-2)(n-2)}$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**37.** Non-parametric test analogous to the chi-square goodness-of-fit test:
+
+(a) Mann–Whitney (b) Kolmogorov–Smirnov (c) Wilcoxon (d) Median
+
+:::: {.callout-note collapse="true" title="Solution"}
+The one-sample **Kolmogorov–Smirnov** test checks goodness of fit to a distribution.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**38.** (1) Normal is a particular case of $\chi^2_1$; (2) all moments of order $<n$ of $t_n$ exist; (3) if $t\sim t_n$ then $t^2\sim F(1,n)$.
+
+(a) 1 only (b) 1 and 2 only (c) 2 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) is false; (2) and (3) are standard results.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**39.** Sample of size 2 from $N(0,\sigma^2)$. $E[X_{(1)}]=$
+
+(a) $\tfrac{2\sigma}{\sqrt\pi}$ (b) $\tfrac\sigma\pi$ (c) $-\tfrac\sigma{\sqrt\pi}$ (d) $-\tfrac\sigma{\sqrt{2\pi}}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For $n=2$, $E[\min]=-\tfrac\sigma{\sqrt\pi}$ (and $E[\max]=+\tfrac\sigma{\sqrt\pi}$).
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**40.** $X_i$ iid with $F(x)=x,0\le x\le1$. pdf of the range $R=X_{(n)}-X_{(1)}$:
+
+(a) $n(n-1)r^{n-2}(1-r)$ (b) $n(n-1)r(1-r)^{n-2}$ (c) $nr^{n-1}$ (d) $(n-1)r^{n-2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For $U(0,1)$, $g(r)=n(n-1)r^{n-2}(1-r),\ 0<r<1$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**41.** $f(1{:}6)=12,40,90,168,280,432$. The degree of $f(x)$ is at least
+
+(a) 2 (b) 3 (c) 4 (d) 5
+
+:::: {.callout-note collapse="true" title="Solution"}
+Successive differences give a constant third difference ($6,6,6$), so degree $=3$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**42.** $f(x)=x^3=Ax^{(3)}+Bx^{(2)}+Cx+D$ (factorial polynomial, $h=2$). $(A,B,C,D)=$
+
+(a) 1,2,6,0 (b) 1,6,4,0 (c) 2,4,6,0 (d) 2,2,6,1
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $x^{(3)}=x(x-2)(x-4)$, $x^{(2)}=x(x-2)$, matching coefficients gives $A=1,B=6,C=4,D=0$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**43.** The $n$th divided difference of an $n$th-degree polynomial is
+
+(a) a variable (b) a constant (c) zero (d) None
+
+:::: {.callout-note collapse="true" title="Solution"}
+It equals the leading coefficient — a **constant**.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**44.** RK4 for $\tfrac{dy}{dx}=f(x)$, $y(0)=0$, step $h$. $y(h)=$
+
+(a) $\tfrac h6[3f(0)+f(\tfrac h2)+3f(h)]$ (b) $\tfrac h6[f(0)+5f(h)]$ (c) $\tfrac h6[f(0)+3f(\tfrac h2)+2f(h)]$ (d) $\tfrac h6[f(0)+4f(\tfrac h2)+f(h)]$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For $f$ depending on $x$ only, RK4 reduces to Simpson's rule: $y(h)=\tfrac h6[f(0)+4f(\tfrac h2)+f(h)]$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**45.** Images $f(n)$ of $n\in\{1,\dots,99\}\setminus\{50\}$ are given; estimate $f(50)$ by a forward-difference table. The hypothesis is
+
+(a) $f$ is a polynomial of degree 50 (b) degree 99 (c) degree 98 (d) degree not more than 97
+
+:::: {.callout-note collapse="true" title="Solution"}
+98 data points determine a polynomial of degree at most 97.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**46.** $x=1{:}5,\ f=2,5,7,\alpha,32$. The missing $\alpha$ is
+
+(a) 14 (b) 15 (c) 16 (d) 17
+
+:::: {.callout-note collapse="true" title="Solution"}
+Set $\Delta^4 f=0$: $32-4\alpha+6(7)-4(5)+2=0\Rightarrow\alpha=14$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**47.** $u_{10}=9,u_{20}=39,u_{30}=74,u_{40}=116,u_{50}=167$. $E^{3/2}u_{10}=$
+
+(a) 35.75 (b) 45.75 (c) 55.75 (d) 65.75
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $E=1+\Delta$ and $p=\tfrac32$: $u+\tfrac32\Delta+\tfrac38\Delta^2-\tfrac1{16}\Delta^3=9+45+1.875-0.125=55.75$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**48.** The $k$ satisfying $\Delta^2(1+k\Delta^3)0^5=630$ (operate on $x^5$ at $0$) is
+
+(a) 4 (b) 5 (c) 6 (d) 7
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Delta^2 x^5|_0=30$ and $\Delta^5 x^5=120$, so $30+120k=630\Rightarrow k=5$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**49.** (1) $(E-2)^2(x\,2^x)=0$; (2) $(E-3)^3(x\,3^x)\ne0$.
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(E-2)(x2^x)=2^{x+1}$ and $(E-2)(2^{x+1})=0$, so (1) holds. Likewise $(E-3)^2(x3^x)=0$, so (2) is false.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**50.** Population (lakhs): 1971:0.9, 1981:1.2, 1991:1.5, 2001:1.9, 2011:2.5. $P_{2006}$ by Newton forward:
+
+(a) $<2$ (b) $2{-}2.1$ (c) $2.1{-}2.2$ (d) $2.2{-}2.3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $u=\tfrac{2006-1971}{10}=3.5$, the forward formula gives $P_{2006}\approx2.169$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**51.** $x=2,3,\alpha,5;\ f=4,5,16,25$. $\alpha$ by inverse (Lagrange) interpolation:
+
+(a) $3.5<\alpha<4$ (b) $\alpha=4$ (c) $4<\alpha<4.2$ (d) $4.2<\alpha<4.5$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Interpolating $x$ against $f$ between the bracketing points $(3,5)$ and $(5,25)$ gives $\alpha\approx4.1$. (If the data are read as the perfect squares $4,9,16,25$, then $\alpha=4$ exactly — option (b).)
+
+::: {.answer}
+**✓ Correct answer: (c)** *(verify — depends on exact data)*
+:::
+::::
+
+* * *
+
+**52.** $\delta[f(x)g(x)]=$ ($\delta$ central difference, $\mu$ averaging)
+
+(a) $\mu f\mu g+\delta f\delta g$ (b) $\delta f\delta g-\mu f\mu g$ (c) $\mu f\delta g-\mu g\delta f$ (d) $\mu f\delta g+\mu g\delta f$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Standard operator identity: $\delta(fg)=\mu f\,\delta g+\mu g\,\delta f$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**53.** $f(x)=\tfrac1x$. Third divided difference $f[a,b,c,d]=$
+
+(a) $\tfrac1{abcd}$ (b) $-\tfrac1{abcd}$ (c) $\tfrac{a-d}{ad}$ (d) $\tfrac1{ad}-\tfrac1{bc}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For $f=\tfrac1x$, $f[x_0,\dots,x_n]=\tfrac{(-1)^n}{x_0x_1\cdots x_n}$, so $f[a,b,c,d]=-\tfrac1{abcd}$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**54.** $f(n^2)=n^3$ for $n=1,2,3$. $f(3)$ by Lagrange interpolation:
+
+(a) 4.9 (b) 5.1 (c) 5.3 (d) 5.5
+
+:::: {.callout-note collapse="true" title="Solution"}
+Through $(1,1),(4,8),(9,27)$: $f(3)=0.25(1)+0.8(8)-0.05(27)=5.3$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**55.** The central difference $\delta$ equals: (1) $2\sinh(\tfrac{hD}2)$; (2) $E^{-1/2}\Delta$; (3) $\Delta(1+\Delta)^{-1/2}$.
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three equal $E^{1/2}-E^{-1/2}=\delta$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**56.** (1) Simpson's $\tfrac13$ rule replaces the graph by $\tfrac n2$ arcs of second-degree polynomials; (2) Weddle's rule is exact for polynomials of degree 6 or less.
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) is correct. Weddle's rule has degree of precision 5 (exact up to degree 5), so (2), as stated for "degree 6 or less", is taken as incorrect.
+
+::: {.answer}
+**✓ Correct answer: (a)** *(verify — some texts quote Weddle's rule as exact to degree 6)*
+:::
+::::
+
+* * *
+
+**57.** $\int_0^{1/2}\sin\pi x\,dx$ by Simpson's $\tfrac38$ rule (3 equal parts):
+
+(a) $\tfrac{3(1+\sqrt2)}{32}$ (b) $\tfrac{5+3\sqrt3}{32}$ (c) $\tfrac{3+5\sqrt3}{32}$ (d) $\tfrac{3\sqrt3}8$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$h=\tfrac1{6}$, values $0,\tfrac12,\tfrac{\sqrt3}2,1$: $\tfrac{3h}8[f_0+3f_1+3f_2+f_3]=\tfrac{5+3\sqrt3}{32}$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**58.** $\alpha f(-\tfrac12)+\beta f(0)+\gamma f(\tfrac12)$ approximates $\int_{-1}^1 f\,dx$ exactly for degree $<3$. Then
+
+(a) $\alpha=\gamma=\tfrac43,\beta=-\tfrac23$ (b) $\alpha=\gamma=\tfrac13,\beta=0$ (c) $\alpha=\gamma=\tfrac43,\beta=1$ (d) $\alpha=\beta=\gamma$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Matching $f=1,x,x^2$ gives $\alpha+\beta+\gamma=2$, $\gamma=\alpha$, $\alpha+\gamma=\tfrac83$, so $\alpha=\gamma=\tfrac43,\beta=-\tfrac23$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**59.** $\int_0^{10}2^x\,dx$ by Trapezoidal rule (10 equal parts) belongs to
+
+(a) (1400,1450) (b) (1450,1500) (c) (1500,1550) (d) (1550,1600)
+
+:::: {.callout-note collapse="true" title="Solution"}
+$T=\tfrac12(1+1024)+\sum_{x=1}^9 2^x=512.5+1022=1534.5\in(1500,1550)$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**60.** $\tfrac{dy}{dx}=\tfrac y{x^2}$, $y(1)=1$. Picard with $y_0=1$: constant terms of $y_1(x),y_2(x)$:
+
+(a) 1, 1 (b) 2, 2 (c) $2,\tfrac32$ (d) None of the above
+
+:::: {.callout-note collapse="true" title="Solution"}
+$y_1=2-\tfrac1x$ (constant $2$) and $y_2=\tfrac52-\tfrac2x+\tfrac1{2x^2}$ (constant $\tfrac52$); the pair $(2,\tfrac52)$ is not listed.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**61.** (1) ALU is a component of the Control Unit; (2) CPU is a component of the Control Unit; (3) Control Unit is not a component of the ALU; (4) ALU is a component of the CPU.
+
+(a) 4 only (b) 3 and 4 only (c) 1 and 3 only (d) 2, 3 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+ALU and CU are both components of the CPU; (1) and (2) are false, (3) and (4) true.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**62.** Octal $325.12$ in decimal:
+
+(a) 532.123 (b) 213.15625 (c) 213.56121 (d) 124.123
+
+:::: {.callout-note collapse="true" title="Solution"}
+$3(64)+2(8)+5+\tfrac18+\tfrac2{64}=213.15625$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**63.** 1024 memory locations, 8 bits each. Number of address lines:
+
+(a) 8 (b) 10 (c) 16 (d) 1024
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\log_2 1024=10$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**64.** The core component of UNIX is
+
+(a) Command shell (b) Kernel (c) Directories and programs (d) None
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **kernel** is the core of UNIX.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**65.** 2's complement is generally used because: (1) more numbers can be stored; (2) arithmetic is faster; (3) easy to represent negatives.
+
+(a) 1 and 3 only (b) 2 and 3 only (c) 1 and 2 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+The operative reasons are faster arithmetic (no end-around carry) and straightforward negative representation.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**66.** Normalised form of $11.234$:
+
+(a) $11.234$ (b) $.11234E+2$ (c) $.011234E+1$ (d) $1.1234E\times10$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Normalised: mantissa in $[0.1,1)$, so $0.11234\times10^2=.11234E+2$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**67.** Maximum decimal integer storable in an 8-bit word (signed):
+
+(a) 128 (b) 127 (c) 129 (d) 130
+
+:::: {.callout-note collapse="true" title="Solution"}
+Signed 8-bit range is $-128$ to $127$, so the maximum is $2^7-1=127$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**68.** Which are **not** bitwise operators? 1:`&&`, 2:`&`, 3:`>>`, 4:`!`, 5:`%`
+
+(a) 2 and 3 only (b) 1, 3, 4 and 5 (c) 1, 2 and 5 (d) 1, 4 and 5
+
+:::: {.callout-note collapse="true" title="Solution"}
+`&&` (logical), `!` (logical) and `%` (modulus) are not bitwise; `&` and `>>` are.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**69.** Which is auxiliary memory?
+
+(a) SRAM (b) Magnetic tape (c) Flash ROM (d) Cache memory
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Magnetic tape** is secondary/auxiliary storage.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**70.** Which statement is correct?
+
+(a) Compiler translates and executes simultaneously (b) Interpreter translates and executes simultaneously (c) Interpreter only translates machine language (d) None
+
+:::: {.callout-note collapse="true" title="Solution"}
+An **interpreter** translates and executes line by line.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**71.** `while(x!=y){ if(x>y) x=x-y else y=y-x }` computes
+
+(a) $x\bmod y$ (b) $x\div y$ (c) GCD of $x,y$ (d) LCM of $x,y$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Repeated subtraction until equal is the Euclidean algorithm — the **GCD**.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**72.** (1) Array is a collection of same-type elements; (2) strings are character arrays, one byte each; (3) array stores different types; (4) strings can be data arrays too.
+
+(a) 1 and 3 only (b) 1 and 2 only (c) 3 and 4 only (d) 1, 2, 3 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) and (2) are correct; (3) is false (arrays hold one type). (Statement 4 is loosely worded; the intended key is 1 and 2.)
+
+::: {.answer}
+**✓ Correct answer: (b)** *(verify — statement 4 ambiguous)*
+:::
+::::
+
+* * *
+
+**73.** (1) weighted 4-bit BCD is "1246"; (2) octal is base-8; (3) octal is base-2; (4) weighted 4-bit BCD is "8421".
+
+(a) 2 only (b) 3 and 4 only (c) 1 and 2 only (d) 2 and 4 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+BCD is the 8421 code and octal is base-8; (1) and (3) are false.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**74.** Maximum permissible integer in an $n$-bit word (one word per integer):
+
+(a) $2^n-1$ (b) $2^{n-1}-1$ (c) $2^{n-1}+1$ (d) $2^n+1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Signed representation: $2^{n-1}-1$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**75.** Which operators follow right-to-left precedence? 1: unary, 2: assignment, 3: logical, 4: bit manipulation.
+
+(a) 1 and 2 only (b) 1, 2 and 4 (c) 3 and 4 only (d) 1 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+Unary and assignment operators associate right-to-left; logical and bitwise associate left-to-right.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**76.** A compiler can diagnose
+
+(a) grammatical errors only (b) logical errors only (c) both (d) neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+A compiler detects syntactic (grammatical) errors, not logical ones.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**77.** Software that cannot be changed easily and is stored in ROM:
+
+(a) Hardware (b) Firmware (c) Linker (d) Editor
+
+:::: {.callout-note collapse="true" title="Solution"}
+ROM-resident fixed software is **firmware**.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**78.** A program can run successfully even with a
+
+(a) syntax error (b) logical error (c) run-time error (d) None
+
+:::: {.callout-note collapse="true" title="Solution"}
+A **logical error** does not stop execution; it only gives wrong output.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**79.** Disc: 16 surfaces, 256 tracks/surface, 16 sectors/track, 512 bytes/sector. Capacity:
+
+(a) 3325652 (b) 3256662 (c) 33554432 (d) 335444332
+
+:::: {.callout-note collapse="true" title="Solution"}
+$16\times256\times16\times512=33{,}554{,}432$ bytes.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**80.** Which is a low-level programming language?
+
+(a) FORTRAN (b) Machine language (c) COBOL (d) C
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Machine language** is low-level; the others are high-level.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::

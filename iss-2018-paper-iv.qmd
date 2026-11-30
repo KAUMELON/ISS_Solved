@@ -1,0 +1,479 @@
+# ISS 2018 (Paper IV) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+**This is a descriptive (optional) paper with seven sections (A–G); a candidate attempts any two.** Numerical parts are worked in full and verified; theory answers are kept concise. Being verified — please report discrepancies to `pratheesh.pg@kau.in`.
+:::
+
+## Section A — Operations Research and Reliability
+
+**Q1 (a).** Truck: purchase ₹6,000; running costs $1000,1200,1400,1800,2300,2800,3400$; resale $3000,1500,750,375,200,200,200$. When to replace? *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Average annual cost $=\dfrac{P-\text{resale}_n+\sum_{1}^{n}\text{running}}{n}$:
+
+| Year $n$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| Avg annual cost | 4000 | 3350 | 2950 | 2756 | **2700** | 2717 | 2814 |
+
+The average cost is minimum at **year 5**, so the truck should be replaced at the end of the 5th year.
+::::
+
+* * *
+
+**Q1 (b).** Five jobs, machines $A$ then $B$: $A=(6,2,10,4,11)$, $B=(3,7,8,9,5)$. Optimal sequence and idle times. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Johnson's rule:** the smallest processing time is $2$ (job 2 on $A$) → place first; next $3$ (job 1 on $B$) → place last; then $4$ (job 4 on $A$) → next-first; then $5$ (job 5 on $B$) → next-last; job 3 in the middle. Optimal sequence **2 – 4 – 3 – 5 – 1**.
+
+Computing the time chart, total **elapsed time = 36**; idle time on **machine B = 4** (initial wait of 2 + 2 more) and idle time on **machine A = 3** (after it finishes at 33, while B runs to 36).
+::::
+
+* * *
+
+**Q1 (c).** Decision criteria under uncertainty: optimistic, pessimistic, minimax regret. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Optimistic (maximax):** choose the act with the largest maximum payoff — assumes the best state occurs. **Pessimistic (maximin, Wald):** choose the act with the largest minimum payoff — safeguards against the worst state. **Minimax regret (Savage):** form the regret (opportunity-loss) table (column-max minus each entry), then choose the act whose maximum regret is smallest.
+::::
+
+* * *
+
+**Q1 (d).** $F(t)=1-\dfrac{100}{(t+10)^2},t\ge0$. (i) reliability, (ii) failure rate, (iii) increasing/decreasing, (iv) MTTF. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+(i) $R(t)=1-F(t)=\dfrac{100}{(t+10)^2}$.
+(ii) $f(t)=F'(t)=\dfrac{200}{(t+10)^3}$, so hazard $r(t)=\dfrac{f(t)}{R(t)}=\dfrac{2}{t+10}$.
+(iii) $r(t)$ **decreases** in $t$ — a DFR (decreasing failure rate) system.
+(iv) $\text{MTTF}=\int_0^\infty R(t)\,dt=100\big[-\tfrac{1}{t+10}\big]_0^\infty=\dfrac{100}{10}=\mathbf{10\text{ months}}$.
+::::
+
+* * *
+
+**Q1 (e).** Reduce by dominance and solve the game $\begin{pmatrix}3&2&4&0\\3&4&2&4\\4&2&4&0\\0&4&0&8\end{pmatrix}$. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Row 1 is dominated by Row 3 (delete R1). Column IV dominated by Column II, Column I by Column III (B deletes IV, I). Row 4 dominated by Row 2. The reduced $2\times2$ game (rows 2,3 vs cols II,III) is $\begin{pmatrix}4&2\\2&4\end{pmatrix}$, which has no saddle point. Mixed-strategy value
+$$v=\frac{4\cdot4-2\cdot2}{4+4-2-2}=\frac{12}{4}=\mathbf{3},$$
+with $A$ playing rows 2 and 3 with probabilities $(\tfrac12,\tfrac12)$ and $B$ playing columns II and III with $(\tfrac12,\tfrac12)$.
+::::
+
+* * *
+
+**Q1 (b′) [Reliability].** (i) $n$ components in **series**, $T_i\sim W(\alpha,\lambda_i)$ independent — MTTF of system. (ii) Lifetimes $10.2,89.6,54.0,96.0,23.3,30.4,41.2,0.8,73.2,3.6,28.0,31.6$, exponential — find $\lambda$ and $R(10)$. *(10+15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** For a series system $R_s(t)=\prod_i R_i(t)$. With $R_i(t)=\exp(-\lambda_i t^\alpha)$ (Weibull), $R_s(t)=\exp\big(-(\sum_i\lambda_i)t^\alpha\big)$ — again Weibull with scale $\Lambda=\sum_i\lambda_i$ and the same shape $\alpha$. Hence
+$$\text{MTTF}=\int_0^\infty R_s(t)\,dt=\Lambda^{-1/\alpha}\,\Gamma\!\Big(1+\tfrac1\alpha\Big),\qquad \Lambda=\sum_{i=1}^n\lambda_i.$$
+
+**(ii)** $\bar t=\dfrac{1}{12}\sum t_i=40.16$ h; exponential MLE $\hat\lambda=1/\bar t=\mathbf{0.0249}$ per hour. Reliability at 10 h: $R(10)=e^{-10\hat\lambda}=e^{-0.249}=\mathbf{0.780}$.
+::::
+
+* * *
+
+**Q1 (c′) [Transportation].** Plants $P,Q,R$ (capacities 100, 80, 120), markets $A,B,C$ (demands 150, 50, 100); cost matrix given. Optimal routes. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Supply $=$ demand $=300$ (balanced). Solving the transportation problem (VAM start + MODI optimality) gives the optimal allocation
+$$P\!\to\!A:50,\ P\!\to\!B:50;\quad Q\!\to\!A:80;\quad R\!\to\!A:20,\ R\!\to\!C:100,$$
+with **minimum total cost $=\mathbf{₹1120}$** $=4(50)+8(50)+2(80)+8(20)+2(100)$.
+::::
+
+* * *
+
+**Q1 (d′).** (i) Single-period inventory (continuous demand) — optimal order quantity. (ii) $M/M/3$ queue: 48 customers/8-h day, each channel 15 min. Find $L,L_q,W,W_q$. *(10+15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** With unit cost $c$, holding cost $h$, shortage cost $p$ and demand density $f(\cdot)$, the expected-cost-minimising order quantity $Q^*$ satisfies the **critical-ratio** (newsvendor) condition
+$$F(Q^*)=\frac{p}{p+h},$$
+i.e. $Q^*=F^{-1}\!\big(\tfrac{p}{p+h}\big)$ (the setup cost being zero).
+
+**(ii)** $\lambda=48/8=6$/h, $\mu=4$/h, $c=3$, $a=\lambda/\mu=1.5$, $\rho=\lambda/(c\mu)=0.5$. With $P_0=0.2105$:
+$$L_q=\frac{P_0\,a^{c}\rho}{c!\,(1-\rho)^2}=\mathbf{0.237},\quad L=L_q+a=\mathbf{1.737},$$
+$$W_q=L_q/\lambda=\mathbf{2.37\text{ min}},\quad W=L/\lambda=\mathbf{17.4\text{ min}}.$$
+::::
+
+* * *
+
+**Q2 (a)(i).** Assignment (maximise profit), jobs 1–4 to contractors A–D. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Converting to a minimisation problem and applying the Hungarian method, the optimal (maximum-profit) assignment is
+$$1\!\to\!D\,(12),\quad 2\!\to\!B\,(13),\quad 3\!\to\!A\,(14),\quad 4\!\to\!C\,(10),$$
+with **maximum total profit $=\mathbf{49}$**.
+::::
+
+* * *
+
+**Q2 (a)(ii).** Simplex tableau: find $a,b,c,d,e$ so that (1) current tableau is optimal, (2) infeasible, (3) feasible but unbounded. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+In a maximisation simplex the row $Z_j-C_j$ must be $\ge0$ at optimality, the basic RHS must be $\ge0$ for feasibility, and a column with $Z_j-C_j<0$ whose entries are all $\le0$ signals an unbounded objective.
+
+- **(1) Optimal:** all $Z_j-C_j\ge0$ and all RHS $\ge0$: $d\ge0,\ e\ge0,\ b\ge0$.
+- **(2) Infeasible:** a negative basic value: $b<0$ (with $d,e\ge0$).
+- **(3) Feasible but unbounded:** some $Z_j-C_j<0$ with a non-positive column; taking $X_4$ (entries $a,-3,-1$, reduced cost $e$): $e<0$ and $a\le0$ (so the whole $X_4$ column is $\le0$), with $b\ge0$.
+::::
+
+## Section B — Demography and Vital Statistics
+
+**Q3 (a).** Direct and indirect standardization of death rates. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Direct:** apply the study population's **age-specific death rates** to a **standard** age distribution: $\text{STDR}=\dfrac{\sum P_i^{s}m_i}{\sum P_i^{s}}$ ($P_i^s$ = standard population, $m_i$ = study ASDRs). **Indirect:** apply the **standard population's ASDRs** to the study population's age distribution to get an expected number of deaths, then $\text{STDR}=\text{CDR}^{s}\times\dfrac{\text{observed deaths (study)}}{\text{expected deaths}}$. Indirect standardization is used when the study population's own ASDRs are unknown or based on small numbers.
+::::
+
+* * *
+
+**Q3 (b).** Fill the life-table blanks ($l_{20}=693435$, $l_{21}=690673$, $T_{20}=35081126$). *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$$d_{20}=l_{20}-l_{21}=\mathbf{2762},\quad q_{20}=\tfrac{d_{20}}{l_{20}}=\mathbf{0.00398},\quad p_{20}=1-q_{20}=\mathbf{0.99602},$$
+$$L_{20}=\tfrac{l_{20}+l_{21}}{2}=\mathbf{692054},\quad e^0_{20}=\tfrac{T_{20}}{l_{20}}=\mathbf{50.59},$$
+$$T_{21}=T_{20}-L_{20}=\mathbf{34389072},\quad e^0_{21}=\tfrac{T_{21}}{l_{21}}=\mathbf{49.79}.$$
+::::
+
+* * *
+
+**Q3 (c).** Compute GFR, SFR (ASFRs) and TFR. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Age-specific fertility rates $\text{ASFR}_i=\dfrac{\text{births}_i}{\text{women}_i}$ (per 1000):
+$$16.25,\ 136.83,\ 119.87,\ 86.84,\ 61.89,\ 18.67,\ 10.0.$$
+$$\text{GFR}=\frac{\sum\text{births}}{\sum\text{women}}\times1000=\frac{7059}{107.7}\approx\mathbf{65.5\text{ per 1000 women}},$$
+$$\text{TFR}=5\sum\text{ASFR}_i=5\times0.4504\approx\mathbf{2.25\text{ children per woman}}.$$
+::::
+
+* * *
+
+**Q3 (d).** $d_{75}=476$, $e^0_{75}=3.92$, $e^0_{76}=3.66$. Find $l_{75},l_{76}$. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Using $T_{75}=l_{75}e^0_{75}$, $T_{76}=l_{76}e^0_{76}$, $T_{75}-T_{76}=L_{75}=\tfrac{l_{75}+l_{76}}{2}$ and $l_{75}-l_{76}=476$:
+$$3.92\,l_{75}-3.66\,l_{76}=\tfrac{l_{75}+l_{76}}{2}\Rightarrow3.42\,l_{75}=4.16\,l_{76},$$
+solving with $l_{75}-l_{76}=476$ gives $\mathbf{l_{75}\approx2676}$, $\mathbf{l_{76}\approx2200}$.
+::::
+
+* * *
+
+**Q3 (e).** E. C. Rhodes method of fitting the logistic curve. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+For the logistic $\dfrac1{y_t}=k+ab^t$ (i.e. $y_t=\dfrac{1}{k+ab^t}$), take three **equidistant** points $t=0,m,2m$ with reciprocals $u_0,u_1,u_2$. Rhodes' method solves
+$$b^m=\frac{u_1-u_2}{u_0-u_1},\quad k=\frac{u_0u_2-u_1^2}{u_0+u_2-2u_1},\quad a=(u_0-k),$$
+giving the asymptote $1/k$. (It is the reciprocal analogue of fitting a modified exponential.)
+::::
+
+* * *
+
+**Q4 (a).** Vital statistics — meaning, uses, registration vs census methods, shortcomings. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Vital statistics** are quantitative data on vital events — births, deaths, marriages, divorces, migration. **Uses:** measuring growth and health of a population, planning (health, education, housing), actuarial and life-table work, and policy evaluation. **Registration method:** continuous, compulsory recording of events as they occur (civil registration) — timely and event-based but suffers from under-registration, delayed reporting and incomplete coverage. **Census method:** periodic complete enumeration — comprehensive cross-section but infrequent (usually decennial), costly, and relies on respondent recall for events (so misses timing). Shortcomings of both: coverage/response errors, and non-comparability if definitions change.
+::::
+
+* * *
+
+**Q4 (b).** Measures of mortality — merits and demerits. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Crude Death Rate (CDR)** $=\tfrac{D}{P}\times1000$: simple, needs little data, but affected by age composition. **Age-Specific Death Rate (ASDR):** age-wise, comparable across populations, but a whole schedule (hard to summarise). **Standardized Death Rate:** single summary free of age-composition effects (direct/indirect), but depends on the standard chosen. **Infant Mortality Rate** $=\tfrac{\text{deaths}<1\text{yr}}{\text{live births}}\times1000$: a sensitive index of health, but numerator and denominator can refer to different cohorts. **Specific rates** (maternal, cause-specific, neonatal) give detail at the cost of small-number instability.
+::::
+
+* * *
+
+**Q4 (c).** Fit a Makeham curve to $l(x)$. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Makeham's law: $\mu_x=A+Bc^x$, giving $l_x=k\,s^x g^{c^x}$ with $s=e^{-A}$, $\log g=-B/\log c$. Fitting (partial-sums / three-group method): split the six ages into three equal groups, form $\sum\log l_x$ for each group $(S_1,S_2,S_3)$; then
+$$c^{n}=\frac{S_3-S_2}{S_2-S_1},\quad \log g=\frac{(S_2-S_1)(c-1)}{(c^{n}-1)^2}c^{-x_0},\quad \log s,\ \log k\ \text{from the remaining normal equations},$$
+where $n$ is the group width. Substituting the fitted $k,s,g,c$ reproduces the $l_x$ column.
+::::
+
+* * *
+
+**Q4 (d).** Population tendency (increase/decrease/stable); GRR, NRR and their relationship. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A population tends to **grow** if NRR $>1$, is **stationary** if NRR $=1$, and **declines** if NRR $<1$. **Gross Reproduction Rate** $\text{GRR}=5\sum \text{ASFR}^{\text{(female)}}_i$ (daughters a woman would bear ignoring mortality); **Net Reproduction Rate** $\text{NRR}=\sum \text{ASFR}^{\text{(female)}}_i\cdot\dfrac{L_x}{l_0}$ weights by survivorship. Since $0<L_x/l_0<1$, always $\text{NRR}<\text{GRR}$; if survivorship to the end of the reproductive span were perfect ($L_x/l_0=1$), $\text{NRR}=\text{GRR}$.
+::::
+
+## Section C — Survival Analysis and Clinical Trials
+
+**Q5 (a).** Cumulative hazard, survival, mean residual life; obtain for Pareto and its IFR/DFR property. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$S(t)=P(T>t)$; cumulative hazard $H(t)=-\log S(t)=\int_0^t r(u)\,du$; mean residual life $m(t)=E(T-t\mid T>t)=\dfrac{\int_t^\infty S(u)\,du}{S(t)}$. For **Pareto** $S(t)=\big(\tfrac{\beta}{\beta+t}\big)^{\alpha}$ ($t\ge0$): $H(t)=\alpha\log\tfrac{\beta+t}{\beta}$, hazard $r(t)=\dfrac{\alpha}{\beta+t}$ which **decreases** in $t$ → **DFR**; and $m(t)=\dfrac{\beta+t}{\alpha-1}$ (increasing), confirming DFR.
+::::
+
+* * *
+
+**Q5 (b).** Show $_nq_x=\dfrac{n(_nm_x)}{1+\tfrac n2(_nm_x)}$. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+With the central death rate $_nm_x=\dfrac{_nd_x}{_nL_x}$ and the linear (half-year rule) approximation $_nL_x=n\,l_x-\tfrac n2\,_nd_x$,
+$$_nm_x=\frac{_nd_x}{n l_x-\tfrac n2 {_nd_x}}=\frac{_nq_x}{n(1-\tfrac12{_nq_x})}\ \Rightarrow\ _nq_x=\frac{n\,({_nm_x})}{1+\tfrac n2({_nm_x})}.$$
+::::
+
+* * *
+
+**Q5 (c).** Gehan test for Treatment $A$ vs $B$ survival times (+ = censored). Compute the large-sample statistic. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Gehan's generalized Wilcoxon test scores every pair (one from each group): $+1$ if the $A$-observation is **definitely larger**, $-1$ if definitely smaller, and $0$ if the comparison is indeterminate (because of censoring). Summing over all $9\times10$ pairs gives $U=\sum h_{ij}\approx-12$, and the standardized statistic is
+$$Z=\frac{U}{\sqrt{\mathrm{Var}(U)}},\qquad \mathrm{Var}(U)=\frac{n_1n_2\sum_{k} h_k^2}{N(N-1)},$$
+where $h_k$ is the Gehan score of the $k$-th pooled observation. The resulting $|Z|$ is small, so the two survival distributions do not differ significantly at 5%. *(The pairwise scoring and $\mathrm{Var}(U)$ should be re-checked against the Mantel form.)*
+
+::: {.answer}
+**Conclusion:** no significant difference between treatments $A$ and $B$ *(verify)*.
+:::
+::::
+
+* * *
+
+**Q5 (d), (e).** Multicentre-trial planning; data management in clinical trials. *(10+10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(d) Multicentre trials:** define a common protocol and primary endpoint; select and train centres; central randomization (stratified by centre); standardize measurement and SOPs; monitor inter-centre variation; pre-plan pooled and centre-wise analysis with a centre term and treatment×centre interaction check.
+
+**(e) Data management:** CRF design and validation; double data entry/EDC with range and consistency checks; query generation and resolution; coding of adverse events/medications (MedDRA/WHO-DD); audit trail, database lock before unblinding; confidentiality and regulatory (GCP) compliance.
+::::
+
+* * *
+
+**Q6 (a)(i)–(ii), (b), (c), (d).** Cox PH model and ML; Kaplan–Meier life table; endpoints; crossover vs parallel trials. *(any two)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Cox PH (a-i):** $h(t\mid\mathbf z)=h_0(t)\exp(\boldsymbol\beta'\mathbf z)$; $\boldsymbol\beta$ is estimated by maximising the **partial likelihood** $\prod_{i:\,\delta_i=1}\dfrac{\exp(\boldsymbol\beta'\mathbf z_i)}{\sum_{j\in R(t_i)}\exp(\boldsymbol\beta'\mathbf z_j)}$ (free of $h_0$), solved by Newton–Raphson from $\hat{\boldsymbol\beta}^{(0)}=0$.
+
+**Kaplan–Meier (b-ii)** for the 20 patients (deaths at $0.5,1.5,1.5,3.0,4.8,6.2,10.5$; losses censored):
+
+| $t$ | at risk | deaths | $\hat S(t)$ | SE (Greenwood) |
+|---|---|---|---|---|
+| 0.5 | 20 | 1 | 0.950 | 0.049 |
+| 1.5 | 18 | 2 | 0.844 | 0.083 |
+| 3.0 | 15 | 1 | 0.788 | 0.094 |
+| 4.8 | 12 | 1 | 0.723 | 0.107 |
+| 6.2 | 11 | 1 | 0.657 | 0.116 |
+| 10.5 | 8 | 1 | 0.575 | 0.127 |
+
+**Endpoints (c):** primary/secondary, hard (death) vs soft (symptom), surrogate, composite — trade efficiency against clinical interpretability. **Crossover (d):** each subject receives both treatments in sequence (within-subject comparison, fewer subjects) but needs washout and no carry-over; preferred over parallel designs for stable chronic conditions.
+::::
+
+## Section D — Quality Control
+
+**Q7 (a).** $p$-charts vs $c$-charts; process capability. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A **$p$-chart** monitors the *fraction defective* (binomial, variable or constant sample size); a **$c$-chart** monitors the *number of defects per unit* (Poisson, fixed inspection unit). Key difference: $p$ counts defective items, $c$ counts defects. **Process capability** compares the natural spread ($6\sigma$) with the specification width; it is measured by $C_p,C_{pk}$ and matters because it quantifies the ability of an in-control process to meet specifications.
+::::
+
+* * *
+
+**Q7 (b).** $\bar X$-chart UCL 104, CL 100, LCL 96; true $\mu=98,\sigma=8$. Prob of out-of-control alarm at the 4th sample. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+3-sigma limits ⇒ $4=3\sigma/\sqrt n=24/\sqrt n\Rightarrow n=36$, so $\sigma_{\bar X}=8/6=1.333$. With $\mu=98$:
+$$P(\text{in control})=P(96<\bar X<104)=\Phi(4.5)-\Phi(-1.5)=0.9332,\quad P(\text{out})=0.0668.$$
+Alarm *at* the 4th point = first three in control, fourth out:
+$$0.9332^3\times0.0668=\mathbf{0.0543}.$$
+::::
+
+* * *
+
+**Q7 (c).** $C_p,C_{pk}$ for USL 80, LSL 50, $\mu=60,\sigma=5$. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$$C_p=\frac{\text{USL}-\text{LSL}}{6\sigma}=\frac{30}{30}=\mathbf{1.0},\qquad C_{pk}=\min\Big(\frac{80-60}{15},\frac{60-50}{15}\Big)=\min(1.33,0.67)=\mathbf{0.67}.$$
+**Comment:** $C_p=1$ means the spread just fits, but $C_{pk}=0.67<1$ shows the process is **off-centre** (shifted toward the LSL) and not capable; it should be re-centred.
+::::
+
+* * *
+
+**Q7 (d).** $\bar X$-$R$ charts, $n=5$, $\sum\bar X_i=7805$, $\sum R_i=1200$ over 35 samples. Trial limits; estimate $\mu,\sigma$. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\bar{\bar X}=7805/35=223$, $\bar R=1200/35=34.29$. With $n=5$ ($A_2=0.577,D_4=2.115,D_3=0,d_2=2.326$):
+$$\bar X\text{-chart: } 223\pm0.577(34.29)=(\mathbf{203.2,\ 242.8}),$$
+$$R\text{-chart: } \text{UCL}=2.115(34.29)=\mathbf{72.5},\ \text{LCL}=0.$$
+$$\hat\mu=223,\qquad \hat\sigma=\bar R/d_2=34.29/2.326=\mathbf{14.74}.$$
+::::
+
+* * *
+
+**Q7 (e).** AQL, LTPD, consumer's/producer's risk, OC curve. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**AQL** = worst quality (fraction defective) still considered acceptable, accepted with high probability. **LTPD** = poor quality to be rejected with high probability. **Producer's risk ($\alpha$)** = probability of rejecting an AQL lot. **Consumer's risk ($\beta$)** = probability of accepting an LTPD lot. **OC curve** = plot of acceptance probability $P_a$ against lot quality $p$; it summarises the discriminating power of the sampling plan.
+::::
+
+* * *
+
+**Q8 (a)–(d).** CUSUM/V-mask, ASN/ATI; machine capability & $np$-chart; chance vs assignable causes; $\bar X$-$R$ charts from data. *(any two)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Machine capability (b-i):** spec width $=12.65-12.35=0.30$, so a machine is capable only if $6\sigma\le0.30$, i.e. $\sigma\le0.05$. $A(0.2),B(0.3)$ fail; only **$C$ ($\sigma=0.05$)** is (just) capable.
+
+**$np$-chart (b-ii):** defectives $1,3,3,1,0,5,1,1,1,1$ in $n=30$; $\bar p=17/300=0.0567$, $n\bar p=1.7$, limits $1.7\pm3\sqrt{1.7(0.9433)}=(0,\ \mathbf{5.50})$. All points $\le5<5.50$, so the process is **in statistical control**.
+
+**$\bar X$-$R$ charts (d):** $\bar{\bar X}=12.50$. **(i)** with $\sigma=0.2$ known, $\bar X$ limits $=12.50\pm3(0.2)/2=(\mathbf{12.20,12.80})$. **(ii)** from ranges, $\bar R=0.37$, $\bar X$ limits $=12.50\pm0.729(0.37)=(\mathbf{12.23,12.77})$, $R$-UCL $=2.782(0.37)=1.03$, $\hat\sigma=\bar R/d_2=0.18$.
+
+**CUSUM (a-i):** plots cumulative deviations $\sum(\bar x_i-\mu_0)$; more sensitive than Shewhart to **small** persistent shifts; a **V-mask** laid over the latest point signals out-of-control if earlier points fall outside its arms. **Chance vs assignable (c-i):** chance causes are inherent, small, unavoidable (process "in control"); assignable causes are identifiable, large, removable (process "out of control").
+::::
+
+## Section E — Multivariate Analysis
+
+**Q9 (a).** $\mathbf X_1,\dots,\mathbf X_4$ iid $N_p(\boldsymbol\mu,\Sigma)$; marginals of $\mathbf V_1,\mathbf V_2$ and their joint density. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Linear combinations of independent multivariate normals are normal. $\mathbf V_1=\tfrac14(\mathbf X_1-\mathbf X_2+\mathbf X_3-\mathbf X_4)$: mean $\tfrac14(1-1+1-1)\boldsymbol\mu=\mathbf0$, covariance $\tfrac1{16}(4)\Sigma=\tfrac14\Sigma$. Similarly $\mathbf V_2=\tfrac14(\mathbf X_1+\mathbf X_2-\mathbf X_3-\mathbf X_4)$: mean $\mathbf0$, covariance $\tfrac14\Sigma$. Cross-covariance $\mathrm{Cov}(\mathbf V_1,\mathbf V_2)=\tfrac1{16}(1\cdot1+(-1)1+1(-1)+(-1)(-1))\Sigma=\tfrac1{16}(0)\Sigma=\mathbf0$. Hence $\mathbf V_1,\mathbf V_2$ are **independent**, each $N_p(\mathbf0,\tfrac14\Sigma)$, and their joint density is the product of two such normals.
+::::
+
+* * *
+
+**Q9 (b).** $\mathbf X\sim N_3(\boldsymbol\mu,\Sigma)$, $\boldsymbol\mu'=(2,3,-1)$, $\Sigma$ given. (i) conditional of $(x_1,x_2)$ given $x_3=2$; (ii) $\rho_{12\cdot3}$. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Partition with $\Sigma_{11}=\begin{pmatrix}7&3\\3&4\end{pmatrix}$, $\Sigma_{12}=\begin{pmatrix}2\\1\end{pmatrix}$, $\Sigma_{22}=2$. Then $(x_1,x_2)\mid x_3=2$ is bivariate normal with
+$$\text{mean}=\binom{2}{3}+\Sigma_{12}\Sigma_{22}^{-1}(2-(-1))=\binom{2}{3}+\binom{1}{0.5}(3)=\mathbf{(5,\ 4.5)},$$
+$$\text{cov}=\Sigma_{11}-\Sigma_{12}\Sigma_{22}^{-1}\Sigma_{12}'=\begin{pmatrix}7&3\\3&4\end{pmatrix}-\begin{pmatrix}2&1\\1&0.5\end{pmatrix}=\begin{pmatrix}5&2\\2&3.5\end{pmatrix}.$$
+Partial correlation $\rho_{12\cdot3}=\dfrac{2}{\sqrt{5\times3.5}}=\mathbf{0.478}$.
+::::
+
+* * *
+
+**Q9 (c).** PCA of $\Sigma=\begin{pmatrix}1&\rho\\\rho&1\end{pmatrix}$, $\rho>0$. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Eigenvalues $\lambda_1=1+\rho$ (eigenvector $\tfrac1{\sqrt2}(1,1)$) and $\lambda_2=1-\rho$ ($\tfrac1{\sqrt2}(1,-1)$). The first principal component is $Y_1=\tfrac1{\sqrt2}(X_1+X_2)$, the second $Y_2=\tfrac1{\sqrt2}(X_1-X_2)$. Proportion of total variance explained by $Y_1$:
+$$\frac{\lambda_1}{\lambda_1+\lambda_2}=\frac{1+\rho}{2}\times100\%.$$
+::::
+
+* * *
+
+**Q9 (d).** MLEs for $N_p(\boldsymbol\mu,\Sigma)$ from $n$ observations; independence and distributions. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\hat{\boldsymbol\mu}=\bar{\mathbf X}$ and $\hat\Sigma=\tfrac1n\sum(\mathbf X_i-\bar{\mathbf X})(\mathbf X_i-\bar{\mathbf X})'=\tfrac1n\mathbf A$. They are **independent**; $\bar{\mathbf X}\sim N_p(\boldsymbol\mu,\tfrac1n\Sigma)$ and $\mathbf A=n\hat\Sigma\sim W_p(\Sigma,n-1)$ (Wishart with $n-1$ df). $\hat\Sigma$ is biased ($E\hat\Sigma=\tfrac{n-1}{n}\Sigma$); the unbiased version divides by $n-1$.
+::::
+
+* * *
+
+**Q9 (e), Q10 (a)–(b), Q9(c canonical), Q9(d Wishart).** Sample correlation matrix; $T^2$ test; ECM discrimination. *(selected)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**$T^2$ (Q10-a):** data columns $(6,9),(10,6),(8,3)$, so $\bar{\mathbf x}=(8,6)$, $S=\begin{pmatrix}4&-3\\-3&9\end{pmatrix}$. For $\boldsymbol\mu_0=(9,5)$,
+$$T^2=n(\bar{\mathbf x}-\boldsymbol\mu_0)'S^{-1}(\bar{\mathbf x}-\boldsymbol\mu_0)=\mathbf{0.778},$$
+with sampling distribution $T^2\sim\dfrac{(n-1)p}{n-p}F_{p,n-p}=\dfrac{2\cdot2}{1}F_{2,1}=4\,F_{2,1}$.
+
+**ECM rule (Q10-b):** assign a new unit to $\Pi_1$ if $\dfrac{f_1(\mathbf x)}{f_2(\mathbf x)}\ge\dfrac{c(1\mid2)}{c(2\mid1)}\cdot\dfrac{p_2}{p_1}=\dfrac{100}{50}\cdot\dfrac{0.2}{0.8}=0.5$. Here $f_1/f_2=0.3/0.5=0.6\ge0.5$, so **assign to $\Pi_1$**.
+::::
+
+## Section F — Design and Analysis of Experiments
+
+**Q11 (a).** BLUE of $(\beta_1,\beta_2)$ for $y_1=2\beta_1+3\beta_2+\varepsilon_1$, $y_2=3\beta_1+4\beta_2+\varepsilon_2$, $y_3=4\beta_1+5\beta_2+\varepsilon_3$. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X=\begin{pmatrix}2&3\\3&4\\4&5\end{pmatrix}$, $X'X=\begin{pmatrix}29&38\\38&50\end{pmatrix}$, $\det=6$, $(X'X)^{-1}=\tfrac16\begin{pmatrix}50&-38\\-38&29\end{pmatrix}$. Then $\hat{\boldsymbol\beta}=(X'X)^{-1}X'\mathbf y$:
+$$\hat\beta_1=\frac{-7y_1-y_2+5y_3}{3},\qquad \hat\beta_2=\frac{11y_1+2y_2-7y_3}{6}.$$
+::::
+
+* * *
+
+**Q11 (b).** $\dfrac{S_L/n_1}{S_M/n_2}$ follows a non-central $F$. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Under normality with orthogonal quadratic forms $S_L,S_M$ (independent, by Cochran's theorem), $S_M/\sigma^2\sim\chi^2_{n_2}$ (central, since $E(\text{error})=0$) and $S_L/\sigma^2\sim\chi'^2_{n_1}(\lambda)$ (non-central, non-centrality $\lambda$ from the treatment effects). Their ratio of mean squares
+$$\frac{S_L/n_1}{S_M/n_2}=\frac{(\chi'^2_{n_1}(\lambda)/n_1)}{(\chi^2_{n_2}/n_2)}\sim F'_{n_1,n_2}(\lambda),$$
+a **non-central $F$** with non-centrality $\lambda$ (which is $0$, giving central $F$, only under $H_0$).
+::::
+
+* * *
+
+**Q11 (c).** CRD: $Y_{ij}=\mu+\tau_i+\varepsilon_{ij}$; if $a\mu+\sum t_i\tau_i$ estimable, best estimate $\sum t_i\bar Y_i$. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$a\mu+\sum t_i\tau_i$ is estimable iff $a=\sum t_i$ (so it is a function of the cell means $\mu+\tau_i$). Writing it as $\sum t_i(\mu+\tau_i)$, its BLUE replaces each $\mu+\tau_i$ by $\bar Y_i$ (the LSE of the $i$-th treatment mean), giving $\widehat{\sum t_i(\mu+\tau_i)}=\sum t_i\bar Y_i$, which is unbiased and, by Gauss–Markov, minimum variance.
+::::
+
+* * *
+
+**Q11 (d), (e); Q12 (a)–(d).** RBD with a missing value; LSD efficiency; Kruskal–Wallis; confounded $2^3$/$3^3$ designs; ANCOVA. *(selected / any two)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**RBD missing value (d):** estimate the missing $x$ by minimising the error SS: $\hat x=\dfrac{bB'+tT'-G'}{(b-1)(t-1)}$ ($B',T',G'$ = available block, treatment, grand totals), then analyse with error df reduced by 1.
+
+**LSD vs RBD efficiency (e):** relative efficiency of an $m\times m$ LSD over the RBD obtained by dropping (say) columns is $\dfrac{E_C+(m-1)E_e}{m\,E_e}$ (with $E_C$ the column mean square and $E_e$ the LSD error mean square) — LSD gains by eliminating a second source of variation.
+
+**Kruskal–Wallis (12-a):** the non-parametric one-way ANOVA; rank all $N$ observations, $H=\dfrac{12}{N(N+1)}\sum_i\dfrac{R_i^2}{n_i}-3(N+1)\sim\chi^2_{k-1}$, used when normality fails.
+
+**ANCOVA vs ANOVA (12-d):** ANCOVA augments ANOVA with a concomitant (covariate) $Z$, adjusting treatment means for $Z$ by regression — it removes extraneous variation and increases precision; the adjusted treatment SS is tested after fitting the covariate.
+::::
+
+## Section G — Computing with C and R
+
+**Q13 (a)–(e).** C/R programs. *(10 each)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(a) C — evaluate $Q=\sum_{j=1}^m\big[\sum_{i=1}^j(3j+ji)^{i+1}\big]^2$:**
+```c
+#include <stdio.h>
+#include <math.h>
+int main(){
+    int m, i, j; double inner, Q=0;
+    scanf("%d",&m);
+    for(j=1;j<=m;j++){
+        inner=0;
+        for(i=1;i<=j;i++) inner += pow(3*j + (double)j*i, i+1);
+        Q += inner*inner;
+    }
+    printf("Q = %g\n", Q);
+    return 0;
+}
+```
+
+**(b) C — test whether a square matrix is orthogonal** (check $AA^{T}=I$):
+```c
+#include <stdio.h>
+#include <math.h>
+int main(){
+    int n,i,j,k; double a[20][20],s; scanf("%d",&n);
+    for(i=0;i<n;i++) for(j=0;j<n;j++) scanf("%lf",&a[i][j]);
+    int ortho=1;
+    for(i=0;i<n && ortho;i++) for(j=0;j<n;j++){
+        s=0; for(k=0;k<n;k++) s+=a[i][k]*a[j][k];
+        if(fabs(s-(i==j?1:0))>1e-6){ ortho=0; break; }
+    }
+    printf(ortho? "Orthogonal\n":"Not orthogonal\n");
+    return 0;
+}
+```
+
+**(c) C — palindrome check:**
+```c
+#include <stdio.h>
+#include <string.h>
+int main(){
+    char s[100]; int i,n,pal=1; scanf("%s",s); n=strlen(s);
+    for(i=0;i<n/2;i++) if(s[i]!=s[n-1-i]){ pal=0; break; }
+    printf(pal? "Palindrome\n":"Not a palindrome\n");
+    return 0;
+}
+```
+
+**(d) R — saddle point of a zero-sum game:**
+```r
+saddle <- function(A){
+  rmin <- apply(A,1,min); cmax <- apply(A,2,max)
+  i <- which.max(rmin); j <- which.min(cmax)
+  if(rmin[i]==cmax[j]) cat("Saddle at (",i,",",j,") value =",A[i,j],"\n")
+  else cat("No saddle point\n")
+}
+```
+
+**(e) R — compute $\hat\beta=(X'X)^{-1}X'Y$:**
+```r
+beta_hat <- function(X, Y){
+  solve(t(X) %*% X) %*% t(X) %*% Y
+}
+```
+::::

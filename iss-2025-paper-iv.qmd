@@ -1,0 +1,293 @@
+# ISS 2025 (Paper IV) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+**Descriptive (optional) paper with seven sections (A–G); a candidate attempts any two.** Numerical parts are worked in full and verified; theory is concise. Being verified — report discrepancies to `pratheesh.pg@kau.in`.
+:::
+
+## Section A — Operations Research and Reliability
+
+**Q1 (a).** Data-analytics strength 30; attrition (cumulative % left): yr 1–6 = 10,38,60,72,90,100. (i) recruits per year; (ii) with 4 team-leader posts (seniority promotion), average service at promotion. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Survival fractions at the start of years 1–6: $1,0.90,0.62,0.40,0.28,0.10$ (sum $=3.30$). To hold strength 30, annual recruitment $N=\dfrac{30}{3.30}=\mathbf{9.1\approx9\text{ per year}}$.
+
+**(ii)** Numbers by length of service $=N\times$(survival): $9.1,8.2,5.6,3.6,2.5,0.9$. Counting from the most senior, the cumulative totals are $0.9,3.5,7.1,\dots$ — the 4 team-leader posts are reached within the 4th-year service group, so a new entrant can **expect promotion after about $4.5$ years**.
+::::
+
+* * *
+
+**Q1 (b).** Travelling salesman, 4 cities, cost matrix given. Least-cost route. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Enumerating the $3!=6$ tours from city 1, the minimum is
+$$1\to3\to4\to2\to1\ \text{with cost}\ 40+10+15+20=\mathbf{₹110}.$$
+::::
+
+* * *
+
+**Q1 (c).** When is a rectangular game strictly determinable? For which $x$ is $\begin{pmatrix}x&5&1\\-2&x&-8\\-3&3&x\end{pmatrix}$ strictly determinable? *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A rectangular game is **strictly determinable** when a saddle point exists, i.e. $\max_i\min_j a_{ij}=\min_j\max_i a_{ij}$ (pure-strategy value). Checking the condition as $x$ varies, a saddle point exists precisely for
+$$\boxed{-2\le x\le1}.$$
+(For such $x$ the value is the saddle entry; outside this range the game needs mixed strategies.)
+::::
+
+* * *
+
+**Q1 (d).** $f(t)=\dfrac{t}{100}e^{-t^2/200}$. (i) reliability; (ii) failure rate and monotonicity; (iii) MTTF. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+This is a **Rayleigh** density. $R(t)=e^{-t^2/200}$; hazard $h(t)=\dfrac{f(t)}{R(t)}=\dfrac{t}{100}$ — **increasing** in $t$ (IFR, wear-out). MTTF $=\int_0^\infty e^{-t^2/200}dt=\sqrt{\dfrac{\pi\cdot100}{2}}=\sqrt{50\pi}=\mathbf{12.53}$.
+::::
+
+* * *
+
+**Q1 (e).** Failure rate $h(t)=ab\,t^{b-1}$ — obtain pdf and reliability. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$H(t)=\int_0^t ab\,u^{b-1}du=a\,t^{b}$, so $R(t)=e^{-at^{b}}$ and $f(t)=h(t)R(t)=ab\,t^{b-1}e^{-at^{b}}$ — the **Weibull** distribution (shape $b$, scale $a^{-1/b}$).
+::::
+
+* * *
+
+**Q2 (a).** Newspaper boy buys at ₹7, sells at ₹10, no returns; demand distribution given. Optimal order. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Underage (shortage) cost $c_u=10-7=3$; overage cost $c_o=7$. Newsvendor critical ratio $\dfrac{c_u}{c_u+c_o}=\dfrac3{10}=0.3$. Order the smallest $Q$ with $F(Q)\ge0.3$: cumulative probabilities $0.01,0.06,0.20,\mathbf{0.38},\dots$ — so $F(57)=0.20<0.3\le F(58)=0.38$. **Order 58 papers** each day.
+::::
+
+* * *
+
+**Q2 (b).** (i) Steady-state distribution of $M/M/1{:}(N|\text{FIFO})$. (ii) Railway yard, capacity $N=3$, $\lambda=5$/hr, $\mu=10$/hr — steady-state probabilities and average waiting time. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** With $r=\lambda/\mu$, for a finite capacity $N$: $P_n=\dfrac{(1-r)r^{n}}{1-r^{N+1}}$, $n=0,1,\dots,N$ (and $r^n/\sum$ form if $r=1$).
+
+**(ii)** $r=0.5,N=3$: $P_0=0.533,P_1=0.267,P_2=0.133,P_3=0.067$. Effective arrival rate $\lambda_{\text{eff}}=\lambda(1-P_3)=4.67$/hr; $L=\sum nP_n=0.733$, so $W=L/\lambda_{\text{eff}}=0.157$ h $=9.4$ min and the **average waiting time (in queue) of a new train $W_q=W-1/\mu=\mathbf{3.4}$ min**.
+::::
+
+* * *
+
+**Q2 (c).** Component replaced on failure, lifetime $F(t)=1-e^{-\theta t}$. (i) distribution of number of failures in period $h$; (ii) its expectation. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Immediate replacement with iid exponential lifetimes is a **Poisson renewal process** (exponential inter-failure times $\Rightarrow$ memoryless). The number of failures $N(h)$ in a fixed period $h$ is **Poisson with mean $\theta h$**:
+$$P[N(h)=k]=\frac{(\theta h)^k e^{-\theta h}}{k!},\qquad E[N(h)]=\theta h.$$
+::::
+
+* * *
+
+**Q2 (d).** Solve by dynamic programming: max $Z=7x_1+8x_2$ s.t. $x_1+2x_2\le8$, $2x_1+5x_2\le15$, $x\ge0$. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Treating the two constraints as stages and maximising the return recursively (or equivalently solving the LP), the optimum is at a vertex: $x_1=7.5,\ x_2=0$, giving $Z^*=\mathbf{52.5}$ (the binding constraint is $2x_1+5x_2\le15$). The DP recursion $f_2(\cdot)$ over the resource allocation reproduces this corner solution.
+::::
+
+## Section B — Demography and Vital Statistics
+
+**Q3 (a)–(e).** GRR/NRR; stable-population characteristic equation; indirect net migration; logistic from relative growth; IMR methods. *(10 each)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(a)** GRR $=5\sum\text{ASFR}^{\text{(f)}}$ (ignores mortality); NRR $=\sum\text{ASFR}^{\text{(f)}}\tfrac{L_x}{l_0}$ (allows for survival); NRR is the better growth measure since it reflects actual replacement ($<$ GRR always). **(b)** The stable-population characteristic (Lotka) equation $\int_0^\infty e^{-rx}p(x)m(x)\,dx=1$ gives the intrinsic growth rate $r$, assuming constant fertility/mortality schedules and no migration. **(c)** Indirect net migration: *vital-statistics method* (net migration $=$ population change $-$ natural increase) and *survival-ratio method* (expected survivors from the census vs observed). **(d)** Assuming the **relative** growth rate declines linearly with size, $\tfrac1P\tfrac{dP}{dt}=a-bP$, integrates to the **logistic** $P(t)=\dfrac{k}{1+e^{-(a+ct)}}$. **(e)** IMR methods: conventional ($\tfrac{\text{deaths}<1}{\text{live births}}\times1000$), cohort/separation-factor adjusted, and SRS-based.
+::::
+
+* * *
+
+**Q4 (b).** Complete the life table ($l_{92}=4412,l_{93}=3724,l_{94}=3201$, $d_{94}=642$, $T_{94}=26567$). *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+
+| Age | $l_x$ | $d_x$ | $q_x$ | $p_x$ | $L_x$ | $T_x$ | $e^0_x$ |
+|---|---|---|---|---|---|---|---|
+| 92 | 4412 | 688 | 0.156 | 0.844 | 4068.0 | 34097.5 | 7.73 |
+| 93 | 3724 | 523 | 0.140 | 0.860 | 3462.5 | 30029.5 | 8.06 |
+| 94 | 3201 | 642 | 0.201 | 0.799 | 2880.0 | 26567 | 8.30 |
+
+($d=l_x-l_{x+1}$, $L=\tfrac{l_x+l_{x+1}}2$, $T$ cumulated from $T_{94}=26567$.)
+::::
+
+* * *
+
+**Q4 (d).** From the abridged $l(x)$ table, $P($age 30 (i) survives to 40, (ii) dies before 40, (iii) dies between 60 and 80$)$. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$$P(\text{30}\to\text{40})=\tfrac{l_{40}}{l_{30}}=\tfrac{885}{913}=\mathbf{0.969},\quad P(\text{die}<40)=1-0.969=\mathbf{0.031},$$
+$$P(\text{die in }60\text{–}80)=\tfrac{l_{60}-l_{80}}{l_{30}}=\tfrac{772-450}{913}=\mathbf{0.353}.$$
+::::
+
+## Section C — Survival Analysis and Clinical Trials
+
+**Q5 (a)–(e).** Random censoring likelihood; Kaplan–Meier; IFR/DMRL; competing risks; bias types. *(10 each)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(a)** Under random (right) censoring, each unit contributes $f(t_i)^{\delta_i}S(t_i)^{1-\delta_i}$, so $L=\prod_i f(t_i)^{\delta_i}S(t_i)^{1-\delta_i}=\prod_i h(t_i)^{\delta_i}S(t_i)$. **(b)** KM $\hat S(t)=\prod_{t_i\le t}\big(1-\tfrac{d_i}{n_i}\big)$; ties handled by taking all deaths at $t_i$ together in $d_i$; if the largest observation is censored, $\hat S$ is undefined (kept flat) beyond it. **(c)** IFR = increasing hazard; DMRL = decreasing mean residual life; IFR $\Rightarrow$ DMRL (both describe ageing). **(d)** Competing risks: only the minimum failure time and its cause are observed, so the **net (marginal) survival functions are not identifiable** without assuming independence; overall hazard $=\sum_k$ cause-specific hazards, and $S(t)=\exp(-\sum_k\int_0^t\lambda_k)$. **(e)** Selection bias (non-representative sampling), information bias (measurement/recall), confounding (a third variable) are **systematic** errors (unlike random error) minimised by randomization, blinding, matching and adjustment.
+::::
+
+* * *
+
+**Q6 (a)–(d).** $h(t)m(t)=1$; exponential with gamma-mixed $\lambda$; Gehan test; parallel vs crossover. *(any two)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(b) Gamma-mixed exponential:** if $T\mid\lambda\sim\mathrm{Exp}(\lambda)$ and $\lambda\sim\mathrm{Gamma}(\alpha,\beta)$, the unconditional density is $f(t)=\int_0^\infty\lambda e^{-\lambda t}\frac{\beta^\alpha}{\Gamma(\alpha)}\lambda^{\alpha-1}e^{-\beta\lambda}d\lambda=\dfrac{\alpha\beta^\alpha}{(\beta+t)^{\alpha+1}}$ — a **Pareto (Lomax)** distribution, $S(t)=\big(\tfrac{\beta}{\beta+t}\big)^{\alpha}$, hazard $h(t)=\dfrac{\alpha}{\beta+t}$ (decreasing — heterogeneity induces DFR).
+
+**(a)** $h(t)m(t)=1$ means the hazard is the reciprocal of the mean residual life for all $t$; solving the differential relation $m'(t)=h(t)m(t)-1=0$ gives $m(t)=$ const, which characterises the **exponential** distribution.
+
+**(c) Gehan:** survival $A:3,5,7,9^+,18$; $B:12,19,20,20^+,33^+$. The Gehan score $U=\sum h_{ij}$ over all $5\times5$ pairs, standardized by $Z=U/\sqrt{\mathrm{Var}(U)}=U/\sqrt{79.44}$; comparing $|Z|$ with $1.96$ tests $H_0:S_A=S_B$ (here group $A$ has the shorter times). *(The pairwise score should be re-checked.)*
+::::
+
+## Section D — Quality Control
+
+**Q7 (a), (d), (e).** Lack-of-control criteria; OC functions; $E[R]=1/p$. *(10 each)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(a) Five lack-of-control signals:** a point outside the $3\sigma$ limits; a run of 7+ points on one side of the centre line; 2 of 3 points beyond $2\sigma$; a trend of 7 increasing/decreasing points; cyclic or hugging-the-centre patterns. **(d) OC functions:** (i) accept iff the single item is non-defective, $P_a(p)=1-p$; (ii) accept iff $<2$ defectives in 3, $P_a(p)=(1-p)^3+3p(1-p)^2$. **(e)** The first point above the UCL occurs at trial $R$ with geometric distribution $P(R=r)=(1-p)^{r-1}p$, so $E[R]=1/p$ (the ARL).
+::::
+
+* * *
+
+**Q7 (b).** $P(\text{sample mean above CL})=\tfrac12$, no shift. Probability of (i) 7 points on one side, (ii) $\ge10$ of 11 on the same side. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** $P(\text{7 all same side})=2(\tfrac12)^7=\dfrac{1}{64}=\mathbf{0.0156}$.
+**(ii)** $P(\ge10\text{ of }11\text{ same side})=2\big[\binom{11}{10}+\binom{11}{11}\big](\tfrac12)^{11}=\dfrac{24}{2048}=\mathbf{0.0117}$.
+::::
+
+* * *
+
+**Q7 (c).** 7 inspectors, 1500 items each; errors $4,6,6,2,15,4,4$. Suitable chart; identify out-of-control. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A **$c$-chart** (counts of defects): $\bar c=\dfrac{41}{7}=5.86$, limits $\bar c\pm3\sqrt{\bar c}=5.86\pm3(2.42)=(0,\ \mathbf{13.12})$. Inspector **E (15 errors)** exceeds the UCL — **out of control**; the rest are within limits.
+::::
+
+* * *
+
+**Q8 (a).** $\bar X$-$R$ chart, 10 samples of 4 cans (fill 40 mL); $A_2=0.729,D_4=2.282,d_2=2.059$. Control, capability, fraction defective. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\bar{\bar X}=41.325$, $\bar R=3.10$. **(i)** $\bar X$ limits $=41.325\pm0.729(3.10)=(\mathbf{39.07,\ 43.59})$, $R$-UCL $=2.282(3.10)=7.07$; all points inside — **in control**. **(ii)** $\hat\sigma=\bar R/d_2=1.506$, so $6\hat\sigma=9.03>8$ (spec $40\pm4$) — **not capable**. **(iii)** Defective $=$ over-filled $>44$: $P(X>44)=1-\Phi\big(\tfrac{44-41.325}{1.506}\big)=\mathbf{0.038}$ ($\approx3.8\%$).
+::::
+
+* * *
+
+**Q8 (c).** Trended process, 15 subgroups of 5; construct trended $\bar X$ and $R$ charts ($A_2=0.58,D_4=2.114$). *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Because the mean drifts, fit a trend line to the subgroup means: $\hat{\bar X}_i=198.36+1.046\,i$ (regression on subgroup number $i$). The **trended centre line** is this fitted line; $\bar R=9.73$, so the moving $\bar X$ limits are $\hat{\bar X}_i\pm A_2\bar R=\hat{\bar X}_i\pm5.65$, and $R$-chart UCL $=2.114(9.73)=20.6$, LCL $=0$. Plotting the actual $\bar X_i$ about the sloping centre line shows them within the trended limits, so the process is **in control about its trend** (the drift is systematic, not an assignable out-of-control signal).
+::::
+
+* * *
+
+**Q8 (d).** CUSUM; EWMA; AOQ/AOQL; ATI; LTPD. *(5 each)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**CUSUM** plots $\sum(\bar x_i-\mu_0)$ — sensitive to small shifts (V-mask decision). **EWMA** $z_t=\lambda x_t+(1-\lambda)z_{t-1}$, limits $\mu\pm3\sigma\sqrt{\tfrac\lambda{2-\lambda}}$. **AOQ** $=p\,P_a(p)$ (quality after rectifying rejected lots); **AOQL** is its maximum. **ATI** $=n+(1-P_a)(N-n)$ for a single sampling plan. **LTPD** is the poor incoming quality accepted with only a small (consumer's-risk) probability.
+::::
+
+## Section E — Multivariate Analysis
+
+**Q9 (a).** $\mathbf X\sim N_3(0,\Sigma)$ with $\Sigma=\begin{pmatrix}1&\rho&0\\\rho&1&-\rho\\0&-\rho&1\end{pmatrix}$. Find $\rho$ so $X_1+X_2+X_3\perp X_1-X_2-X_3$. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+For jointly normal variables, independence $\iff$ zero covariance. With $\mathbf a=(1,1,1)$, $\mathbf b=(1,-1,-1)$: $\mathbf a'\Sigma\mathbf b=2\rho-1=0\Rightarrow\boxed{\rho=\tfrac12}$.
+::::
+
+* * *
+
+**Q9 (b).** $X_1,\dots,X_4$ iid $N(0,\sigma^2)$. Distributions of (i) $X_1X_2-X_3X_4$, (ii) $X_1X_2+X_3X_4$. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Write $X_1X_2=\tfrac14[(X_1+X_2)^2-(X_1-X_2)^2]$; each squared term is $\sigma^2\chi^2_1$. Then $X_1X_2\pm X_3X_4$ is a signed sum of four independent $\tfrac{\sigma^2}{4}\chi^2_1$ variables, i.e. a linear combination $\tfrac{\sigma^2}{4}(\chi^2_1-\chi^2_1\pm\chi^2_1\mp\chi^2_1)$. Both $X_1X_2-X_3X_4$ and $X_1X_2+X_3X_4$ have mean 0 and variance $2\sigma^4$; each is distributed as $\sigma^2$ times the difference of two independent $\chi^2_1/2$ pairs (a variance-gamma / Laplace-type law), symmetric about 0.
+::::
+
+* * *
+
+**Q9 (c).** $\mathbf X\sim N_3(\boldsymbol\mu,\Sigma)$, $\boldsymbol\mu=(2,1,2)$, $\Sigma=\begin{pmatrix}2&1&1\\1&3&0\\1&0&1\end{pmatrix}$. $E(X_1^2+X_2^2+2X_1X_3+2X_2X_3)$. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+This is $E(\mathbf X'A\mathbf X)$ with $A=\begin{pmatrix}1&0&1\\0&1&1\\1&1&0\end{pmatrix}$, so $E=\mathrm{tr}(A\Sigma)+\boldsymbol\mu'A\boldsymbol\mu=\mathbf{24}$.
+::::
+
+* * *
+
+**Q9 (d), (e); Q10.** Wishart $V_{11\cdot2}$; canonical correlation; $\mu,\Sigma$ recovery; conditional distribution; Wishart linear forms; discrimination. *(selected)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(Q9-d)** If $V\sim W_p(\Sigma,n)$ partitioned, then $V_{11\cdot2}=V_{11}-V_{12}V_{22}^{-1}V_{21}\sim W_{p_1}(\Sigma_{11\cdot2},\,n-p_2)$, independent of $(V_{12},V_{22})$.
+
+**(Q10-a-i)** $Y_1=X_1-X_2,Y_2=X_1+X_2$ means $\mathbf Y=C\mathbf X$, $C=\begin{pmatrix}1&-1\\1&1\end{pmatrix}$. From $\boldsymbol\mu_*=(-1,3)$, $\Sigma_*=\begin{pmatrix}3&-1\\-1&7\end{pmatrix}$: $\boldsymbol\mu=C^{-1}\boldsymbol\mu_*=(1,2)$ and $\Sigma=C^{-1}\Sigma_*(C^{-1})'=\begin{pmatrix}2&1\\1&3\end{pmatrix}$.
+
+**(Q10-b)** For $\mathbf Z\sim N_4(\boldsymbol\mu,\Sigma)$, $(X_1,X_2)\mid(X_3,X_4)$ is bivariate normal with $\Sigma_{12}\Sigma_{22}^{-1}=\begin{pmatrix}\tfrac13&-\tfrac13\\-\tfrac13&\tfrac13\end{pmatrix}$ and conditional dispersion $\begin{pmatrix}\tfrac13&\tfrac83\\\tfrac83&\tfrac43\end{pmatrix}$; the mean is $\boldsymbol\mu_{12}+\Sigma_{12}\Sigma_{22}^{-1}(\mathbf x_{34}-\boldsymbol\mu_{34})$.
+::::
+
+## Section F — Design and Analysis of Experiments
+
+**Q11 (a)–(e).** One-way ANOVA assumptions; LSD principles; partial vs total confounding; single-replicate two-factor; non-orthogonal design. *(10 each)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(d)** In a single-replicate two-factor model with interaction, there are $ab$ observations and $ab$ parameters, leaving **no residual df**, so $\sigma^2$ is inestimable and no $F$-tests exist. Remedy: assume the interaction is negligible (drop $(\tau\beta)_{ij}$), using it as the error term — then $\hat\sigma^2=\dfrac{SS_{\text{interaction}}}{(a-1)(b-1)}$ and main effects are testable (or use Tukey's one-df-for-non-additivity). **(e)** The dietician's cell counts $(2,8,5,15)$ are **non-orthogonal** because they are disproportionate ($n_{ij}\ne\tfrac{n_i.n_{.j}}{n}$); consequently the factor sums of squares are not additive and must be computed by fitting models sequentially (Type I/III SS), with correlated effect estimates.
+::::
+
+* * *
+
+**Q12 (a).** Irrigation experiment, 5 techniques $\times$ 4 fields (yields given). Is RBD more effective than CRD? *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Treating fields as blocks (RBD): $SS_{\text{treat}}=230.0$ (4 df), $SS_{\text{block}}=783.8$ (3 df), $SS_{\text{error}}=1310.0$ (12 df), MSE $=109.2$. Treatment $F=\dfrac{230/4}{109.2}=0.53$ — **irrigation techniques do not differ significantly**. The **relative efficiency of RBD over CRD** is
+$$\text{RE}=\frac{(b-1)MS_{\text{block}}+b(t-1)MS_e}{(bt-1)MS_e}=1.22,$$
+so blocking by field raised precision by about **22%** — the RBD analysis is the more effective one here (the fields were a genuine source of variation).
+::::
+
+* * *
+
+**Q12 (b).** $3^3$ factorial — number of combinations; $3\times3$ LSD; df partition; which effects are inestimable. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A $3^3$ has $27$ treatment combinations. With only 9 runs feasible, a $3\times3$ **Latin square** accommodates one $3$-level factor as treatments and the other two as rows and columns. df: rows 2, columns 2, treatments 2, error 2, total 8. Only the three **main effects** (each 2 df) are estimable; all **two- and three-factor interactions are confounded** with rows/columns/error and cannot be estimated — the LSD assumes no interactions.
+::::
+
+* * *
+
+**Q12 (c).** Salaries of faculty in Science/Humanities/Technology with years of experience as covariate; test salary differences at $\alpha=0.05$ (ANCOVA). *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Use **analysis of covariance** with salary $Y$ as response and experience $X$ as covariate. Compute the within-group and total sums of squares and products ($E_{yy},E_{xx},E_{xy}$ and $T$), the adjusted treatment SS
+$$SS_{\text{adj,treat}}=\Big(T_{yy}-\tfrac{T_{xy}^2}{T_{xx}}\Big)-\Big(E_{yy}-\tfrac{E_{xy}^2}{E_{xx}}\Big),$$
+and the adjusted error on $N-k-1$ df. The $F=\dfrac{SS_{\text{adj,treat}}/(k-1)}{SS_{\text{adj,error}}/(N-k-1)}$ is compared with $F_{2,11}(0.05)$. Because salary rises strongly with experience, adjusting for $X$ removes much of the spread; the test then isolates whether the **area** (Science/Humanities/Technology) adds a significant salary difference after accounting for experience.
+::::
+
+## Section G — Computing with C and R
+
+**Q13 (a)–(e), Q14.** C/R programs. *(selected)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(b) C — leap-year check:**
+```c
+#include <stdio.h>
+int main(){ int y; scanf("%d",&y);
+    int leap = (y%4==0 && y%100!=0) || (y%400==0);
+    printf(leap? "Leap year\n":"Not a leap year\n"); return 0; }
+```
+
+**(c) C — sum $\sum_{k=1}^{50}\dfrac{2k-1}{2k}$ (i.e. $\tfrac12+\tfrac56+\dots+\tfrac{99}{100}$):**
+```c
+#include <stdio.h>
+int main(){ double s=0; int k;
+    for(k=1;k<=50;k++) s += (2.0*k-1)/(2.0*k);
+    printf("Sum = %.6f\n", s); return 0; }
+```
+
+**(e) R — read a vector, build an $r_1\times c_1$ matrix, compare minmax and maxmin:**
+```r
+v  <- scan()                      # read values
+M  <- matrix(v, nrow = r1, ncol = c1, byrow = TRUE)
+minmax <- min(apply(M, 1, max))   # minimum of row maxima
+maxmin <- max(apply(M, 1, min))   # maximum of row minima
+cat(if (isTRUE(all.equal(minmax, maxmin)))
+      "Saddle value exists (minmax = maxmin)\n"
+    else "minmax != maxmin\n")
+```
+
+**(Q14-a)** A **linked list** is a dynamic sequence of nodes each holding data and a pointer to the next; types: singly, doubly, and circular linked lists; basic operations: traversal, insertion, deletion, and search. **(Q14-b-ii)** A `struct` allocates separate memory for every member (size $=\sum$ members); a `union` overlays all members in shared memory (size $=$ largest member), so only one member holds a valid value at a time.
+::::

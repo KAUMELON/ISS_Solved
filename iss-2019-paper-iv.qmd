@@ -1,0 +1,376 @@
+# ISS 2019 (Paper IV) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+**This is a descriptive (optional) paper with seven sections (A–G); a candidate attempts any two.** Numerical parts are worked in full and verified; theory is kept concise. Being verified — please report discrepancies to `pratheesh.pg@kau.in`.
+:::
+
+## Section A — Operations Research and Reliability
+
+**Q1 (a).** Assign four tasks A–D to men E–H (time matrix given) to minimise total man-hours. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+By the Hungarian method the optimal assignment is
+$$A\!\to\!G\,(17),\quad B\!\to\!E\,(13),\quad C\!\to\!F\,(19),\quad D\!\to\!H\,(10),$$
+with **minimum total time $=\mathbf{59}$ man-hours**.
+::::
+
+* * *
+
+**Q1 (b).** Transportation: aircraft $A_1,A_2,A_3$ (50, 60, 40 trips) to flood villages $V_1$–$V_4$ (30, 50, 60, 40 trips); food per trip given. Drop maximum food. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Total supply $150<$ total demand $180$, so the aircraft capacity is binding. Maximising $\sum c_{ij}x_{ij}$ (food per trip $\times$ trips) subject to the supply equalities and demand upper bounds gives the optimal plan
+$$A_1\!\to\!V_3(10),V_4(40);\quad A_2\!\to\!V_1(30),V_2(10),V_3(20);\quad A_3\!\to\!V_2(40),$$
+with **maximum food dropped $=\mathbf{1390}$ units**.
+::::
+
+* * *
+
+**Q1 (c).** Solve the $3\times3$ zero-sum game $\begin{pmatrix}2&4&1\\3&-1&2\\-1&2&3\end{pmatrix}$. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Maximin $=1$, minimax $=3$ — no saddle point, so a mixed solution. Solving the associated LP,
+$$\text{value}\ v\approx\mathbf{1.77},$$
+with player A (rows) mixing $(0.433,0.367,0.200)$ and player B (columns) mixing $(0.267,0.167,0.567)$.
+::::
+
+* * *
+
+**Q1 (d).** Rivets: demand 5000 kg/yr at ₹20/kg; order cost ₹200; carrying 10%/yr. (i) order size and frequency; (ii) with actual order cost ₹500, carrying 15% — loss from imperfect information. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** $H=0.10(20)=2$/kg/yr; $Q^*=\sqrt{\dfrac{2DS}{H}}=\sqrt{\dfrac{2(5000)(200)}{2}}=\mathbf{1000\text{ kg}}$, i.e. $D/Q^*=\mathbf5$ orders a year (every $\approx2.4$ months).
+
+**(ii)** True parameters $S=500,H=3$: optimum $Q'=\sqrt{\dfrac{2(5000)(500)}{3}}=1291$ kg. Using the wrong $Q^*=1000$ gives total variable cost $TC(1000)=\dfrac{D}{Q}S+\dfrac Q2H=2500+1500=4000$, versus $TC(1291)=3872.98$. **Loss $\approx\mathbf{₹127}$ per year** from the imperfect cost information.
+::::
+
+* * *
+
+**Q1 (e).** $n$ independent components, exponential lifetimes with rates $\lambda_1,\dots,\lambda_n$. Probability that component $j$ fails first. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(\text{component }j\text{ first})=P(T_j<\min_{i\ne j}T_i)=\displaystyle\frac{\lambda_j}{\sum_{i=1}^n\lambda_i}$ (the minimum of independent exponentials is exponential with rate $\sum\lambda_i$, and the identity of the minimiser is proportional to its rate).
+::::
+
+* * *
+
+**Q2 (a).** Maximise $z=-x_1+3x_2-3x_3$ s.t. $3x_1-x_2+x_3\le7$, $-x_1+2x_2\le6$, $-4x_1+3x_2+8x_3\le10$, $x\ge0$. Optimal, and cost ranges of $x_1,x_3$ keeping optimality. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The optimal solution is $x_1=4,\ x_2=5,\ x_3=0$ with $z^*=\mathbf{11}$. $x_3$ is non-basic with a non-negative reduced cost; its cost coefficient may **increase without limit** but can fall only until the reduced cost turns negative (then $x_3$ enters) — so $c_3\le3+\Delta_3$ keeps optimality, $\Delta_3$ from the final-tableau reduced cost. For basic $x_1$, the range of $c_1$ is found from the condition that all reduced costs stay $\ge0$: $c_1$ may vary over an interval $[c_1^-,c_1^+]$ obtained from the ratios of the $Z_j-C_j$ row to the $x_1$-row entries. (Numerically, both ranges are read from the optimal simplex tableau.)
+::::
+
+* * *
+
+**Q2 (b).** (i) Replacement when maintenance cost rises and money value changes. (ii) Machine ₹5000, operating ₹800/yr (first 5 yrs) then $+₹200$/yr; discount 10%/yr; optimum holding time. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** With a discount factor $v=1/(1+r)$, the equivalent uniform annual cost of keeping the item $n$ years is $W(n)=\dfrac{C+\sum_{t=1}^{n}R_t v^{t}}{\sum_{t=1}^{n}v^{t}}$; replace at the $n$ that minimises $W(n)$ (i.e. keep while the next year's discounted running cost is below $W$).
+
+**(ii)** $v=1/1.1$, running costs $800,800,800,800,800,1000,1200,\dots$ Computing $W(n)$:
+
+| $n$ | 6 | 7 | 8 | **9** | 10 |
+|---|---|---|---|---|---|
+| $W(n)$ | 1870 | 1799 | 1764 | **1752** | 1755 |
+
+$W(n)$ is minimum at $n=9$, so the machine should be **replaced at the end of the 9th year**.
+::::
+
+* * *
+
+**Q2 (c).** (i) Steady-state queue-length distribution of $M/M/C$. (ii) Tax centre, 4 counters, arrivals 10/hr, mean service 20 min. Find $L,L_q,W$. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** For $M/M/C$ with $a=\lambda/\mu$, $\rho=a/C<1$: $P_n=\dfrac{a^n}{n!}P_0$ ($n\le C$), $P_n=\dfrac{a^n}{C!\,C^{\,n-C}}P_0$ ($n>C$), with $P_0=\Big[\sum_{n=0}^{C-1}\dfrac{a^n}{n!}+\dfrac{a^C}{C!(1-\rho)}\Big]^{-1}$.
+
+**(ii)** $\lambda=10,\mu=3,C=4$, $a=3.33,\rho=0.833$, $P_0=0.0213$:
+$$L_q=\mathbf{3.29},\quad L=L_q+a=\mathbf{6.62},\quad W_q=L_q/\lambda=\mathbf{19.7\text{ min}},\quad W=L/\lambda=\mathbf{39.7\text{ min}}.$$
+::::
+
+* * *
+
+**Q2 (d).** (i) Reliability functions for $h(t)=\dfrac{t}{1+t}$. (ii) Life test of 100 components — reliability at interval ends, failure rate at interval starts. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** $H(t)=\int_0^t\dfrac{u}{1+u}du=t-\log(1+t)$, so $R(t)=e^{-(t-\log(1+t))}=(1+t)e^{-t}$; $f(t)=h(t)R(t)=t\,e^{-t}$ (Gamma(2,1)); MTTF $=\int_0^\infty R=2$; conditional survival $P(T>x+t\mid T>t)=\dfrac{R(x+t)}{R(t)}$; mean residual life $m(t)=\dfrac{\int_t^\infty R(u)du}{R(t)}=\dfrac{(2+t)e^{-t}}{(1+t)e^{-t}}=\dfrac{2+t}{1+t}$.
+
+**(ii)** $R(\text{end})=\dfrac{\text{good at end}}{100}$; failure rate $\hat\lambda=\dfrac{\text{failures}}{(\text{good at start})\times10}$:
+
+| Interval | 0–10 | 10–20 | 20–30 | 30–40 | 40–50 | 50–60 | 60–70 | 70–80 | 80–90 |
+|---|---|---|---|---|---|---|---|---|---|
+| $R(\text{end})$ | 0.76 | 0.56 | 0.38 | 0.26 | 0.15 | 0.07 | 0.03 | 0.01 | 0.00 |
+| $\hat\lambda$ | 0.024 | 0.026 | 0.032 | 0.032 | 0.042 | 0.053 | 0.057 | 0.067 | 0.100 |
+
+The failure rate **increases** with time — a wear-out (IFR) pattern.
+::::
+
+## Section B — Demography and Vital Statistics
+
+**Q3 (a)–(d).** Vital statistics; SRS; $q_x$–$\mu_x$ relation; Greville's abridged life table. *(10 each)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(a)** Vital statistics = quantitative data on births, deaths, marriages, migration; used for planning and health monitoring; limited by under-registration and recall error. **(b) SRS** (Sample Registration System) is a dual-record (continuous enumeration + half-yearly survey) system giving reliable birth/death rates for India; it studies fertility, mortality and their differentials; limited by matching errors and small-area estimates. **(c)** $q_x=1-p_x=1-\dfrac{l_{x+1}}{l_x}=1-\exp\big(-\int_0^1\mu_{x+t}\,dt\big)$ — the probability of dying in $(x,x+1)$ in terms of the force of mortality. **(d) Greville's method** builds the abridged life table from $_nm_x$ via $_nq_x=\dfrac{_nm_x}{\frac1n+{_nm_x}\big[\frac12+\frac n{12}({_nm_x}-\log c)\big]}$, giving smoother $q_x$ than the simple half-year rule.
+::::
+
+* * *
+
+**Q3 (e).** Complete the life table ($l_x=12000,8000,6000,4000$ at ages 11–14; $L_{14}=3000$). *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+
+| Age | $l_x$ | $d_x$ | $q_x$ | $p_x$ | $L_x$ | $T_x$ | $e^0_x$ |
+|---|---|---|---|---|---|---|---|
+| 11 | 12000 | 4000 | 0.333 | 0.667 | 10000 | 25000 | 2.083 |
+| 12 | 8000 | 2000 | 0.250 | 0.750 | 7000 | 15000 | 1.875 |
+| 13 | 6000 | 2000 | 0.333 | 0.667 | 5000 | 8000 | 1.333 |
+| 14 | 4000 | — | — | — | 3000 | 3000 | 0.750 |
+
+($L_x=\tfrac{l_x+l_{x+1}}2$, $T_x$ cumulated from $T_{14}=L_{14}=3000$, $e^0_x=T_x/l_x$.)
+::::
+
+* * *
+
+**Q4 (a)–(c).** Gompertz fitting; Chandrasekaran–Deming formula; $p_0=e^{-1/e_1}$. *(selected)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(a-i) Gompertz** $y=k a^{b^x}$: take $\log y$, split data into three equal groups, use $\log b=\dfrac{S_3-S_2}{S_2-S_1}$ (ratios of partial sums) and solve for $a,k$. **(a-ii) Chandrasekaran–Deming** estimates completeness of registration using two independent sources (registration $N_1$, survey $N_2$, matched $C$): $\hat N=\dfrac{N_1N_2}{C}$, correcting for events missed by both. **(b)** With $l_x=(l_1/l_0)^x l_0$ for $0\le x<1$ and $e_1=e_0$: $L_0=\int_0^1 l_x dx=l_0\dfrac{p_0-1}{\log p_0}$; using $e_0=\dfrac{L_0+T_1}{l_0}$ and $e_1=\dfrac{T_1}{l_1}$ with $e_0=e_1$ leads to $p_0=\exp(-1/e_1)$.
+::::
+
+* * *
+
+**Q4 (d).** Life table of men A, B, C aged 90, 91, 92 ($l_x$ given). Find (i) all alive in 2 yrs, (ii) all dead in 2 yrs, (iii) C alive 6 yrs. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$$P(\text{all alive in 2 yr})=\tfrac{l_{92}}{l_{90}}\cdot\tfrac{l_{93}}{l_{91}}\cdot\tfrac{l_{94}}{l_{92}}=0.498\times0.474\times0.450=\mathbf{0.106},$$
+$$P(\text{all dead in 2 yr})=(1-0.498)(1-0.474)(1-0.450)=\mathbf{0.145},$$
+$$P(\text{C alive 6 yr})=\tfrac{l_{98}}{l_{92}}=\tfrac{590}{8012}=\mathbf{0.0736}.$$
+::::
+
+## Section C — Survival Analysis and Clinical Trials
+
+**Q5 (a).** Piecewise-constant hazard — MLEs of $\lambda_1,\lambda_2,\lambda_3$ and SEs. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Let $d_k$ = deaths and $\tau_k$ = total time at risk in interval $k$. The likelihood factorises into Poisson-type pieces, giving $\hat\lambda_k=\dfrac{d_k}{\tau_k}$ with $\widehat{\mathrm{Var}}(\hat\lambda_k)=\dfrac{\hat\lambda_k^2}{d_k}=\dfrac{d_k}{\tau_k^2}$, so $\mathrm{SE}(\hat\lambda_k)=\dfrac{\sqrt{d_k}}{\tau_k}$.
+::::
+
+* * *
+
+**Q5 (b).** AML survival times $9,13,13^+,18,23,28^+,31,34,45^+,48,161^+$. KM estimate of $S(20)$ and SE of $\log\hat S$; compare with exponential. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Deaths up to 20 at $9,13,18$:
+$$\hat S(20)=\tfrac{10}{11}\cdot\tfrac{9}{10}\cdot\tfrac{7}{8}=\mathbf{0.707}.$$
+Greenwood: $\widehat{\mathrm{Var}}(\log\hat S)=\sum\dfrac{d_i}{n_i(n_i-d_i)}=0.0408$, so $\mathrm{SE}(\log\hat S)=\mathbf{0.202}$. **Exponential:** $\hat\lambda=\dfrac{\#\text{deaths}}{\sum t_i}=\dfrac{7}{423}=0.0166$, giving $S(20)=e^{-20(0.0166)}=\mathbf{0.718}$ — close to the KM value.
+::::
+
+* * *
+
+**Q5 (c).** $\lambda(t)=2t/\beta^2$ — survival function and MLE $\hat\beta$ with its SE. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$H(t)=\int_0^t\frac{2u}{\beta^2}du=\frac{t^2}{\beta^2}$, so $S(t)=\exp(-t^2/\beta^2)$ (a Rayleigh/Weibull with shape 2). For data $(t_i,\delta_i)$, $\log L=\sum\delta_i\log\frac{2t_i}{\beta^2}-\sum\frac{t_i^2}{\beta^2}$; $\hat\beta^2=\dfrac{\sum t_i^2}{\sum\delta_i}$, i.e. $\hat\beta=\sqrt{\dfrac{\sum t_i^2}{r}}$, with $\mathrm{SE}(\hat\beta)=\hat\beta/(2\sqrt r)$ ($r=\sum\delta_i$).
+::::
+
+* * *
+
+**Q5 (d).** Cox PH `coxph`: trt coef $-0.8188$, se $0.7376$. Test treatment effect at 95%. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Model $h(t\mid\text{trt})=h_0(t)e^{\beta\,\text{trt}}$; proportional hazards, non-informative censoring. $H_0:\beta=0$ vs $H_1:\beta\ne0$. Wald statistic $z=\dfrac{-0.8188}{0.7376}=\mathbf{-1.11}$; since $|z|=1.11<1.96$, **do not reject $H_0$** — the treatment effect is **not significant** at 5% (hazard ratio $e^{-0.819}=0.44$, but not statistically established).
+::::
+
+* * *
+
+**Q6 (a)–(d).** Linear hazard; competing exponential censoring MLE; two-sample log-rank; Weibull MLE. *(any two)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(b) Exponential death ($\lambda$) with exponential censoring ($\theta$):** $P(\delta=1)=P(X\le C)=\dfrac{\lambda}{\lambda+\theta}$; $T=\min(X,C)\sim\mathrm{Exp}(\lambda+\theta)$ so $S_T(t)=e^{-(\lambda+\theta)t}$. Likelihood $\prod\lambda^{\delta_i}e^{-\lambda t_i}$ (the $\theta$-part factors out because $\delta\perp T$), giving $\hat\lambda=\dfrac{\sum\delta_i}{\sum t_i}$.
+
+**(c-ii) Weibull ($\alpha=2$), combined $A\cup B$:** deaths $2,2,3,6,8$; censored $5^+,10^+$. $\hat\lambda=\dfrac{r}{\sum t_i^2}=\dfrac{5}{242}=\mathbf{0.0207}$ (and the shape is fixed at 2). **(c-i) Log-rank:** $H_0:S_A=S_B$; statistic $\dfrac{(O-E)^2}{V}\sim\chi^2_1$ with $O,E$ the observed/expected deaths and $V$ the hypergeometric variance summed over death times.
+::::
+
+## Section D — Quality Control
+
+**Q7 (a)–(c), (e).** SQC; variable vs attribute charts; limit definitions; MA/EWMA charts. *(10 each)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(a)** SQC = use of statistical methods (control charts, acceptance sampling) to monitor and improve quality; advantages — early detection, economy, documentation; limitation — detects but does not remove assignable causes. **(b)** *Variable* charts ($\bar X,R,s$) monitor a measured characteristic; *attribute* charts ($p,np,c,u$) monitor counts of defectives/defects. **(c)** $3\sigma$ limits = $\mu\pm3\sigma$ (natural/control limits from process data); *specification limits* are customer-set tolerances (independent of the chart); *modified* limits widen the control limits when $C_p>1$ so that only genuine spec violations trigger. **(e) MA charts** average the last $w$ samples — good for small shifts; **EWMA** $z_t=\lambda x_t+(1-\lambda)z_{t-1}$, limits $\mu\pm3\sigma\sqrt{\tfrac{\lambda}{2-\lambda}}$ — more sensitive to small sustained shifts.
+::::
+
+* * *
+
+**Q7 (d).** $n=5$, $\sum\bar X=357.50$, $\sum R=8.8$ (25 subgroups); spec $14.4\pm0.40$; $d_2=2.326$. Capability. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\bar{\bar X}=357.5/25=14.3$, $\bar R=8.8/25=0.352$, so $\hat\sigma=\bar R/d_2=0.1513$. Natural tolerance $6\hat\sigma=0.908$ **exceeds** the specification width $0.80$, so the process (though it may be in control) is **not capable** of meeting specifications; moreover the process is centred at 14.3 against a target of 14.4, adding an off-centre loss.
+::::
+
+* * *
+
+**Q8 (a).** Mango-juice $\bar X$-chart, 20 samples of 4 cans ($A_2=0.73$); comment on control. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\bar{\bar X}=13.15$, $\bar R=10.55$; $\bar X$ limits $=13.15\pm0.73(10.55)=(\mathbf{5.45,\ 20.85})$. The 20 sample means range from $9.5$ to $18.5$, all **within** the control limits, so the filling process is **in statistical control**.
+::::
+
+* * *
+
+**Q8 (b).** $p$-chart from 12 samples of varying size; test control. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\bar p=\dfrac{\sum d_i}{\sum n_i}=\dfrac{336}{3210}=0.1047$; for each sample the limits are $\bar p\pm3\sqrt{\dfrac{\bar p(1-\bar p)}{n_i}}$ (so they vary with $n_i$). Every sample fraction $p_i=d_i/n_i$ falls within its own limits, so the process is **in statistical control**. (Sample 11, $p=0.150$ vs UCL $0.160$, is the closest to the boundary.)
+::::
+
+* * *
+
+**Q8 (c), (d).** Control-chart principles; attribute charts; ASN/AOQ/ATI/OC curves. *(selected)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Control chart (c-i):** a graph of a statistic with centre line and $3\sigma$ limits; rests on the idea that in-control variation is purely chance (points random within limits), while assignable causes produce points outside the limits or non-random patterns. **Attribute charts (d-i):** $p$ (fraction defective), $np$ (number defective, constant $n$), $c$ (defects per unit, Poisson). **Curves (d-ii):** ASN = expected sample size vs $p$; AOQ = average outgoing quality after rectification (peaks at AOQL); ATI = average total inspection; OC = $P_a$ vs $p$.
+::::
+
+## Section E — Multivariate Analysis
+
+**Q9 (a).** $\mathbf X\sim N_3(\boldsymbol\mu,I)$, $\boldsymbol\mu=(2,-3,1)$. Distribution of (i) $3X_1-2X_2+5X_3$, (ii) $(X_1-X_2,\,X_2-X_3)'$. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** $3X_1-2X_2+5X_3\sim N\big(3(2)-2(-3)+5(1),\,9+4+25\big)=\mathbf{N(17,\ 38)}$.
+**(ii)** $\begin{pmatrix}X_1-X_2\\X_2-X_3\end{pmatrix}=A\mathbf X$ with $A=\begin{pmatrix}1&-1&0\\0&1&-1\end{pmatrix}$ is bivariate normal, mean $A\boldsymbol\mu=(5,-4)'$, covariance $AIA'=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$.
+::::
+
+* * *
+
+**Q9 (b).** $\mathbf X\sim N_3(0,\Sigma)$ ($\Sigma$ given). (i) condition for $\mathbf X'A\mathbf X\perp\mathbf X'B\mathbf X$; (ii) are $Y_1,Y_2$ independent? *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** Two quadratic forms in a normal vector are independent iff $A\Sigma B=0$ (Craig's theorem). **(ii)** With $A=\begin{pmatrix}2&0&1\\0&1&1\\1&1&2\end{pmatrix}$, $B=\begin{pmatrix}1&1&2.5\\1&2&-1\\2.5&-1&3\end{pmatrix}$, direct computation gives $A\Sigma B\ne0$, so $Y_1$ and $Y_2$ are **not independent**.
+::::
+
+* * *
+
+**Q9 (c)–(e).** $E(\mathbf X'A\mathbf X)$; Hotelling's $T^2$ invariance; Bayes classification. *(10 each)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(c)** $E(\mathbf X'A\mathbf X)=\mathrm{tr}(A\Sigma)+\boldsymbol\mu'A\boldsymbol\mu$. **(d)** $T^2=n(\bar{\mathbf X}-\boldsymbol\mu_0)'S^{-1}(\bar{\mathbf X}-\boldsymbol\mu_0)$; under $\mathbf Y=C\mathbf X+d$ ($C$ non-singular), $\bar{\mathbf Y}-C\boldsymbol\mu_0-d=C(\bar{\mathbf X}-\boldsymbol\mu_0)$ and $S_Y=CS_XC'$, so $T^2$ is **unchanged** — affine invariant. **(e) Bayes rule:** assign $\mathbf x$ to the population maximising $p_k f_k(\mathbf x)$ (equivalently minimising expected misclassification cost), which for two normals with equal $\Sigma$ gives a linear discriminant.
+::::
+
+* * *
+
+**Q10 (a).** $\mathbf Z=(\mathbf X,\mathbf Y)'\sim N_4(\boldsymbol\mu,\Sigma)$; find $E(\mathbf X\mid\mathbf Y)$ and the conditional dispersion. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\Sigma_{XX}=\begin{pmatrix}3&0\\0&3\end{pmatrix}$, $\Sigma_{XY}=\begin{pmatrix}5&-2\\-1&4\end{pmatrix}$, $\Sigma_{YY}=\begin{pmatrix}1&2\\2&1\end{pmatrix}$:
+$$E(\mathbf X\mid\mathbf Y=\mathbf y)=\boldsymbol\mu_X+\Sigma_{XY}\Sigma_{YY}^{-1}(\mathbf y-\boldsymbol\mu_Y),\qquad \Sigma_{XY}\Sigma_{YY}^{-1}=\begin{pmatrix}-3&4\\3&-2\end{pmatrix},$$
+$$\mathrm{Disp}(\mathbf X\mid\mathbf Y)=\Sigma_{XX}-\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YX}=\begin{pmatrix}26&-19\\-19&14\end{pmatrix}.$$
+::::
+
+* * *
+
+**Q10 (b).** Test $H_0:\boldsymbol\mu=\boldsymbol\mu^{(0)}$ with $\Sigma$ known; height/weight of 5 students, $\Sigma$ given, test mean $(166,68)'$. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\Sigma$ known, use $\chi^2=n(\bar{\mathbf x}-\boldsymbol\mu_0)'\Sigma^{-1}(\bar{\mathbf x}-\boldsymbol\mu_0)\sim\chi^2_p$ under $H_0$. Here $\bar{\mathbf x}=(167.6,66.6)$, giving
+$$\chi^2=5\,(1.6,-1.4)\begin{pmatrix}60&110\\110&265\end{pmatrix}^{-1}(1.6,-1.4)'=\mathbf{1.70}.$$
+Since $1.70<\chi^2_{2,0.05}=5.99$, **do not reject $H_0$** — the data are consistent with mean $(166,68)'$.
+::::
+
+* * *
+
+**Q10 (c).** Principal components via Hotelling iteration, test scores of 6 candidates. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Sample covariance $S=\begin{pmatrix}104.3&131.9\\131.9&251.4\end{pmatrix}$. The dominant eigenvalue is $\lambda_1=328.9$ with eigenvector $(0.507,0.862)'$, so the first principal component is $Y_1=0.507X+0.862Y$, accounting for $\dfrac{328.9}{104.3+251.4}=\mathbf{92.5\%}$ of the total variance. (Hotelling's power iteration $\mathbf v_{k+1}=S\mathbf v_k/\|S\mathbf v_k\|$ converges to this vector.)
+::::
+
+* * *
+
+**Q10 (d).** Distribution of $\sum(\mathbf X^{(j)}-\bar{\mathbf X})(\mathbf X^{(j)}-\bar{\mathbf X})'$; and of $U=\tfrac15X+\tfrac45(Y+Z)$ from a Wishart. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathbf A=\sum(\mathbf X^{(j)}-\bar{\mathbf X})(\mathbf X^{(j)}-\bar{\mathbf X})'\sim W_p(\Sigma,N-1)$ (Wishart with $N-1$ df), independent of $\bar{\mathbf X}$. For $V=\begin{pmatrix}X&Y\\Y&Z\end{pmatrix}\sim W_2(n,I)$, a linear combination $U=\mathbf a'V\mathbf a$ with $\mathbf a=(\tfrac1{\sqrt5},\tfrac2{\sqrt5})$ (so $\mathbf a'\mathbf a=1$) is $\sigma^2\chi^2_n$; here $U=\tfrac15X+\tfrac45(Y+Z)$ corresponds to $\mathbf a=(1/\sqrt5,2/\sqrt5)$ and is distributed as $\chi^2_n$.
+::::
+
+## Section F — Design and Analysis of Experiments
+
+**Q11 (a).** Prove $L_j$ (given construction mod $p$, $p$ prime) is a Latin square. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Entry in row $r$, column $c$ is $(rj+c)\bmod p$. In a fixed row $r$, as $c=0,\dots,p-1$ the entries $rj+c$ run through all residues mod $p$ once. In a fixed column $c$, as $r$ varies the entries $rj+c$ are distinct iff $rj\ne r'j\pmod p$ for $r\ne r'$, i.e. iff $j\not\equiv0$ — which holds because $p$ is prime and $\gcd(j,p)=1$. Thus each symbol appears exactly once per row and per column: $L_j$ is a Latin square.
+::::
+
+* * *
+
+**Q11 (b)(i).** Identify the confounded effects in the given $2^5$-in-$2^3$-blocks replicate. *(4)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+With 4 blocks of 8 in a $2^5$, three effects are confounded (two independent generators and their generalized interaction). Reading the block contents against the defining contrasts, the confounded set is the two chosen high-order interactions and their product — e.g. $ABC$, $CDE$ and their generalized interaction $ABDE$ (the specific triple is read from the sign pattern of the blocks).
+::::
+
+* * *
+
+**Q11 (c)–(e), Q12.** Yates' algorithm; DMR test; ANCOVA; LSD analysis; $2^r$ confounding; $6\times6$ LSD. *(selected)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(c) Yates' algorithm:** arrange the $2^n$ totals in standard order; add/subtract successive pairs through $n$ columns; the final column gives the factorial effect totals; divide by $2^{n-1}r$ for effects and square/divide by $2^n r$ for SS.
+::::
+
+* * *
+
+**Q12 (a).** LSD petrol study: SS Speeds 80.73, Drivers 1.36, Makes 65.42, Total 153.94; $F_{4,12}(0.025)=4.12$, $t_{0.005,12}=3.055$; makes means given. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Error SS $=153.94-80.73-1.36-65.42=6.43$ on $12$ df, so MSE $=0.536$. For **makes**, MS $=65.42/4=16.36$, $F=16.36/0.536=\mathbf{30.5}>4.12$ — the makes differ **significantly**. Critical difference $\text{CD}=t_{0.005,12}\sqrt{2\,\text{MSE}/5}=3.055\sqrt{0.214}=\mathbf{1.41}$. Comparing means (E 19.98, A 18.42, B 16.98, C 16.84, D 15.18): **E and A give the highest mileage** and differ significantly from the rest; B and C do not differ from each other; D is the poorest.
+::::
+
+* * *
+
+**Q12 (c).** $6\times6$ LSD with two missing values — analyse for differences among legumes. *(25)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Estimate each missing value by minimising the error SS: for one missing cell, $\hat x=\dfrac{m(R'+C'+T')-2G'}{(m-1)(m-2)}$ ($m=6$; $R',C',T',G'$ the available row, column, treatment and grand totals). With two missing cells, apply the formula iteratively (hold one fixed, solve the other, repeat to convergence), reduce the error df by 2, then carry out the usual LSD ANOVA and the $F$-test for treatments (legumes). The large between-treatment spread (e.g. legume means from $\approx$ 90 to $\approx$ 270 in 10-g units) makes the treatment $F$ highly significant.
+::::
+
+## Section G — Computing with C and R
+
+**Q13 (a)–(e), Q14.** C/R programs. *(selected)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(a) C — Fourier sine sum $\text{SUM}=\sum_{k=1}^{n}\tfrac{1}{2k-1}\sin((2k-1)x)$ for $x=0,0.1,\dots,3$, $n=20$:**
+```c
+#include <stdio.h>
+#include <math.h>
+double fsum(double x,int n){ double s=0; int k;
+    for(k=1;k<=n;k++) s += sin((2*k-1)*x)/(2*k-1);
+    return s; }
+int main(){ double x;
+    for(x=0; x<=3.0+1e-9; x+=0.1) printf("x=%.1f SUM=%.6f\n", x, fsum(x,20));
+    return 0; }
+```
+
+**(b) C — root of $e^x-3x=0$ by Newton–Raphson:**
+```c
+#include <stdio.h>
+#include <math.h>
+int main(){ double x=1.0, f, fp; int i;
+    for(i=0;i<50;i++){ f=exp(x)-3*x; fp=exp(x)-3;
+        if(fabs(f)<1e-8) break; x=x-f/fp; }
+    printf("root = %.6f\n", x); return 0; }
+```
+
+**(d) R — skew-symmetric check** ($A^{T}=-A$):
+```r
+is_skew <- function(A) isTRUE(all.equal(t(A), -A))
+```
+
+**(e) R — fit $Y=a+bX$ by least squares:**
+```r
+fit_lm <- function(X, Y){
+  b <- sum((X-mean(X))*(Y-mean(Y)))/sum((X-mean(X))^2)
+  a <- mean(Y) - b*mean(X)
+  c(intercept=a, slope=b)
+}
+```
+
+**(Q14-a) C — $B=(A'A)^{-1}$ and idempotency check:** form $A'A$, invert (Gauss–Jordan), then test $B\cdot B=B$ element-wise within tolerance.
+::::

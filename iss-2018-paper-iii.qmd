@@ -1,0 +1,307 @@
+# ISS 2018 (Paper III) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+**This is a descriptive paper.** Model answers follow the standard treatments (Cochran, *Sampling Techniques*; Sukhatme & Sukhatme; Johnston, *Econometric Methods*; Kendall–Stuart for time series) and are being verified. Please report any discrepancy to `pratheesh.pg@kau.in`.
+:::
+
+## Section A
+
+**Q1 (a).** Explain sampling and non-sampling errors; state the sources of non-sampling errors. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Sampling error** is the error that arises solely because a sample, rather than the whole population, is observed; it is the difference between the sample estimate and the population parameter attributable to the particular set of units selected. It exists only in sample surveys, decreases as $n$ increases, is measurable from the sample (through the estimated variance), and vanishes in a complete census.
+
+**Non-sampling errors** arise at every stage of a survey — in a census as well as a sample — and do **not** decrease with $n$ (indeed they often grow). Their chief sources are: faulty frame (coverage errors — duplication, omission); errors of measurement and response (ambiguous questionnaire, interviewer bias, respondent memory/prestige bias); non-response (not-at-home, refusal); errors in recording, coding, data entry, tabulation and computation; and errors due to improper estimation procedures. Because they are often non-random and cumulative, non-sampling errors can dominate the total error in large samples.
+::::
+
+* * *
+
+**Q1 (b).** Three-variable regression $Y_i=\beta_0+\beta_1X_{i1}+\beta_2X_{i2}+\varepsilon_i$, $\varepsilon\sim N(0,\sigma^2)$. Obtain the OLS estimates. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Minimise $S=\sum(Y_i-\beta_0-\beta_1X_{i1}-\beta_2X_{i2})^2$. The normal equations $\partial S/\partial\beta_j=0$ give
+$$\sum Y=n\hat\beta_0+\hat\beta_1\sum X_1+\hat\beta_2\sum X_2,$$
+$$\sum X_1Y=\hat\beta_0\sum X_1+\hat\beta_1\sum X_1^2+\hat\beta_2\sum X_1X_2,$$
+$$\sum X_2Y=\hat\beta_0\sum X_2+\hat\beta_1\sum X_1X_2+\hat\beta_2\sum X_2^2.$$
+Writing in deviation form ($x_1=X_1-\bar X_1$, etc.), $\hat\beta_0=\bar Y-\hat\beta_1\bar X_1-\hat\beta_2\bar X_2$ and
+$$\hat\beta_1=\frac{(\sum x_1y)(\sum x_2^2)-(\sum x_2y)(\sum x_1x_2)}{(\sum x_1^2)(\sum x_2^2)-(\sum x_1x_2)^2},\qquad
+\hat\beta_2=\frac{(\sum x_2y)(\sum x_1^2)-(\sum x_1y)(\sum x_1x_2)}{(\sum x_1^2)(\sum x_2^2)-(\sum x_1x_2)^2}.$$
+Compactly, $\hat{\boldsymbol\beta}=(X'X)^{-1}X'Y$, which under the stated assumptions is the BLUE and (with normality) the MLE of $\boldsymbol\beta$.
+::::
+
+* * *
+
+**Q1 (c).** Production (thousand MT) 2001–2007: $4.7,5.9,7.2,7.9,7.6,7.0,7.9$. Obtain trend values by a four-year moving average. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A 4-yearly moving total is placed at the mid-point of each span (between years), so a further 2-item moving average is taken to **centre** the trend on a year:
+
+| Year | Value | 4-yr MA (uncentred) | Centred (2×4) trend |
+|---|---|---|---|
+| 2001 | 4.7 | — | — |
+| 2002 | 5.9 | — | — |
+|  |  | 6.425 |  |
+| 2003 | 7.2 |  | **6.79** |
+|  |  | 7.150 |  |
+| 2004 | 7.9 |  | **7.29** |
+|  |  | 7.425 |  |
+| 2005 | 7.6 |  | **7.51** |
+|  |  | 7.600 |  |
+| 2006 | 7.0 | — | — |
+| 2007 | 7.9 | — | — |
+
+Trend values exist only for 2003–2005 (the two end years at each side are lost).
+::::
+
+* * *
+
+**Q2 (a).** Group cost-of-living indices and weights (Food 396/71.3, Clothing 550/2.7, Fuel 360/9.3, House rent 110/6.7, Misc 290/10). Find the general CLI; Mr X earned ₹25,000 (2010) and ₹82,900 (2016) — extra allowance needed in 2016. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+General CLI (weighted average of group indices) $=\dfrac{\sum IW}{\sum W}=\dfrac{36704.8}{100}=\mathbf{367.05}$.
+
+To preserve the earlier standard of living, the ₹25,000 must be scaled by the cost-of-living index: required income $=25000\times\dfrac{367.05}{100}=\mathbf{₹91{,}762.5}$. Since he actually receives ₹82,900, the extra allowance required is
+$$91{,}762.5-82{,}900=\mathbf{₹8{,}862.5}.$$
+::::
+
+* * *
+
+**Q2 (b).** SRSWOR of $n=25$ households from $N=13745$; persons per household listed. Estimate the total number of persons and the variance of the estimate. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+For SRSWOR the unbiased estimator of the total is $\hat Y=N\bar y$ with variance $V(\hat Y)=N^2\dfrac{1-f}{n}S^2$, estimated by $\hat V(\hat Y)=N^2\dfrac{1-f}{n}s^2$, where $f=n/N$ and $s^2=\tfrac1{n-1}\sum(y_i-\bar y)^2$.
+
+For the sample, $\bar y\approx4.0$ persons (sample total $\approx100$) and $s^2\approx2.39$. Hence
+$$\hat Y=13745\times4.0\approx\mathbf{54{,}980\text{ persons}},$$
+$$\hat V(\hat Y)=13745^2\Big(1-\tfrac{25}{13745}\Big)\frac{2.39}{25}\approx1.80\times10^{7},\quad \mathrm{SE}(\hat Y)\approx\mathbf{4{,}300}.$$
+(The finite-population correction $1-f\approx0.998$ is negligible here.)
+::::
+
+* * *
+
+**Q2 (c).** Heteroscedasticity: concept, graphical representation; show OLS is still unbiased under heteroscedasticity and obtain its variance. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Concept.** Heteroscedasticity means the error variance is not constant across observations: $\mathrm{Var}(\varepsilon_i)=\sigma_i^2$ (so $E(\varepsilon\varepsilon')=\sigma^2\Omega$ with $\Omega$ diagonal but unequal), violating the Gauss–Markov constant-variance assumption. **Graphically**, a plot of residuals (or $|\hat\varepsilon|$) against a regressor or $\hat Y$ shows a systematic fanning-out (or funnelling-in) band rather than a horizontal strip of constant width.
+
+**Unbiasedness.** $\hat\beta=(X'X)^{-1}X'Y=\beta+(X'X)^{-1}X'\varepsilon$. Since $E(\varepsilon)=0$ regardless of its covariance structure, $E(\hat\beta)=\beta$ — OLS stays **unbiased** (and consistent) under heteroscedasticity.
+
+**Variance.** $\mathrm{Var}(\hat\beta)=(X'X)^{-1}X'\,E(\varepsilon\varepsilon')\,X(X'X)^{-1}=\sigma^2(X'X)^{-1}X'\Omega X(X'X)^{-1}$, which is **not** $\sigma^2(X'X)^{-1}$. Thus OLS is no longer efficient and the usual variance formula (and the $t,F$ tests based on it) is invalid; GLS/WLS or White's heteroscedasticity-consistent covariance should be used.
+::::
+
+## Section B
+
+**Q3 (a).** $N=98$ in three strata with $N_1=2N_2=4N_3$, $S_1=2S_2=4S_3$; $n=21$. Neyman allocation. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$N_3=14,N_2=28,N_1=56$. Write $S_3=s,S_2=2s,S_1=4s$. Neyman allocation $n_h\propto N_hS_h$:
+$$N_1S_1=224s,\ N_2S_2=56s,\ N_3S_3=14s,\quad \sum=294s.$$
+$$n_1=21\cdot\tfrac{224}{294}=\mathbf{16},\quad n_2=21\cdot\tfrac{56}{294}=\mathbf{4},\quad n_3=21\cdot\tfrac{14}{294}=\mathbf{1}.$$
+::::
+
+* * *
+
+**Q3 (b).** Linear systematic sampling with $N=nk$: define it, obtain $\mathrm{Var}(\bar y_{sy})$, and state when it beats SRSWOR. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Scheme.** With $N=nk$, choose a random start $r\in\{1,\dots,k\}$ and take units $r,r+k,r+2k,\dots,r+(n-1)k$ — one of $k$ possible systematic samples, each with probability $1/k$. $\bar y_{sy}$ is unbiased for $\bar Y$.
+
+**Variance.** Writing the total sum of squares in intraclass-correlation form,
+$$\mathrm{Var}(\bar y_{sy})=\frac{S^2}{n}\cdot\frac{N-1}{N}\big[1+(n-1)\rho_w\big],$$
+where $\rho_w$ is the intraclass correlation between pairs of units within the same systematic sample. Equivalently $\mathrm{Var}(\bar y_{sy})=\frac{N-1}{N}S^2-\frac{k(n-1)}{N}S_{wsy}^2$, with $S_{wsy}^2$ the within-sample mean square.
+
+**Comparison.** Systematic sampling is more precise than SRSWOR precisely when the within-sample variance $S_{wsy}^2$ **exceeds** the population mean square $S^2$ — equivalently when $\rho_w<0$ (units within a systematic sample are heterogeneous, e.g. under a linear trend). A **positive** $\rho_w$ (periodicity aligned with $k$) makes it worse.
+::::
+
+* * *
+
+**Q3 (c).** Define the Horvitz–Thompson estimator $\hat Y_{HT}$ of the total; obtain $V(\hat Y_{HT})$; comment. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+For any without-replacement design with inclusion probabilities $\pi_i=P(i\in s)>0$ and $\pi_{ij}=P(i,j\in s)$, the **Horvitz–Thompson** (unordered) estimator is
+$$\hat Y_{HT}=\sum_{i\in s}\frac{y_i}{\pi_i},\qquad E(\hat Y_{HT})=\sum_{i=1}^N\pi_i\frac{y_i}{\pi_i}=Y\ \text{(unbiased)}.$$
+Its variance (Horvitz–Thompson form) is
+$$V(\hat Y_{HT})=\sum_{i=1}^N\Big(\frac{1-\pi_i}{\pi_i}\Big)y_i^2+\sum_{i\ne j}\frac{\pi_{ij}-\pi_i\pi_j}{\pi_i\pi_j}y_iy_j,$$
+and, for a fixed sample size $n$, the equivalent **Yates–Grundy** form
+$$V(\hat Y_{HT})=\sum_{i<j}(\pi_i\pi_j-\pi_{ij})\Big(\frac{y_i}{\pi_i}-\frac{y_j}{\pi_j}\Big)^2,$$
+unbiasedly estimated by $\widehat V=\sum_{i<j\in s}\dfrac{\pi_i\pi_j-\pi_{ij}}{\pi_{ij}}\Big(\dfrac{y_i}{\pi_i}-\dfrac{y_j}{\pi_j}\Big)^2$.
+
+**Comment.** $\hat Y_{HT}$ is unbiased for any design and, with $\pi_i\propto$ size, is highly efficient; but it requires all $\pi_i$ (and $\pi_{ij}$ for the variance), the $\pi_{ij}$ can be hard to compute, and the HT variance estimator may be negative unless $\pi_i\pi_j\ge\pi_{ij}$ (the Yates–Grundy condition, satisfied e.g. under Midzuno–Sen).
+::::
+
+* * *
+
+**Q4 (a).** Generalized least squares — model, assumptions, parameter estimates and their variances. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Model.** $Y=X\beta+\varepsilon$, $E(\varepsilon)=0$, $E(\varepsilon\varepsilon')=\sigma^2\Omega$ with $\Omega$ a **known, positive-definite** $n\times n$ matrix (allowing heteroscedasticity and/or autocorrelation), $X$ of full column rank. Since $\Omega=PP'$ for some non-singular $P$, premultiply by $P^{-1}$: $P^{-1}Y=P^{-1}X\beta+P^{-1}\varepsilon$, whose error $P^{-1}\varepsilon$ has covariance $\sigma^2 I$. OLS on the transformed model gives the **GLS (Aitken) estimator**
+$$\hat\beta_{GLS}=(X'\Omega^{-1}X)^{-1}X'\Omega^{-1}Y,$$
+$$E(\hat\beta_{GLS})=\beta,\qquad \mathrm{Var}(\hat\beta_{GLS})=\sigma^2(X'\Omega^{-1}X)^{-1},$$
+with $\hat\sigma^2=\dfrac{(Y-X\hat\beta_{GLS})'\Omega^{-1}(Y-X\hat\beta_{GLS})}{n-p}$. By the Aitken theorem $\hat\beta_{GLS}$ is BLUE — more efficient than OLS whenever $\Omega\ne I$.
+::::
+
+* * *
+
+**Q4 (b).** Autocorrelation vs serial correlation, with an example; a $3\times3$ variance–covariance matrix illustrating (i) heteroscedasticity without autocorrelation, (ii) homoscedasticity with autocorrelation, (iii) heteroscedasticity with autocorrelation; prove the mean of autocorrelated $u$'s is zero. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Autocorrelation** is correlation of a series with its **own** lagged values, $\mathrm{Corr}(u_t,u_{t-k})\ne0$; **serial correlation** is the correlation between two **different** series lagged relative to each other, $\mathrm{Corr}(u_t,v_{t-k})$. (Many authors use the terms interchangeably for a single error series.) Example: in $Y_t=\beta_0+\beta_1X_t+u_t$ with $u_t=\rho u_{t-1}+e_t$, the errors are autocorrelated.
+
+Example $3\times3$ dispersion matrices ($\sigma^2\Omega$):
+$$\text{(i) }\begin{pmatrix}\sigma_1^2&0&0\\0&\sigma_2^2&0\\0&0&\sigma_3^2\end{pmatrix},\quad
+\text{(ii) }\sigma^2\begin{pmatrix}1&\rho&\rho^2\\\rho&1&\rho\\\rho^2&\rho&1\end{pmatrix},\quad
+\text{(iii) }\begin{pmatrix}\sigma_1^2&\sigma_{12}&\sigma_{13}\\\sigma_{12}&\sigma_2^2&\sigma_{23}\\\sigma_{13}&\sigma_{23}&\sigma_3^2\end{pmatrix}.$$
+(i) unequal diagonal, zero off-diagonal; (ii) equal diagonal, AR(1) off-diagonal; (iii) both unequal diagonal and non-zero off-diagonal.
+
+**Mean of $u_t$.** For the stationary AR(1) scheme $u_t=\rho u_{t-1}+e_t$ with $|\rho|<1$ and $E(e_t)=0$: taking expectations and using stationarity $E(u_t)=E(u_{t-1})=\mu_u$ gives $\mu_u=\rho\mu_u\Rightarrow(1-\rho)\mu_u=0\Rightarrow\mu_u=0$.
+::::
+
+* * *
+
+**Q4 (c).** For the general linear model, show $\hat\beta$ (LSE) is the BLUE of $\beta$. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+(**Gauss–Markov theorem.**) Model $Y=X\beta+\varepsilon$, $E(\varepsilon)=0$, $E(\varepsilon\varepsilon')=\sigma^2I$, rank $X=p$. The LSE is $\hat\beta=(X'X)^{-1}X'Y$, linear and unbiased. Let $\tilde\beta=CY$ be any other linear unbiased estimator; unbiasedness for all $\beta$ forces $CX=I$. Write $C=(X'X)^{-1}X'+D$; then $DX=0$. Now
+$$\mathrm{Var}(\tilde\beta)=\sigma^2CC'=\sigma^2\big[(X'X)^{-1}+DD'\big]=\mathrm{Var}(\hat\beta)+\sigma^2DD',$$
+using $D X=0$ to kill the cross terms. Since $DD'$ is positive semi-definite, $\mathrm{Var}(\tilde\beta)-\mathrm{Var}(\hat\beta)\succeq0$; hence $\hat\beta$ has the smallest variance in the class of linear unbiased estimators — it is BLUE. (The same holds for every linear combination $\ell'\hat\beta$.)
+::::
+
+* * *
+
+**Q5 (a).** $v_t=u_t+u_t'$ of two independent stationary series; show $\rho_\kappa(v)=\dfrac{\rho_\kappa\mathrm{Var}(u_t)+\rho_\kappa'\mathrm{Var}(u_t')}{\mathrm{Var}(u_t)+\mathrm{Var}(u_t')}$. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+By independence, $\mathrm{Cov}(u_t,u_{t'}')=0$ for all $t,t'$. Hence
+$$\gamma_v(\kappa)=\mathrm{Cov}(v_t,v_{t+\kappa})=\mathrm{Cov}(u_t,u_{t+\kappa})+\mathrm{Cov}(u_t',u_{t+\kappa}')=\gamma_u(\kappa)+\gamma_{u'}(\kappa),$$
+$$\gamma_v(0)=\mathrm{Var}(u_t)+\mathrm{Var}(u_t').$$
+Writing $\gamma_u(\kappa)=\rho_\kappa\,\mathrm{Var}(u_t)$ and $\gamma_{u'}(\kappa)=\rho_\kappa'\,\mathrm{Var}(u_t')$,
+$$\rho_\kappa(v)=\frac{\gamma_v(\kappa)}{\gamma_v(0)}=\frac{\rho_\kappa\mathrm{Var}(u_t)+\rho_\kappa'\mathrm{Var}(u_t')}{\mathrm{Var}(u_t)+\mathrm{Var}(u_t')}.$$
+The lag-$\kappa$ autocorrelation of the sum is a variance-weighted average of the component autocorrelations.
+::::
+
+* * *
+
+**Q5 (b).** State the law of demand. Econometric model $q_i=a_0+b_0p_i+u_i\ (b_0<0)$ and $q_i=a_1+b_1p_i+v_i\ (b_1>0)$, $u,v$ uncorrelated. Find the slope of the regression of $q_i$ on $p_i$. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Law of demand:** other things equal, quantity demanded falls as price rises ($b_0<0$). The two equations are demand and supply; in equilibrium the observed $(p_i,q_i)$ are determined simultaneously, so price is correlated with the errors and a direct regression of $q$ on $p$ estimates neither structural slope but a mixture.
+
+Equating demand and supply gives the reduced form for price, $p_i=\dfrac{(a_0-a_1)+(u_i-v_i)}{b_1-b_0}$, and the equilibrium quantity $q_i=a_1+b_1p_i+v_i$. The least-squares slope of the regression of $q$ on $p$ is
+$$b=\frac{\mathrm{Cov}(p,q)}{\mathrm{Var}(p)}.$$
+Using $q=a_1+b_1p+v$ and $\mathrm{Cov}(p,v)=\dfrac{-\sigma_v^2}{b_1-b_0}$ (from the reduced form, since $p$ contains $-v/(b_1-b_0)$),
+$$b=b_1+\frac{\mathrm{Cov}(p,v)}{\mathrm{Var}(p)}
+=\frac{b_1\sigma_u^2+b_0\sigma_v^2}{\sigma_u^2+\sigma_v^2},$$
+i.e. the fitted slope is a variance-weighted average of the supply slope $b_1$ and demand slope $b_0$ — neither is recovered unless one error variance is zero. (This is the classic identification/simultaneity problem.)
+::::
+
+* * *
+
+**Q5 (c).** Periodogram; for $u_t=a\sin\tfrac{2\pi t}{\lambda}+b_t$ describe a method for finding the true period $\lambda$; modify for several periods $\lambda_1,\dots,\lambda_k$. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **periodogram** $I(\omega)=\dfrac1n\Big|\sum_{t=1}^n u_t e^{-i\omega t}\Big|^2$ (equivalently $I(\lambda)=\tfrac{n}{2}(A^2+B^2)$ with $A,B$ the Fourier coefficients at trial period $\lambda$) measures the contribution of each frequency/period to the variance of the series.
+
+**Finding $\lambda$ (Schuster's method):** for a grid of trial periods, fit $u_t=A\cos\tfrac{2\pi t}\lambda+B\sin\tfrac{2\pi t}\lambda$ by least squares and compute the intensity $S(\lambda)=A^2+B^2$. A genuine periodicity produces a sharp peak of $S(\lambda)$ at the true $\lambda$, standing well above the irregular background.
+
+**Several periods:** the periodogram has several peaks, one at each $\lambda_j$. Fit the multiple-harmonic model $u_t=\sum_{j=1}^k\big(A_j\cos\tfrac{2\pi t}{\lambda_j}+B_j\sin\tfrac{2\pi t}{\lambda_j}\big)+b_t$; the peaks of $S(\lambda)$ locate $\lambda_1,\dots,\lambda_k$ and their heights give the relative amplitudes.
+::::
+
+* * *
+
+**Q6 (a).** Double sampling: explain with an example; obtain the ratio estimator of the mean when $\bar X$ (auxiliary mean) is unknown. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Double (two-phase) sampling** is used when the auxiliary mean $\bar X$ is unknown: a large first-phase sample of size $n'$ is drawn to estimate $\bar X$ cheaply (only $x$ measured), and a smaller second-phase sample of size $n\subset n'$ measures both $y$ and $x$. *Example:* to estimate mean yield $\bar Y$ using area $x$ as auxiliary, first measure area on $n'$ plots, then measure yield on a sub-sample of $n$.
+
+The **double-sampling ratio estimator** is
+$$\hat{\bar Y}_{Rd}=\frac{\bar y_n}{\bar x_n}\,\bar x_{n'},$$
+where $\bar x_{n'}$ estimates the unknown $\bar X$ from the first phase. To first order,
+$$\mathrm{MSE}(\hat{\bar Y}_{Rd})\approx\Big(\frac1n-\frac1{n'}\Big)(S_y^2+R^2S_x^2-2RS_{yx})+\Big(\frac1{n'}-\frac1N\Big)S_y^2,\quad R=\frac{\bar Y}{\bar X}.$$
+::::
+
+* * *
+
+**Q6 (b).** Two-stage sampling with SRSWOR at both stages: unbiased estimator of the population mean and its variance. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Let there be $N$ first-stage units (fsu), each with $M$ second-stage units (ssu); select $n$ fsu by SRSWOR and $m$ ssu by SRSWOR within each selected fsu. The estimator
+$$\hat{\bar Y}=\frac1n\sum_{i=1}^n\bar y_i,\qquad \bar y_i=\frac1m\sum_{j=1}^m y_{ij},$$
+is **unbiased** for $\bar Y$ (conditional on the chosen fsu, $E(\bar y_i)=\bar Y_i$; averaging over fsu gives $\bar Y$). Its variance decomposes into between- and within-fsu components:
+$$V(\hat{\bar Y})=\frac{1-f_1}{n}S_b^2+\frac{1-f_2}{nm}S_w^2,$$
+where $f_1=n/N$, $f_2=m/M$, $S_b^2=\tfrac1{N-1}\sum_i(\bar Y_i-\bar Y)^2$ (between-fsu mean square) and $S_w^2=\tfrac1{N(M-1)}\sum_i\sum_j(y_{ij}-\bar Y_i)^2$ (within-fsu mean square).
+::::
+
+* * *
+
+**Q6 (c).** State the linear regression estimator of the population mean; obtain $\hat\beta$ by least squares; show it is unbiased and state the condition. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **regression estimator** is $\hat{\bar Y}_{lr}=\bar y+\hat\beta(\bar X-\bar x)$, where $\hat\beta$ is the sample regression coefficient of $y$ on $x$,
+$$\hat\beta=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}=\frac{s_{yx}}{s_x^2}.$$
+For a **pre-assigned (fixed) $\beta=\beta_0$**, $\hat{\bar Y}_{lr}=\bar y+\beta_0(\bar X-\bar x)$ is exactly unbiased, since $E(\bar y)=\bar Y$ and $E(\bar x)=\bar X$. When $\hat\beta$ is **estimated from the same sample**, the estimator is only *approximately* (asymptotically) unbiased; the bias is $O(1/n)$ and vanishes if the regression of $y$ on $x$ is linear through the sample and $\hat\beta$ is uncorrelated with $(\bar X-\bar x)$. Its approximate variance is $V(\hat{\bar Y}_{lr})\approx\dfrac{1-f}{n}S_y^2(1-\rho^2)$.
+::::
+
+* * *
+
+**Q7 (a).** Need for simultaneous-equation systems; the Keynesian model as a structural model; its reduced form and reduced-form disturbance. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Need.** Economic relations are mutually dependent — variables are jointly determined, so an explanatory variable may be correlated with the disturbance; single-equation OLS is then biased and inconsistent (simultaneity bias). A system of structural equations with identities handles this.
+
+**Keynesian model.** Consumption function (structural): $C_t=\alpha+\beta Y_t+u_t$, $0<\beta<1$; identity $Y_t=C_t+I_t$ ($I_t$ exogenous). Here $C_t$ and $Y_t$ are **endogenous**. Substituting the identity,
+$$Y_t=\frac{\alpha}{1-\beta}+\frac{1}{1-\beta}I_t+\frac{u_t}{1-\beta},\qquad
+C_t=\frac{\alpha}{1-\beta}+\frac{\beta}{1-\beta}I_t+\frac{u_t}{1-\beta}.$$
+These are the **reduced-form** equations (each endogenous variable in terms of the exogenous $I_t$ only); $\dfrac{1}{1-\beta}$ is the investment multiplier, and the **reduced-form disturbance** is $v_t=\dfrac{u_t}{1-\beta}$.
+::::
+
+* * *
+
+**Q7 (b).** $Y_1=\gamma_{21}Y_2+\beta_{11}X_1+\varepsilon_1$; $Y_1=\gamma_{22}Y_2+\beta_{22}X_2+\beta_{32}X_3+\varepsilon_2$. Discuss identification. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+(Treating the two structural equations for the endogenous $Y_1,Y_2$ with predetermined $X_1,X_2,X_3$.) Use the **order** and **rank** conditions. With $G$ equations and $K$ predetermined variables, an equation excluding $k^*$ predetermined and $g^*$ endogenous variables is identified only if $K-k\ge g-1$ (order condition), and is identified iff the matrix of coefficients of the variables excluded from that equation but present elsewhere has rank $G-1$ (rank condition).
+
+*First equation* excludes $X_2,X_3$ (two predetermined variables absent), so $K-k=2\ge g-1=1$ — **over-identified**. *Second equation* excludes $X_1$ (one predetermined variable absent), so $K-k=1=g-1=1$ — **exactly identified**, provided the corresponding rank condition ($\mathrm{rank}=1$) holds. Over-identified equations are estimated by 2SLS/LIML; the exactly-identified one by ILS (= 2SLS).
+::::
+
+* * *
+
+**Q7 (c).** Full-information maximum likelihood (FIML): outline, and how the normal equations are found. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**FIML** estimates **all** structural parameters of the complete system **simultaneously** by maximising the joint likelihood of the endogenous variables, imposing every a-priori (zero and identity) restriction across equations. Writing the system $B Y_t+\Gamma X_t=\varepsilon_t$ with $\varepsilon_t\sim N(0,\Sigma)$, the reduced form is $Y_t=-B^{-1}\Gamma X_t+B^{-1}\varepsilon_t$, and the log-likelihood (with Jacobian $|\det B|$ per observation) is
+$$\log L=\text{const}+T\log|\det B|-\tfrac12\sum_t(BY_t+\Gamma X_t)'\Sigma^{-1}(BY_t+\Gamma X_t)-\tfrac T2\log|\Sigma|.$$
+The **normal equations** are obtained by differentiating $\log L$ with respect to the free elements of $B,\Gamma$ (subject to the restrictions) and $\Sigma$ and setting the derivatives to zero: $\partial\log L/\partial\Sigma^{-1}=0$ gives $\hat\Sigma=\tfrac1T\sum_t\hat\varepsilon_t\hat\varepsilon_t'$, and $\partial\log L/\partial(B,\Gamma)=0$ gives a set of (nonlinear) equations solved iteratively. FIML is fully efficient but computationally heavy and sensitive to misspecification in any equation.
+::::
+
+* * *
+
+**Q8 (a).** Define a stationary series. For the AR(2) process $X_t=\tfrac56 X_{t-1}-\tfrac16 X_{t-2}+e_t$, find the ACF at lags 1 and 2. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A series is (weakly) **stationary** if its mean is constant, its variance is finite and constant, and its autocovariance $\gamma(k)$ depends only on the lag $k$, not on $t$. Here $\phi_1=\tfrac56,\phi_2=-\tfrac16$; the roots of $1-\tfrac56z+\tfrac16z^2=0$ lie outside the unit circle, so the process is stationary. The **Yule–Walker** equations give
+$$\rho_1=\frac{\phi_1}{1-\phi_2}=\frac{5/6}{1+1/6}=\frac{5/6}{7/6}=\mathbf{\frac57},$$
+$$\rho_2=\phi_1\rho_1+\phi_2=\frac56\cdot\frac57-\frac16=\frac{25}{42}-\frac7{42}=\frac{18}{42}=\mathbf{\frac37}.$$
+::::
+
+* * *
+
+**Q8 (b).** Different schemes explaining oscillations in a stationary series; use of correlograms to discriminate between them. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Oscillations in a stationary series are explained by competing **schemes**: (i) a **deterministic (harmonic) scheme** — superposed fixed sine/cosine terms with random phase; (ii) a **moving-average scheme** — a finite weighted sum of independent random shocks (Slutsky–Yule effect, where averaging random shocks generates smooth pseudo-cycles); and (iii) an **autoregressive scheme** — the current value depends on its own past plus a shock, producing damped quasi-periodic oscillations (Yule's pendulum-with-random-knocks).
+
+The **correlogram** (plot of $\rho_k$ against $k$) discriminates among them: a harmonic series gives a correlogram that is itself a persistent, non-damping sinusoid; an MA($q$) scheme gives a correlogram that **cuts off** (is zero) beyond lag $q$; an AR scheme gives a correlogram that **decays** (exponentially or as a damped sine) but never exactly vanishes. Thus the shape — persistent oscillation, sharp cut-off, or gradual decay — identifies the generating scheme.
+::::
+
+* * *
+
+**Q8 (c).** Define the Gini coefficient; draw the Lorenz curves and compute the Gini coefficient for rural and urban decile income shares; compare inequality. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **Gini coefficient** is $G=\dfrac{\text{area between the line of equality and the Lorenz curve}}{\text{area under the line of equality}}=1-2\!\int_0^1 L(p)\,dp$, where $L(p)$ is the Lorenz curve (cumulative income share against cumulative population share); $G=0$ is perfect equality, $G\to1$ perfect inequality.
+
+Using the decile shares and the trapezoidal rule on the cumulative shares:
+$$G_{\text{rural}}\approx\mathbf{0.354},\qquad G_{\text{urban}}\approx\mathbf{0.457}.$$
+Since $G_{\text{urban}}>G_{\text{rural}}$, **income inequality is greater in the urban sector** — consistent with the urban top decile taking $40\%$ of income against $30.8\%$ in the rural sector. (The Lorenz curve for the urban sector lies farther below the $45^\circ$ line throughout.)
+::::

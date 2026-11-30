@@ -1,0 +1,1123 @@
+# ISS 2018 (Paper II) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `pratheesh.pg@kau.in`.
+:::
+
+**1.** $Y_1=\beta_1+\beta_2+e_1$, $Y_2=\beta_1+\beta_3+e_2$, $Y_3=\beta_1+\beta_2+e_3$. $\lambda_1\beta_1+\lambda_2\beta_2+\lambda_3\beta_3$ is estimable iff
+
+(a) $\lambda_1+\lambda_3=\lambda_2$ (b) $\lambda_1+\lambda_2=\lambda_3$ (c) $\lambda_2+\lambda_3=\lambda_1$ (d) $\lambda_1+\lambda_2+\lambda_3=C$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Only $\beta_1+\beta_2$ and $\beta_1+\beta_3$ are estimable; any $a(\beta_1+\beta_2)+b(\beta_1+\beta_3)$ gives $\lambda_1=a+b=\lambda_2+\lambda_3$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**2.** $y_i=\beta_0+\beta_1x_i+e_i$, $x=-1,0,1$. BLUE of $(\beta_0,\beta_1)$:
+
+(a) $\left(\bar y,\tfrac{y_3-y_1}2\right)$ (b) $\left(\tfrac{y_2-y_1}2,\tfrac{y_3-y_1}2\right)$ (c) $\left(\bar y,\tfrac{y_2-y_1}2\right)$ (d) $\left(\tfrac{y_1+y_2}2,\bar y\right)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$x$ is centred, so $\hat\beta_0=\bar y$ and $\hat\beta_1=\tfrac{\sum x_iy_i}{\sum x_i^2}=\tfrac{y_3-y_1}2$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**3.** (1) If multicollinearity exists, $(X'X)^{-1}$ cannot be computed; (2) the method of least squares is a statistical method.
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+Only **perfect** collinearity makes $X'X$ singular; ordinary (near) multicollinearity still allows inversion, so (1) is false. Least squares is an algebraic/mathematical optimisation method, not inherently statistical, so (2) is taken as false.
+
+::: {.answer}
+**✓ Correct answer: (d)** *(verify — "LS is statistical" is read strictly here)*
+:::
+::::
+
+* * *
+
+**4.** (1) The g-inverse, if it exists, is unique; (2) multicollinearity can be tackled by increasing sample size.
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+A generalized inverse is not unique (only the Moore–Penrose inverse is); more data mitigates multicollinearity. Only (2) holds.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**5.** $Y=X\beta+\varepsilon$. (1) If $X$ is full rank, all linear parametric functions are estimable; (2) each estimable function is of the form $c'X\beta$.
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+Both are standard results of the linear model.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**6.** Two-way ANOVA: 6 rows, 4 columns, 3 observations per cell. df for interaction and residual:
+
+(a) 15 and 45 (b) 15 and 48 (c) 24 and 45 (d) 24 and 48
+
+:::: {.callout-note collapse="true" title="Solution"}
+Interaction $=(6-1)(4-1)=15$; residual $=rc(n-1)=24(2)=48$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**7.** As the chance variability in an ANOVA decreases, the $F$-statistic
+
+(a) will always increase (b) will always decrease (c) remains constant (d) requires additional information
+
+:::: {.callout-note collapse="true" title="Solution"}
+$F=\tfrac{\text{MST}}{\text{MSE}}$; a smaller MSE increases $F$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**8.** When $k$ population means truly differ, for a significant $F$ the average error deviation
+
+(a) is relatively large (b) is relatively small compared to treatment deviations (c) equals treatment deviations (d) differs between at least two populations
+
+:::: {.callout-note collapse="true" title="Solution"}
+A significant $F$ needs the error (within) deviation small relative to the treatment (between) deviation.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**9.** $y_i=\beta_0+\beta_1x_i+\mu_i$, $i=1{:}10$, $\mathrm{Var}(\mu)=1$, $\sum x_i=50$, $\sum x_i^2=260$. $\mathrm{Cov}(\hat\beta_0,\hat\beta_1)=$
+
+(a) 0 (b) 5 (c) $-0.5$ (d) 0.5
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\bar x=5$, $S_{xx}=260-10(25)=10$; $\mathrm{Cov}(\hat\beta_0,\hat\beta_1)=-\tfrac{\sigma^2\bar x}{S_{xx}}=-\tfrac{5}{10}=-0.5$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**10.** $A=\begin{pmatrix}3&2&2\\1&0&1\\4&2&3\end{pmatrix}$; which of $P,Q,R$ are generalized inverses of $A$?
+
+(a) $P$ only is not a g-inverse (b) $Q$ only is not (c) $P$ and $R$ only are not (d) None of the options is correct
+
+:::: {.callout-note collapse="true" title="Solution"}
+Checking $AGA=A$: $P$ **is** a g-inverse, while $Q$ and $R$ are not. So the true statement ("$Q$ and $R$ are not") matches none of (a)–(c).
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**11.** (1) Scheffé's test tests all simple and complex contrasts; (2) Bartlett's test tests simple contrasts; (3) Tukey's test reduces Type-I error.
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Bartlett's test is for homogeneity of variances, not contrasts, so (2) is false; (1) and (3) hold.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**12.** (1) $t$-tests on all pairwise comparisons inflate Type-I error; (2) Scheffé's test requires equal group sizes; (3) Newman–Keuls reduces the risk of Type-II error.
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Scheffé's test works with unequal sizes, so (2) is false; (1) and (3) hold.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**13.** $E(Y_{ij})=\mu_i,\mathrm{Var}=\sigma^2$. (1) any linear parametric function is estimable; (2) $\hat\mu_i=\tfrac{\sum_j Y_{ij}}{n_i}$.
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+Each $\mu_i$ is estimable (so any linear combination is), and $\hat\mu_i=\bar Y_{i\cdot}$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**14.** $A$ is $n\times p$, $A^-$ a g-inverse. (1) order of $A^-$ is $p\times n$; (2) $A^-A$ and $AA^-$ are symmetric; (3) if $\mathrm{rank}(A)=n$ then $A^-=(A'A)^{-1}A'$; (4) if $A$ non-singular, $A^{-1}=A^-$.
+
+(a) 1, 2 and 3 (b) 1, 3 and 4 (c) 1, 2 and 4 (d) 2, 3 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) and (4) are always true; (2) holds only for the Moore–Penrose inverse, so it is false. Taking (3) as the standard full-rank left-inverse formula gives the key $1,3,4$.
+
+::: {.answer}
+**✓ Correct answer: (b)** *(verify — statement 2/3 wording)*
+:::
+::::
+
+* * *
+
+**15.** Two-way with interaction, $y_{ijk}=\mu+\alpha_i+\beta_j+\gamma_{ij}+e_{ijk}$, $i=1{:}p,j=1{:}q$. Total number of parameters:
+
+(a) $1+p+q+pq$ (b) $p+q+pq$ (c) $pq$ (d) $p+q+1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$1(\mu)+p(\alpha)+q(\beta)+pq(\gamma)=1+p+q+pq$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**16.** $f(x,\alpha)=\tfrac2{\alpha^2}(\alpha-x),0<x<\alpha$, sample of size 1. (1) $2x$ is the MLE of $\alpha$; (2) $2x$ is unbiased for $\alpha$.
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+Maximising $\tfrac{\alpha-x}{\alpha^2}$ gives $\hat\alpha=2x$ (true), but $E(X)=\tfrac\alpha3$ so $E(2X)=\tfrac{2\alpha}3\ne\alpha$ (biased).
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**17.** $S_n=\sum X_i$, $X_i$ iid Bernoulli$(p)$. Unbiased estimator of $p^3$:
+
+(a) $\tfrac{S_n^3}{n^3}$ (b) $\tfrac{S_n(S_n-1)(S_n-2)}{n(n-1)(n-2)}$ (c) $\tfrac{(S_n-1)(S_n-2)(S_n-3)}{(n-1)(n-2)(n-3)}$ (d) None
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E[S_n(S_n-1)(S_n-2)]=n(n-1)(n-2)p^3$, giving the unbiased estimator in (b).
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**18.** $T=\tfrac{k}{n-1}\sum_{i=1}^{n-1}(X_{i+1}-X_i)^2$ from $N(\mu,\sigma^2)$. $T$ unbiased for $\sigma^2$ when $k=$
+
+(a) 1 (b) $\tfrac12$ (c) $\tfrac13$ (d) $\tfrac14$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E[(X_{i+1}-X_i)^2]=2\sigma^2$, so $E(T)=2k\sigma^2$; $k=\tfrac12$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**19.** Exponential mean $\tfrac1\theta$; $Z=nX_{(1)}$. (1) $Z$ unbiased for $\tfrac1\theta$; (2) $Z$ consistent for $\tfrac1\theta$.
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X_{(1)}\sim\mathrm{Exp}(n\theta)$, so $E(Z)=\tfrac1\theta$ (unbiased); but $\mathrm{Var}(Z)=\tfrac1{\theta^2}$ does not vanish, so $Z$ is **not** consistent.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**20.** $t_1$ most efficient, $t_2$ efficiency $e$, $\rho=\mathrm{corr}(t_1,t_2)$. Then
+
+(a) $\rho=e$ (b) $\rho=2e-1$ (c) $\rho=\sqrt e$ (d) $\rho=e^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\rho=\sqrt e$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**21.** Poisson$(\lambda)$. Unbiased estimator of $\lambda^2$:
+
+(a) $\tfrac1n\sum x_i$ (b) $\tfrac1n\sum x_i^2$ (c) $\tfrac1n\sum x_i(x_i-1)$ (d) $\tfrac1n\sum x_i(x_i+1)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E[X(X-1)]=\lambda^2$, so $\tfrac1n\sum x_i(x_i-1)$ is unbiased for $\lambda^2$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**22.** $(X_1,X_2,X_3)$ from Bernoulli$(p)$. Which is **not** sufficient for $p$?
+
+(a) $X_1+X_2+X_3$ (b) $(X_1,X_2+X_3)$ (c) $(X_1+X_2,X_3)$ (d) $X_1-X_2+X_3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X_1-X_2+X_3$ does not determine $\sum X_i$, so it is not sufficient.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**23.** $f_\theta(x)=\tfrac2{\theta^2}(\theta-x),0<x<\theta$, sample of size 2. MLE of $\theta$:
+
+(a) $\tfrac{(x_1+x_2)+\sqrt{(x_1-x_2)^2+4x_1x_2}}{4}$ (b) $\tfrac{(x_1+x_2)+\sqrt{9(x_1-x_2)^2+4x_1x_2}}{4}$ (c) $\tfrac{3(x_1+x_2)+\sqrt{(x_1-x_2)^2+4x_1x_2}}{4}$ (d) $\tfrac{3(x_1+x_2)+\sqrt{9(x_1-x_2)^2+4x_1x_2}}{4}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Setting the score to zero gives $2\theta^2-3\theta(x_1+x_2)+4x_1x_2=0$, whose feasible (larger) root is $\theta=\tfrac{3(x_1+x_2)+\sqrt{9(x_1-x_2)^2+4x_1x_2}}{4}$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**24.** $T$ unbiased for $\theta$ with $\mathrm{Var}(T)\to0$ $\Rightarrow$ $T$ consistent. This follows from
+
+(a) CLT (b) Cramér–Rao inequality (c) Rao–Blackwell theorem (d) Tchebychev's inequality
+
+:::: {.callout-note collapse="true" title="Solution"}
+Chebyshev's inequality gives convergence in probability from vanishing MSE.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**25.** One observation from Bernoulli$(p)$, $p\in[\tfrac13,\tfrac23]$. MLE of $p$:
+
+(a) $x$ (b) $\tfrac{2x+1}3$ (c) $\tfrac{x-1}3$ (d) $\tfrac{x+1}3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The constrained MLE is $\tfrac13$ when $x=0$ and $\tfrac23$ when $x=1$, i.e. $\tfrac{x+1}3$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**26.** $X_i\sim N(\mu,\sigma^2)$, $\mu$ known. MLE of $\sigma^2$:
+
+(a) $\tfrac1n\sum(X_i-\mu)^2$ (b) $\tfrac1{n-1}\sum(X_i-\mu)^2$ (c) $\tfrac{n-1}{n^2}\sum(X_i-\mu)^2$ (d) $\tfrac{n-1}n\sum(X_i-\mu)^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\mu$ known, $\hat\sigma^2=\tfrac1n\sum(X_i-\mu)^2$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**27.** $U(\theta_1,\theta_2)$, method of moments. Then
+
+(a) $T_1=\bar X+\sqrt{\tfrac3n\sum(X_i-\bar X)^2}$, $T_2=\bar X-\sqrt{\tfrac3n\sum(X_i-\bar X)^2}$ (b) $T_1=\bar X-\sqrt{\tfrac3n\sum(X_i-\bar X)^2}$, $T_2=\bar X+\sqrt{\tfrac3n\sum(X_i-\bar X)^2}$ (c) both $+$ (d) both $-$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\tfrac{\theta_2-\theta_1}2=\sqrt{3m_2}=\sqrt{\tfrac3n\sum(X_i-\bar X)^2}$, so $\theta_1=\bar X-(\cdot),\ \theta_2=\bar X+(\cdot)$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**28.** $f(x,\mu)=e^{-(x-\mu)},x\ge\mu$. MLE of $\mu$:
+
+(a) $X_{(1)}$ (b) $X_{(n)}$ (c) $\tfrac{X_{(1)}+X_{(n)}}2$ (d) None
+
+:::: {.callout-note collapse="true" title="Solution"}
+The likelihood increases in $\mu$ up to the constraint $\mu\le X_{(1)}$, so $\hat\mu=X_{(1)}$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**29.** If $T$ is the MLE of $\theta$ and $\phi$ is one-to-one, then $\phi(T)$ is the MLE of $\phi(\theta)$. This is
+
+(a) invariance property (b) asymptotic property (c) consistency (d) regularity conditions
+
+:::: {.callout-note collapse="true" title="Solution"}
+This is the **invariance property** of MLEs.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**30.** (1) MLEs are consistent; (2) MLEs are always unbiased; (3) MLEs are asymptotically normal; (4) MLE need not be unique.
+
+(a) 1 and 3 only (b) 1, 3 and 4 (c) 1, 2 and 3 (d) 2, 3 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+MLEs are consistent, asymptotically normal and possibly non-unique, but **not** always unbiased.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**31.** Sampling from $N(\theta,1)$ with mean $\bar X$. The class of all MVB estimators of $\theta$:
+
+(a) all estimators $A\bar X+B$ ($A,B$ constants) (b) $\bar X$ only (c) all $f(\bar X)$ (d) none attains the MVB
+
+:::: {.callout-note collapse="true" title="Solution"}
+Only linear functions of the sufficient statistic attain the Cramér–Rao bound, i.e. estimators of the form $A\bar X+B$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**32.** Sample $5,2,3,4,3,2,4,5,3,2$ from $N(0,\sigma^2)$. MVB estimator of $\sigma^2$:
+
+(a) 33 (b) 3.3 (c) 1.21 (d) 12.1
+
+:::: {.callout-note collapse="true" title="Solution"}
+Mean known $=0$, so $\hat\sigma^2=\tfrac1n\sum x_i^2=\tfrac{121}{10}=12.1$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**33.** From $N(1,\sigma^2)$, which is unbiased for $\sigma^2$ with variance equal to the CR bound?
+
+(a) $\tfrac1n\sum(X_i-1)^2$ (b) $\tfrac1{n-1}\sum(X_i-\bar X)^2$ (c) $\tfrac1n\sum(X_i-\bar X)^2$ (d) $\tfrac1{n-1}\sum(X_i-1)^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Mean known $=1$: $\tfrac1n\sum(X_i-1)^2$ is unbiased and attains the CRLB.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**34.** $N(\mu,\sigma^2)$, $\mu$ known. CR bound for estimating $\sigma^2=\theta$:
+
+(a) $\tfrac{2\theta}n$ (b) $\tfrac\theta n$ (c) $\tfrac{2\theta^2}n$ (d) $\tfrac{\theta^2}n$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Fisher information for $\sigma^2$ is $\tfrac{n}{2\theta^2}$, so CRLB $=\tfrac{2\theta^2}n$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**35.** $f(x,\theta)=\tfrac1\theta,0\le x\le\theta$. Sufficient statistic:
+
+(a) $\sum X_i$ (b) $\bar X$ (c) $X_{(1)}$ (d) $X_{(n)}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X_{(n)}=\max$ is sufficient.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**36.** $f(x,\theta)=\theta x^{\theta-1},0<x<1$. Which is correct?
+
+(a) $t=\sum X_i$ is sufficient (b) $t=\prod X_i$ is sufficient (c) no sufficient statistic (d) None
+
+:::: {.callout-note collapse="true" title="Solution"}
+Likelihood $=\theta^n(\prod x_i)^{\theta-1}$, so $\prod X_i$ is sufficient.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**37.** Sample $5,3,3,6,2,3,5,4,3,6$ from Poisson$(\lambda)$. UMVUE of $\lambda$:
+
+(a) 40 (b) 8 (c) 4 (d) 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+UMVUE $=\bar X=\tfrac{40}{10}=4$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**38.** 60 schoolchildren, 40 spectacle users. 95% confidence limits:
+
+(a) 66%, 89% (b) 66%, 79% (c) 55%, 66% (d) 55%, 79%
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\hat p=\tfrac23$, SE $=\sqrt{\tfrac{\hat p\hat q}{60}}=0.0609$; $\hat p\pm1.96(\mathrm{SE})\approx(0.55,0.79)$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**39.** Sample of size 1 from Poisson$(\theta)$. $H_0:\lambda=1$ vs $H_1:\lambda=2$, region $x>3$. Type-I error:
+
+(a) $\tfrac{3e^2-19}{3e^2}$ (b) $\tfrac{3e-5}3$ (c) $\tfrac{3e-8}{3e}$ (d) $\tfrac{3e^2-16}{3e^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(X>3\mid\lambda=1)=1-e^{-1}(1+1+\tfrac12+\tfrac16)=1-\tfrac8{3e}=\tfrac{3e-8}{3e}$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**40.** $N(\mu,\sigma^2)$ both unknown. The shortest-expected-length CI for $\mu$ uses
+
+(a) standard normal (b) $t$-distribution (c) $F$-distribution (d) chi-square
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\sigma$ unknown, the interval uses the **$t$-distribution**.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**41.** $X\sim\mathrm{Exp}(\text{mean }\tfrac1\theta)$, region $x>2$, $H_0:\theta=1$ vs $H_1:\theta=2$. Power at $\theta=2$:
+
+(a) $\tfrac{e^2-1}{e^2}$ (b) $\tfrac1{e^4}$ (c) $\tfrac{e^4-1}{e^4}$ (d) $\tfrac1{e^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Power $=P(X>2\mid\theta=2)=e^{-2(2)}=e^{-4}=\tfrac1{e^4}$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**42.** The Neyman–Pearson fundamental lemma gives the construction of a
+
+(a) UMP test (b) most powerful test (c) unbiased test (d) randomized test
+
+:::: {.callout-note collapse="true" title="Solution"}
+It constructs the **most powerful** test for simple-vs-simple hypotheses.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**43.** Testing $\mu=\mu_0$ vs $\mu\ne\mu_0$ in $N(\mu,\sigma^2)$, both unknown. The LRT is equivalent to the
+
+(a) UMP test (b) UMP similar test (c) UMP invariant test (d) UMP unbiased test
+
+:::: {.callout-note collapse="true" title="Solution"}
+The two-sided $t$-test is **UMP unbiased**.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**44.** $X_i\sim N(\mu_i,1)$. LRT for $H_0:\mu_1=\dots=\mu_n=0$ vs $H_1:\mu_i\ne0$ is based on
+
+(a) $\sum\tfrac{X_i^2}{\mu_i}$ (b) $\sum X_i^2$ (c) $\sum(X_i-\bar X)^2$ (d) $\sum X_i$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The LRT statistic is $\sum X_i^2\sim\chi^2_n$ under $H_0$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**45.** Under regularity conditions, the asymptotic distribution of $-2\log\lambda_n$:
+
+(a) normal (b) chi-square (c) $F$ (d) $t$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Wilks' theorem: $-2\log\lambda_n\to\chi^2$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**46.** SPRT bounds. Which pairs are correctly matched? (1) $\lambda_m\ge\tfrac{1-\beta}\alpha$: reject $H_0$; (2) $\tfrac\beta{1-\alpha}<\lambda_m<\tfrac{1-\beta}\alpha$: accept $H_0$; (3) $\lambda_m\le\tfrac\beta{1-\alpha}$: continue.
+
+(a) 1 only (b) 1 and 2 (c) 1 and 3 (d) 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Only (1) is correct: the middle region is "continue", and $\lambda_m\le\tfrac\beta{1-\alpha}$ means "accept $H_0$".
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**47.** $N$ = stopping time of an SPRT. Then
+
+(a) $P[N<\infty]=\tfrac14$ (b) $=\tfrac12$ (c) $=1$ (d) $=\tfrac34$
+
+:::: {.callout-note collapse="true" title="Solution"}
+An SPRT terminates with probability 1.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**48.** $R(\theta,\delta)=E[L(\theta,\delta)]$ is the mean squared error if the loss is
+
+(a) $(\theta-a)^3$ (b) $(\theta-a)^2$ (c) $|\theta-a|$ (d) $\theta(\theta-a)^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Squared-error loss $(\theta-\delta)^2$ gives risk $=$ MSE.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**49.** $X_i\sim N(\mu,1)$, prior $\mu\sim N(0,1)$, squared-error loss. Bayes risk:
+
+(a) $\tfrac{\sum x_i}{n+1}$ (b) $\tfrac2{n+2}$ (c) $\tfrac1{n+1}$ (d) $\tfrac{\sum x_i^2}n$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Posterior variance $=\tfrac1{n+1}$, and for the normal model the Bayes risk equals this posterior variance.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**50.** The Bayes estimator under squared-error loss is the
+
+(a) posterior mean (b) posterior median (c) posterior mode (d) posterior variance
+
+:::: {.callout-note collapse="true" title="Solution"}
+Squared-error loss is minimised by the **posterior mean**.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**51.** Which is **not** correct?
+
+(a) A unique Bayes solution is admissible (b) a uniformly best decision rule always exists (c) posterior median is the Bayes estimator under absolute-error loss (d) a Bayes rule with constant risk is minimax
+
+:::: {.callout-note collapse="true" title="Solution"}
+A uniformly best decision rule generally does **not** exist.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**52.** $f(x,\theta)=\sqrt\theta\,x^{\sqrt\theta-1},0\le x\le1$. MLE of $\theta$:
+
+(a) $\tfrac{\sum\log x_i}n$ (b) $\left(\tfrac{\sum\log x_i}n\right)^2$ (c) $\tfrac{n}{\sum\log x_i}$ (d) $\tfrac{n^2}{\left(\sum\log x_i\right)^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\phi=\sqrt\theta$, $\hat\phi=-\tfrac n{\sum\log x_i}$, so $\hat\theta=\hat\phi^2=\tfrac{n^2}{(\sum\log x_i)^2}$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**53.** $f(x,\theta)=\theta x^{\theta-1},0<x<1$; $Z=-\sum\log X_i$. Unbiased estimator of $\theta$:
+
+(a) $\tfrac nZ$ (b) $\tfrac{n-1}Z$ (c) $nZ$ (d) $(n-1)Z$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$Z\sim\mathrm{Gamma}(n,\theta)$, so $E[\tfrac{n-1}Z]=\theta$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**54.** $t$ sufficient for $\theta$. (1) contains all information about $\theta$; (2) $L(x,\theta)=g(t,\theta)h(x)$; (3) conditional distribution of $x$ given $t$ is free of $\theta$.
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three characterise sufficiency.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**55.** Rayleigh $f(x,\theta)=\tfrac x\theta e^{-x^2/2\theta}$. Complete sufficient statistic:
+
+(a) $\sum X_i$ (b) $\bar X$ (c) $\sum X_i^2$ (d) $\max X_i$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Likelihood depends on the data only through $\sum X_i^2$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**56.** $X\sim B(10,p)$. Reject $H_0:p=\tfrac12$ for $H_1:p=\tfrac14$ if $X\le3$. Power:
+
+(a) $369\left(\tfrac{3^7}{4^{10}}\right)$ (b) $366\left(\tfrac{3^7}{4^{10}}\right)$ (c) $372\left(\tfrac{3^7}{4^{10}}\right)$ (d) $375\left(\tfrac{3^7}{4^{10}}\right)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sum_{k=0}^{3}\binom{10}{k}3^{10-k}=813564=372\cdot3^7$, so power $=372\cdot\tfrac{3^7}{4^{10}}$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**57.** If $\phi(x)$ is UMP for $H_0$ vs $H_1$, then
+
+(a) $\phi(x)$ is always unbiased (b) never unbiased (c) has power less than its size (d) None
+
+:::: {.callout-note collapse="true" title="Solution"}
+A UMP test dominates the trivial size-$\alpha$ test, so its power $\ge$ size — it is unbiased.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**58.** $X_1,X_2$ iid Poisson; $T=X_1+2X_2$ is not sufficient because
+
+(a) $P(X_1=1,X_2=1\mid T=3)$ depends on $\lambda$ (b) $T$ is Poisson (c) $T$ is not Poisson (d) that conditional is Poisson with parameter one
+
+:::: {.callout-note collapse="true" title="Solution"}
+Sufficiency would make the conditional distribution free of $\lambda$; here it depends on $\lambda$, so $T$ is not sufficient.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**59.** $f(x,\theta)=\left(\tfrac\theta2\right)^{|x|}(1-\theta)^{1-|x|}$, $x=-1,0,1$. Complete sufficient statistic for $\theta$:
+
+(a) $X$ (b) $X-1$ (c) $|X|$ (d) does not exist
+
+:::: {.callout-note collapse="true" title="Solution"}
+The density depends on $x$ only through $|x|$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**60.** $X_i\sim N(\theta,1)$. CR lower bound for the variance of an unbiased estimator of $\theta^r$:
+
+(a) $\tfrac{\theta^r}n$ (b) $\tfrac{r\theta^{r-1}}n$ (c) $\tfrac{r^2\theta^{2r-2}}n$ (d) $\tfrac{\theta^r}{n^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$[g'(\theta)]^2/I_n=(r\theta^{r-1})^2/n=\tfrac{r^2\theta^{2r-2}}n$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**61.** SDGs: (1) 8 goals; (2) 17 goals; (3) recommended by UNICEF; (4) recommended by UNDP; (5) "Life below water, Life on land, No Poverty, Climate Action" are included.
+
+(a) 1, 3 and 5 (b) 2 and 4 only (c) 2, 4 and 5 (d) None
+
+:::: {.callout-note collapse="true" title="Solution"}
+There are 17 SDGs promoted by the UNDP, and the named goals are among them; (1) and (3) are false.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**62.** Which is **not** a desirable property of official statistics?
+
+(a) relevant (b) timely (c) reliable and credible (d) able to disclose an individual unit's data
+
+:::: {.callout-note collapse="true" title="Solution"}
+Confidentiality forbids disclosing individual-unit data.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**63.** Reliability of sample-survey data is measured by
+
+(a) average (b) standard deviation (c) coefficient of variation (d) standard error
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **standard error** measures sampling reliability.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**64.** The Ultimate Stage Unit in NSSO socio-economic surveys is the
+
+(a) individual (b) family (c) household (d) village/UFS block
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **household** is the ultimate stage unit.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**65.** The most common sampling design used by NSSO:
+
+(a) SRS (b) circular systematic (c) PPS (d) two-stage stratified
+
+:::: {.callout-note collapse="true" title="Solution"}
+NSSO uses **two-stage stratified** sampling (villages/blocks then households).
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**66.** Metadata is
+
+(a) unit-level data (b) tabular data (c) raw data (d) data about data
+
+:::: {.callout-note collapse="true" title="Solution"}
+Metadata is **data about data**.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**67.** The subject of Statistics comes under which List of the Constitution of India?
+
+(a) Union List (b) State List (c) Concurrent List (d) All of the above
+
+:::: {.callout-note collapse="true" title="Solution"}
+Statistics appears in all three lists (Union, State, Concurrent) depending on the subject.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**68.** Main activities of the CSO: (1) coordination of statistical activities; (2) evolving statistical standards; (3) collecting data through sample surveys; (4) guidance and training.
+
+(a) 1, 2 and 3 (b) 2, 3 and 4 (c) 1, 2 and 4 (d) 1, 3 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+Sample-survey data collection is NSSO's role, so (3) is excluded; the CSO does (1), (2) and (4).
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**69.** The Collection of Statistics Act, 2008 applies to: (1) industrial/business concerns; (2) individuals and households; (3) government and private agencies/enterprises.
+
+(a) 1 and 2 only (b) 1 and 3 only (c) 2 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+It applies to all of these.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**70.** The Dearness Allowance of Central/State government employees is linked with
+
+(a) WPI (b) CPI-U&R (c) CPI-IW (d) CPI-AL/RL
+
+:::: {.callout-note collapse="true" title="Solution"}
+DA is linked to the **CPI for Industrial Workers (CPI-IW)**.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**71.** Retail inflation in India is measured on
+
+(a) CPI-IW (b) WPI (c) CPI-U&R (Combined) (d) CPI-AL/RL
+
+:::: {.callout-note collapse="true" title="Solution"}
+Headline retail inflation uses the **CPI (Combined, Urban and Rural)**.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**72.** Annual inflation rate is
+
+(a) $\tfrac{\text{CPI(current)}-\text{CPI(last year)}}{\text{CPI(last year)}}\times100$ (b) CPI(current)$-$CPI(last year) (c) $\tfrac{\text{CPI(current)}-\text{CPI(base)}}{\text{CPI(base)}}\times100$ (d) CPI(current)$-$CPI(base)
+
+:::: {.callout-note collapse="true" title="Solution"}
+Year-on-year inflation uses the previous year's CPI as base.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**73.** Price deflators are used to obtain
+
+(a) GDP at constant prices (b) GDP at current prices (c) GDP at basic prices (d) GVA at producer prices
+
+:::: {.callout-note collapse="true" title="Solution"}
+Deflating current-price GDP yields **GDP at constant prices**.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**74.** Sources of industrial data in India: (1) ASI; (2) Economic Census; (3) NSSO Employment–Unemployment Survey; (4) MSME Survey.
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1, 2 and 4 only (d) 1, 2, 3 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+ASI, the Economic Census and the MSME Survey are industrial-data sources; the Employment–Unemployment Survey is labour data.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**75.** Which is **not** correct for the Minimum Support Price (MSP)?
+
+(a) price at which government buys food grains (b) ensures adequate production (c) MSP is a direct benefit transfer (d) recommended by CACP
+
+:::: {.callout-note collapse="true" title="Solution"}
+MSP is a guaranteed purchase price, not a **direct benefit transfer**.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**76.** Infant Mortality Rate for India can be obtained from
+
+(a) NSSO Health Survey (b) Economic Census (c) NSSO Disability Survey (d) Population Census
+
+:::: {.callout-note collapse="true" title="Solution"}
+Among the options, the **Population Census** (which records births and deaths) is the source; note the Sample Registration System is the usual primary source but is not listed.
+
+::: {.answer}
+**✓ Correct answer: (d)** *(verify — SRS is the standard source, not offered)*
+:::
+::::
+
+* * *
+
+**77.** Which organisation releases the Wholesale Price Index (WPI)?
+
+(a) Labour Bureau (b) NSSO (c) CSO (d) Office of the Economic Adviser, Ministry of Commerce and Industry
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **Office of the Economic Adviser** releases the WPI.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**78.** Periodicity of the Agriculture Census in India:
+
+(a) 5 years (b) 7 years (c) 10 years (d) 15 years
+
+:::: {.callout-note collapse="true" title="Solution"}
+The Agriculture Census is conducted every **5 years**.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**79.** Effective literacy rate is the literacy rate
+
+(a) for population aged 7 years and above (b) for the entire population (c) for ages 7 to 60 (d) None
+
+:::: {.callout-note collapse="true" title="Solution"}
+Effective literacy excludes children below 7 years.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**80.** The Human Development Index (HDI) does **not** include
+
+(a) life expectancy at birth (b) gender equality (c) expected and mean years of schooling (d) GNI per capita
+
+:::: {.callout-note collapse="true" title="Solution"}
+HDI uses longevity, education and income; **gender equality** is measured separately (GII/GDI).
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
