@@ -1,0 +1,325 @@
+# ISS 2017 (Paper III) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+**This is a descriptive paper.** Model answers follow the standard treatments (Cochran, *Sampling Techniques*; Johnston, *Econometric Methods*; Kendall–Stuart for time series) and are being verified. Please report any discrepancy to `pratheesh.pg@kau.in`.
+:::
+
+## Section A (both compulsory)
+
+**Q1 (a).** Show that the sample proportion is unbiased for the population proportion under SRSWOR, and derive its sampling variance. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Let a population of $N$ units contain $A$ units with the attribute, so the population proportion is $P=A/N$. Attach $y_i=1$ if unit $i$ has the attribute and $0$ otherwise; then $\sum_{i=1}^N y_i=A$ and $P=\bar Y$. Draw an SRSWOR of size $n$; the sample proportion is $p=\dfrac1n\sum_{i\in s}y_i=\bar y$.
+
+**Unbiasedness.** Since $p=\bar y$ and the SRSWOR sample mean is unbiased for the population mean, $E(p)=E(\bar y)=\bar Y=P$.
+
+**Variance.** For a $0/1$ variable, $S^2=\dfrac1{N-1}\sum_{i=1}^N(y_i-P)^2=\dfrac{N}{N-1}PQ$ ($Q=1-P$), because $\sum y_i^2=\sum y_i=A$ gives $\sum(y_i-P)^2=A-NP^2=NP(1-P)$. Using the SRSWOR variance of the mean,
+$$V(p)=\frac{N-n}{Nn}S^2=\frac{N-n}{Nn}\cdot\frac{N}{N-1}PQ=\frac{N-n}{N-1}\cdot\frac{PQ}{n}.$$
+An unbiased estimator is $\widehat V(p)=\dfrac{N-n}{N}\cdot\dfrac{pq}{n-1}$ with $q=1-p$.
+::::
+
+* * *
+
+**Q1 (b).** Discuss the problems created by multicollinearity in a linear regression, how it is detected, and how ridge estimation addresses it. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Problem.** Multicollinearity is a near-linear dependence among the columns of $X$. Then $X'X$ is nearly singular, $\det(X'X)\approx0$, and $(X'X)^{-1}$ has very large entries. Consequences: the OLS variances $\sigma^2(X'X)^{-1}$ are inflated, so coefficients are estimated imprecisely, are unstable (small data changes swing them wildly) and are often individually insignificant (small $t$) even when the overall fit is good (high $R^2$ and significant $F$); signs can be "wrong".
+
+**Detection.** High pairwise correlations among regressors; large **Variance Inflation Factors** $\text{VIF}_j=\dfrac1{1-R_j^2}$ (where $R_j^2$ is from regressing $X_j$ on the others) — a VIF above 10 is a common flag; a large **condition number** $\sqrt{\lambda_{\max}/\lambda_{\min}}$ of $X'X$; and the tell-tale combination of a significant $F$ with insignificant individual $t$'s.
+
+**Ridge remedy.** The ridge estimator adds $k>0$ to the diagonal:
+$$\hat\beta_R=(X'X+kI)^{-1}X'y.$$
+This conditions the matrix (eigenvalues become $\lambda_j+k>0$), shrinking the coefficients toward zero. Ridge is biased but has much smaller variance; there exists a range of $k$ for which its total MSE is below that of OLS, so it trades a little bias for a large variance reduction — stabilising the estimates under multicollinearity.
+::::
+
+* * *
+
+**Q1 (c).** For an MA(1) process the autocovariances are $\gamma_0=1$ and $\gamma_1=-0.25$. Estimate the moving-average parameter, and discuss the difficulty when the lag-1 autocorrelation is $-0.5$. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+For $X_t=e_t+\theta e_{t-1}$ with $\mathrm{Var}(e_t)=\sigma^2$: $\gamma_0=(1+\theta^2)\sigma^2$, $\gamma_1=\theta\sigma^2$, so
+$$\rho_1=\frac{\gamma_1}{\gamma_0}=\frac{\theta}{1+\theta^2}=\frac{-0.25}{1}=-0.25.$$
+Solving $\theta/(1+\theta^2)=-0.25$, i.e. $\theta^2+4\theta+1=0$, gives $\theta=-2\pm\sqrt3$, i.e. $\theta=-0.268$ or $\theta=-3.732$. Only the **invertible** root $|\theta|<1$ is admissible:
+$$\hat\theta=-2+\sqrt3=\mathbf{-0.268},\qquad \hat\sigma^2=\frac{\gamma_0}{1+\hat\theta^2}=\frac1{1.0718}=0.933.$$
+(The two roots are reciprocals, $\theta$ and $1/\theta$, giving the same $\rho_1$; invertibility selects the one inside the unit circle.)
+
+**Difficulty at $\rho_1=-0.5$.** For an MA(1), $\rho_1=\theta/(1+\theta^2)$ attains its extreme values $\pm\tfrac12$ at $\theta=\pm1$. So $\rho_1=-0.5$ forces $\theta=-1$: the two roots **coincide** on the unit circle, the process is **non-invertible** (it cannot be written as a convergent autoregression), and the estimator sits exactly at the boundary of the admissible region — moment estimation is unstable there and the usual asymptotics break down. A sample $|\hat\rho_1|>0.5$ is in fact impossible for a true MA(1) and signals misspecification.
+::::
+
+* * *
+
+**Q2 (a).** A sugar factory's production (thousand metric tons) for 2010–2016 was $77,88,84,85,91,98,90$. Fit a linear trend, tabulate the trend values, and find the estimated annual increase. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Code the years symmetrically $t=-3,-2,\dots,3$ (origin at 2013). With $n=7$, $\sum y=613$, $\bar y=87.571$; $\sum t=0$, $\sum t^2=28$, $\sum ty=66$. The least-squares line $\hat y=a+bt$ has
+$$b=\frac{\sum ty}{\sum t^2}=\frac{66}{28}=2.357,\qquad a=\bar y=87.571.$$
+So $\hat y=87.571+2.357\,t$, i.e. production rises by about **2.357 thousand MT per year** (equivalently $\approx0.20$ thousand MT per month).
+
+| Year | 2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 |
+|---|---|---|---|---|---|---|---|
+| Actual | 77 | 88 | 84 | 85 | 91 | 98 | 90 |
+| Trend | 80.50 | 82.86 | 85.21 | 87.57 | 89.93 | 92.29 | 94.64 |
+::::
+
+* * *
+
+**Q2 (b).** Show that the stratified sample mean is unbiased for the population mean, derive its sampling variance (SRSWOR within strata), and give an unbiased estimator of that variance. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Let stratum $h$ ($h=1,\dots,L$) have $N_h$ units, weight $W_h=N_h/N$, and an SRSWOR of $n_h$ with mean $\bar y_h$. The stratified estimator is $\bar y_{st}=\sum_h W_h\bar y_h$.
+
+**Unbiasedness.** Within each stratum $E(\bar y_h)=\bar Y_h$, so
+$$E(\bar y_{st})=\sum_h W_h\bar Y_h=\frac1N\sum_h N_h\bar Y_h=\bar Y.$$
+
+**Variance.** The strata are sampled independently, so
+$$V(\bar y_{st})=\sum_h W_h^2\,V(\bar y_h)=\sum_{h=1}^{L}W_h^2\,\frac{N_h-n_h}{N_h n_h}\,S_h^2,\qquad S_h^2=\frac1{N_h-1}\sum_{i}(y_{hi}-\bar Y_h)^2.$$
+
+**Unbiased variance estimator.** Since $s_h^2=\dfrac1{n_h-1}\sum_{i\in s_h}(y_{hi}-\bar y_h)^2$ is unbiased for $S_h^2$,
+$$\widehat V(\bar y_{st})=\sum_{h=1}^{L}W_h^2\,\frac{N_h-n_h}{N_h n_h}\,s_h^2.$$
+::::
+
+* * *
+
+**Q2 (c).** Discuss the problems of OLS estimation in a finite distributed-lag model and the restrictions on the lag weights that yield consistent estimates. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A finite distributed-lag model is $Y_t=\alpha+\sum_{i=0}^{k}\beta_i X_{t-i}+u_t$. **Problems:** (i) the lagged regressors $X_t,X_{t-1},\dots,X_{t-k}$ are usually **highly collinear** (an economic series moves slowly), so individual $\beta_i$ are estimated very imprecisely with erratic signs; (ii) each additional lag **uses up a degree of freedom** and loses an initial observation, and the lag length $k$ is rarely known; (iii) collinearity makes the estimated lag distribution wobble rather than showing a smooth shape.
+
+**Restrictions for consistency / stable estimates.** Impose structure on the weights so that few free parameters remain:
+- **Arithmetic (linear) lag** $\beta_i=\beta(k+1-i)$, or a low-order **polynomial (Almon) lag** $\beta_i=\sum_{j=0}^{p}a_j i^{j}$ with $p\ll k$ — reduces the parameters to $p+1$ and smooths the shape.
+- A **geometric (Koyck)** decline $\beta_i=\beta\lambda^i$, $0<\lambda<1$ — one rate parameter.
+- Sign/sum restrictions: $\beta_i\ge0$ and $\sum\beta_i$ finite (equal to the long-run multiplier), often normalised. Provided $X$ is exogenous (uncorrelated with $u_t$) and the imposed weight structure is correct, the resulting restricted least-squares estimator is consistent.
+::::
+
+## Section B (attempt any three)
+
+**Q3 (a).** Distinguish two-stage sampling from two-phase (double) sampling. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Two-stage sampling** samples *units in a hierarchy*: first select $n$ first-stage units (e.g. villages) from $N$, then within each select $m$ second-stage units (e.g. households). Both stages sample **the same frame of elements**, the aim being to avoid listing/enumerating every element. **Two-phase (double) sampling** samples *the same units twice for different information*: a large first-phase sample collects a cheap auxiliary variable $x$ (to estimate $\bar X$ or strata), and a sub-sample second phase collects the costly study variable $y$. In short: two-stage reduces listing cost through a hierarchy of units; two-phase reduces cost by using cheap auxiliary information gathered in a first phase to improve a ratio/regression/stratified estimator.
+::::
+
+* * *
+
+**Q3 (b).** Short notes on (i) sample-size determination, (ii) the cumulative-total method for PPSWR, and (iii) the Rao–Hartley–Cochran scheme. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i) Sample size.** For a target margin of error (or variance $V$) on the mean with SRS, $n_0=\dfrac{z^2S^2}{d^2}$ (for absolute precision $d$) or $z^2S^2/V$; apply the finite-population correction $n=\dfrac{n_0}{1+n_0/N}$. For a proportion, $S^2\to PQ$. Sample size rises with variability and confidence and falls with the tolerated error; cost constraints and design effect modify it.
+
+**(ii) Cumulative-total method (PPSWR).** To select with probability proportional to size $X_i$: form cumulative totals $T_1=X_1,T_2=X_1+X_2,\dots,T_N=\sum X_i=T$; draw a random integer $R\in\{1,\dots,T\}$ and pick the unit whose cumulative total first reaches or exceeds $R$. Then $P(\text{unit }i)=X_i/T$, i.e. PPS. For PPSWR repeat independently $n$ times.
+
+**(iii) Rao–Hartley–Cochran (RHC) scheme.** Randomly split the population into $n$ groups of sizes $N_1,\dots,N_n$ (with $\sum N_g=N$); from group $g$ select **one** unit with probability proportional to its size within the group, $p_i/\sum_{i\in g}p_i$. The unbiased estimator of the total is $\hat Y_{RHC}=\sum_g y_{(g)}\dfrac{\sum_{i\in g}p_i}{p_{(g)}}$, with a simple non-negative variance estimator; choosing group sizes as equal as possible minimises the variance. RHC gives an easy, always-valid without-replacement PPS estimator.
+::::
+
+* * *
+
+**Q3 (c).** Describe proportional, Neyman and optimum allocation (linear cost function) in stratified sampling. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $V(\bar y_{st})=\sum_h W_h^2 S_h^2/n_h$ (ignoring fpc) and total size $n$ or cost $C=c_0+\sum_h c_h n_h$:
+
+- **Proportional allocation:** $n_h=n\,W_h$ — sample size spread in proportion to stratum sizes. Simple, self-weighting; optimal only if all $S_h$ (and costs) are equal.
+- **Neyman allocation:** minimise $V$ for fixed $n$ $\Rightarrow$ $n_h=n\dfrac{W_hS_h}{\sum_k W_kS_k}$ — more sample where a stratum is larger **and** more variable.
+- **Optimum (cost) allocation:** minimise $V$ for fixed cost $C$ $\Rightarrow$ $n_h\propto\dfrac{W_hS_h}{\sqrt{c_h}}$, i.e.
+$$n_h=(C-c_0)\frac{W_hS_h/\sqrt{c_h}}{\sum_k W_kS_k\sqrt{c_k}}.$$
+With equal costs this reduces to Neyman, and with equal costs and variances to proportional allocation.
+::::
+
+* * *
+
+**Q4 (a).** Explain Koyck's approach to a geometric distributed-lag model and the mean lag. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+For the infinite geometric lag $Y_t=\alpha+\beta\sum_{i=0}^\infty\lambda^i X_{t-i}+u_t$ ($0<\lambda<1$), **Koyck's transformation** lags by one period, multiplies by $\lambda$ and subtracts:
+$$Y_t-\lambda Y_{t-1}=\alpha(1-\lambda)+\beta X_t+(u_t-\lambda u_{t-1}),$$
+so
+$$Y_t=\alpha(1-\lambda)+\beta X_t+\lambda Y_{t-1}+v_t.$$
+The infinite lag collapses to a regression on $X_t$ and $Y_{t-1}$ (only three parameters). The short-run multiplier is $\beta$, the long-run multiplier $\beta/(1-\lambda)$, and the **mean (average) lag** is
+$$\text{mean lag}=\frac{\sum_i i\lambda^i}{\sum_i\lambda^i}=\frac{\lambda}{1-\lambda}.$$
+(Note the transformed error $v_t=u_t-\lambda u_{t-1}$ is autocorrelated and correlated with $Y_{t-1}$, so OLS is inconsistent and instrumental variables are used.)
+::::
+
+* * *
+
+**Q4 (b).** OLS estimation under heteroscedasticity when the error variances are (i) known and (ii) unknown. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Model $Y=X\beta+u$, $E(u)=0$, $E(uu')=\sigma^2\Omega$, $\Omega=\mathrm{diag}(w_1,\dots,w_n)$.
+
+**(i) Variances known.** Use **weighted least squares** (GLS with diagonal $\Omega$): transform by dividing each observation by $\sqrt{w_i}$, equivalently
+$$\hat\beta_{GLS}=(X'\Omega^{-1}X)^{-1}X'\Omega^{-1}Y,\qquad \mathrm{Var}(\hat\beta_{GLS})=\sigma^2(X'\Omega^{-1}X)^{-1},$$
+which is BLUE (Aitken). Observations with larger variance get smaller weight.
+
+**(ii) Variances unknown.** First model the variance (e.g. $\mathrm{Var}(u_i)=\sigma^2 z_i$ or $\propto X_{i}^2$), detect it (Breusch–Pagan, White, Glejser, Goldfeld–Quandt tests), estimate the weights $\hat w_i$ from an auxiliary regression of $\hat u_i^2$, and apply **feasible GLS (FGLS)** iteratively. If one is unwilling to model $\Omega$, keep OLS (still unbiased) but report **White's heteroscedasticity-consistent (robust) standard errors** $(X'X)^{-1}(\sum \hat u_i^2 x_ix_i')(X'X)^{-1}$ for valid inference.
+::::
+
+* * *
+
+**Q4 (c).** Problems of OLS under first-order serial correlation (AR(1) errors) and suitable estimators. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $u_t=\rho u_{t-1}+\varepsilon_t$, $|\rho|<1$: OLS stays **unbiased and consistent** but is **no longer efficient**, and the usual variance formula $\sigma^2(X'X)^{-1}$ is **biased** (typically understating the true variance when $\rho>0$ and regressors are positively autocorrelated), so $t$ and $F$ tests are invalid and $R^2$ is overstated. Detect with the **Durbin–Watson** statistic $d\approx2(1-\hat\rho)$ (or Breusch–Godfrey for higher orders / lagged dependent variables).
+
+**Estimators.** Use GLS via the **Prais–Winsten / Cochrane–Orcutt** quasi-difference $Y_t-\rho Y_{t-1}=\beta_0(1-\rho)+\beta_1(X_t-\rho X_{t-1})+\varepsilon_t$, iterating with $\hat\rho$ from the OLS residuals (Cochrane–Orcutt drops the first observation; Prais–Winsten retains it with the factor $\sqrt{1-\rho^2}$). The **Durbin two-step** and maximum-likelihood estimation of $(\beta,\rho)$ are asymptotically equivalent and efficient.
+::::
+
+* * *
+
+**Q5 (a).** From given demand and supply functions find the dynamic (time-path) equilibrium price, with initial price ₹72 per kg. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Writing the market-clearing condition $Q_d=Q_s$ and collecting terms, the demand and supply schedules reduce to a first-order linear differential equation in the price,
+$$\frac{dp}{dt}=A\,p+B,$$
+whose solution is the **time path**
+$$p(t)=p^{*}+\big(p_0-p^{*}\big)e^{A t},\qquad p^{*}=-\frac BA\ \text{(equilibrium price)},$$
+with $p_0=72$ the initial price. The equilibrium is **dynamically stable** iff $A<0$ (then $p(t)\to p^{*}$).
+
+Using the static parts of the given schedules, equating the price-only terms $240-4p=100+6p$ gives the **equilibrium (stationary) price**
+$$10p^{*}=140\ \Rightarrow\ p^{*}=\mathbf{14}\ \text{per kg},$$
+and the price-derivative coefficients determine $A$ (hence the speed of adjustment and stability): $p(t)=14+(72-14)e^{At}=14+58\,e^{At}$, converging to ₹14 when $A<0$.
+::::
+
+* * *
+
+**Q5 (b).** Describe the simple average of price relatives, the simple aggregate, and the weighted aggregate methods of constructing a price index. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Let $p_0,p_1$ be base- and current-period prices.
+
+- **Simple average of price relatives:** $P_{01}=\dfrac1k\sum_i\dfrac{p_{1i}}{p_{0i}}\times100$ (arithmetic mean; or the geometric mean of relatives). Unit-free per commodity, but gives every item equal importance regardless of its weight in consumption.
+- **Simple aggregate:** $P_{01}=\dfrac{\sum p_{1i}}{\sum p_{0i}}\times100$. Easiest, but depends on the **units** in which prices are quoted and ignores relative importance — generally unsatisfactory.
+- **Weighted aggregate:** $P_{01}=\dfrac{\sum p_{1i}q_i}{\sum p_{0i}q_i}\times100$, with quantity weights $q_i$. Using base quantities $q_0$ gives **Laspeyres**, current quantities $q_1$ gives **Paasche**, and $\sqrt{L\times P}$ gives **Fisher's ideal** index. Weighting makes the index reflect economic importance; it is the preferred class.
+::::
+
+* * *
+
+**Q5 (c).** Discuss the forms of the Engel curve for family-budget data and how household size and age/sex composition are handled. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+An **Engel curve** relates expenditure on a commodity ($y$) to total expenditure / income ($x$). Common forms: **linear** $y=a+bx$; **Working–Leser** (budget-share linear in $\log x$) $y/x=a+b\log x$; **double-log** $\log y=a+b\log x$ (constant elasticity $b$); and **semi-log** $y=a+b\log x$ (Engel's own form for food). Engel's law — the **food share falls** as total expenditure rises — corresponds to a food elasticity $0<b<1$; luxuries have $b>1$.
+
+**Household size and composition** are handled by expressing variables **per capita** or, better, per **adult-equivalent (consumer) unit**: assign scale weights to members by age and sex (e.g. an adult male = 1, child = 0.5) to form equivalence scales, and include household size (and sometimes composition ratios) as additional regressors. This removes the spurious size effect so that the curve reflects genuine income response rather than demographic differences.
+::::
+
+* * *
+
+**Q6 (a).** Describe linear systematic sampling and the effect of a positive intra-sample correlation on the variance of the mean. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $N=nk$, choose a random start $r\in\{1,\dots,k\}$ and take units $r,r+k,\dots,r+(n-1)k$ — one of $k$ equally likely systematic samples; $\bar y_{sy}$ is unbiased for $\bar Y$. Its variance can be written through the intra-class correlation $\rho_w$ between pairs of units of the same systematic sample:
+$$V(\bar y_{sy})=\frac{S^2}{n}\cdot\frac{N-1}{N}\big[1+(n-1)\rho_w\big].$$
+A **positive** $\rho_w$ (units within a sample alike — e.g. a periodicity whose period is a multiple of $k$) makes the bracket $>1$, so systematic sampling is **less precise** than SRSWOR. A negative $\rho_w$ (heterogeneous within a sample, as under a linear trend) makes it more precise. Thus systematic sampling helps when the list order spreads similar units apart.
+::::
+
+* * *
+
+**Q6 (b).** Enumerate all SRSWOR samples of size 2 from the population $\{1,2,3,4,5,6\}$, verify that the sample mean is unbiased, and compute its variance. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+There are $\binom62=15$ equally likely samples. Population mean $\bar Y=\dfrac{1+2+\dots+6}6=3.5$ and $S^2=\dfrac1{N-1}\sum(y_i-\bar Y)^2=\dfrac{17.5}{5}=3.5$.
+
+The 15 sample means (each with probability $1/15$):
+
+| sample | mean | sample | mean | sample | mean |
+|---|---|---|---|---|---|
+| 1,2 | 1.5 | 2,3 | 2.5 | 3,5 | 4.0 |
+| 1,3 | 2.0 | 2,4 | 3.0 | 3,6 | 4.5 |
+| 1,4 | 2.5 | 2,5 | 3.5 | 4,5 | 4.5 |
+| 1,5 | 3.0 | 2,6 | 4.0 | 4,6 | 5.0 |
+| 1,6 | 3.5 | 3,4 | 3.5 | 5,6 | 5.5 |
+
+**Unbiasedness.** The average of the 15 means is $\dfrac{52.5}{15}=3.5=\bar Y$, so $E(\bar y)=\bar Y$.
+
+**Variance.** Directly, $V(\bar y)=\dfrac1{15}\sum(\bar y-3.5)^2=\mathbf{1.1667}$, which equals the formula
+$$V(\bar y)=\frac{N-n}{Nn}S^2=\frac{6-2}{6\cdot2}\times3.5=\frac4{12}\times3.5=1.1667.$$
+::::
+
+* * *
+
+**Q6 (c).** The ratio estimator of a population total: obtain its bias and approximate mean squared error. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+With auxiliary total $X$ known, the ratio estimator of the total $Y$ is $\hat Y_R=\dfrac{\bar y}{\bar x}X=\hat R\,X$, $\hat R=\bar y/\bar x$.
+
+**Bias.** To first order, writing $\bar y=\bar Y(1+e_0)$, $\bar x=\bar X(1+e_1)$ with $E(e_0)=E(e_1)=0$,
+$$\hat R\approx R(1+e_0)(1-e_1+e_1^2),\quad E(\hat R)-R\approx R\,\big[E(e_1^2)-E(e_0e_1)\big],$$
+giving
+$$\text{Bias}(\hat Y_R)\approx\frac{1-f}{n}\,\frac1{\bar X}\big(R\,S_x^2-S_{xy}\big)=\frac{1-f}{n\bar X}\big(R S_x^2-\rho S_xS_y\big),$$
+of order $1/n$ (it vanishes if the line $y=Rx$ passes through the origin, i.e. $S_{xy}=R S_x^2$).
+
+**MSE.** To the same order,
+$$\mathrm{MSE}(\hat Y_R)\approx N^2\frac{1-f}{n}\big(S_y^2+R^2S_x^2-2R\,\rho S_xS_y\big),$$
+which is smaller than the simple-expansion estimator's variance $N^2\frac{1-f}{n}S_y^2$ whenever $\rho>\dfrac{R S_x/S_y}{2}=\dfrac{C_x}{2C_y}$ (ratios of coefficients of variation) — i.e. when $x$ is well correlated with $y$.
+::::
+
+* * *
+
+**Q7 (a).** Explain the instrumental-variable (IV) technique. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+When a regressor is correlated with the error — through simultaneity, measurement error, or a lagged dependent variable with autocorrelated errors — OLS is **biased and inconsistent**. An **instrument** $Z$ is a variable that is (i) **relevant**, $\mathrm{Cov}(Z,X)\ne0$, and (ii) **valid/exogenous**, $\mathrm{Cov}(Z,u)=0$. The IV estimator replaces the offending moment condition $X'u=0$ by $Z'u=0$:
+$$\hat\beta_{IV}=(Z'X)^{-1}Z'y,$$
+which is consistent and asymptotically normal with $\mathrm{Var}\approx\sigma^2(Z'X)^{-1}Z'Z(X'Z)^{-1}$. With more instruments than needed, the efficient combination is **two-stage least squares** (regress $X$ on all instruments, use the fitted $\hat X$). Weak instruments (low correlation with $X$) inflate the variance and bias.
+::::
+
+* * *
+
+**Q7 (b).** State the order and rank conditions for identification and say which is sufficient. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+In a system of $G$ simultaneous equations with $K$ predetermined variables, consider one structural equation from which $g$ endogenous and $k$ predetermined variables are **included** (so $G-g$ endogenous and $K-k$ predetermined are excluded).
+
+- **Order condition (necessary):** the number of predetermined variables excluded from the equation must be at least the number of included endogenous variables less one: $K-k\ge g-1$. Equivalently (total excluded variables) $\ge G-1$. If $=$, exactly identified; if $>$, over-identified.
+- **Rank condition (necessary and sufficient):** form the matrix of the coefficients, taken from **all other** equations, of the variables **excluded** from this equation; the equation is identified iff this matrix has rank $G-1$.
+
+The **rank condition is the sufficient** (and necessary) one; the order condition alone is only necessary. In practice one checks the order condition first (easy), then the rank condition.
+::::
+
+* * *
+
+**Q7 (c).** Describe Limited-Information Maximum Likelihood (LIML) estimation and the uniqueness of its estimates. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**LIML** estimates the parameters of a **single** structural equation using the restrictions on that equation only (which variables it excludes), ignoring the restrictions on the rest of the system — unlike FIML, which uses the whole system. It maximises the likelihood of the endogenous variables **appearing in that equation**, conditional on all predetermined variables. Operationally it is the **least-variance-ratio (LVR)** method: choose the coefficient vector of the included endogenous variables to minimise the ratio
+$$\ell=\frac{\text{(residual variance using only this equation's included predetermined variables)}}{\text{(residual variance using all predetermined variables)}},$$
+the smallest root $\ell$ of a determinantal (generalised eigenvalue) equation; the associated eigenvector gives the estimates. Because it is the **smallest** root of a well-defined eigenvalue problem, the LIML estimate is **unique**. LIML is consistent, asymptotically equivalent to 2SLS (2SLS uses $\ell=1$), invariant to the normalisation of the equation, and more robust to weak instruments, though more sensitive to specification and computationally heavier.
+::::
+
+* * *
+
+**Q8 (a).** Show that a given relationship defines an ARIMA model. *(10)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A process $\{X_t\}$ is **ARIMA$(p,d,q)$** if, after differencing $d$ times, $W_t=(1-B)^d X_t$ is a stationary and invertible ARMA$(p,q)$:
+$$\phi(B)\,W_t=\theta(B)\,e_t,\qquad \phi(B)=1-\phi_1B-\dots-\phi_pB^p,\ \theta(B)=1+\theta_1B+\dots+\theta_qB^q,$$
+with $B$ the backshift operator, the roots of $\phi(z)=0$ and $\theta(z)=0$ outside the unit circle, and $e_t$ white noise. To show a given relationship is ARIMA: write it in backshift form, factor out $(1-B)^d$ to isolate the unit roots (the "integrated" part giving $d$), and verify that the remaining AR polynomial $\phi(B)$ and MA polynomial $\theta(B)$ have all roots outside the unit circle (stationary, invertible). The orders $(p,d,q)$ are then read off from the degrees of $\phi$, the number of differences, and the degree of $\theta$.
+::::
+
+* * *
+
+**Q8 (b).** Explain seasonal variation and the link-relative method of computing seasonal indices. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Seasonal variation** is the regular, periodic fluctuation within a year (or other fixed period) caused by weather, customs and the calendar; measuring it (seasonal indices) permits deseasonalising a series and short-term planning.
+
+**Link-relative (Pearson) method:**
+1. For each period compute the **link relative** $=\dfrac{\text{current period}}{\text{previous period}}\times100$.
+2. **Average** the link relatives for each season (mean or median across years).
+3. Convert to **chain relatives** by successive multiplication, starting the first season at 100: $\text{CR}_1=100$, $\text{CR}_{j}=\text{CR}_{j-1}\times\dfrac{\text{avg link relative}_j}{100}$.
+4. Compute the chain relative of the first season **recomputed** after a full cycle; the gap from 100 is the accumulated trend, removed by applying a **correction** $d$ to each chain relative ($\text{CR}_j-(j-1)d$).
+5. Finally express the corrected chain relatives as percentages of their own average → the **seasonal indices** (summing to $100\times$ number of seasons).
+
+The link-relative method is useful when there is a trend, since the ratio to the previous period largely nets out slow trend movements before averaging.
+::::
+
+* * *
+
+**Q8 (c).** Obtain the correlogram of an infinite moving-average series with equal weights. *(15)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Consider the finite equal-weight moving average of $m$ independent terms, $X_t=\dfrac1m\sum_{j=0}^{m-1}e_{t-j}$ with $e_t$ iid $(0,\sigma^2)$ (the "infinite series" is read as a long simple moving average of a random series — the Slutsky–Yule set-up). The autocovariance is
+$$\gamma_k=\frac{\sigma^2}{m^2}\sum_j \mathbf 1\{0\le j,\,j+k\le m-1\}=\frac{\sigma^2}{m^2}(m-|k|),\quad |k|<m,$$
+and $\gamma_k=0$ for $|k|\ge m$. Hence the **correlogram** is the triangular (linearly decaying) function
+$$\rho_k=1-\frac{|k|}{m}\quad(|k|<m),\qquad \rho_k=0\ (|k|\ge m).$$
+So averaging independent noise induces positive, linearly declining autocorrelation up to lag $m-1$ and zero thereafter — the Slutsky–Yule effect by which smoothing random data manufactures smooth, pseudo-cyclical movement.
+::::

@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.31">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>iss-2017-paper-iii</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="iss-2017-paper-iii_files/libs/clipboard/clipboard.min.js"></script>
+<script src="iss-2017-paper-iii_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="iss-2017-paper-iii_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="iss-2017-paper-iii_files/libs/quarto-html/popper.min.js"></script>
+<script src="iss-2017-paper-iii_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="iss-2017-paper-iii_files/libs/quarto-html/anchor.min.js"></script>
+<link href="iss-2017-paper-iii_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="iss-2017-paper-iii_files/libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="iss-2017-paper-iii_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="iss-2017-paper-iii_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="iss-2017-paper-iii_files/libs/bootstrap/bootstrap-347b74b57c58252e49f9a1781371dd47.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="iss-2017-paper-iii" class="level1 unnumbered">
+<h1 class="unnumbered">ISS 2017 (Paper III)</h1>
+<div class="callout callout-style-simple callout-warning no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>This is a descriptive paper.</strong> Model answers follow the standard treatments (Cochran, <em>Sampling Techniques</em>; Johnston, <em>Econometric Methods</em>; Kendall–Stuart for time series) and are being verified. Please report any discrepancy to <code>pratheesh.pg@kau.in</code>.</p>
+</div>
+</div>
+</div>
+<section id="section-a-both-compulsory" class="level2">
+<h2 class="anchored" data-anchor-id="section-a-both-compulsory">Section A (both compulsory)</h2>
+<p><strong>Q1 (a).</strong> Show that the sample proportion is unbiased for the population proportion under SRSWOR, and derive its sampling variance. <em>(10)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Let a population of <span class="math inline">\(N\)</span> units contain <span class="math inline">\(A\)</span> units with the attribute, so the population proportion is <span class="math inline">\(P=A/N\)</span>. Attach <span class="math inline">\(y_i=1\)</span> if unit <span class="math inline">\(i\)</span> has the attribute and <span class="math inline">\(0\)</span> otherwise; then <span class="math inline">\(\sum_{i=1}^N y_i=A\)</span> and <span class="math inline">\(P=\bar Y\)</span>. Draw an SRSWOR of size <span class="math inline">\(n\)</span>; the sample proportion is <span class="math inline">\(p=\dfrac1n\sum_{i\in s}y_i=\bar y\)</span>.</p>
+<p><strong>Unbiasedness.</strong> Since <span class="math inline">\(p=\bar y\)</span> and the SRSWOR sample mean is unbiased for the population mean, <span class="math inline">\(E(p)=E(\bar y)=\bar Y=P\)</span>.</p>
+<p><strong>Variance.</strong> For a <span class="math inline">\(0/1\)</span> variable, <span class="math inline">\(S^2=\dfrac1{N-1}\sum_{i=1}^N(y_i-P)^2=\dfrac{N}{N-1}PQ\)</span> (<span class="math inline">\(Q=1-P\)</span>), because <span class="math inline">\(\sum y_i^2=\sum y_i=A\)</span> gives <span class="math inline">\(\sum(y_i-P)^2=A-NP^2=NP(1-P)\)</span>. Using the SRSWOR variance of the mean, <span class="math display">\[V(p)=\frac{N-n}{Nn}S^2=\frac{N-n}{Nn}\cdot\frac{N}{N-1}PQ=\frac{N-n}{N-1}\cdot\frac{PQ}{n}.\]</span> An unbiased estimator is <span class="math inline">\(\widehat V(p)=\dfrac{N-n}{N}\cdot\dfrac{pq}{n-1}\)</span> with <span class="math inline">\(q=1-p\)</span>.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q1 (b).</strong> Discuss the problems created by multicollinearity in a linear regression, how it is detected, and how ridge estimation addresses it. <em>(15)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Problem.</strong> Multicollinearity is a near-linear dependence among the columns of <span class="math inline">\(X\)</span>. Then <span class="math inline">\(X'X\)</span> is nearly singular, <span class="math inline">\(\det(X'X)\approx0\)</span>, and <span class="math inline">\((X'X)^{-1}\)</span> has very large entries. Consequences: the OLS variances <span class="math inline">\(\sigma^2(X'X)^{-1}\)</span> are inflated, so coefficients are estimated imprecisely, are unstable (small data changes swing them wildly) and are often individually insignificant (small <span class="math inline">\(t\)</span>) even when the overall fit is good (high <span class="math inline">\(R^2\)</span> and significant <span class="math inline">\(F\)</span>); signs can be “wrong”.</p>
+<p><strong>Detection.</strong> High pairwise correlations among regressors; large <strong>Variance Inflation Factors</strong> <span class="math inline">\(\text{VIF}_j=\dfrac1{1-R_j^2}\)</span> (where <span class="math inline">\(R_j^2\)</span> is from regressing <span class="math inline">\(X_j\)</span> on the others) — a VIF above 10 is a common flag; a large <strong>condition number</strong> <span class="math inline">\(\sqrt{\lambda_{\max}/\lambda_{\min}}\)</span> of <span class="math inline">\(X'X\)</span>; and the tell-tale combination of a significant <span class="math inline">\(F\)</span> with insignificant individual <span class="math inline">\(t\)</span>’s.</p>
+<p><strong>Ridge remedy.</strong> The ridge estimator adds <span class="math inline">\(k&gt;0\)</span> to the diagonal: <span class="math display">\[\hat\beta_R=(X'X+kI)^{-1}X'y.\]</span> This conditions the matrix (eigenvalues become <span class="math inline">\(\lambda_j+k&gt;0\)</span>), shrinking the coefficients toward zero. Ridge is biased but has much smaller variance; there exists a range of <span class="math inline">\(k\)</span> for which its total MSE is below that of OLS, so it trades a little bias for a large variance reduction — stabilising the estimates under multicollinearity.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q1 (c).</strong> For an MA(1) process the autocovariances are <span class="math inline">\(\gamma_0=1\)</span> and <span class="math inline">\(\gamma_1=-0.25\)</span>. Estimate the moving-average parameter, and discuss the difficulty when the lag-1 autocorrelation is <span class="math inline">\(-0.5\)</span>. <em>(15)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For <span class="math inline">\(X_t=e_t+\theta e_{t-1}\)</span> with <span class="math inline">\(\mathrm{Var}(e_t)=\sigma^2\)</span>: <span class="math inline">\(\gamma_0=(1+\theta^2)\sigma^2\)</span>, <span class="math inline">\(\gamma_1=\theta\sigma^2\)</span>, so <span class="math display">\[\rho_1=\frac{\gamma_1}{\gamma_0}=\frac{\theta}{1+\theta^2}=\frac{-0.25}{1}=-0.25.\]</span> Solving <span class="math inline">\(\theta/(1+\theta^2)=-0.25\)</span>, i.e.&nbsp;<span class="math inline">\(\theta^2+4\theta+1=0\)</span>, gives <span class="math inline">\(\theta=-2\pm\sqrt3\)</span>, i.e.&nbsp;<span class="math inline">\(\theta=-0.268\)</span> or <span class="math inline">\(\theta=-3.732\)</span>. Only the <strong>invertible</strong> root <span class="math inline">\(|\theta|&lt;1\)</span> is admissible: <span class="math display">\[\hat\theta=-2+\sqrt3=\mathbf{-0.268},\qquad \hat\sigma^2=\frac{\gamma_0}{1+\hat\theta^2}=\frac1{1.0718}=0.933.\]</span> (The two roots are reciprocals, <span class="math inline">\(\theta\)</span> and <span class="math inline">\(1/\theta\)</span>, giving the same <span class="math inline">\(\rho_1\)</span>; invertibility selects the one inside the unit circle.)</p>
+<p><strong>Difficulty at <span class="math inline">\(\rho_1=-0.5\)</span>.</strong> For an MA(1), <span class="math inline">\(\rho_1=\theta/(1+\theta^2)\)</span> attains its extreme values <span class="math inline">\(\pm\tfrac12\)</span> at <span class="math inline">\(\theta=\pm1\)</span>. So <span class="math inline">\(\rho_1=-0.5\)</span> forces <span class="math inline">\(\theta=-1\)</span>: the two roots <strong>coincide</strong> on the unit circle, the process is <strong>non-invertible</strong> (it cannot be written as a convergent autoregression), and the estimator sits exactly at the boundary of the admissible region — moment estimation is unstable there and the usual asymptotics break down. A sample <span class="math inline">\(|\hat\rho_1|&gt;0.5\)</span> is in fact impossible for a true MA(1) and signals misspecification.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q2 (a).</strong> A sugar factory’s production (thousand metric tons) for 2010–2016 was <span class="math inline">\(77,88,84,85,91,98,90\)</span>. Fit a linear trend, tabulate the trend values, and find the estimated annual increase. <em>(10)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Code the years symmetrically <span class="math inline">\(t=-3,-2,\dots,3\)</span> (origin at 2013). With <span class="math inline">\(n=7\)</span>, <span class="math inline">\(\sum y=613\)</span>, <span class="math inline">\(\bar y=87.571\)</span>; <span class="math inline">\(\sum t=0\)</span>, <span class="math inline">\(\sum t^2=28\)</span>, <span class="math inline">\(\sum ty=66\)</span>. The least-squares line <span class="math inline">\(\hat y=a+bt\)</span> has <span class="math display">\[b=\frac{\sum ty}{\sum t^2}=\frac{66}{28}=2.357,\qquad a=\bar y=87.571.\]</span> So <span class="math inline">\(\hat y=87.571+2.357\,t\)</span>, i.e.&nbsp;production rises by about <strong>2.357 thousand MT per year</strong> (equivalently <span class="math inline">\(\approx0.20\)</span> thousand MT per month).</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Year</th>
+<th>2010</th>
+<th>2011</th>
+<th>2012</th>
+<th>2013</th>
+<th>2014</th>
+<th>2015</th>
+<th>2016</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Actual</td>
+<td>77</td>
+<td>88</td>
+<td>84</td>
+<td>85</td>
+<td>91</td>
+<td>98</td>
+<td>90</td>
+</tr>
+<tr class="even">
+<td>Trend</td>
+<td>80.50</td>
+<td>82.86</td>
+<td>85.21</td>
+<td>87.57</td>
+<td>89.93</td>
+<td>92.29</td>
+<td>94.64</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q2 (b).</strong> Show that the stratified sample mean is unbiased for the population mean, derive its sampling variance (SRSWOR within strata), and give an unbiased estimator of that variance. <em>(15)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Let stratum <span class="math inline">\(h\)</span> (<span class="math inline">\(h=1,\dots,L\)</span>) have <span class="math inline">\(N_h\)</span> units, weight <span class="math inline">\(W_h=N_h/N\)</span>, and an SRSWOR of <span class="math inline">\(n_h\)</span> with mean <span class="math inline">\(\bar y_h\)</span>. The stratified estimator is <span class="math inline">\(\bar y_{st}=\sum_h W_h\bar y_h\)</span>.</p>
+<p><strong>Unbiasedness.</strong> Within each stratum <span class="math inline">\(E(\bar y_h)=\bar Y_h\)</span>, so <span class="math display">\[E(\bar y_{st})=\sum_h W_h\bar Y_h=\frac1N\sum_h N_h\bar Y_h=\bar Y.\]</span></p>
+<p><strong>Variance.</strong> The strata are sampled independently, so <span class="math display">\[V(\bar y_{st})=\sum_h W_h^2\,V(\bar y_h)=\sum_{h=1}^{L}W_h^2\,\frac{N_h-n_h}{N_h n_h}\,S_h^2,\qquad S_h^2=\frac1{N_h-1}\sum_{i}(y_{hi}-\bar Y_h)^2.\]</span></p>
+<p><strong>Unbiased variance estimator.</strong> Since <span class="math inline">\(s_h^2=\dfrac1{n_h-1}\sum_{i\in s_h}(y_{hi}-\bar y_h)^2\)</span> is unbiased for <span class="math inline">\(S_h^2\)</span>, <span class="math display">\[\widehat V(\bar y_{st})=\sum_{h=1}^{L}W_h^2\,\frac{N_h-n_h}{N_h n_h}\,s_h^2.\]</span></p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q2 (c).</strong> Discuss the problems of OLS estimation in a finite distributed-lag model and the restrictions on the lag weights that yield consistent estimates. <em>(15)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A finite distributed-lag model is <span class="math inline">\(Y_t=\alpha+\sum_{i=0}^{k}\beta_i X_{t-i}+u_t\)</span>. <strong>Problems:</strong> (i) the lagged regressors <span class="math inline">\(X_t,X_{t-1},\dots,X_{t-k}\)</span> are usually <strong>highly collinear</strong> (an economic series moves slowly), so individual <span class="math inline">\(\beta_i\)</span> are estimated very imprecisely with erratic signs; (ii) each additional lag <strong>uses up a degree of freedom</strong> and loses an initial observation, and the lag length <span class="math inline">\(k\)</span> is rarely known; (iii) collinearity makes the estimated lag distribution wobble rather than showing a smooth shape.</p>
+<p><strong>Restrictions for consistency / stable estimates.</strong> Impose structure on the weights so that few free parameters remain: - <strong>Arithmetic (linear) lag</strong> <span class="math inline">\(\beta_i=\beta(k+1-i)\)</span>, or a low-order <strong>polynomial (Almon) lag</strong> <span class="math inline">\(\beta_i=\sum_{j=0}^{p}a_j i^{j}\)</span> with <span class="math inline">\(p\ll k\)</span> — reduces the parameters to <span class="math inline">\(p+1\)</span> and smooths the shape. - A <strong>geometric (Koyck)</strong> decline <span class="math inline">\(\beta_i=\beta\lambda^i\)</span>, <span class="math inline">\(0&lt;\lambda&lt;1\)</span> — one rate parameter. - Sign/sum restrictions: <span class="math inline">\(\beta_i\ge0\)</span> and <span class="math inline">\(\sum\beta_i\)</span> finite (equal to the long-run multiplier), often normalised. Provided <span class="math inline">\(X\)</span> is exogenous (uncorrelated with <span class="math inline">\(u_t\)</span>) and the imposed weight structure is correct, the resulting restricted least-squares estimator is consistent.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="section-b-attempt-any-three" class="level2">
+<h2 class="anchored" data-anchor-id="section-b-attempt-any-three">Section B (attempt any three)</h2>
+<p><strong>Q3 (a).</strong> Distinguish two-stage sampling from two-phase (double) sampling. <em>(10)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Two-stage sampling</strong> samples <em>units in a hierarchy</em>: first select <span class="math inline">\(n\)</span> first-stage units (e.g.&nbsp;villages) from <span class="math inline">\(N\)</span>, then within each select <span class="math inline">\(m\)</span> second-stage units (e.g.&nbsp;households). Both stages sample <strong>the same frame of elements</strong>, the aim being to avoid listing/enumerating every element. <strong>Two-phase (double) sampling</strong> samples <em>the same units twice for different information</em>: a large first-phase sample collects a cheap auxiliary variable <span class="math inline">\(x\)</span> (to estimate <span class="math inline">\(\bar X\)</span> or strata), and a sub-sample second phase collects the costly study variable <span class="math inline">\(y\)</span>. In short: two-stage reduces listing cost through a hierarchy of units; two-phase reduces cost by using cheap auxiliary information gathered in a first phase to improve a ratio/regression/stratified estimator.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q3 (b).</strong> Short notes on (i) sample-size determination, (ii) the cumulative-total method for PPSWR, and (iii) the Rao–Hartley–Cochran scheme. <em>(15)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>(i) Sample size.</strong> For a target margin of error (or variance <span class="math inline">\(V\)</span>) on the mean with SRS, <span class="math inline">\(n_0=\dfrac{z^2S^2}{d^2}\)</span> (for absolute precision <span class="math inline">\(d\)</span>) or <span class="math inline">\(z^2S^2/V\)</span>; apply the finite-population correction <span class="math inline">\(n=\dfrac{n_0}{1+n_0/N}\)</span>. For a proportion, <span class="math inline">\(S^2\to PQ\)</span>. Sample size rises with variability and confidence and falls with the tolerated error; cost constraints and design effect modify it.</p>
+<p><strong>(ii) Cumulative-total method (PPSWR).</strong> To select with probability proportional to size <span class="math inline">\(X_i\)</span>: form cumulative totals <span class="math inline">\(T_1=X_1,T_2=X_1+X_2,\dots,T_N=\sum X_i=T\)</span>; draw a random integer <span class="math inline">\(R\in\{1,\dots,T\}\)</span> and pick the unit whose cumulative total first reaches or exceeds <span class="math inline">\(R\)</span>. Then <span class="math inline">\(P(\text{unit }i)=X_i/T\)</span>, i.e.&nbsp;PPS. For PPSWR repeat independently <span class="math inline">\(n\)</span> times.</p>
+<p><strong>(iii) Rao–Hartley–Cochran (RHC) scheme.</strong> Randomly split the population into <span class="math inline">\(n\)</span> groups of sizes <span class="math inline">\(N_1,\dots,N_n\)</span> (with <span class="math inline">\(\sum N_g=N\)</span>); from group <span class="math inline">\(g\)</span> select <strong>one</strong> unit with probability proportional to its size within the group, <span class="math inline">\(p_i/\sum_{i\in g}p_i\)</span>. The unbiased estimator of the total is <span class="math inline">\(\hat Y_{RHC}=\sum_g y_{(g)}\dfrac{\sum_{i\in g}p_i}{p_{(g)}}\)</span>, with a simple non-negative variance estimator; choosing group sizes as equal as possible minimises the variance. RHC gives an easy, always-valid without-replacement PPS estimator.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q3 (c).</strong> Describe proportional, Neyman and optimum allocation (linear cost function) in stratified sampling. <em>(15)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>With <span class="math inline">\(V(\bar y_{st})=\sum_h W_h^2 S_h^2/n_h\)</span> (ignoring fpc) and total size <span class="math inline">\(n\)</span> or cost <span class="math inline">\(C=c_0+\sum_h c_h n_h\)</span>:</p>
+<ul>
+<li><strong>Proportional allocation:</strong> <span class="math inline">\(n_h=n\,W_h\)</span> — sample size spread in proportion to stratum sizes. Simple, self-weighting; optimal only if all <span class="math inline">\(S_h\)</span> (and costs) are equal.</li>
+<li><strong>Neyman allocation:</strong> minimise <span class="math inline">\(V\)</span> for fixed <span class="math inline">\(n\)</span> <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(n_h=n\dfrac{W_hS_h}{\sum_k W_kS_k}\)</span> — more sample where a stratum is larger <strong>and</strong> more variable.</li>
+<li><strong>Optimum (cost) allocation:</strong> minimise <span class="math inline">\(V\)</span> for fixed cost <span class="math inline">\(C\)</span> <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(n_h\propto\dfrac{W_hS_h}{\sqrt{c_h}}\)</span>, i.e. <span class="math display">\[n_h=(C-c_0)\frac{W_hS_h/\sqrt{c_h}}{\sum_k W_kS_k\sqrt{c_k}}.\]</span> With equal costs this reduces to Neyman, and with equal costs and variances to proportional allocation.</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q4 (a).</strong> Explain Koyck’s approach to a geometric distributed-lag model and the mean lag. <em>(10)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For the infinite geometric lag <span class="math inline">\(Y_t=\alpha+\beta\sum_{i=0}^\infty\lambda^i X_{t-i}+u_t\)</span> (<span class="math inline">\(0&lt;\lambda&lt;1\)</span>), <strong>Koyck’s transformation</strong> lags by one period, multiplies by <span class="math inline">\(\lambda\)</span> and subtracts: <span class="math display">\[Y_t-\lambda Y_{t-1}=\alpha(1-\lambda)+\beta X_t+(u_t-\lambda u_{t-1}),\]</span> so <span class="math display">\[Y_t=\alpha(1-\lambda)+\beta X_t+\lambda Y_{t-1}+v_t.\]</span> The infinite lag collapses to a regression on <span class="math inline">\(X_t\)</span> and <span class="math inline">\(Y_{t-1}\)</span> (only three parameters). The short-run multiplier is <span class="math inline">\(\beta\)</span>, the long-run multiplier <span class="math inline">\(\beta/(1-\lambda)\)</span>, and the <strong>mean (average) lag</strong> is <span class="math display">\[\text{mean lag}=\frac{\sum_i i\lambda^i}{\sum_i\lambda^i}=\frac{\lambda}{1-\lambda}.\]</span> (Note the transformed error <span class="math inline">\(v_t=u_t-\lambda u_{t-1}\)</span> is autocorrelated and correlated with <span class="math inline">\(Y_{t-1}\)</span>, so OLS is inconsistent and instrumental variables are used.)</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q4 (b).</strong> OLS estimation under heteroscedasticity when the error variances are (i) known and (ii) unknown. <em>(15)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Model <span class="math inline">\(Y=X\beta+u\)</span>, <span class="math inline">\(E(u)=0\)</span>, <span class="math inline">\(E(uu')=\sigma^2\Omega\)</span>, <span class="math inline">\(\Omega=\mathrm{diag}(w_1,\dots,w_n)\)</span>.</p>
+<p><strong>(i) Variances known.</strong> Use <strong>weighted least squares</strong> (GLS with diagonal <span class="math inline">\(\Omega\)</span>): transform by dividing each observation by <span class="math inline">\(\sqrt{w_i}\)</span>, equivalently <span class="math display">\[\hat\beta_{GLS}=(X'\Omega^{-1}X)^{-1}X'\Omega^{-1}Y,\qquad \mathrm{Var}(\hat\beta_{GLS})=\sigma^2(X'\Omega^{-1}X)^{-1},\]</span> which is BLUE (Aitken). Observations with larger variance get smaller weight.</p>
+<p><strong>(ii) Variances unknown.</strong> First model the variance (e.g.&nbsp;<span class="math inline">\(\mathrm{Var}(u_i)=\sigma^2 z_i\)</span> or <span class="math inline">\(\propto X_{i}^2\)</span>), detect it (Breusch–Pagan, White, Glejser, Goldfeld–Quandt tests), estimate the weights <span class="math inline">\(\hat w_i\)</span> from an auxiliary regression of <span class="math inline">\(\hat u_i^2\)</span>, and apply <strong>feasible GLS (FGLS)</strong> iteratively. If one is unwilling to model <span class="math inline">\(\Omega\)</span>, keep OLS (still unbiased) but report <strong>White’s heteroscedasticity-consistent (robust) standard errors</strong> <span class="math inline">\((X'X)^{-1}(\sum \hat u_i^2 x_ix_i')(X'X)^{-1}\)</span> for valid inference.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q4 (c).</strong> Problems of OLS under first-order serial correlation (AR(1) errors) and suitable estimators. <em>(15)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>With <span class="math inline">\(u_t=\rho u_{t-1}+\varepsilon_t\)</span>, <span class="math inline">\(|\rho|&lt;1\)</span>: OLS stays <strong>unbiased and consistent</strong> but is <strong>no longer efficient</strong>, and the usual variance formula <span class="math inline">\(\sigma^2(X'X)^{-1}\)</span> is <strong>biased</strong> (typically understating the true variance when <span class="math inline">\(\rho&gt;0\)</span> and regressors are positively autocorrelated), so <span class="math inline">\(t\)</span> and <span class="math inline">\(F\)</span> tests are invalid and <span class="math inline">\(R^2\)</span> is overstated. Detect with the <strong>Durbin–Watson</strong> statistic <span class="math inline">\(d\approx2(1-\hat\rho)\)</span> (or Breusch–Godfrey for higher orders / lagged dependent variables).</p>
+<p><strong>Estimators.</strong> Use GLS via the <strong>Prais–Winsten / Cochrane–Orcutt</strong> quasi-difference <span class="math inline">\(Y_t-\rho Y_{t-1}=\beta_0(1-\rho)+\beta_1(X_t-\rho X_{t-1})+\varepsilon_t\)</span>, iterating with <span class="math inline">\(\hat\rho\)</span> from the OLS residuals (Cochrane–Orcutt drops the first observation; Prais–Winsten retains it with the factor <span class="math inline">\(\sqrt{1-\rho^2}\)</span>). The <strong>Durbin two-step</strong> and maximum-likelihood estimation of <span class="math inline">\((\beta,\rho)\)</span> are asymptotically equivalent and efficient.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q5 (a).</strong> From given demand and supply functions find the dynamic (time-path) equilibrium price, with initial price ₹72 per kg. <em>(10)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Writing the market-clearing condition <span class="math inline">\(Q_d=Q_s\)</span> and collecting terms, the demand and supply schedules reduce to a first-order linear differential equation in the price, <span class="math display">\[\frac{dp}{dt}=A\,p+B,\]</span> whose solution is the <strong>time path</strong> <span class="math display">\[p(t)=p^{*}+\big(p_0-p^{*}\big)e^{A t},\qquad p^{*}=-\frac BA\ \text{(equilibrium price)},\]</span> with <span class="math inline">\(p_0=72\)</span> the initial price. The equilibrium is <strong>dynamically stable</strong> iff <span class="math inline">\(A&lt;0\)</span> (then <span class="math inline">\(p(t)\to p^{*}\)</span>).</p>
+<p>Using the static parts of the given schedules, equating the price-only terms <span class="math inline">\(240-4p=100+6p\)</span> gives the <strong>equilibrium (stationary) price</strong> <span class="math display">\[10p^{*}=140\ \Rightarrow\ p^{*}=\mathbf{14}\ \text{per kg},\]</span> and the price-derivative coefficients determine <span class="math inline">\(A\)</span> (hence the speed of adjustment and stability): <span class="math inline">\(p(t)=14+(72-14)e^{At}=14+58\,e^{At}\)</span>, converging to ₹14 when <span class="math inline">\(A&lt;0\)</span>.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q5 (b).</strong> Describe the simple average of price relatives, the simple aggregate, and the weighted aggregate methods of constructing a price index. <em>(15)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\(p_0,p_1\)</span> be base- and current-period prices.</p>
+<ul>
+<li><strong>Simple average of price relatives:</strong> <span class="math inline">\(P_{01}=\dfrac1k\sum_i\dfrac{p_{1i}}{p_{0i}}\times100\)</span> (arithmetic mean; or the geometric mean of relatives). Unit-free per commodity, but gives every item equal importance regardless of its weight in consumption.</li>
+<li><strong>Simple aggregate:</strong> <span class="math inline">\(P_{01}=\dfrac{\sum p_{1i}}{\sum p_{0i}}\times100\)</span>. Easiest, but depends on the <strong>units</strong> in which prices are quoted and ignores relative importance — generally unsatisfactory.</li>
+<li><strong>Weighted aggregate:</strong> <span class="math inline">\(P_{01}=\dfrac{\sum p_{1i}q_i}{\sum p_{0i}q_i}\times100\)</span>, with quantity weights <span class="math inline">\(q_i\)</span>. Using base quantities <span class="math inline">\(q_0\)</span> gives <strong>Laspeyres</strong>, current quantities <span class="math inline">\(q_1\)</span> gives <strong>Paasche</strong>, and <span class="math inline">\(\sqrt{L\times P}\)</span> gives <strong>Fisher’s ideal</strong> index. Weighting makes the index reflect economic importance; it is the preferred class.</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q5 (c).</strong> Discuss the forms of the Engel curve for family-budget data and how household size and age/sex composition are handled. <em>(15)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>An <strong>Engel curve</strong> relates expenditure on a commodity (<span class="math inline">\(y\)</span>) to total expenditure / income (<span class="math inline">\(x\)</span>). Common forms: <strong>linear</strong> <span class="math inline">\(y=a+bx\)</span>; <strong>Working–Leser</strong> (budget-share linear in <span class="math inline">\(\log x\)</span>) <span class="math inline">\(y/x=a+b\log x\)</span>; <strong>double-log</strong> <span class="math inline">\(\log y=a+b\log x\)</span> (constant elasticity <span class="math inline">\(b\)</span>); and <strong>semi-log</strong> <span class="math inline">\(y=a+b\log x\)</span> (Engel’s own form for food). Engel’s law — the <strong>food share falls</strong> as total expenditure rises — corresponds to a food elasticity <span class="math inline">\(0&lt;b&lt;1\)</span>; luxuries have <span class="math inline">\(b&gt;1\)</span>.</p>
+<p><strong>Household size and composition</strong> are handled by expressing variables <strong>per capita</strong> or, better, per <strong>adult-equivalent (consumer) unit</strong>: assign scale weights to members by age and sex (e.g.&nbsp;an adult male = 1, child = 0.5) to form equivalence scales, and include household size (and sometimes composition ratios) as additional regressors. This removes the spurious size effect so that the curve reflects genuine income response rather than demographic differences.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q6 (a).</strong> Describe linear systematic sampling and the effect of a positive intra-sample correlation on the variance of the mean. <em>(10)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>With <span class="math inline">\(N=nk\)</span>, choose a random start <span class="math inline">\(r\in\{1,\dots,k\}\)</span> and take units <span class="math inline">\(r,r+k,\dots,r+(n-1)k\)</span> — one of <span class="math inline">\(k\)</span> equally likely systematic samples; <span class="math inline">\(\bar y_{sy}\)</span> is unbiased for <span class="math inline">\(\bar Y\)</span>. Its variance can be written through the intra-class correlation <span class="math inline">\(\rho_w\)</span> between pairs of units of the same systematic sample: <span class="math display">\[V(\bar y_{sy})=\frac{S^2}{n}\cdot\frac{N-1}{N}\big[1+(n-1)\rho_w\big].\]</span> A <strong>positive</strong> <span class="math inline">\(\rho_w\)</span> (units within a sample alike — e.g.&nbsp;a periodicity whose period is a multiple of <span class="math inline">\(k\)</span>) makes the bracket <span class="math inline">\(&gt;1\)</span>, so systematic sampling is <strong>less precise</strong> than SRSWOR. A negative <span class="math inline">\(\rho_w\)</span> (heterogeneous within a sample, as under a linear trend) makes it more precise. Thus systematic sampling helps when the list order spreads similar units apart.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q6 (b).</strong> Enumerate all SRSWOR samples of size 2 from the population <span class="math inline">\(\{1,2,3,4,5,6\}\)</span>, verify that the sample mean is unbiased, and compute its variance. <em>(15)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>There are <span class="math inline">\(\binom62=15\)</span> equally likely samples. Population mean <span class="math inline">\(\bar Y=\dfrac{1+2+\dots+6}6=3.5\)</span> and <span class="math inline">\(S^2=\dfrac1{N-1}\sum(y_i-\bar Y)^2=\dfrac{17.5}{5}=3.5\)</span>.</p>
+<p>The 15 sample means (each with probability <span class="math inline">\(1/15\)</span>):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>sample</th>
+<th>mean</th>
+<th>sample</th>
+<th>mean</th>
+<th>sample</th>
+<th>mean</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1,2</td>
+<td>1.5</td>
+<td>2,3</td>
+<td>2.5</td>
+<td>3,5</td>
+<td>4.0</td>
+</tr>
+<tr class="even">
+<td>1,3</td>
+<td>2.0</td>
+<td>2,4</td>
+<td>3.0</td>
+<td>3,6</td>
+<td>4.5</td>
+</tr>
+<tr class="odd">
+<td>1,4</td>
+<td>2.5</td>
+<td>2,5</td>
+<td>3.5</td>
+<td>4,5</td>
+<td>4.5</td>
+</tr>
+<tr class="even">
+<td>1,5</td>
+<td>3.0</td>
+<td>2,6</td>
+<td>4.0</td>
+<td>4,6</td>
+<td>5.0</td>
+</tr>
+<tr class="odd">
+<td>1,6</td>
+<td>3.5</td>
+<td>3,4</td>
+<td>3.5</td>
+<td>5,6</td>
+<td>5.5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Unbiasedness.</strong> The average of the 15 means is <span class="math inline">\(\dfrac{52.5}{15}=3.5=\bar Y\)</span>, so <span class="math inline">\(E(\bar y)=\bar Y\)</span>.</p>
+<p><strong>Variance.</strong> Directly, <span class="math inline">\(V(\bar y)=\dfrac1{15}\sum(\bar y-3.5)^2=\mathbf{1.1667}\)</span>, which equals the formula <span class="math display">\[V(\bar y)=\frac{N-n}{Nn}S^2=\frac{6-2}{6\cdot2}\times3.5=\frac4{12}\times3.5=1.1667.\]</span></p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q6 (c).</strong> The ratio estimator of a population total: obtain its bias and approximate mean squared error. <em>(15)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>With auxiliary total <span class="math inline">\(X\)</span> known, the ratio estimator of the total <span class="math inline">\(Y\)</span> is <span class="math inline">\(\hat Y_R=\dfrac{\bar y}{\bar x}X=\hat R\,X\)</span>, <span class="math inline">\(\hat R=\bar y/\bar x\)</span>.</p>
+<p><strong>Bias.</strong> To first order, writing <span class="math inline">\(\bar y=\bar Y(1+e_0)\)</span>, <span class="math inline">\(\bar x=\bar X(1+e_1)\)</span> with <span class="math inline">\(E(e_0)=E(e_1)=0\)</span>, <span class="math display">\[\hat R\approx R(1+e_0)(1-e_1+e_1^2),\quad E(\hat R)-R\approx R\,\big[E(e_1^2)-E(e_0e_1)\big],\]</span> giving <span class="math display">\[\text{Bias}(\hat Y_R)\approx\frac{1-f}{n}\,\frac1{\bar X}\big(R\,S_x^2-S_{xy}\big)=\frac{1-f}{n\bar X}\big(R S_x^2-\rho S_xS_y\big),\]</span> of order <span class="math inline">\(1/n\)</span> (it vanishes if the line <span class="math inline">\(y=Rx\)</span> passes through the origin, i.e.&nbsp;<span class="math inline">\(S_{xy}=R S_x^2\)</span>).</p>
+<p><strong>MSE.</strong> To the same order, <span class="math display">\[\mathrm{MSE}(\hat Y_R)\approx N^2\frac{1-f}{n}\big(S_y^2+R^2S_x^2-2R\,\rho S_xS_y\big),\]</span> which is smaller than the simple-expansion estimator’s variance <span class="math inline">\(N^2\frac{1-f}{n}S_y^2\)</span> whenever <span class="math inline">\(\rho&gt;\dfrac{R S_x/S_y}{2}=\dfrac{C_x}{2C_y}\)</span> (ratios of coefficients of variation) — i.e.&nbsp;when <span class="math inline">\(x\)</span> is well correlated with <span class="math inline">\(y\)</span>.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q7 (a).</strong> Explain the instrumental-variable (IV) technique. <em>(10)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>When a regressor is correlated with the error — through simultaneity, measurement error, or a lagged dependent variable with autocorrelated errors — OLS is <strong>biased and inconsistent</strong>. An <strong>instrument</strong> <span class="math inline">\(Z\)</span> is a variable that is (i) <strong>relevant</strong>, <span class="math inline">\(\mathrm{Cov}(Z,X)\ne0\)</span>, and (ii) <strong>valid/exogenous</strong>, <span class="math inline">\(\mathrm{Cov}(Z,u)=0\)</span>. The IV estimator replaces the offending moment condition <span class="math inline">\(X'u=0\)</span> by <span class="math inline">\(Z'u=0\)</span>: <span class="math display">\[\hat\beta_{IV}=(Z'X)^{-1}Z'y,\]</span> which is consistent and asymptotically normal with <span class="math inline">\(\mathrm{Var}\approx\sigma^2(Z'X)^{-1}Z'Z(X'Z)^{-1}\)</span>. With more instruments than needed, the efficient combination is <strong>two-stage least squares</strong> (regress <span class="math inline">\(X\)</span> on all instruments, use the fitted <span class="math inline">\(\hat X\)</span>). Weak instruments (low correlation with <span class="math inline">\(X\)</span>) inflate the variance and bias.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q7 (b).</strong> State the order and rank conditions for identification and say which is sufficient. <em>(15)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>In a system of <span class="math inline">\(G\)</span> simultaneous equations with <span class="math inline">\(K\)</span> predetermined variables, consider one structural equation from which <span class="math inline">\(g\)</span> endogenous and <span class="math inline">\(k\)</span> predetermined variables are <strong>included</strong> (so <span class="math inline">\(G-g\)</span> endogenous and <span class="math inline">\(K-k\)</span> predetermined are excluded).</p>
+<ul>
+<li><strong>Order condition (necessary):</strong> the number of predetermined variables excluded from the equation must be at least the number of included endogenous variables less one: <span class="math inline">\(K-k\ge g-1\)</span>. Equivalently (total excluded variables) <span class="math inline">\(\ge G-1\)</span>. If <span class="math inline">\(=\)</span>, exactly identified; if <span class="math inline">\(&gt;\)</span>, over-identified.</li>
+<li><strong>Rank condition (necessary and sufficient):</strong> form the matrix of the coefficients, taken from <strong>all other</strong> equations, of the variables <strong>excluded</strong> from this equation; the equation is identified iff this matrix has rank <span class="math inline">\(G-1\)</span>.</li>
+</ul>
+<p>The <strong>rank condition is the sufficient</strong> (and necessary) one; the order condition alone is only necessary. In practice one checks the order condition first (easy), then the rank condition.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q7 (c).</strong> Describe Limited-Information Maximum Likelihood (LIML) estimation and the uniqueness of its estimates. <em>(15)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>LIML</strong> estimates the parameters of a <strong>single</strong> structural equation using the restrictions on that equation only (which variables it excludes), ignoring the restrictions on the rest of the system — unlike FIML, which uses the whole system. It maximises the likelihood of the endogenous variables <strong>appearing in that equation</strong>, conditional on all predetermined variables. Operationally it is the <strong>least-variance-ratio (LVR)</strong> method: choose the coefficient vector of the included endogenous variables to minimise the ratio <span class="math display">\[\ell=\frac{\text{(residual variance using only this equation's included predetermined variables)}}{\text{(residual variance using all predetermined variables)}},\]</span> the smallest root <span class="math inline">\(\ell\)</span> of a determinantal (generalised eigenvalue) equation; the associated eigenvector gives the estimates. Because it is the <strong>smallest</strong> root of a well-defined eigenvalue problem, the LIML estimate is <strong>unique</strong>. LIML is consistent, asymptotically equivalent to 2SLS (2SLS uses <span class="math inline">\(\ell=1\)</span>), invariant to the normalisation of the equation, and more robust to weak instruments, though more sensitive to specification and computationally heavier.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q8 (a).</strong> Show that a given relationship defines an ARIMA model. <em>(10)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A process <span class="math inline">\(\{X_t\}\)</span> is <strong>ARIMA<span class="math inline">\((p,d,q)\)</span></strong> if, after differencing <span class="math inline">\(d\)</span> times, <span class="math inline">\(W_t=(1-B)^d X_t\)</span> is a stationary and invertible ARMA<span class="math inline">\((p,q)\)</span>: <span class="math display">\[\phi(B)\,W_t=\theta(B)\,e_t,\qquad \phi(B)=1-\phi_1B-\dots-\phi_pB^p,\ \theta(B)=1+\theta_1B+\dots+\theta_qB^q,\]</span> with <span class="math inline">\(B\)</span> the backshift operator, the roots of <span class="math inline">\(\phi(z)=0\)</span> and <span class="math inline">\(\theta(z)=0\)</span> outside the unit circle, and <span class="math inline">\(e_t\)</span> white noise. To show a given relationship is ARIMA: write it in backshift form, factor out <span class="math inline">\((1-B)^d\)</span> to isolate the unit roots (the “integrated” part giving <span class="math inline">\(d\)</span>), and verify that the remaining AR polynomial <span class="math inline">\(\phi(B)\)</span> and MA polynomial <span class="math inline">\(\theta(B)\)</span> have all roots outside the unit circle (stationary, invertible). The orders <span class="math inline">\((p,d,q)\)</span> are then read off from the degrees of <span class="math inline">\(\phi\)</span>, the number of differences, and the degree of <span class="math inline">\(\theta\)</span>.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q8 (b).</strong> Explain seasonal variation and the link-relative method of computing seasonal indices. <em>(15)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Seasonal variation</strong> is the regular, periodic fluctuation within a year (or other fixed period) caused by weather, customs and the calendar; measuring it (seasonal indices) permits deseasonalising a series and short-term planning.</p>
+<p><strong>Link-relative (Pearson) method:</strong> 1. For each period compute the <strong>link relative</strong> <span class="math inline">\(=\dfrac{\text{current period}}{\text{previous period}}\times100\)</span>. 2. <strong>Average</strong> the link relatives for each season (mean or median across years). 3. Convert to <strong>chain relatives</strong> by successive multiplication, starting the first season at 100: <span class="math inline">\(\text{CR}_1=100\)</span>, <span class="math inline">\(\text{CR}_{j}=\text{CR}_{j-1}\times\dfrac{\text{avg link relative}_j}{100}\)</span>. 4. Compute the chain relative of the first season <strong>recomputed</strong> after a full cycle; the gap from 100 is the accumulated trend, removed by applying a <strong>correction</strong> <span class="math inline">\(d\)</span> to each chain relative (<span class="math inline">\(\text{CR}_j-(j-1)d\)</span>). 5. Finally express the corrected chain relatives as percentages of their own average → the <strong>seasonal indices</strong> (summing to <span class="math inline">\(100\times\)</span> number of seasons).</p>
+<p>The link-relative method is useful when there is a trend, since the ratio to the previous period largely nets out slow trend movements before averaging.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q8 (c).</strong> Obtain the correlogram of an infinite moving-average series with equal weights. <em>(15)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Consider the finite equal-weight moving average of <span class="math inline">\(m\)</span> independent terms, <span class="math inline">\(X_t=\dfrac1m\sum_{j=0}^{m-1}e_{t-j}\)</span> with <span class="math inline">\(e_t\)</span> iid <span class="math inline">\((0,\sigma^2)\)</span> (the “infinite series” is read as a long simple moving average of a random series — the Slutsky–Yule set-up). The autocovariance is <span class="math display">\[\gamma_k=\frac{\sigma^2}{m^2}\sum_j \mathbf 1\{0\le j,\,j+k\le m-1\}=\frac{\sigma^2}{m^2}(m-|k|),\quad |k|&lt;m,\]</span> and <span class="math inline">\(\gamma_k=0\)</span> for <span class="math inline">\(|k|\ge m\)</span>. Hence the <strong>correlogram</strong> is the triangular (linearly decaying) function <span class="math display">\[\rho_k=1-\frac{|k|}{m}\quad(|k|&lt;m),\qquad \rho_k=0\ (|k|\ge m).\]</span> So averaging independent noise induces positive, linearly declining autocorrelation up to lag <span class="math inline">\(m-1\)</span> and zero thereafter — the Slutsky–Yule effect by which smoothing random data manufactures smooth, pseudo-cyclical movement.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
