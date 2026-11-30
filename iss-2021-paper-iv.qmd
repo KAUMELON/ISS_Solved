@@ -36,7 +36,7 @@ $\lambda=10/\text{hr}$, $\mu=15/\text{hr}$, $c=2$: $a=\lambda/\mu=2/3$, $\rho=a/
 **Q1 (d).** 9000 parts/year ordered monthly, cost ₹20/part, ordering ₹15, carrying 15% of average inventory. Suggest a better policy and the saving. *(10 marks)*
 
 :::: {.callout-note collapse="true" title="Solution"}
-Holding cost $h=0.15\times20=₹3$/unit/yr. $Q^*=\sqrt{\dfrac{2DS}{h}}=\sqrt{\dfrac{2(9000)(15)}{3}}=\mathbf{300}$ (30 orders/yr). Annual inventory cost falls from $12(15)+\tfrac{750}2(3)=₹1305$ to $30(15)+\tfrac{300}2(3)=₹900$ — **advise ordering 300 at a time, saving ₹405 per year**.
+Holding cost $h=0.15\times20=\mathrm{Rs}\,3$/unit/yr. $Q^*=\sqrt{\dfrac{2DS}{h}}=\sqrt{\dfrac{2(9000)(15)}{3}}=\mathbf{300}$ (30 orders/yr). Annual inventory cost falls from $12(15)+\tfrac{750}2(3)=\mathrm{Rs}\,1305$ to $30(15)+\tfrac{300}2(3)=\mathrm{Rs}\,900$ — **advise ordering 300 at a time, saving ₹405 per year**.
 ::::
 
 * * *
@@ -60,7 +60,7 @@ Path lengths: $1\!-\!2\!-\!5\!-\!6=10$, $1\!-\!3\!-\!5\!-\!6=\mathbf{17}$, $1\!-
 
 :::: {.callout-note collapse="true" title="Solution"}
 Convert to a minimisation (subtract every entry from the largest) and apply the Hungarian method. The optimal assignment is $1\!-\!C,\ 2\!-\!A,\ 3\!-\!E,\ 4\!-\!B,\ 5\!-\!D$, giving the maximum total
-$$40+40+37+38+41=\mathbf{196}\ \text{(hundred ₹)}.$$
+$$40+40+37+38+41=\mathbf{196}\ \text{ (hundred rupees)}.$$
 (An alternate assignment of the same total value may exist, as is common when several Hungarian zeros coincide.)
 ::::
 

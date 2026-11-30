@@ -75,7 +75,7 @@ $$\text{MTTF}=\int_0^\infty R_s(t)\,dt=\Lambda^{-1/\alpha}\,\Gamma\!\Big(1+\tfra
 :::: {.callout-note collapse="true" title="Solution"}
 Supply $=$ demand $=300$ (balanced). Solving the transportation problem (VAM start + MODI optimality) gives the optimal allocation
 $$P\!\to\!A:50,\ P\!\to\!B:50;\quad Q\!\to\!A:80;\quad R\!\to\!A:20,\ R\!\to\!C:100,$$
-with **minimum total cost $=\mathbf{₹1120}$** $=4(50)+8(50)+2(80)+8(20)+2(100)$.
+with **minimum total cost $=\mathbf{\mathrm{Rs}\,1120}$** $=4(50)+8(50)+2(80)+8(20)+2(100)$.
 ::::
 
 * * *

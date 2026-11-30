@@ -156,7 +156,7 @@ Thus $\mathrm{Var}(\hat\beta_1)=\mathrm{Var}(\hat\beta_2)=\dfrac{\sigma^2}{1-\rh
 Let clothing $=c$, house rent $=h$. Total expenditure $=45000$: $14000+c+h+6600+7500=45000\Rightarrow c+h=16900$. CLI condition $\dfrac{\sum WI}{\sum W}=130$:
 $$14000(180)+150c+100h+6600(110)+7500(80)=130(45000)=5{,}850{,}000,$$
 $$150c+100h=2{,}004{,}000.$$
-Solving: $\mathbf{c=₹6{,}280}$ (clothing), $\mathbf{h=₹10{,}620}$ (house rent).
+Solving: $\mathbf{c=\mathrm{Rs}\,6{,}280}$ (clothing), $\mathbf{h=\mathrm{Rs}\,10{,}620}$ (house rent).
 ::::
 
 * * *
@@ -195,7 +195,7 @@ System: $y_{1t}+\beta_{12}y_{2t}+\gamma_{11}x_{1t}+\gamma_{12}x_{2t}=u_{1t}$; $y
 Optimum (minimum-variance for fixed $n$ under cost) allocation $n_h\propto\dfrac{N_hS_h}{\sqrt{C_h}}$:
 $$\frac{N_1S_1}{\sqrt{C_1}}=\frac{4000}{2}=2000,\quad \frac{N_2S_2}{\sqrt{C_2}}=\frac{12000}{3}=4000\ \Rightarrow\ n_1:n_2=1:2.$$
 $$n_1=264\cdot\tfrac{1}{3}=\mathbf{88},\quad n_2=264\cdot\tfrac23=\mathbf{176}.$$
-Total field cost $=\sum C_hn_h=4(88)+9(176)=352+1584=\mathbf{₹1936}$.
+Total field cost $=\sum C_hn_h=4(88)+9(176)=352+1584=\mathbf{\mathrm{Rs}\,1936}$.
 ::::
 
 * * *

@@ -60,8 +60,8 @@ Trend values exist only for 2003–2005 (the two end years at each side are lost
 :::: {.callout-note collapse="true" title="Solution"}
 General CLI (weighted average of group indices) $=\dfrac{\sum IW}{\sum W}=\dfrac{36704.8}{100}=\mathbf{367.05}$.
 
-To preserve the earlier standard of living, the ₹25,000 must be scaled by the cost-of-living index: required income $=25000\times\dfrac{367.05}{100}=\mathbf{₹91{,}762.5}$. Since he actually receives ₹82,900, the extra allowance required is
-$$91{,}762.5-82{,}900=\mathbf{₹8{,}862.5}.$$
+To preserve the earlier standard of living, the ₹25,000 must be scaled by the cost-of-living index: required income $=25000\times\dfrac{367.05}{100}=\mathbf{\mathrm{Rs}\,91{,}762.5}$. Since he actually receives ₹82,900, the extra allowance required is
+$$91{,}762.5-82{,}900=\mathbf{\mathrm{Rs}\,8{,}862.5}.$$
 ::::
 
 * * *

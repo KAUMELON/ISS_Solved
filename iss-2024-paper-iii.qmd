@@ -438,6 +438,6 @@ The **periodogram** $I(\omega)$ decomposes the variance of a series across frequ
 - **Homogeneity / quality error** — changes in quality of items over time not captured.
 
 **(ii) Real-wage calculation.** Deflate money salary by the cost-of-living index (base period index 110):
-$$\text{Real salary}_{\text{new}}=900\times\frac{110}{200}=₹495.$$
-The base (earlier) real salary was ₹500. Since $495<500$, the worker does **not** gain — real income **falls by ₹5** (in base-period purchasing power). To merely maintain the old standard the salary should have risen to $500\times\tfrac{200}{110}=₹909.09$, i.e. ₹9.09 more than the ₹900 actually paid.
+$$\text{Real salary}_{\text{new}}=900\times\frac{110}{200}=\mathrm{Rs}\,495.$$
+The base (earlier) real salary was ₹500. Since $495<500$, the worker does **not** gain — real income **falls by \mathrm{Rs}\,5** (in base-period purchasing power). To merely maintain the old standard the salary should have risen to $500\times\tfrac{200}{110}=\mathrm{Rs}\,909.09$, i.e. ₹9.09 more than the ₹900 actually paid.
 ::::

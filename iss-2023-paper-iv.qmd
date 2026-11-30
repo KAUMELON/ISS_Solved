@@ -24,7 +24,7 @@ $$x_A+x_B\le400,\quad y_A+y_B\le300,\quad x_A,y_A,x_B,y_B\ge0.$$
 **Q1 (a)(ii).** Annual requirement 3600 kg, ordering cost ₹36, carrying cost 25% of investment, price ₹10/kg. Determine the ordering policy. *(5 marks)*
 
 :::: {.callout-note collapse="true" title="Solution"}
-Carrying cost $C_h=0.25\times10=₹2.5$/kg/yr.
+Carrying cost $C_h=0.25\times10=\mathrm{Rs}\,2.5$/kg/yr.
 $$Q^*=\sqrt{\frac{2DC_o}{C_h}}=\sqrt{\frac{2(3600)(36)}{2.5}}=\sqrt{103680}\approx\mathbf{322\text{ kg}}.$$
 Number of orders $=3600/322\approx11.2$/year; cycle time $\approx322/3600\times365\approx33$ days.
 ::::
@@ -111,8 +111,8 @@ Assumptions: Poisson arrivals, exponential service, single server, FIFO, infinit
 
 **(iii)** New $\mu'=20$/hr (3-min service), $\rho'=0.4$, $W_q'=\dfrac{0.4}{12}=2$ min. With 64 customers/day (8/hr × 8 hr):
 
-- Present waiting cost $=64\times10\times0.12=₹76.80$/day.
-- New cost $=64\times2\times0.12+50=15.36+50=₹65.36$/day.
+- Present waiting cost $=64\times10\times0.12=\mathrm{Rs}\,76.80$/day.
+- New cost $=64\times2\times0.12+50=15.36+50=\mathrm{Rs}\,65.36$/day.
 
 Since $65.36<76.80$ (saving ₹11.44/day), **the company should install the computer system**.
 ::::
@@ -149,7 +149,7 @@ $R(t)=e^{-\lambda t}$, so the hazard rate $h(t)=\dfrac{f(t)}{R(t)}=\dfrac{\lambd
 :::: {.callout-note collapse="true" title="Solution"}
 This is a $5\times4$ assignment (one dummy road added). Applying the Hungarian method, the minimum-cost assignment is
 $$C_2\to R_1\,(7),\quad C_4\to R_2\,(12),\quad C_1\to R_3\,(19),\quad C_5\to R_4\,(16),$$
-with $C_3$ receiving the dummy (unassigned). **Total cost $=7+12+19+16=₹54$ lakh.**
+with $C_3$ receiving the dummy (unassigned). **Total cost $=7+12+19+16=\mathrm{Rs}\,54$ lakh.**
 
 **(II)** Grant is ₹50 lakh, so a **supplementary grant of ₹4 lakh** is required.
 **(III)** The unsuccessful bidder is **contractor $C_3$**.

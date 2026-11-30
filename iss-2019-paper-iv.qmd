@@ -41,7 +41,7 @@ with player A (rows) mixing $(0.433,0.367,0.200)$ and player B (columns) mixing 
 :::: {.callout-note collapse="true" title="Solution"}
 **(i)** $H=0.10(20)=2$/kg/yr; $Q^*=\sqrt{\dfrac{2DS}{H}}=\sqrt{\dfrac{2(5000)(200)}{2}}=\mathbf{1000\text{ kg}}$, i.e. $D/Q^*=\mathbf5$ orders a year (every $\approx2.4$ months).
 
-**(ii)** True parameters $S=500,H=3$: optimum $Q'=\sqrt{\dfrac{2(5000)(500)}{3}}=1291$ kg. Using the wrong $Q^*=1000$ gives total variable cost $TC(1000)=\dfrac{D}{Q}S+\dfrac Q2H=2500+1500=4000$, versus $TC(1291)=3872.98$. **Loss $\approx\mathbf{₹127}$ per year** from the imperfect cost information.
+**(ii)** True parameters $S=500,H=3$: optimum $Q'=\sqrt{\dfrac{2(5000)(500)}{3}}=1291$ kg. Using the wrong $Q^*=1000$ gives total variable cost $TC(1000)=\dfrac{D}{Q}S+\dfrac Q2H=2500+1500=4000$, versus $TC(1291)=3872.98$. **Loss $\approx\mathbf{\mathrm{Rs}\,127}$ per year** from the imperfect cost information.
 ::::
 
 * * *
@@ -62,7 +62,7 @@ The optimal solution is $x_1=4,\ x_2=5,\ x_3=0$ with $z^*=\mathbf{11}$. $x_3$ is
 
 * * *
 
-**Q2 (b).** (i) Replacement when maintenance cost rises and money value changes. (ii) Machine ₹5000, operating ₹800/yr (first 5 yrs) then $+₹200$/yr; discount 10%/yr; optimum holding time. *(25)*
+**Q2 (b).** (i) Replacement when maintenance cost rises and money value changes. (ii) Machine ₹5000, operating ₹800/yr (first 5 yrs) then $+\mathrm{Rs}\,200$/yr; discount 10%/yr; optimum holding time. *(25)*
 
 :::: {.callout-note collapse="true" title="Solution"}
 **(i)** With a discount factor $v=1/(1+r)$, the equivalent uniform annual cost of keeping the item $n$ years is $W(n)=\dfrac{C+\sum_{t=1}^{n}R_t v^{t}}{\sum_{t=1}^{n}v^{t}}$; replace at the $n$ that minimises $W(n)$ (i.e. keep while the next year's discounted running cost is below $W$).

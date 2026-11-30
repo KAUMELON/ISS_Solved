@@ -20,7 +20,7 @@ Survival fractions at the start of years 1–6: $1,0.90,0.62,0.40,0.28,0.10$ (su
 
 :::: {.callout-note collapse="true" title="Solution"}
 Enumerating the $3!=6$ tours from city 1, the minimum is
-$$1\to3\to4\to2\to1\ \text{with cost}\ 40+10+15+20=\mathbf{₹110}.$$
+$$1\to3\to4\to2\to1\ \text{with cost}\ 40+10+15+20=\mathbf{\mathrm{Rs}\,110}.$$
 ::::
 
 * * *

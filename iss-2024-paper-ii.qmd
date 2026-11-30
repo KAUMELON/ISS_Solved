@@ -1451,7 +1451,7 @@ c. If the individual was getting ₹6,000 in 2012, she/he maintains the same sta
 d. The purchasing power of money remains the same in 2012 and 2023
 
 :::: {.callout-note collapse="true" title="Solution"}
-Real wage $=\dfrac{\text{money wage}}{\text{CPI}}\times100=\dfrac{8000}{200}\times100=₹4{,}000$ (a true). A rupee in 2023 buys $100/200=50$ paise of 2012 (b false); ₹6,000 real in 2012 $>$ ₹4,000 real in 2023, so the standard is not maintained (c false); CPI doubled, so purchasing power halved (d false).
+Real wage $=\dfrac{\text{money wage}}{\text{CPI}}\times100=\dfrac{8000}{200}\times100=\mathrm{Rs}\,4{,}000$ (a true). A rupee in 2023 buys $100/200=50$ paise of 2012 (b false); \mathrm{Rs}\,6,000 real in 2012 $>$ ₹4,000 real in 2023, so the standard is not maintained (c false); CPI doubled, so purchasing power halved (d false).
 
 ::: {.answer}
 **✓ Correct answer: a**

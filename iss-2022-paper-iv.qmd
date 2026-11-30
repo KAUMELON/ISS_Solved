@@ -64,7 +64,7 @@ $$F_T(t)=(1-e^{-\alpha_1t})(1-e^{-\alpha_2t}),\qquad R(t)=1-F_T(t)=e^{-\alpha_1t
 
 * * *
 
-**Q2 (a) (i).** Optimum order quantity $Q^*$ in a single-period model without set-up cost, instantaneous demand, continuous units; apply to cooked fish: profit ₹35/kg if sold same day, loss ₹30/kg otherwise, demand $\sim U(2000,3000)$. *(15 marks)*
+**Q2 (a) (i).** Optimum order quantity $Q^*$ in a single-period model without set-up cost, instantaneous demand, continuous units; apply to cooked fish: profit \mathrm{Rs}\,35/kg if sold same day, loss \mathrm{Rs}\,30/kg otherwise, demand $\sim U(2000,3000)$. *(15 marks)*
 
 :::: {.callout-note collapse="true" title="Solution"}
 This is the **newsvendor** model. With under-stocking cost $C_u$ (lost profit) and over-stocking cost $C_o$ (loss on unsold), the optimum satisfies
