@@ -1,7 +1,7 @@
 # ISS 2019 (Paper IV) {.unnumbered}
 
 ::: {.callout-warning appearance="simple" icon="false"}
-**This is a descriptive (optional) paper with seven sections (A–G); a candidate attempts any two.** Numerical parts are worked in full and verified; theory is kept concise. Being verified — please report discrepancies to `pratheesh.pg@kau.in`.
+**This is a descriptive (optional) paper with seven sections (A–G); a candidate attempts any two.** Solutions are worked with full derivations and are being verified. Please report discrepancies to `pratheesh.pg@kau.in`.
 :::
 
 ## Section A — Operations Research and Reliability
@@ -159,9 +159,9 @@ Let $d_k$ = deaths and $\tau_k$ = total time at risk in interval $k$. The likeli
 **Q5 (b).** AML survival times $9,13,13^+,18,23,28^+,31,34,45^+,48,161^+$. KM estimate of $S(20)$ and SE of $\log\hat S$; compare with exponential. *(10)*
 
 :::: {.callout-note collapse="true" title="Solution"}
-Deaths up to 20 at $9,13,18$:
-$$\hat S(20)=\tfrac{10}{11}\cdot\tfrac{9}{10}\cdot\tfrac{7}{8}=\mathbf{0.707}.$$
-Greenwood: $\widehat{\mathrm{Var}}(\log\hat S)=\sum\dfrac{d_i}{n_i(n_i-d_i)}=0.0408$, so $\mathrm{SE}(\log\hat S)=\mathbf{0.202}$. **Exponential:** $\hat\lambda=\dfrac{\#\text{deaths}}{\sum t_i}=\dfrac{7}{423}=0.0166$, giving $S(20)=e^{-20(0.0166)}=\mathbf{0.718}$ — close to the KM value.
+Deaths up to 20 occur at $9,13,18$ with risk sets $11,10,8$ (the censored $13^+$ leaves the risk set after the death at 13):
+$$\hat S(20)=\tfrac{10}{11}\cdot\tfrac{9}{10}\cdot\tfrac{7}{8}=\mathbf{0.716}.$$
+Greenwood: $\widehat{\mathrm{Var}}(\log\hat S)=\sum\dfrac{d_i}{n_i(n_i-d_i)}=\dfrac1{110}+\dfrac1{90}+\dfrac1{56}=0.0381$, so $\mathrm{SE}(\log\hat S)=\mathbf{0.195}$. **Exponential:** $\hat\lambda=\dfrac{\#\text{deaths}}{\sum t_i}=\dfrac{7}{423}=0.0166$, giving $S(20)=e^{-20(0.0166)}=\mathbf{0.718}$ — close to the KM value.
 ::::
 
 * * *
