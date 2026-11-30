@@ -36,7 +36,7 @@ Constant elasticity $\eta$ means $\dfrac{p}{q}\dfrac{dq}{dp}=-\eta$ (constant). 
 **Q2 (a).** Population $\{110,60,80,20,30\}$, $n=2$. Show SRSWOR is more efficient than SRSWR for the mean. *(15)*
 
 :::: {.callout-note collapse="true" title="Solution"}
-$\bar Y=60$. $S^2=\dfrac{\sum(y_i-\bar Y)^2}{N-1}=\dfrac{6750}{4}=1350$, $\sigma^2=\dfrac{6750}{5}=1080$.
+$\bar Y=60$. The deviations are $50,0,20,-40,-30$ with $\sum(y_i-\bar Y)^2=2500+0+400+1600+900=5400$, so $S^2=\dfrac{5400}{N-1}=\dfrac{5400}{4}=1350$ and $\sigma^2=\dfrac{5400}{N}=\dfrac{5400}{5}=1080$.
 $$V_{\text{WOR}}(\bar y)=\frac{N-n}{Nn}S^2=\frac{3}{10}(1350)=\mathbf{405},\qquad V_{\text{WR}}(\bar y)=\frac{\sigma^2}{n}=\frac{1080}{2}=\mathbf{540}.$$
 Since $405<540$, SRSWOR gives the more efficient (smaller-variance) estimator — the factor $\dfrac{V_{WOR}}{V_{WR}}=\dfrac{N-n}{N-1}=\dfrac34$.
 ::::
