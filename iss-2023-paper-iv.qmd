@@ -248,7 +248,7 @@ $$\text{STDR}_B=\frac{\sum (\text{ASDR}_B\times P_A)}{\sum P_A}\times1000=\mathb
 | 45–49 | 86753 | 16.9 |
 
 :::: {.callout-note collapse="true" title="Solution"}
-Total births $=\sum\dfrac{\text{ASFR}\times\text{women}}{1000}=119{,}247$; total women $=1{,}040{,}596$.
+Total births $=\sum\dfrac{\text{ASFR}\times\text{women}}{1000}=119{,}247$; total women $=1{,}040{,}586$.
 
 **GFR** $=\dfrac{119247}{1040596}\times1000=\mathbf{114.60}$ per 1000.
 
@@ -406,7 +406,7 @@ $$\text{ASN}=n$$
 :::: {.callout-note collapse="true" title="Solution"}
 For the SPRT with $N(\theta,1)$, the log-likelihood ratio increment is $z_i=(\theta_1-\theta_0)x_i-\tfrac12(\theta_1^2-\theta_0^2)=x_i-\tfrac12$, with $E(z\mid\theta)=\theta-\tfrac12$. The boundaries are $A=\dfrac{1-\beta}{\alpha}=99$, $B=\dfrac{\beta}{1-\alpha}=1/99$, so $\ln A=4.595$, $\ln B=-4.595$. The ASN is
 $$E_\theta(N)=\frac{L(\theta)\ln B+(1-L(\theta))\ln A}{E(z\mid\theta)},$$
-where $L(\theta)$ is the OC function. At $\theta=\tfrac12$ (where $E(z)=0$) the limit gives $E(N)=\dfrac{-\ln A\ln B}{E(z^2)}=\dfrac{(4.595)^2}{1}\approx\mathbf{21.1}$. At $\theta_0=0$ and $\theta_1=1$, $E(z)=\mp\tfrac12$, giving $E_{\theta_0}(N)=E_{\theta_1}(N)=\dfrac{0.98\times(-4.595)+0.02\times4.595}{-0.5}\approx\mathbf{8.8}$ observations.
+where $L(\theta)$ is the OC function. At $\theta=\tfrac12$ (where $E(z)=0$) the limit gives $E(N)=\dfrac{-\ln A\ln B}{E(z^2)}=\dfrac{(4.595)^2}{1}\approx\mathbf{21.1}$. At $\theta_0=0$ and $\theta_1=1$, $E(z)=\mp\tfrac12$ and the OC values are $L(\theta_0)=1-\alpha=0.99$, $L(\theta_1)=\beta=0.01$, giving $E_{\theta_0}(N)=E_{\theta_1}(N)=\dfrac{0.99\times(-4.595)+0.01\times4.595}{-0.5}\approx\mathbf{9.0}$ observations.
 ::::
 
 ## Section E — Multivariate Analysis
