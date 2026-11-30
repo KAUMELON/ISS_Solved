@@ -169,11 +169,11 @@ $$t_1=\frac{y_1}{p_1},\qquad t_2=y_1+\frac{y_2}{p_2}(1-p_1),\qquad \hat Y_{DR}=\
 $$E(t_2\mid \text{1st}=i)=y_i+\sum_{j\ne i}\frac{p_j}{1-p_i}\cdot\frac{y_j}{p_j}(1-p_i)=y_i+\sum_{j\ne i}y_j=Y.$$
 Hence $E(t_2)=Y$ and $E(\hat Y_{DR})=\tfrac12(Y+Y)=Y$ — **unbiased**.
 
-**Variance ($n=2$).** Since $t_1,t_2$ are each unbiased, the Des Raj variance has the compact form
-$$V(\hat Y_{DR})=\frac14\sum_{i\ne j}p_ip_j\left(\frac{y_i}{p_i}-\frac{y_j}{p_j}\right)^2\cdot\frac{1}{?}$$
-More usefully, using $V(\hat Y_{DR})=\tfrac14\operatorname{Var}(t_1+t_2)$ and the standard reduction, for $n=2$
-$$V(\hat Y_{DR})=\frac14\sum_{i=1}^{N}\sum_{\substack{j=1\\ j\ne i}}^{N}p_ip_j\!\left(\frac{y_i}{p_i}-\frac{y_j}{p_j}\right)^{\!2}\!\frac{(1-p_i)}{2}\;\ (\text{symmetrised}),$$
-which is always **non-negative** and admits an unbiased sample estimator $\widehat V=\tfrac14(t_1-t_2)^2$ — a key practical advantage of the Des Raj scheme.
+**Variance ($n=2$).** Writing $Z_i=y_i/p_i$, the estimator for the ordered sample "$i$ first, $j$ second" is $\hat Y_{DR}=\tfrac12\big[(1+p_i)Z_i+(1-p_i)Z_j\big]$, and the ordered sample has probability $p_ip_j/(1-p_i)$. Evaluating $V=E(\hat Y_{DR}^2)-Y^2$ and collecting the unordered pairs gives the exact closed form
+$$V(\hat Y_{DR})=\frac14\sum_{i<j}p_ip_j\,(2-p_i-p_j)\left(\frac{y_i}{p_i}-\frac{y_j}{p_j}\right)^{2},$$
+which is manifestly **non-negative**. Moreover, since $t_1-t_2=(1-p_i)(Z_i-Z_j)$, direct expectation shows
+$$\widehat V=\tfrac14(t_1-t_2)^2$$
+is **exactly unbiased** for $V(\hat Y_{DR})$ — a single sampled pair gives a valid, always-non-negative variance estimate, which is the key practical advantage of the Des Raj scheme over the Horvitz–Thompson/Yates–Grundy variance (which can go negative).
 ::::
 
 * * *
@@ -439,5 +439,5 @@ The **periodogram** $I(\omega)$ decomposes the variance of a series across frequ
 
 **(ii) Real-wage calculation.** Deflate money salary by the cost-of-living index (base period index 110):
 $$\text{Real salary}_{\text{new}}=900\times\frac{110}{200}=\mathrm{Rs}\,495.$$
-The base (earlier) real salary was ₹500. Since $495<500$, the worker does **not** gain — real income **falls by \mathrm{Rs}\,5** (in base-period purchasing power). To merely maintain the old standard the salary should have risen to $500\times\tfrac{200}{110}=\mathrm{Rs}\,909.09$, i.e. ₹9.09 more than the ₹900 actually paid.
+The base (earlier) real salary was Rs 500. Since $495<500$, the worker does **not** gain — real income **falls by about Rs 5** (in base-period purchasing power). To merely maintain the old standard the salary should have risen to $500\times\tfrac{200}{110}=\mathrm{Rs}\,909.09$, i.e. about Rs 9 more than the Rs 900 actually paid.
 ::::
