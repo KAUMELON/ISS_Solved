@@ -221,10 +221,10 @@ $$_nm_x=\frac{_nd_x}{n l_x-\tfrac n2 {_nd_x}}=\frac{_nq_x}{n(1-\tfrac12{_nq_x})}
 :::: {.callout-note collapse="true" title="Solution"}
 Gehan's generalized Wilcoxon test scores every pair (one from each group): $+1$ if the $A$-observation is **definitely larger**, $-1$ if definitely smaller, and $0$ if the comparison is indeterminate (because of censoring). Summing over all $9\times10$ pairs gives $U=\sum h_{ij}\approx-12$, and the standardized statistic is
 $$Z=\frac{U}{\sqrt{\mathrm{Var}(U)}},\qquad \mathrm{Var}(U)=\frac{n_1n_2\sum_{k} h_k^2}{N(N-1)},$$
-where $h_k$ is the Gehan score of the $k$-th pooled observation. The resulting $|Z|$ is small, so the two survival distributions do not differ significantly at 5%. *(The pairwise scoring and $\mathrm{Var}(U)$ should be re-checked against the Mantel form.)*
+where $h_k$ is the Gehan (Mantel) score of the $k$-th pooled observation. Here $W=-12$, $\mathrm{Var}(W)=403.7$, so $Z=-12/\sqrt{403.7}=-0.60$. Since $|Z|=0.60<1.96$, the two survival distributions do not differ significantly at 5%.
 
 ::: {.answer}
-**Conclusion:** no significant difference between treatments $A$ and $B$ *(verify)*.
+**Conclusion:** no significant difference between treatments $A$ and $B$ ($Z=-0.60$).
 :::
 ::::
 

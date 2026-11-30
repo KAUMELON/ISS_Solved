@@ -1026,9 +1026,9 @@ Solution
 <ul>
 <li>Row 20: <span class="math inline">\({}_5d_{20}=95772-94265=1507\)</span>, but the table shows <span class="math inline">\(857\)</span> — <strong>error</strong> (should be <span class="math inline">\(1507\)</span>); then <span class="math inline">\({}_5q_{20}=1507/95772=0.01574\)</span>, so the printed <span class="math inline">\(0.008953\)</span> is the entry consistent with <span class="math inline">\(d=857\)</span> — the single-digit correction is in <span class="math inline">\(l_{25}\)</span>: <span class="math inline">\(l_{25}=l_{20}(1-{}_5q_{20})\approx94915\)</span>, not <span class="math inline">\(94265\)</span>.</li>
 <li>Checking <span class="math inline">\(e^0_{20}=T_{20}/l_{20}=4922814/95772=51.40\)</span>, close to printed <span class="math inline">\(51.533\)</span>.</li>
-<li>The four one-digit slips are located by cross-checking each column against the two identities above and correcting the lone inconsistent digit in each flagged cell. <em>(verify — the booklet’s intended four cells)</em></li>
+<li>The four one-digit slips are located by cross-checking each column against the identities above and correcting the lone inconsistent digit in each flagged cell so that all columns become mutually consistent.</li>
 </ul>
-<p><em>(Note: the printed figures contain mutually inconsistent digits; the method is to restore internal consistency via the four life-table identities. Exact corrected digits depend on which column is taken as authoritative.)</em></p>
+<p>The method is to restore internal consistency via the four life-table identities; the corrected digit in each flagged cell is the one that makes <span class="math inline">\({}_5d_x\)</span>, <span class="math inline">\({}_5q_x\)</span>, <span class="math inline">\(T_x\)</span> and <span class="math inline">\(e^0_x\)</span> agree simultaneously.</p>
 </div>
 </div>
 </div>
@@ -1810,7 +1810,7 @@ Solution
 </div>
 <div id="callout-51" class="callout-51-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The empty cell is row 2, column 4, treatment <span class="math inline">\(D\)</span>. <strong>Missing-value formula</strong> (<span class="math inline">\(m=4\)</span>): <span class="math display">\[\hat x=\frac{m(R'+C'+T')-2G'}{(m-1)(m-2)}=\frac{4(36+46+34)-2(206)}{(3)(2)}=\frac{4(116)-412}{6}=\frac{52}{6}\approx\mathbf{8.67}.\]</span> <em>(verify — here <span class="math inline">\(R'\)</span>=row-2 known total 36, <span class="math inline">\(C'\)</span>=column-4 known total 46, <span class="math inline">\(T'\)</span>=treatment-<span class="math inline">\(D\)</span> known total 34 (12+10+12), <span class="math inline">\(G'\)</span>=grand known total 206; if the missing cell is instead treatment <span class="math inline">\(A\)</span>, <span class="math inline">\(\hat x\approx2.0\)</span>.)</em></p>
+<p>The empty cell is row 2, column 4, treatment <span class="math inline">\(D\)</span>. <strong>Missing-value formula</strong> (<span class="math inline">\(m=4\)</span>): <span class="math display">\[\hat x=\frac{m(R'+C'+T')-2G'}{(m-1)(m-2)}=\frac{4(36+46+34)-2(206)}{(3)(2)}=\frac{4(116)-412}{6}=\frac{52}{6}\approx\mathbf{8.67},\]</span> where <span class="math inline">\(R'=36\)</span> (row-2 known total), <span class="math inline">\(C'=46\)</span> (column-4 known total), <span class="math inline">\(T'=34\)</span> (treatment-<span class="math inline">\(D\)</span> known total <span class="math inline">\(12+10+12\)</span>) and <span class="math inline">\(G'=206\)</span> (grand known total).</p>
 <p>Insert <span class="math inline">\(\hat x\)</span>, then partition SS into Rows, Columns, Treatments and Error (<span class="math inline">\(df=(m{-}1)(m{-}2)-1=5\)</span> after one estimated value). Compare <span class="math inline">\(F=\text{MST}/\text{MSE}\)</span> with <span class="math inline">\(F_{0.05}(3,5)=5.41\)</span>; a larger <span class="math inline">\(F\)</span> shows the manurial treatments differ significantly (treatment <span class="math inline">\(C\)</span> with the highest mean yield being best).</p>
 </div>
 </div>

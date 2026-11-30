@@ -947,10 +947,10 @@ $E5^x=5\cdot5^x$, so $(E^2-9E+18)5^x=(25-45+18)5^x=-2\cdot5^x$; hence $\dfrac{12
 (a) 6160 (b) 12320 (c) 13440 (d) 24024
 
 :::: {.callout-note collapse="true" title="Solution"}
-Taking the falling factorial with unit decrement on the value $3x+8=14$: $14\cdot13\cdot12\cdot11=24024$. *(verify — with a step equal to the coefficient 3, i.e. $14\cdot11\cdot8\cdot5$, the value would be 6160.)*
+The factorial power $y^{(4)}=y(y-1)(y-2)(y-3)$ with unit decrement, evaluated at $y=3x+8=14$: $14\cdot13\cdot12\cdot11=24024$.
 
 ::: {.answer}
-**✓ Correct answer: (d)** *(verify)*
+**✓ Correct answer: (d)**
 :::
 ::::
 

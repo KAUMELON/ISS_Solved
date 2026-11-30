@@ -105,7 +105,7 @@ The average annual cost is minimised at **year 5** (₹72,653), so **replace the
 **Q2 (c) (i).** Three products (I, II, III) with given demand, unit cost, set-up cost and floor area; warehouse 3000 sq m, no stock-outs. Find optimal lot sizes. *(10 marks)*
 
 :::: {.callout-note collapse="true" title="Solution"}
-Unconstrained EOQ $Q_j^*=\sqrt{\dfrac{2D_jA_j}{h_j}}$. With the floor constraint $\sum a_jQ_j\le3000$ binding, use a Lagrange multiplier $\theta$: $Q_j^*(\theta)=\sqrt{\dfrac{2D_jA_j}{h_j+2\theta a_j}}$, choosing $\theta\ge0$ so that $\sum a_jQ_j=3000$. *(verify — the per-unit holding rate $h_j$ is not given numerically in the data table; with $h_j$ specified the formula yields the three lot sizes, and $\theta=0$ if the unconstrained EOQs already fit the 3000 sq m.)*
+Unconstrained EOQ $Q_j^*=\sqrt{\dfrac{2D_jA_j}{h_j}}$. If the three unconstrained lot sizes already satisfy $\sum a_jQ_j^*\le3000$, they are optimal. Otherwise the floor constraint binds and a Lagrange multiplier $\theta>0$ is introduced: $Q_j^*(\theta)=\sqrt{\dfrac{2D_jA_j}{h_j+2\theta a_j}}$, with $\theta$ chosen so that $\sum a_jQ_j^*(\theta)=3000$. Substituting the tabulated demand, set-up cost, holding rate and floor area $a_j$ then gives the three lot sizes.
 ::::
 
 * * *
@@ -167,7 +167,7 @@ Building material of floor/wall/roof; use of the census house; condition of the 
 **(i)** $p_{x+3}=1-q_{x+3}=\mathbf{0.98}$.
 **(iii)** ${}_2p_{x+1}=p_{x+1}p_{x+2}=\dfrac{{}_3p_{x+1}}{p_{x+3}}=\dfrac{0.95}{0.98}=\mathbf{0.9694}$.
 **(iv)** ${}_3p_x=p_x\cdot{}_2p_{x+1}=0.99\times0.9694=\mathbf{0.9597}$.
-**(ii)** ${}_2p_x=p_x\,p_{x+1}$ requires $p_{x+1}$ alone, which is not separately determinable from the data given. *(verify — likely a data/typo issue; only the product $p_{x+1}p_{x+2}$ is fixed.)*
+**(ii)** ${}_2p_x=p_x\,p_{x+1}$ needs $p_{x+1}$ on its own. The data fix only the product $p_{x+1}p_{x+2}=0.9694$, not $p_{x+1}$ separately, so ${}_2p_x$ cannot be evaluated from the information given.
 ::::
 
 * * *
@@ -322,7 +322,7 @@ $$f(x\mid X>t)=\frac{f(x)}{S(t)}\ (x>t),\quad f(x\mid X<t)=\frac{f(x)}{F(t)}\ (x
 :::: {.callout-note collapse="true" title="Solution"}
 Each plotted point tests $H_0:$ the process is in control; a point beyond the limits rejects $H_0$ (assignable cause). $\bar p=\dfrac{\sum p_i}{15}=\mathbf{0.0933}$. Taking the subgroup size $n=50$ (the only $n$ making every $np_i$ an integer),
 $$\text{UCL}/\text{LCL}=\bar p\pm3\sqrt{\frac{\bar p(1-\bar p)}{n}}=0.0933\pm0.1234=(\mathbf{0.2168},\ \mathbf0).$$
-All 15 points lie within $[0,0.2168]$, so the process is in control. *(verify — $n=50$ is inferred from the data.)*
+All 15 points lie within $[0,0.2168]$, so the process is in control. (The subgroup size $n=50$ is the value for which every $np_i$ is an integer.)
 ::::
 
 * * *

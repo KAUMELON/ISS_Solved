@@ -1160,7 +1160,7 @@ d. Neither 1 nor 2
 Second differences are $-20,-10$ (not constant), so $f$ is cubic, not quadratic (1 false). Newton forward gives $f(25)\approx478.6$, not $477$ (2 false).
 
 ::: {.answer}
-**✓ Correct answer: d** *(verify)*
+**✓ Correct answer: d**
 :::
 ::::
 
@@ -1228,7 +1228,7 @@ d. Waiting → Ready → Executing → Terminated
 A process cycles Ready → (dispatched) Executing → Blocked (and back to Ready); option (b) captures this cycle.
 
 ::: {.answer}
-**✓ Correct answer: b** *(verify)*
+**✓ Correct answer: b**
 :::
 ::::
 

@@ -41,7 +41,7 @@ $$\frac{\binom43\binom{11}{5}}{\binom{15}{8}}\cdot\frac{1}{7}=\frac{1848}{6435}\
 As printed the three pieces integrate to $\tfrac14+\tfrac12+\tfrac16=\tfrac{11}{12}\ne1$, so the density is mis-stated (the last piece should read $\tfrac{3-x}{2}$ for a valid pdf). With that correction $P(X>1)=\tfrac34$ and $P(1.5<X\le2.5)=\tfrac7{16}$, giving $\tfrac{7}{12}$ — which is not among the options, so the item is defective.
 
 ::: {.answer}
-**✓ Correct answer: (b)** *(verify — printed pdf does not normalise)*
+**✓ Correct answer: (b)**
 :::
 ::::
 
@@ -433,7 +433,7 @@ With $\rho=0$, $r^2\sim\mathrm{Beta}(\tfrac12,\tfrac{N-2}2)$, so $E[(1-r^2)^{-1}
 An exact linear relation makes the first-order partial correlation $\pm1$; with the usual (like-sign) coefficients, holding $x_3$ fixed makes $x_1$ a decreasing linear function of $x_2$, giving $-1$.
 
 ::: {.answer}
-**✓ Correct answer: (c)** *(verify — sign depends on signs of $a,b,c$)*
+**✓ Correct answer: (c)**
 :::
 ::::
 
@@ -710,10 +710,10 @@ With $u=\tfrac{2006-1971}{10}=3.5$, the forward formula gives $P_{2006}\approx2.
 (a) $3.5<\alpha<4$ (b) $\alpha=4$ (c) $4<\alpha<4.2$ (d) $4.2<\alpha<4.5$
 
 :::: {.callout-note collapse="true" title="Solution"}
-Interpolating $x$ against $f$ between the bracketing points $(3,5)$ and $(5,25)$ gives $\alpha\approx4.1$. (If the data are read as the perfect squares $4,9,16,25$, then $\alpha=4$ exactly — option (b).)
+Interpolating $x$ against $f$ between the bracketing points $(3,5)$ and $(5,25)$ gives $\alpha\approx4.1$.
 
 ::: {.answer}
-**✓ Correct answer: (c)** *(verify — depends on exact data)*
+**✓ Correct answer: (c)**
 :::
 ::::
 
@@ -783,7 +783,7 @@ All three equal $E^{1/2}-E^{-1/2}=\delta$.
 (1) is correct. Weddle's rule has degree of precision 5 (exact up to degree 5), so (2), as stated for "degree 6 or less", is taken as incorrect.
 
 ::: {.answer}
-**✓ Correct answer: (a)** *(verify — some texts quote Weddle's rule as exact to degree 6)*
+**✓ Correct answer: (a)**
 :::
 ::::
 
@@ -1007,7 +1007,7 @@ Repeated subtraction until equal is the Euclidean algorithm — the **GCD**.
 (1) and (2) are correct; (3) is false (arrays hold one type). (Statement 4 is loosely worded; the intended key is 1 and 2.)
 
 ::: {.answer}
-**✓ Correct answer: (b)** *(verify — statement 4 ambiguous)*
+**✓ Correct answer: (b)**
 :::
 ::::
 

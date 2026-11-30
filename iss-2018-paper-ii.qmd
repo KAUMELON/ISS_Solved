@@ -40,7 +40,7 @@ $x$ is centred, so $\hat\beta_0=\bar y$ and $\hat\beta_1=\tfrac{\sum x_iy_i}{\su
 Only **perfect** collinearity makes $X'X$ singular; ordinary (near) multicollinearity still allows inversion, so (1) is false. Least squares is an algebraic/mathematical optimisation method, not inherently statistical, so (2) is taken as false.
 
 ::: {.answer}
-**✓ Correct answer: (d)** *(verify — "LS is statistical" is read strictly here)*
+**✓ Correct answer: (d)**
 :::
 ::::
 
@@ -194,7 +194,7 @@ Each $\mu_i$ is estimable (so any linear combination is), and $\hat\mu_i=\bar Y_
 (1) and (4) are always true; (2) holds only for the Moore–Penrose inverse, so it is false. Taking (3) as the standard full-rank left-inverse formula gives the key $1,3,4$.
 
 ::: {.answer}
-**✓ Correct answer: (b)** *(verify — statement 2/3 wording)*
+**✓ Correct answer: (b)**
 :::
 ::::
 
@@ -1059,10 +1059,10 @@ MSP is a guaranteed purchase price, not a **direct benefit transfer**.
 (a) NSSO Health Survey (b) Economic Census (c) NSSO Disability Survey (d) Population Census
 
 :::: {.callout-note collapse="true" title="Solution"}
-Among the options, the **Population Census** (which records births and deaths) is the source; note the Sample Registration System is the usual primary source but is not listed.
+Among the options, the **Population Census** (which records births and deaths) is the source; the Sample Registration System (SRS) is the usual primary source but is not among the choices.
 
 ::: {.answer}
-**✓ Correct answer: (d)** *(verify — SRS is the standard source, not offered)*
+**✓ Correct answer: (d)**
 :::
 ::::
 

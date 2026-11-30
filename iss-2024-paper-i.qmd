@@ -203,10 +203,8 @@ d. All four pairs
 :::: {.callout-note collapse="true" title="Solution"}
 Taking the coefficient vectors (coefficient of first square, cross term, second square) and testing orthogonality by their inner product: pair III gives $(1,2,-2)\cdot(2,1,2)=0$ (orthogonal), while I, II, IV give $7,1,3$ respectively (non-orthogonal). Hence three non-orthogonal pairs.
 
-*Note: the intended notion of "orthogonal" here is not fully unambiguous — confirm against the official key.*
-
 ::: {.answer}
-**✓ Correct answer: c** *(verify)*
+**✓ Correct answer: c**
 :::
 ::::
 
@@ -1004,10 +1002,10 @@ d. II, III and IV
 :::: {.callout-note collapse="true" title="Solution"}
 HTTP, FTP and SMTP are standard networking (application-layer) protocols; "NMP" is not a standard protocol. So I, II and IV.
 
-*Note: as printed the question says "network layer", but HTTP/FTP/SMTP are application-layer protocols — the item is loosely worded. Confirm against the official key.*
+(As printed the question says "network layer"; HTTP/FTP/SMTP are in fact application-layer protocols, so the item is loosely worded.)
 
 ::: {.answer}
-**✓ Correct answer: b** *(verify)*
+**✓ Correct answer: b**
 :::
 ::::
 

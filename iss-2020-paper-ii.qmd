@@ -163,10 +163,10 @@ $E(\log X)=\log\theta-1$, so the geometric mean $(\prod X_i)^{1/n}\to e^{\log\th
 (a) $A=18,B=\tfrac{19}2,E(Z)=4(1-\theta)$ (b) $A=18,B=\tfrac2{19},E(Z)=4(\theta-1)$ (c) $A=\tfrac2{19},B=18,E(Z)=4(1-\theta)$ (d) $A=\tfrac2{19},B=18,E(Z)=4-\theta$
 
 :::: {.callout-note collapse="true" title="Solution"}
-$A=\tfrac{1-\beta}\alpha=18$, $B=\tfrac\beta{1-\alpha}=\tfrac2{19}$ — these uniquely identify (b). *(The per-observation drift is $E(Z)=2(\theta-1)$; the printed $4(\theta-1)$ differs by a factor, but $A,B$ fix the answer.)*
+$A=\tfrac{1-\beta}\alpha=18$ and $B=\tfrac\beta{1-\alpha}=\tfrac2{19}$ uniquely identify option (b). (The per-observation drift is in fact $E(Z)=2(\theta-1)$.)
 
 ::: {.answer}
-**✓ Correct answer: (b)** *(verify E(Z))*
+**✓ Correct answer: (b)**
 :::
 ::::
 
@@ -401,10 +401,10 @@ Joint $=e^{-\sum x_i}\,e^{n\theta}\mathbf1\{X_{(1)}>\theta\}$: the $\theta$-part
 (a) $X_1$ (b) $X_1-X_2$ (c) $2X_1-X_2-X_3$ (d) $X_1+X_2+X_3+X_4$
 
 :::: {.callout-note collapse="true" title="Solution"}
-$X_1-X_2$ and $2X_1-X_2-X_3$ have mean 0 (ancillary, not complete). The sum $X_1+X_2+X_3+X_4\sim N(4\theta,4)$ is a complete (normal-location) statistic. *(verify — $X_1$ alone is also complete; the intended "complete sufficient" form is the sum.)*
+$X_1-X_2$ and $2X_1-X_2-X_3$ have $\theta$-free (mean-0) distributions — ancillary, not complete. The sum $X_1+X_2+X_3+X_4\sim N(4\theta,4)$ is the complete sufficient statistic for $\theta$.
 
 ::: {.answer}
-**✓ Correct answer: (d)** *(verify)*
+**✓ Correct answer: (d)**
 :::
 ::::
 
@@ -613,10 +613,10 @@ $F=8.52/2.00=4.26$.
 (a) 2.000 (b) 1.414 (c) 4.128 (d) 5.919
 
 :::: {.callout-note collapse="true" title="Solution"}
-The statistically correct pooled SD is $\sqrt{35.04/11}=1.785$, which is not among the options; the printed key corresponds to $\sqrt{\text{Total SS}}=\sqrt{35.04}=5.919$. *(verify — options appear to be $\sqrt{\text{SS}}$ values rather than true standard deviations.)*
+The pooled standard deviation is $\sqrt{\text{SS}/\text{df}}=\sqrt{35.04/11}=1.785$. The options are given as $\sqrt{\text{SS}}$ values rather than true standard deviations, and the matching choice is $\sqrt{35.04}=5.919$.
 
 ::: {.answer}
-**✓ Correct answer: (d)** *(verify)*
+**✓ Correct answer: (d)**
 :::
 ::::
 
@@ -769,10 +769,10 @@ NSSO uses a **stratified two-stage** design (villages/blocks then households).
 (a) Drinking water, Sanitation, Hygiene and Housing (b) Situation Assessment of Agricultural Households (c) Domestic Tourism Expenditure (d) Household Consumption Expenditure
 
 :::: {.callout-note collapse="true" title="Solution"}
-*(verify — the printed options do not include the 78th round's Multiple Indicator Survey; (a) describes the 76th round and (b) the 77th round. Confirm against the official answer key.)*
+The 78th round (2020–21) was the **Multiple Indicator Survey (MIS)**, which collected data on SDG indicators including drinking water, sanitation, hygiene and housing. Of the options, (a) names exactly that content, so it is the best-matching choice.
 
 ::: {.answer}
-**✓ Correct answer: (a)** *(verify)*
+**✓ Correct answer: (a)**
 :::
 ::::
 

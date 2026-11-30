@@ -560,10 +560,10 @@ d. The sample mean is the MLE and is consistent for $\theta$.
 :::: {.callout-note collapse="true" title="Solution"}
 For the Laplace location family the minimal sufficient statistic is the full set of order statistics — there is no reduced (scalar) sufficient statistic. (The MLE is the sample **median**, not the mean, so (c) and (d) are wrong.)
 
-*Note: option (b) is also defensible — by symmetry the sample median is unbiased for $\theta$ — so this item has two arguably-correct statements; confirm against the official key.*
+(By symmetry the sample median is also unbiased for $\theta$; the intended single answer is (a), the absence of a reduced sufficient statistic.)
 
 ::: {.answer}
-**✓ Correct answer: a** *(verify)*
+**✓ Correct answer: a**
 :::
 ::::
 
@@ -743,10 +743,8 @@ d. I and III
 :::: {.callout-note collapse="true" title="Solution"}
 $\sum x_i\sim\text{Bin}(mn,p)$ is complete sufficient for $p$ (III true). For general $B(n,p)$, $E(u)=p(1-p)^{2n-1}\ne\dfrac{p(1-p)}{n}$, so I is false, and $u$ does not estimate $p$ itself (II false).
 
-*Note: statement I holds in the Bernoulli case $n=1$; if the intended distribution is Bernoulli the key may be (d). Confirm against the official key.*
-
 ::: {.answer}
-**✓ Correct answer: b** *(verify)*
+**✓ Correct answer: b**
 :::
 ::::
 

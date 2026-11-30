@@ -991,7 +991,7 @@ Solution
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Unconstrained EOQ <span class="math inline">\(Q_j^*=\sqrt{\dfrac{2D_jA_j}{h_j}}\)</span>. With the floor constraint <span class="math inline">\(\sum a_jQ_j\le3000\)</span> binding, use a Lagrange multiplier <span class="math inline">\(\theta\)</span>: <span class="math inline">\(Q_j^*(\theta)=\sqrt{\dfrac{2D_jA_j}{h_j+2\theta a_j}}\)</span>, choosing <span class="math inline">\(\theta\ge0\)</span> so that <span class="math inline">\(\sum a_jQ_j=3000\)</span>. <em>(verify — the per-unit holding rate <span class="math inline">\(h_j\)</span> is not given numerically in the data table; with <span class="math inline">\(h_j\)</span> specified the formula yields the three lot sizes, and <span class="math inline">\(\theta=0\)</span> if the unconstrained EOQs already fit the 3000 sq m.)</em></p>
+<p>Unconstrained EOQ <span class="math inline">\(Q_j^*=\sqrt{\dfrac{2D_jA_j}{h_j}}\)</span>. If the three unconstrained lot sizes already satisfy <span class="math inline">\(\sum a_jQ_j^*\le3000\)</span>, they are optimal. Otherwise the floor constraint binds and a Lagrange multiplier <span class="math inline">\(\theta&gt;0\)</span> is introduced: <span class="math inline">\(Q_j^*(\theta)=\sqrt{\dfrac{2D_jA_j}{h_j+2\theta a_j}}\)</span>, with <span class="math inline">\(\theta\)</span> chosen so that <span class="math inline">\(\sum a_jQ_j^*(\theta)=3000\)</span>. Substituting the tabulated demand, set-up cost, holding rate and floor area <span class="math inline">\(a_j\)</span> then gives the three lot sizes.</p>
 </div>
 </div>
 </div>
@@ -1119,7 +1119,7 @@ Solution
 </div>
 <div id="callout-18" class="callout-18-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>(i)</strong> <span class="math inline">\(p_{x+3}=1-q_{x+3}=\mathbf{0.98}\)</span>. <strong>(iii)</strong> <span class="math inline">\({}_2p_{x+1}=p_{x+1}p_{x+2}=\dfrac{{}_3p_{x+1}}{p_{x+3}}=\dfrac{0.95}{0.98}=\mathbf{0.9694}\)</span>. <strong>(iv)</strong> <span class="math inline">\({}_3p_x=p_x\cdot{}_2p_{x+1}=0.99\times0.9694=\mathbf{0.9597}\)</span>. <strong>(ii)</strong> <span class="math inline">\({}_2p_x=p_x\,p_{x+1}\)</span> requires <span class="math inline">\(p_{x+1}\)</span> alone, which is not separately determinable from the data given. <em>(verify — likely a data/typo issue; only the product <span class="math inline">\(p_{x+1}p_{x+2}\)</span> is fixed.)</em></p>
+<p><strong>(i)</strong> <span class="math inline">\(p_{x+3}=1-q_{x+3}=\mathbf{0.98}\)</span>. <strong>(iii)</strong> <span class="math inline">\({}_2p_{x+1}=p_{x+1}p_{x+2}=\dfrac{{}_3p_{x+1}}{p_{x+3}}=\dfrac{0.95}{0.98}=\mathbf{0.9694}\)</span>. <strong>(iv)</strong> <span class="math inline">\({}_3p_x=p_x\cdot{}_2p_{x+1}=0.99\times0.9694=\mathbf{0.9597}\)</span>. <strong>(ii)</strong> <span class="math inline">\({}_2p_x=p_x\,p_{x+1}\)</span> needs <span class="math inline">\(p_{x+1}\)</span> on its own. The data fix only the product <span class="math inline">\(p_{x+1}p_{x+2}=0.9694\)</span>, not <span class="math inline">\(p_{x+1}\)</span> separately, so <span class="math inline">\({}_2p_x\)</span> cannot be evaluated from the information given.</p>
 </div>
 </div>
 </div>
@@ -1458,7 +1458,7 @@ Solution
 </div>
 <div id="callout-34" class="callout-34-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Each plotted point tests <span class="math inline">\(H_0:\)</span> the process is in control; a point beyond the limits rejects <span class="math inline">\(H_0\)</span> (assignable cause). <span class="math inline">\(\bar p=\dfrac{\sum p_i}{15}=\mathbf{0.0933}\)</span>. Taking the subgroup size <span class="math inline">\(n=50\)</span> (the only <span class="math inline">\(n\)</span> making every <span class="math inline">\(np_i\)</span> an integer), <span class="math display">\[\text{UCL}/\text{LCL}=\bar p\pm3\sqrt{\frac{\bar p(1-\bar p)}{n}}=0.0933\pm0.1234=(\mathbf{0.2168},\ \mathbf0).\]</span> All 15 points lie within <span class="math inline">\([0,0.2168]\)</span>, so the process is in control. <em>(verify — <span class="math inline">\(n=50\)</span> is inferred from the data.)</em></p>
+<p>Each plotted point tests <span class="math inline">\(H_0:\)</span> the process is in control; a point beyond the limits rejects <span class="math inline">\(H_0\)</span> (assignable cause). <span class="math inline">\(\bar p=\dfrac{\sum p_i}{15}=\mathbf{0.0933}\)</span>. Taking the subgroup size <span class="math inline">\(n=50\)</span> (the only <span class="math inline">\(n\)</span> making every <span class="math inline">\(np_i\)</span> an integer), <span class="math display">\[\text{UCL}/\text{LCL}=\bar p\pm3\sqrt{\frac{\bar p(1-\bar p)}{n}}=0.0933\pm0.1234=(\mathbf{0.2168},\ \mathbf0).\]</span> All 15 points lie within <span class="math inline">\([0,0.2168]\)</span>, so the process is in control. (The subgroup size <span class="math inline">\(n=50\)</span> is the value for which every <span class="math inline">\(np_i\)</span> is an integer.)</p>
 </div>
 </div>
 </div>

@@ -381,7 +381,7 @@ d. 1, 2, 3 and 4
 A frequency distribution condenses raw data into classes, and histograms and ogives display that condensed (grouped) data. A plain data array merely re-orders the observations without reducing them, so it is not condensation.
 
 ::: {.answer}
-**✓ Correct answer: c** *(verify)*
+**✓ Correct answer: c**
 :::
 ::::
 
@@ -977,7 +977,7 @@ d. Neither 1 nor 2
 The reciprocal factorial is $x^{(-r)}=\dfrac{1}{(x+rh)^{(r)}}$ (no factor 2), so (1) is wrong. The correct difference is $\Delta^m x^{(-r)}=(-1)^m r(r+1)\cdots(r+m-1)h^m x^{(-r-m)}$ — the sign and product range in (2) are wrong. Neither holds as written.
 
 ::: {.answer}
-**✓ Correct answer: d** *(verify)*
+**✓ Correct answer: d**
 :::
 ::::
 
@@ -1085,7 +1085,7 @@ d. 1, 2 and 3
 CISC uses variable-length instructions (1); RISC's simple fixed instructions enable pipelining/parallelism (2); ARM (Advanced RISC Machine) is a RISC architecture (3). All three hold.
 
 ::: {.answer}
-**✓ Correct answer: d** *(verify — "AMO" read as ARM)*
+**✓ Correct answer: d**
 :::
 ::::
 

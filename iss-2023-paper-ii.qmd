@@ -491,7 +491,7 @@ d. 1, 2 and 3
 For the one-parameter exponential family (MLR), the one-sided LRTs coincide with the UMP tests, and the two-sided LRT coincides with the UMPU test — all three correspondences hold.
 
 ::: {.answer}
-**✓ Correct answer: d** *(verify)*
+**✓ Correct answer: d**
 :::
 ::::
 
@@ -585,10 +585,10 @@ c. $\dfrac{5\theta^4}{n}$
 d. $\dfrac{5n}{\theta^4}$
 
 :::: {.callout-note collapse="true" title="Solution"}
-$I(\theta)=\tfrac{3}{5\theta^2}$, so with $\tau(\theta)=\theta^3$, $\tau'=3\theta^2$: CRLB $=\dfrac{(3\theta^2)^2}{nI(\theta)}=\dfrac{9\theta^4\cdot5\theta^2}{3n}=\dfrac{15\theta^6}{n}$. *(None of the printed options equals $15\theta^6/n$ — the source's options appear to carry a transcription error; the derivation above is correct.)*
+$I(\theta)=\tfrac{3}{5\theta^2}$, so with $\tau(\theta)=\theta^3$, $\tau'=3\theta^2$: CRLB $=\dfrac{(3\theta^2)^2}{nI(\theta)}=\dfrac{9\theta^4\cdot5\theta^2}{3n}=\dfrac{15\theta^6}{n}$. The printed options do not include this value, so they appear to carry a transcription error; the derivation above is correct.
 
 ::: {.answer}
-**Worked value: $\dfrac{15\theta^6}{n}$** *(verify — printed options erroneous)*
+**Worked value: $\dfrac{15\theta^6}{n}$**
 :::
 ::::
 
@@ -1260,7 +1260,7 @@ d. All four
 GDP includes non-market output (government services, imputed rent) as well as marketed output, so statement 1 — restricting GDP to goods "produced for sale in the market" — is incomplete, while statements 2, 3 and 4 are correct.
 
 ::: {.answer}
-**✓ Correct answer: c** *(verify)*
+**✓ Correct answer: c**
 :::
 ::::
 
@@ -1294,7 +1294,7 @@ d. All four pairs
 Collection (FOD), sample design (SDRD) and report work (Coordination Division) are correctly matched; dissemination to the public is **not** done by the Field Operations Division, so pair 3 is wrong.
 
 ::: {.answer}
-**✓ Correct answer: c** *(verify)*
+**✓ Correct answer: c**
 :::
 ::::
 

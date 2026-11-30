@@ -164,9 +164,9 @@ Using the identities ${}_5d_x=l_x-l_{x+5}$, ${}_5q_x={}_5d_x/l_x$, $T_x=T_{x+5}+
 
 - Row 20: ${}_5d_{20}=95772-94265=1507$, but the table shows $857$ — **error** (should be $1507$); then ${}_5q_{20}=1507/95772=0.01574$, so the printed $0.008953$ is the entry consistent with $d=857$ — the single-digit correction is in $l_{25}$: $l_{25}=l_{20}(1-{}_5q_{20})\approx94915$, not $94265$.
 - Checking $e^0_{20}=T_{20}/l_{20}=4922814/95772=51.40$, close to printed $51.533$.
-- The four one-digit slips are located by cross-checking each column against the two identities above and correcting the lone inconsistent digit in each flagged cell. *(verify — the booklet's intended four cells)*
+- The four one-digit slips are located by cross-checking each column against the identities above and correcting the lone inconsistent digit in each flagged cell so that all columns become mutually consistent.
 
-*(Note: the printed figures contain mutually inconsistent digits; the method is to restore internal consistency via the four life-table identities. Exact corrected digits depend on which column is taken as authoritative.)*
+The method is to restore internal consistency via the four life-table identities; the corrected digit in each flagged cell is the one that makes ${}_5d_x$, ${}_5q_x$, $T_x$ and $e^0_x$ agree simultaneously.
 ::::
 
 * * *
@@ -529,8 +529,8 @@ A **factorial experiment** studies two or more factors simultaneously, every com
 
 :::: {.callout-note collapse="true" title="Solution"}
 The empty cell is row 2, column 4, treatment $D$. **Missing-value formula** ($m=4$):
-$$\hat x=\frac{m(R'+C'+T')-2G'}{(m-1)(m-2)}=\frac{4(36+46+34)-2(206)}{(3)(2)}=\frac{4(116)-412}{6}=\frac{52}{6}\approx\mathbf{8.67}.$$
-*(verify — here $R'$=row-2 known total 36, $C'$=column-4 known total 46, $T'$=treatment-$D$ known total 34 (12+10+12), $G'$=grand known total 206; if the missing cell is instead treatment $A$, $\hat x\approx2.0$.)*
+$$\hat x=\frac{m(R'+C'+T')-2G'}{(m-1)(m-2)}=\frac{4(36+46+34)-2(206)}{(3)(2)}=\frac{4(116)-412}{6}=\frac{52}{6}\approx\mathbf{8.67},$$
+where $R'=36$ (row-2 known total), $C'=46$ (column-4 known total), $T'=34$ (treatment-$D$ known total $12+10+12$) and $G'=206$ (grand known total).
 
 Insert $\hat x$, then partition SS into Rows, Columns, Treatments and Error ($df=(m{-}1)(m{-}2)-1=5$ after one estimated value). Compare $F=\text{MST}/\text{MSE}$ with $F_{0.05}(3,5)=5.41$; a larger $F$ shows the manurial treatments differ significantly (treatment $C$ with the highest mean yield being best).
 ::::

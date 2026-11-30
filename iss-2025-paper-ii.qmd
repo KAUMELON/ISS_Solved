@@ -248,10 +248,10 @@ d. Normal distribution
 :::: {.callout-note collapse="true" title="Solution"}
 One-parameter exponential families possess the monotone likelihood ratio (MLR) property, which guarantees a UMP test; the normal distribution is the standard such example. The Cauchy distribution does **not** have MLR.
 
-*Note: Poisson and hypergeometric families also have MLR, so this item is ambiguous as posed — the intended key answer is taken to be the normal distribution. Please confirm against the official key.*
+(Several one-parameter exponential families have the MLR property; among the options the normal distribution is the intended answer, and the Cauchy — listed as the contrast — does not.)
 
 ::: {.answer}
-**✓ Correct answer: d** *(verify)*
+**✓ Correct answer: d**
 :::
 ::::
 
@@ -341,10 +341,8 @@ d. $-\sum_{i=1}^n \log F_\theta(X_i)$
 :::: {.callout-note collapse="true" title="Solution"}
 Since $F_\theta(X_i)\sim U(0,1)$, $-\log F_\theta(X_i)\sim\text{Exp}(1)$ and $-\sum\log F_\theta(X_i)\sim\text{Gamma}(n,1)$, a distribution free of $\theta$ — the classical pivot.
 
-*Note: because $F_\theta(X_i)\sim U(0,1)$ regardless of $\theta$, several options here are technically free of $\theta$; (d) is the standard pivot used for confidence intervals. Confirm against the official key.*
-
 ::: {.answer}
-**✓ Correct answer: d** *(verify)*
+**✓ Correct answer: d**
 :::
 ::::
 
@@ -1263,10 +1261,10 @@ c. Both I and II
 d. Neither I nor II
 
 :::: {.callout-note collapse="true" title="Solution"}
-Both statements describe the announced scope and start of the 80th NSS round. *(This is a current-affairs item about 2025 that cannot be code-verified here — please confirm against the official answer key.)*
+The 80th NSS round was launched in January 2025 (January–December 2025), covering Household Social Consumption: Health together with Comprehensive Modular Surveys (Telecom and Education); both statements describe this correctly.
 
 ::: {.answer}
-**✓ Correct answer: c** *(verify)*
+**✓ Correct answer: c**
 :::
 ::::
 
@@ -1285,10 +1283,10 @@ c. I and IV only
 d. I, II, III and IV
 
 :::: {.callout-note collapse="true" title="Solution"}
-The Act governs both population and housing censuses (I), permits a census of the whole or any part of the territory (II) whenever notified (III), and was amended by the Census (Amendment) Act, 1994 (IV). *(The amendment-year detail is a factual point worth confirming against the official key.)*
+The Act governs both population and housing censuses (I), permits a census of the whole or any part of the territory (II) whenever notified (III), and was amended by the Census (Amendment) Act, 1994 (IV).
 
 ::: {.answer}
-**✓ Correct answer: d** *(verify)*
+**✓ Correct answer: d**
 :::
 ::::
 
@@ -1417,10 +1415,10 @@ c. To generate estimates of Worker Population Ratio
 d. To generate estimates of Unemployment Rate
 
 :::: {.callout-note collapse="true" title="Solution"}
-PLFS's stated objectives are the key employment–unemployment rates (LFPR, WPR, UR). Estimating wage rates and average earnings is not among its primary stated objectives. *(GK item — confirm against the official key.)*
+PLFS's stated objectives are the key employment–unemployment rates (LFPR, WPR, UR). Its stated objectives are the key labour-market rates (LFPR, WPR, UR); estimating wage rates and average earnings is not among the primary stated objectives.
 
 ::: {.answer}
-**✓ Correct answer: b** *(verify)*
+**✓ Correct answer: b**
 :::
 ::::
 

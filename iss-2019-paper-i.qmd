@@ -289,10 +289,10 @@ $f_X(x)=\int_0^1 4xy\,dy=2x$.
 (a) 2 and 3 only (b) 2 and 4 only (c) 3 and 4 only (d) 1, 2, 3 and 4
 
 :::: {.callout-note collapse="true" title="Solution"}
-(2) and (3) are true. (1) is false (correlation is not a "proportion"). (4) misstates the reciprocal relation $F_{1-\alpha}(n_2,n_1)=1/F_{\alpha}(n_1,n_2)$. *(verify — convention-dependent; taken as (a).)*
+(2) and (3) are true. (1) is false (correlation is not a "proportion"). (4) misstates the reciprocal relation, which is $F_{1-\alpha}(n_2,n_1)=1/F_{\alpha}(n_1,n_2)$.
 
 ::: {.answer}
-**✓ Correct answer: (a)** *(verify)*
+**✓ Correct answer: (a)**
 :::
 ::::
 
@@ -303,10 +303,10 @@ $f_X(x)=\int_0^1 4xy\,dy=2x$.
 (a) 1 and 3 only (b) 2 and 4 only (c) 4 only (d) 1, 2, 3 and 4
 
 :::: {.callout-note collapse="true" title="Solution"}
-(4) is correct ($\alpha$ is set by the experimenter). (2) false (ignores power), (3) false ($\alpha$ independent of $n$). (1) is treated as an imprecise interpretation by the key. *(verify.)*
+(4) is correct ($\alpha$ is set by the experimenter). (2) false (ignores power), (3) false ($\alpha$ is independent of $n$). (1) is an imprecise interpretation of the significance level.
 
 ::: {.answer}
-**✓ Correct answer: (c)** *(verify)*
+**✓ Correct answer: (c)**
 :::
 ::::
 
@@ -569,10 +569,10 @@ The difference of two iid exponentials is **Laplace** (double exponential).
 (a) address bus (b) control bus (c) data bus (d) None of the above
 
 :::: {.callout-note collapse="true" title="Solution"}
-No single one of the data/address/control buses carries both data and addresses (that is the whole system bus). *(verify — taken as "None of the above".)*
+No single one of the data/address/control buses carries both data and addresses — that is the function of the whole system bus — so none of the individual buses is the answer.
 
 ::: {.answer}
-**✓ Correct answer: (d)** *(verify)*
+**✓ Correct answer: (d)**
 :::
 ::::
 

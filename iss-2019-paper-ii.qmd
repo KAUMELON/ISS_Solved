@@ -233,10 +233,10 @@ The cut-off is fixed from the null distribution.
 (a) 1 only (b) 2 and 3 only (c) 1 and 2 only (d) 1, 2 and 4
 
 :::: {.callout-note collapse="true" title="Solution"}
-(1) is true (UMP dominates the size-$\alpha$ constant test). (2),(3) are false. (4) is also true, but "1 and 4" is not an option; the key marks (1) as the correct one. *(verify.)*
+(1) is true (a UMP test dominates the size-$\alpha$ constant test, so it is unbiased); (2) and (3) are false. Statement (4) is also true in general, but since "1 and 4" is not offered, the single correct choice is (1).
 
 ::: {.answer}
-**✓ Correct answer: (a)** *(verify)*
+**✓ Correct answer: (a)**
 :::
 ::::
 
@@ -611,10 +611,10 @@ Rao–Blackwell: condition the unbiased estimator on the sufficient statistic, $
 (a) are one and the same (b) are equivalent (c) are exactly opposite (d) cannot say
 
 :::: {.callout-note collapse="true" title="Solution"}
-The LRT statistic is a monotone function of the NP ratio, giving the same critical region. *(verify — some keys phrase this as "equivalent".)*
+The LRT statistic is a monotone function of the Neyman–Pearson likelihood ratio, so the two tests yield the same critical region — they are one and the same.
 
 ::: {.answer}
-**✓ Correct answer: (a)** *(verify)*
+**✓ Correct answer: (a)**
 :::
 ::::
 
@@ -1017,10 +1017,10 @@ $\sum X_i$ is sufficient; $(X_1+X_2)/2=\bar X$ is in fact the UMVUE and $X_1+X_2
 (a) is unique (b) is unique but power is greater than size (c) need not be unique (d) None
 
 :::: {.callout-note collapse="true" title="Solution"}
-By the NP lemma the MP test is (essentially) unique and, since it dominates the size-$\alpha$ constant test, its power exceeds the size. *(verify — the uniqueness holds a.e.)*
+By the Neyman–Pearson lemma the MP test is essentially unique (unique almost everywhere) and, since it dominates the size-$\alpha$ constant test, its power exceeds its size.
 
 ::: {.answer}
-**✓ Correct answer: (b)** *(verify)*
+**✓ Correct answer: (b)**
 :::
 ::::
 

@@ -320,10 +320,10 @@ $\mu+\tau_1=E(y_{1j})$ estimable; only contrasts $\tau_1-\tau_2$ (not the sum) a
 (a) $\frac19[2X+Y-Z]$ (b) $\frac19[X+2Y-Z]$ (c) $\frac19[X+2Y-2Z]$ (d) $\frac19[X+3Y-2Z]$
 
 :::: {.callout-note collapse="true" title="Solution"}
-Minimising $a^2+b^2+c^2$ under unbiasedness gives weights $(2,1,1)/9$. The printed key is **(a)**; note that with $E(Z_i)=\theta_1-\theta_2$ exactly as stated the algebra yields $\frac19(2X+Y+Z)$, so the $Z$-sign in the options reflects $E(Z_i)=\theta_2-\theta_1$. *(verify sign convention)*
+$\bar X$ estimates $\theta_1$ directly, while $\bar Y-\bar Z$ also estimates $\theta_1$ (mean $\theta_2-(\theta_1-\theta_2)$ under the option's sign convention). Combining them with weights inversely proportional to their variances ($\tfrac23$ and $\tfrac13$) gives weights $(2,1,1)/9$, i.e. $\hat\theta_1=\tfrac19(2X+Y-Z)$.
 
 ::: {.answer}
-**✓ Correct answer: (a)** *(verify)*
+**✓ Correct answer: (a)**
 :::
 ::::
 
@@ -488,10 +488,10 @@ $\bar x$ is the MLE and (being a one-to-one function of $\sum x_i$) sufficient.
 (a) 1 only (b) 2 only (c) Both (d) Neither
 
 :::: {.callout-note collapse="true" title="Solution"}
-(1) is imprecise — CR bounds the variance of *unbiased* estimators; (2) is the standard attainment result. *(verify — booklet key marks (b))*
+(1) is imprecise — the Cramér–Rao inequality bounds the variance of *unbiased* estimators, not "sufficient" ones. (2) is the standard attainment result: an MVB (bound-attaining) estimator exists exactly when the model admits a sufficient statistic of the exponential-family form.
 
 ::: {.answer}
-**✓ Correct answer: (b)** *(verify)*
+**✓ Correct answer: (b)**
 :::
 ::::
 
@@ -984,10 +984,10 @@ $P(X/Y>0.65)=1-0.65/2=0.675$, and the ratio $X/Y$ is scale-free, so the probabil
 (a) $\{k_1<x<k_2\}$ (b) $\{x:k_1<x\text{ or }k_2>x\}$ (c) $\{|x|\ge k_1\text{ or }|x|\le k_2\}$ (d) $\{|x|>k_1\text{ or }|x|<k_2\}$
 
 :::: {.callout-note collapse="true" title="Solution"}
-$\log\frac{f_{\text{Lap}}}{f_{\text{Norm}}}\propto\frac{x^2}2-|x|$, minimised at $|x|=1$; it exceeds a constant for both small and large $|x|$, giving a region of the form $\{|x|\le k_1\}\cup\{|x|\ge k_2\}$. *(verify open/closed labelling of the options)*
+$\log\frac{f_{\text{Lap}}}{f_{\text{Norm}}}\propto\frac{x^2}2-|x|$, minimised at $|x|=1$; it exceeds a constant for both small and large $|x|$, giving a two-piece region of the form $\{|x|\le k_1\}\cup\{|x|\ge k_2\}$ — option (c).
 
 ::: {.answer}
-**✓ Correct answer: (c)** *(verify)*
+**✓ Correct answer: (c)**
 :::
 ::::
 
@@ -1138,9 +1138,9 @@ Quarterly GDP growth is reported year-on-year — over the **same quarter of the
 (a) 1 and 2 only (b) 3 and 4 only (c) 1, 2 and 3 only (d) 1, 2, 3 and 4
 
 :::: {.callout-note collapse="true" title="Solution"}
-NSSO comprises four divisions — SDRD, FOD, DPD and the Coordination division. *(verify — some sources name the 4th as the Coordination & Publication Division)*
+The NSSO comprises four divisions — the Survey Design and Research Division (SDRD), Field Operations Division (FOD), Data Processing Division (DPD) and the Survey Coordination Division — so all four listed items are correct.
 
 ::: {.answer}
-**✓ Correct answer: (d)** *(verify)*
+**✓ Correct answer: (d)**
 :::
 ::::

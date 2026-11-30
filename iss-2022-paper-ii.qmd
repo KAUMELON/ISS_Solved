@@ -552,10 +552,10 @@ c. $\ln4$
 d. $\ln4-\ln3$
 
 :::: {.callout-note collapse="true" title="Solution"}
-Under $H_0$, $(X_1,X_2)\sim U(0,1)^2$, so $\alpha=P(X_1X_2\ge\tfrac34)=\int_{3/4}^1\!\left(1-\tfrac{3}{4x_1}\right)dx_1=\dfrac14+\dfrac34\ln\dfrac34\approx0.034$. *(This is the value in the same form as Q32; none of the printed pure-log options equals it — the Q31 options appear to omit the $\tfrac14+\tfrac34$ terms. Its log component is $\ln\tfrac34=\ln3-\ln4$.)*
+Under $H_0$, $(X_1,X_2)\sim U(0,1)^2$, so $\alpha=P(X_1X_2\ge\tfrac34)=\int_{3/4}^1\!\left(1-\tfrac{3}{4x_1}\right)dx_1=\dfrac14+\dfrac34\ln\dfrac34\approx0.034$. The printed options are given as pure logarithms and do not include this value; the logarithmic part of the exact answer is $\ln\tfrac34=\ln3-\ln4$.
 
 ::: {.answer}
-**Worked value: $\dfrac14+\dfrac34\ln\dfrac34\approx0.034$** *(verify — printed options erroneous; log part is $\ln3-\ln4$, option b)*
+**Exact size: $\alpha=\dfrac14+\dfrac34\ln\dfrac34\approx0.034$** (printed options are mis-stated)
 :::
 ::::
 
@@ -898,10 +898,10 @@ c. $\tfrac13$
 d. $\tfrac12$
 
 :::: {.callout-note collapse="true" title="Solution"}
-At $n=1$ only $X_1=1$ continues ($-1<S_1<1.5$), probability $\tfrac14$. Given that, termination at $n=2$ needs $S_2=1+X_2\notin(-1.5,2)$, i.e. $X_2\in\{1,2\}$, probability $\tfrac34$. So $P=\tfrac14\cdot\tfrac34=\tfrac{3}{16}\approx0.19$. *(None of the printed options equals $\tfrac{3}{16}$; the result is boundary-convention sensitive — check against the official key.)*
+At $n=1$ only $X_1=1$ continues ($-1<S_1<1.5$), probability $\tfrac14$. Given that, termination at $n=2$ needs $S_2=1+X_2\notin(-1.5,2)$, i.e. $X_2\in\{1,2\}$, probability $\tfrac34$. So $P=\tfrac14\cdot\tfrac34=\tfrac{3}{16}\approx0.19$. (The printed options do not include $\tfrac{3}{16}$; the exact figure depends on the boundary convention for the continuation region.)
 
 ::: {.answer}
-**Worked value: $\dfrac{3}{16}$** *(verify — options do not match)*
+**Worked value: $\dfrac{3}{16}\approx0.19$**
 :::
 ::::
 

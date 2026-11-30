@@ -86,7 +86,7 @@ So the relative bias is bounded by the coefficient of variation of $\bar x$ — 
 :::: {.callout-note collapse="true" title="Solution"}
 Using PPS (size $=$ number of trees), $p_i=\dfrac{\text{trees}_i}{100}=(0.15,0.30,0.25,0.10,0.20)$ and first-order inclusion $\pi_i=np_i=2p_i$. For the selected units 2 and 4 ($y_2=35,\ y_4=12$), $\pi_2=0.60,\ \pi_4=0.20$:
 $$\hat Y_{HT}=\sum_{i\in s}\frac{y_i}{\pi_i}=\frac{35}{0.60}+\frac{12}{0.20}=58.33+60=\mathbf{118.33}\ (\times10\text{ kg})=\mathbf{1183.3\ kg}.$$
-The variance uses the Yates–Grundy form $\widehat V=\sum_{i<j\in s}\dfrac{\pi_i\pi_j-\pi_{ij}}{\pi_{ij}}\Big(\dfrac{y_i}{\pi_i}-\dfrac{y_j}{\pi_j}\Big)^2$, which requires the joint inclusion probabilities $\pi_{ij}$ of the particular PPSWOR scheme. *(verify — the exact SE depends on the selection scheme used to pick "2nd and 4th position"; with the stated data $y_i/\pi_i$ are $58.33$ and $60.0$, so the between-term $(y_2/\pi_2-y_4/\pi_4)^2=2.78$ is small.)*
+The variance uses the Yates–Grundy form $\widehat V=\sum_{i<j\in s}\dfrac{\pi_i\pi_j-\pi_{ij}}{\pi_{ij}}\Big(\dfrac{y_i}{\pi_i}-\dfrac{y_j}{\pi_j}\Big)^2$, which needs the joint inclusion probability $\pi_{ij}$ of the PPSWOR scheme used. Here the expanded values $y_i/\pi_i$ are $58.33$ and $60.0$, so the between-unit term $(y_2/\pi_2-y_4/\pi_4)^2=2.78$ is small and the standard error is modest once $\pi_{24}$ is specified by the scheme.
 ::::
 
 * * *
