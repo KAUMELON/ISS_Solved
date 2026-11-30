@@ -210,6 +210,8 @@ Since trials are independent, the probability that unit $i$ is the **first** acc
 $$P(i\text{ selected})=\frac{(1/N)(M_i/M)}{\sum_k (1/N)(M_k/M)}=\frac{M_i}{\sum_k M_k}=\frac{M_i}{M_0},$$
 which is exactly probability proportional to size.
 
+**Numerical illustration.** Six units with sizes $M_i=(15,30,25,10,20,40)$, $M_0=140$, $M=\max M_i=40$. Draw a label $i\in\{1,\dots,6\}$ and a number $j\in\{1,\dots,40\}$. If $i=6,\ j=27$: since $27\le M_6=40$, **unit 6** is accepted, and its selection probability is $M_6/M_0=40/140=0.286$. If $i=4,\ j=27$: since $27>M_4=10$, the pair is rejected and the draw repeats. The overall acceptance rate per trial is $\dfrac1N\cdot\dfrac{\sum M_i}{M}=\dfrac{140}{6\times40}=0.583$, so on average about $1/0.583\approx1.7$ trials are needed per selected unit.
+
 **Advantages:** no cumulative totals need to be formed (unlike the cumulative-total method); simple to implement. **Disadvantages:** wasteful — pairs are rejected whenever $j>M_i$, so it can need many trials when sizes are very unequal (low acceptance rate).
 ::::
 

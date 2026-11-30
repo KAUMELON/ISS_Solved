@@ -11,6 +11,12 @@
 :::: {.callout-note collapse="true" title="Solution"}
 **Cumulative-total method:** cumulate the sizes $X_1,X_1+X_2,\dots,\sum X_i=T$; draw a random integer $R\in\{1,\dots,T\}$ and select the unit whose cumulative total first exceeds (or equals) $R$. Unit $i$ is chosen iff $R$ falls in its block of length $X_i$, so $P(\text{select }i)=X_i/T$ — **PPS**.
 **Lahiri's method:** pick a random unit $i\in\{1,\dots,N\}$ and an independent random number $R\in\{1,\dots,M\}$ ($M=\max X_i$); accept $i$ if $R\le X_i$, else repeat. Then $P(\text{accept }i\mid\text{a trial})\propto X_i$, so after normalisation $P(\text{select }i)=X_i/T$ — again **PPS**, with no cumulation needed.
+
+**Numerical illustration.** Five villages with sizes $X=(15,30,25,10,20)$, $T=100$, $M=\max X_i=30$.
+
+*Cumulative-total:* cumulative totals are $15,\ 45,\ 70,\ 80,\ 100$. A random $R=37$ falls in the block $(15,45]$, so **village 2** is selected; its chance is $30/100=0.30=X_2/T$.
+
+*Lahiri:* draw a label $i\in\{1,\dots,5\}$ and a number $R\in\{1,\dots,30\}$. If $i=3,R=18$: since $18\le X_3=25$, **village 3** is accepted. If instead $i=4,R=22$: since $22>X_4=10$, the pair is rejected and the draw repeats. Over valid trials, $P(\text{village }i)=X_i/100$ — e.g. $0.30$ for village 2 — matching the cumulative-total method.
 ::::
 
 * * *
