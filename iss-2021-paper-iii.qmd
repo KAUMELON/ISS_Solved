@@ -120,9 +120,11 @@ Hence the first structural equation has estimates $(\hat\beta_{12},\hat\gamma_{1
 **Q5 (a).** Define Laspeyres' and Paasche's index numbers and show $L(p)/L(q)=P(p)/P(q)$. *(15 marks)*
 
 :::: {.callout-note collapse="true" title="Solution"}
-$L(p)=\dfrac{\sum p_1q_0}{\sum p_0q_0}$, $P(p)=\dfrac{\sum p_1q_1}{\sum p_0q_1}$, and for quantities $L(q)=\dfrac{\sum q_1p_0}{\sum q_0p_0}$, $P(q)=\dfrac{\sum q_1p_1}{\sum q_0p_1}$. Then
-$$\frac{L(p)}{L(q)}=\frac{\sum p_1q_0/\sum p_0q_0}{\sum q_1p_0/\sum q_0p_0}=\frac{\sum p_1q_0}{\sum p_0q_1},\qquad \frac{P(p)}{P(q)}=\frac{\sum p_1q_1/\sum p_0q_1}{\sum q_1p_1/\sum q_0p_1}=\frac{\sum p_0q_1\ \text{cancel}\dots}{}=\frac{\sum p_1q_0}{\sum p_0q_1},$$
-so $L(p)/L(q)=P(p)/P(q)$ (both equal $\sum p_1q_0/\sum p_0q_1$).
+$L(p)=\dfrac{\sum p_1q_0}{\sum p_0q_0}$, $P(p)=\dfrac{\sum p_1q_1}{\sum p_0q_1}$, and for quantities $L(q)=\dfrac{\sum q_1p_0}{\sum q_0p_0}$, $P(q)=\dfrac{\sum q_1p_1}{\sum q_0p_1}$. Since $\sum q_0p_0=\sum p_0q_0$,
+$$\frac{L(p)}{L(q)}=\frac{\sum p_1q_0/\sum p_0q_0}{\sum p_0q_1/\sum p_0q_0}=\frac{\sum p_1q_0}{\sum p_0q_1}.$$
+For the Paasche ratio, $P(q)=\dfrac{\sum q_1p_1}{\sum q_0p_1}=\dfrac{\sum p_1q_1}{\sum p_1q_0}$ (as $\sum q_1p_1=\sum p_1q_1$ and $\sum q_0p_1=\sum p_1q_0$), so
+$$\frac{P(p)}{P(q)}=\frac{\sum p_1q_1/\sum p_0q_1}{\sum p_1q_1/\sum p_1q_0}=\frac{\sum p_1q_0}{\sum p_0q_1}.$$
+Both equal $\dfrac{\sum p_1q_0}{\sum p_0q_1}$, so $L(p)/L(q)=P(p)/P(q)$.
 ::::
 
 * * *
