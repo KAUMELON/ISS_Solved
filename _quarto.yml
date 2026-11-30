@@ -103,6 +103,9 @@ format:
     filters:
       - compact-tables.lua
     include-in-header: table-math-config.html
+    include-after-body:
+      text: |
+        <script defer src="https://www.agrinoteskau.com/assets/melon-tracker.js" data-book="iss-solved-papers"></script>
     mainfont: Georgia
     monofont: Fira Code
     highlight-style: arrow
