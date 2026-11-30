@@ -468,8 +468,8 @@ Partition $R=\begin{pmatrix}R_{11}&R_{12}\\R_{21}&R_{22}\end{pmatrix}$ with $R_{
 
 :::: {.callout-note collapse="true" title="Solution"}
 Form the within ($W$) and between ($B$) SSCP matrices and Wilks' $\Lambda=\dfrac{|W|}{|W+B|}$. Here $\Lambda=\mathbf{0.0366}$; with $p=2,g=3,N=8$ the exact transform
-$$F=\frac{N-g-1}{g-1}\cdot\frac{1-\sqrt\Lambda}{\sqrt\Lambda}=\mathbf{8.45}\sim F_{4,4}.$$
-Since $8.45>7.01$, **reject $H_0$** — the three mean vectors differ significantly.
+$$F=\frac{N-g-1}{g-1}\cdot\frac{1-\sqrt\Lambda}{\sqrt\Lambda}=\frac{4}{2}\cdot\frac{1-0.1913}{0.1913}=\mathbf{8.45}\sim F_{4,8}.$$
+Since $8.45>F_{4,8}(0.01)=7.01$, **reject $H_0$** — the three mean vectors differ significantly.
 ::::
 
 ## Section F — Design and Analysis of Experiments

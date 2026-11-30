@@ -88,7 +88,9 @@ $$V(\hat Y_R)=X^2V(\hat R)=N^2\frac{1-f}{n}\big(S_y^2+R^2S_x^2-2R\rho S_xS_y\big
 **Q3 (c).** Define the Des Raj ordered estimator for the mean when $n=2$; show it is unbiased and derive its variance. *(15 marks)*
 
 :::: {.callout-note collapse="true" title="Solution"}
-For PPSWOR with $n=2$ (selection probabilities $p_i$), Des Raj's estimators are $t_1=\dfrac{y_1}{p_1}$ and $t_2=y_1+\dfrac{y_2}{p_2}(1-p_1)$; the ordered estimator is $\hat Y_{DR}=\tfrac12(t_1+t_2)$. Since $E(t_1)=E(t_2)=Y$ (total), $\hat Y_{DR}$ is **unbiased**. Its variance is $V(\hat Y_{DR})=\tfrac14 V(t_1-t_2)+\dots=\tfrac14\sum_i\sum_{j}p_ip_j\Big(\dfrac{y_i}{p_i}-\dfrac{y_j}{p_j}\Big)^2\cdot(\text{scheme factor})$, i.e. a Yates–Grundy-type nonnegative form; the mean estimator is $\hat Y_{DR}/N$.
+For PPSWOR with $n=2$ (selection probabilities $p_i$), Des Raj's estimators are $t_1=\dfrac{y_1}{p_1}$ and $t_2=y_1+\dfrac{y_2}{p_2}(1-p_1)$; the ordered estimator is $\hat Y_{DR}=\tfrac12(t_1+t_2)$. Since $E(t_1)=E(t_2)=Y$ (total), $\hat Y_{DR}$ is **unbiased**. Writing $Z_i=y_i/p_i$ and evaluating $V=E(\hat Y_{DR}^2)-Y^2$ over the ordered-sample probabilities $p_ip_j/(1-p_i)$ gives the exact closed form
+$$V(\hat Y_{DR})=\frac14\sum_{i<j}p_ip_j\,(2-p_i-p_j)\Big(\frac{y_i}{p_i}-\frac{y_j}{p_j}\Big)^2,$$
+a manifestly non-negative (Yates–Grundy-type) form, with the exact unbiased estimator $\widehat V=\tfrac14(t_1-t_2)^2$. The corresponding mean estimator is $\hat Y_{DR}/N$ with variance $V(\hat Y_{DR})/N^2$.
 ::::
 
 * * *
