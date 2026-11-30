@@ -755,13 +755,13 @@ window.Quarto = {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Descriptive (optional) paper with seven sections (A–G); a candidate attempts any two.</strong> Numerical parts are worked in full and verified; theory is concise. Being verified — report discrepancies to <code>pratheesh.pg@kau.in</code>.</p>
+<p><strong>Descriptive (optional) paper with seven sections (A–G); a candidate attempts any two.</strong> Solutions below are worked in full with complete derivations and are being verified. Please report discrepancies to <code>pratheesh.pg@kau.in</code>.</p>
 </div>
 </div>
 </div>
 <section id="section-a-operations-research-and-reliability" class="level2">
 <h2 class="anchored" data-anchor-id="section-a-operations-research-and-reliability">Section A — Operations Research and Reliability</h2>
-<p><strong>Q1 (a).</strong> Data-analytics strength 30; attrition (cumulative % left): yr 1–6 = 10,38,60,72,90,100. (i) recruits per year; (ii) with 4 team-leader posts (seniority promotion), average service at promotion. <em>(10)</em></p>
+<p><strong>Q1 (a).</strong> Data-analytics strength 30; attrition (cumulative % who have left by the end of years 1–6): <span class="math inline">\(10,38,60,72,90,100\)</span>. (i) How many should be recruited each year to keep the strength at 30? (ii) With 4 team-leader posts filled by seniority, after how many years’ service can a recruit expect promotion? <em>(10)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -774,13 +774,39 @@ Solution
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Survival fractions at the start of years 1–6: <span class="math inline">\(1,0.90,0.62,0.40,0.28,0.10\)</span> (sum <span class="math inline">\(=3.30\)</span>). To hold strength 30, annual recruitment <span class="math inline">\(N=\dfrac{30}{3.30}=\mathbf{9.1\approx9\text{ per year}}\)</span>.</p>
-<p><strong>(ii)</strong> Numbers by length of service <span class="math inline">\(=N\times\)</span>(survival): <span class="math inline">\(9.1,8.2,5.6,3.6,2.5,0.9\)</span>. Counting from the most senior, the cumulative totals are <span class="math inline">\(0.9,3.5,7.1,\dots\)</span> — the 4 team-leader posts are reached within the 4th-year service group, so a new entrant can <strong>expect promotion after about <span class="math inline">\(4.5\)</span> years</strong>.</p>
+<p><strong>Setting up the survivorship.</strong> If a cohort of size <span class="math inline">\(N\)</span> is recruited at the start of a year, the proportion still in service at the <em>start</em> of successive years is obtained from the cumulative wastage. “Cumulative % left by end of year <span class="math inline">\(k\)</span>” gives the number who have gone, so the survivors at the start of year <span class="math inline">\(k+1\)</span> are <span class="math inline">\(N\times(1-\text{cum}_k/100)\)</span>:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Service year <span class="math inline">\(k\)</span></th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Survival fraction <span class="math inline">\(s_k\)</span></td>
+<td>1.00</td>
+<td>0.90</td>
+<td>0.62</td>
+<td>0.40</td>
+<td>0.28</td>
+<td>0.10</td>
+</tr>
+</tbody>
+</table>
+<p>(<span class="math inline">\(s_1=1\)</span> at entry; <span class="math inline">\(1-0.10=0.90\)</span> at the start of year 2; <span class="math inline">\(1-0.38=0.62\)</span>; and so on. By the end of year 6 everyone has left.)</p>
+<p><strong>(i) Recruitment.</strong> In the steady state the force is the sum of the survivors of all the cohorts present. If <span class="math inline">\(N\)</span> are recruited each year, the total strength is <span class="math display">\[N\sum_{k=1}^{6}s_k=N(1+0.90+0.62+0.40+0.28+0.10)=3.30\,N.\]</span> Setting <span class="math inline">\(3.30\,N=30\)</span> gives <span class="math inline">\(N=\dfrac{30}{3.30}=9.09\approx\mathbf{9\text{ recruits per year}}\)</span>.</p>
+<p><strong>(ii) Promotion length.</strong> With <span class="math inline">\(N=9.09\)</span>, the number of people at each length of service is <span class="math inline">\(N s_k\)</span>: <span class="math display">\[9.09,\ 8.18,\ 5.64,\ 3.64,\ 2.55,\ 0.91.\]</span> Team leaders are the <strong>most senior</strong> staff. Counting from the top (longest service) downward, the cumulative numbers are <span class="math display">\[0.91\ (\text{yr }6),\quad 0.91+2.55=3.46\ (\text{yr }5+),\quad 3.46+3.64=7.10\ (\text{yr }4+).\]</span> The 4 posts are exhausted inside the “4th-year-of-service” group (which spans <span class="math inline">\(3.46\)</span> to <span class="math inline">\(7.10\)</span>). Interpolating, the 4th post is reached at about the middle of that group, so a recruit can <strong>expect promotion after roughly <span class="math inline">\(4.5\)</span> years</strong> of service.</p>
 </div>
 </div>
 </div>
 <hr>
-<p><strong>Q1 (b).</strong> Travelling salesman, 4 cities, cost matrix given. Least-cost route. <em>(10)</em></p>
+<p><strong>Q1 (b).</strong> A salesman must visit 4 cities and return, with the cost matrix <span class="math display">\[\begin{array}{c|cccc} &amp; 1&amp;2&amp;3&amp;4\\\hline 1&amp;-&amp;15&amp;40&amp;25\\2&amp;20&amp;-&amp;70&amp;15\\3&amp;20&amp;25&amp;-&amp;10\\4&amp;35&amp;40&amp;65&amp;-\end{array}\]</span> Find the least-cost tour. <em>(10)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -793,12 +819,47 @@ Solution
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Enumerating the <span class="math inline">\(3!=6\)</span> tours from city 1, the minimum is <span class="math display">\[1\to3\to4\to2\to1\ \text{with cost}\ 40+10+15+20=\mathbf{\mathrm{Rs}\,110}.\]</span></p>
+<p>With 4 cities there are <span class="math inline">\((4-1)!=3!=6\)</span> distinct tours starting and ending at city 1. Enumerating each and adding the four leg-costs:</p>
+<table class="compact-data-table caption-top table">
+<thead>
+<tr class="header">
+<th>Tour</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(1\to2\to3\to4\to1\)</span></td>
+<td><span class="math inline">\(15+70+10+35=130\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(1\to2\to4\to3\to1\)</span></td>
+<td><span class="math inline">\(15+15+65+20=115\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(1\to3\to2\to4\to1\)</span></td>
+<td><span class="math inline">\(40+25+15+35=115\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(1\to3\to4\to2\to1\)</span></td>
+<td><span class="math inline">\(40+10+40+20=\mathbf{110}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(1\to4\to2\to3\to1\)</span></td>
+<td><span class="math inline">\(25+40+70+20=155\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(1\to4\to3\to2\to1\)</span></td>
+<td><span class="math inline">\(25+65+25+20=135\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The minimum is the tour <span class="math display">\[1\to3\to4\to2\to1,\qquad \text{total cost}=\mathbf{\mathrm{Rs}\,110}.\]</span></p>
 </div>
 </div>
 </div>
 <hr>
-<p><strong>Q1 (c).</strong> When is a rectangular game strictly determinable? For which <span class="math inline">\(x\)</span> is <span class="math inline">\(\begin{pmatrix}x&amp;5&amp;1\\-2&amp;x&amp;-8\\-3&amp;3&amp;x\end{pmatrix}\)</span> strictly determinable? <em>(10)</em></p>
+<p><strong>Q1 (c).</strong> When is a rectangular (two-person zero-sum) game <em>strictly determinable</em>? For which values of <span class="math inline">\(x\)</span> is the game <span class="math inline">\(\begin{pmatrix}x&amp;5&amp;1\\-2&amp;x&amp;-8\\-3&amp;3&amp;x\end{pmatrix}\)</span> strictly determinable? <em>(10)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -811,12 +872,69 @@ Solution
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A rectangular game is <strong>strictly determinable</strong> when a saddle point exists, i.e.&nbsp;<span class="math inline">\(\max_i\min_j a_{ij}=\min_j\max_i a_{ij}\)</span> (pure-strategy value). Checking the condition as <span class="math inline">\(x\)</span> varies, a saddle point exists precisely for <span class="math display">\[\boxed{-2\le x\le1}.\]</span> (For such <span class="math inline">\(x\)</span> the value is the saddle entry; outside this range the game needs mixed strategies.)</p>
+<p><strong>Definition.</strong> A game is <strong>strictly determinable</strong> (solvable in pure strategies) when it has a <em>saddle point</em> — an entry that is simultaneously the minimum of its row and the maximum of its column. Equivalently the lower and upper values coincide: <span class="math display">\[\underline v=\max_i\min_j a_{ij}=\min_j\max_i a_{ij}=\bar v,\]</span> and the common value <span class="math inline">\(v=\underline v=\bar v\)</span> is the value of the game.</p>
+<p><strong>Locating a candidate saddle.</strong> Look at the <span class="math inline">\((1,1)\)</span> cell, value <span class="math inline">\(x\)</span>. - It is the <strong>minimum of row 1</strong> <span class="math inline">\((x,5,1)\)</span> provided <span class="math inline">\(x\le1\)</span>. - It is the <strong>maximum of column 1</strong> <span class="math inline">\((x,-2,-3)\)</span> provided <span class="math inline">\(x\ge-2\)</span>.</p>
+<p>So whenever <span class="math inline">\(-2\le x\le1\)</span>, the entry <span class="math inline">\(x\)</span> in position <span class="math inline">\((1,1)\)</span> is a saddle point, and the game is strictly determinable with value <span class="math inline">\(v=x\)</span>. Checking the row-minima/column-maxima confirms it:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(x\)</span></th>
+<th>row minima</th>
+<th>maximin</th>
+<th>column maxima</th>
+<th>minimax</th>
+<th>saddle?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(-3\)</span></td>
+<td><span class="math inline">\((-3,-8,-3)\)</span></td>
+<td><span class="math inline">\(-3\)</span></td>
+<td><span class="math inline">\((-2,5,1)\)</span></td>
+<td><span class="math inline">\(-2\)</span></td>
+<td>no</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(-2\)</span></td>
+<td><span class="math inline">\((-2,-8,-3)\)</span></td>
+<td><span class="math inline">\(-2\)</span></td>
+<td><span class="math inline">\((-2,5,1)\)</span></td>
+<td><span class="math inline">\(-2\)</span></td>
+<td><strong>yes</strong></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\((0,-8,-3)\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\((0,5,1)\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><strong>yes</strong></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\((1,-8,-3)\)</span></td>
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\((1,5,1)\)</span></td>
+<td><span class="math inline">\(1\)</span></td>
+<td><strong>yes</strong></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(2\)</span></td>
+<td><span class="math inline">\((1,-8,-3)\)</span></td>
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\((2,5,2)\)</span></td>
+<td><span class="math inline">\(2\)</span></td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>Hence the game is strictly determinable exactly for <span class="math display">\[\boxed{-2\le x\le1}\]</span> (with value <span class="math inline">\(v=x\)</span>). Outside this interval <span class="math inline">\(\underline v\ne\bar v\)</span> and the game requires mixed strategies.</p>
 </div>
 </div>
 </div>
 <hr>
-<p><strong>Q1 (d).</strong> <span class="math inline">\(f(t)=\dfrac{t}{100}e^{-t^2/200}\)</span>. (i) reliability; (ii) failure rate and monotonicity; (iii) MTTF. <em>(10)</em></p>
+<p><strong>Q1 (d).</strong> A component has density <span class="math inline">\(f(t)=\dfrac{t}{100}e^{-t^2/200},\ t\ge0\)</span>. Find (i) the reliability, (ii) the failure (hazard) rate and its monotonicity, and (iii) the mean time to failure. <em>(10)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -829,12 +947,15 @@ Solution
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>This is a <strong>Rayleigh</strong> density. <span class="math inline">\(R(t)=e^{-t^2/200}\)</span>; hazard <span class="math inline">\(h(t)=\dfrac{f(t)}{R(t)}=\dfrac{t}{100}\)</span> — <strong>increasing</strong> in <span class="math inline">\(t\)</span> (IFR, wear-out). MTTF <span class="math inline">\(=\int_0^\infty e^{-t^2/200}dt=\sqrt{\dfrac{\pi\cdot100}{2}}=\sqrt{50\pi}=\mathbf{12.53}\)</span>.</p>
+<p>This is the <strong>Rayleigh</strong> distribution with parameter <span class="math inline">\(\sigma^2=100\)</span>.</p>
+<p><strong>(i) Reliability.</strong> <span class="math inline">\(R(t)=\displaystyle\int_t^\infty\frac{u}{100}e^{-u^2/200}\,du\)</span>. Substitute <span class="math inline">\(w=u^2/200\)</span>, <span class="math inline">\(dw=u\,du/100\)</span>: <span class="math display">\[R(t)=\int_{t^2/200}^{\infty}e^{-w}\,dw=e^{-t^2/200}.\]</span></p>
+<p><strong>(ii) Hazard rate.</strong> <span class="math inline">\(h(t)=\dfrac{f(t)}{R(t)}=\dfrac{(t/100)e^{-t^2/200}}{e^{-t^2/200}}=\dfrac{t}{100}\)</span>, which <strong>increases linearly</strong> in <span class="math inline">\(t\)</span> — an increasing-failure-rate (IFR, wear-out) component.</p>
+<p><strong>(iii) MTTF.</strong> <span class="math inline">\(\text{MTTF}=\displaystyle\int_0^\infty R(t)\,dt=\int_0^\infty e^{-t^2/200}\,dt\)</span>. With <span class="math inline">\(t=\sqrt{200}\,z/\sqrt2=10z\)</span> this is <span class="math inline">\(\tfrac12\sqrt{2\pi\cdot100}=\sqrt{50\pi}\)</span>: <span class="math display">\[\text{MTTF}=\sqrt{50\pi}=\mathbf{12.53}\ \text{(time units)}.\]</span></p>
 </div>
 </div>
 </div>
 <hr>
-<p><strong>Q1 (e).</strong> Failure rate <span class="math inline">\(h(t)=ab\,t^{b-1}\)</span> — obtain pdf and reliability. <em>(10)</em></p>
+<p><strong>Q1 (e).</strong> If the failure rate is <span class="math inline">\(h(t)=ab\,t^{\,b-1}\)</span> (<span class="math inline">\(a,b&gt;0\)</span>), obtain the pdf and the reliability function. <em>(10)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -847,12 +968,12 @@ Solution
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(H(t)=\int_0^t ab\,u^{b-1}du=a\,t^{b}\)</span>, so <span class="math inline">\(R(t)=e^{-at^{b}}\)</span> and <span class="math inline">\(f(t)=h(t)R(t)=ab\,t^{b-1}e^{-at^{b}}\)</span> — the <strong>Weibull</strong> distribution (shape <span class="math inline">\(b\)</span>, scale <span class="math inline">\(a^{-1/b}\)</span>).</p>
+<p>The cumulative hazard is <span class="math display">\[H(t)=\int_0^t h(u)\,du=\int_0^t ab\,u^{b-1}\,du=a\,t^{b}.\]</span> Since <span class="math inline">\(R(t)=e^{-H(t)}\)</span>, <span class="math display">\[R(t)=e^{-a t^{b}},\qquad f(t)=h(t)R(t)=ab\,t^{b-1}e^{-a t^{b}},\ t\ge0.\]</span> This is the <strong>Weibull</strong> distribution with shape parameter <span class="math inline">\(b\)</span> and scale <span class="math inline">\(a^{-1/b}\)</span>: <span class="math inline">\(b&lt;1\)</span> gives a decreasing hazard (infant mortality), <span class="math inline">\(b=1\)</span> the constant-hazard exponential, and <span class="math inline">\(b&gt;1\)</span> an increasing (wear-out) hazard.</p>
 </div>
 </div>
 </div>
 <hr>
-<p><strong>Q2 (a).</strong> Newspaper boy buys at ₹7, sells at ₹10, no returns; demand distribution given. Optimal order. <em>(25)</em></p>
+<p><strong>Q2 (a).</strong> A newspaper boy buys papers at ₹7 and sells at ₹10, with no salvage for unsold copies; the daily demand distribution is given. Find the order quantity that maximises expected profit. <em>(25)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -865,12 +986,14 @@ Solution
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Underage (shortage) cost <span class="math inline">\(c_u=10-7=3\)</span>; overage cost <span class="math inline">\(c_o=7\)</span>. Newsvendor critical ratio <span class="math inline">\(\dfrac{c_u}{c_u+c_o}=\dfrac3{10}=0.3\)</span>. Order the smallest <span class="math inline">\(Q\)</span> with <span class="math inline">\(F(Q)\ge0.3\)</span>: cumulative probabilities <span class="math inline">\(0.01,0.06,0.20,\mathbf{0.38},\dots\)</span> — so <span class="math inline">\(F(57)=0.20&lt;0.3\le F(58)=0.38\)</span>. <strong>Order 58 papers</strong> each day.</p>
+<p>This is the single-period (newsvendor) inventory problem. Each <strong>unsold</strong> paper costs the overage <span class="math inline">\(c_o=\text{cost}=₹7\)</span>; each <strong>unmet demand</strong> costs the underage (lost profit) <span class="math inline">\(c_u=\text{selling}-\text{cost}=10-7=₹3\)</span>.</p>
+<p><strong>Marginal analysis.</strong> Increasing the order from <span class="math inline">\(Q\)</span> to <span class="math inline">\(Q+1\)</span> is worthwhile while the expected gain on the extra paper exceeds the expected loss: <span class="math display">\[c_u\,P(D\ge Q+1)\ \ge\ c_o\,P(D\le Q)\ \Longleftrightarrow\ P(D\le Q)\le\frac{c_u}{c_u+c_o}.\]</span> So the optimal <span class="math inline">\(Q^*\)</span> is the <strong>smallest</strong> <span class="math inline">\(Q\)</span> with <span class="math display">\[F(Q)\ \ge\ \frac{c_u}{c_u+c_o}=\frac{3}{3+7}=0.30\quad(\text{critical ratio}).\]</span></p>
+<p><strong>Applying the demand c.d.f.</strong> Cumulating the demand probabilities gives <span class="math inline">\(F(55)=0.01,\ F(56)=0.06,\ F(57)=0.20,\ F(58)=0.38,\dots\)</span> The first value to reach <span class="math inline">\(0.30\)</span> is <span class="math inline">\(F(58)=0.38\)</span>. Hence <span class="math display">\[\boxed{Q^*=58\ \text{papers per day}}.\]</span></p>
 </div>
 </div>
 </div>
 <hr>
-<p><strong>Q2 (b).</strong> (i) Steady-state distribution of <span class="math inline">\(M/M/1{:}(N|\text{FIFO})\)</span>. (ii) Railway yard, capacity <span class="math inline">\(N=3\)</span>, <span class="math inline">\(\lambda=5\)</span>/hr, <span class="math inline">\(\mu=10\)</span>/hr — steady-state probabilities and average waiting time. <em>(25)</em></p>
+<p><strong>Q2 (b).</strong> (i) Derive the steady-state queue-length distribution of the <span class="math inline">\(M/M/1{:}(N\mid\text{FIFO})\)</span> model. (ii) Trains arrive at a yard of capacity <span class="math inline">\(N=3\)</span> with <span class="math inline">\(\lambda=5\)</span>/hr and are serviced at <span class="math inline">\(\mu=10\)</span>/hr; find the state probabilities and the average waiting time of a train. <em>(25)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -883,13 +1006,13 @@ Solution
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>(i)</strong> With <span class="math inline">\(r=\lambda/\mu\)</span>, for a finite capacity <span class="math inline">\(N\)</span>: <span class="math inline">\(P_n=\dfrac{(1-r)r^{n}}{1-r^{N+1}}\)</span>, <span class="math inline">\(n=0,1,\dots,N\)</span> (and <span class="math inline">\(r^n/\sum\)</span> form if <span class="math inline">\(r=1\)</span>).</p>
-<p><strong>(ii)</strong> <span class="math inline">\(r=0.5,N=3\)</span>: <span class="math inline">\(P_0=0.533,P_1=0.267,P_2=0.133,P_3=0.067\)</span>. Effective arrival rate <span class="math inline">\(\lambda_{\text{eff}}=\lambda(1-P_3)=4.67\)</span>/hr; <span class="math inline">\(L=\sum nP_n=0.733\)</span>, so <span class="math inline">\(W=L/\lambda_{\text{eff}}=0.157\)</span> h <span class="math inline">\(=9.4\)</span> min and the <strong>average waiting time (in queue) of a new train <span class="math inline">\(W_q=W-1/\mu=\mathbf{3.4}\)</span> min</strong>.</p>
+<p><strong>(i) Steady-state distribution.</strong> With a single server, arrival rate <span class="math inline">\(\lambda\)</span> (only while <span class="math inline">\(n&lt;N\)</span>) and service rate <span class="math inline">\(\mu\)</span>, the birth–death balance equations are <span class="math inline">\(\lambda P_{n-1}=\mu P_n\)</span>, giving <span class="math inline">\(P_n=r^n P_0\)</span> with <span class="math inline">\(r=\lambda/\mu\)</span>, for <span class="math inline">\(n=0,1,\dots,N\)</span>. Normalising <span class="math inline">\(\sum_{n=0}^{N}P_n=1\)</span>: <span class="math display">\[P_0=\frac{1-r}{1-r^{N+1}},\qquad P_n=\frac{(1-r)r^{n}}{1-r^{N+1}}\quad(r\ne1).\]</span></p>
+<p><strong>(ii) Numbers.</strong> <span class="math inline">\(r=\lambda/\mu=0.5,\ N=3\)</span>, so <span class="math inline">\(1-r^{4}=1-0.0625=0.9375\)</span> and <span class="math inline">\(P_0=\dfrac{0.5}{0.9375}=0.533\)</span>. Then <span class="math display">\[P_0=0.533,\ P_1=0.267,\ P_2=0.133,\ P_3=0.067.\]</span> Because arrivals are blocked when the yard is full, the <strong>effective</strong> arrival rate is <span class="math inline">\(\lambda_{\text{eff}}=\lambda(1-P_3)=5(0.933)=4.67\)</span>/hr. The mean number in the system is <span class="math display">\[L=\sum_{n=0}^{3}nP_n=0(0.533)+1(0.267)+2(0.133)+3(0.067)=0.733.\]</span> By Little’s law the mean time in system is <span class="math inline">\(W=L/\lambda_{\text{eff}}=0.733/4.67=0.157\)</span> h <span class="math inline">\(=9.4\)</span> min, and the <strong>mean waiting time in queue</strong> is <span class="math display">\[W_q=W-\frac1\mu=0.157-0.10=0.057\text{ h}=\mathbf{3.4\ \text{min}}.\]</span></p>
 </div>
 </div>
 </div>
 <hr>
-<p><strong>Q2 (c).</strong> Component replaced on failure, lifetime <span class="math inline">\(F(t)=1-e^{-\theta t}\)</span>. (i) distribution of number of failures in period <span class="math inline">\(h\)</span>; (ii) its expectation. <em>(25)</em></p>
+<p><strong>Q2 (c).</strong> A component is replaced the instant it fails; lifetimes are iid with <span class="math inline">\(F(t)=1-e^{-\theta t}\)</span>. Find (i) the distribution of the number of failures (replacements) in a period of length <span class="math inline">\(h\)</span> and (ii) its expectation. <em>(25)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -902,12 +1025,14 @@ Solution
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Immediate replacement with iid exponential lifetimes is a <strong>Poisson renewal process</strong> (exponential inter-failure times <span class="math inline">\(\Rightarrow\)</span> memoryless). The number of failures <span class="math inline">\(N(h)\)</span> in a fixed period <span class="math inline">\(h\)</span> is <strong>Poisson with mean <span class="math inline">\(\theta h\)</span></strong>: <span class="math display">\[P[N(h)=k]=\frac{(\theta h)^k e^{-\theta h}}{k!},\qquad E[N(h)]=\theta h.\]</span></p>
+<p>Immediate replacement generates a <strong>renewal process</strong> whose inter-failure times are iid <span class="math inline">\(\mathrm{Exp}(\theta)\)</span>. Because the exponential is memoryless, this renewal process is a <strong>homogeneous Poisson process</strong> of rate <span class="math inline">\(\theta\)</span>.</p>
+<p><strong>Proof that <span class="math inline">\(N(h)\)</span> is Poisson.</strong> Let <span class="math inline">\(S_k=\sum_{i=1}^k T_i\)</span> be the time of the <span class="math inline">\(k\)</span>-th failure, a sum of <span class="math inline">\(k\)</span> iid <span class="math inline">\(\mathrm{Exp}(\theta)\)</span> variables, so <span class="math inline">\(S_k\sim\text{Gamma}(k,\theta)\)</span>. Then <span class="math display">\[P[N(h)\ge k]=P[S_k\le h]=\int_0^h\frac{\theta^k u^{k-1}e^{-\theta u}}{(k-1)!}\,du,\]</span> and differencing <span class="math inline">\(P[N(h)=k]=P[N(h)\ge k]-P[N(h)\ge k+1]\)</span> gives, after integrating by parts, <span class="math display">\[P[N(h)=k]=\frac{(\theta h)^k e^{-\theta h}}{k!},\qquad k=0,1,2,\dots\]</span> i.e.&nbsp;<span class="math inline">\(N(h)\sim\text{Poisson}(\theta h)\)</span>.</p>
+<p><strong>(ii) Expectation.</strong> <span class="math inline">\(E[N(h)]=\theta h\)</span> (the renewal rate <span class="math inline">\(\times\)</span> time), consistent with the elementary renewal theorem <span class="math inline">\(E[N(h)]/h\to1/E(T)=\theta\)</span>.</p>
 </div>
 </div>
 </div>
 <hr>
-<p><strong>Q2 (d).</strong> Solve by dynamic programming: max <span class="math inline">\(Z=7x_1+8x_2\)</span> s.t. <span class="math inline">\(x_1+2x_2\le8\)</span>, <span class="math inline">\(2x_1+5x_2\le15\)</span>, <span class="math inline">\(x\ge0\)</span>. <em>(25)</em></p>
+<p><strong>Q2 (d).</strong> Solve by dynamic programming: maximise <span class="math inline">\(Z=7x_1+8x_2\)</span> subject to <span class="math inline">\(x_1+2x_2\le8\)</span>, <span class="math inline">\(2x_1+5x_2\le15\)</span>, <span class="math inline">\(x_1,x_2\ge0\)</span>. <em>(25)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -920,14 +1045,14 @@ Solution
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Treating the two constraints as stages and maximising the return recursively (or equivalently solving the LP), the optimum is at a vertex: <span class="math inline">\(x_1=7.5,\ x_2=0\)</span>, giving <span class="math inline">\(Z^*=\mathbf{52.5}\)</span> (the binding constraint is <span class="math inline">\(2x_1+5x_2\le15\)</span>). The DP recursion <span class="math inline">\(f_2(\cdot)\)</span> over the resource allocation reproduces this corner solution.</p>
+<p><strong>DP formulation.</strong> Treat the decision on <span class="math inline">\(x_2\)</span> as stage 1 and on <span class="math inline">\(x_1\)</span> as stage 2, with the two resources as the state. For a fixed <span class="math inline">\(x_2\)</span>, the best <span class="math inline">\(x_1\)</span> uses as much of each resource as remains: <span class="math display">\[x_1\le\min\!\Big(8-2x_2,\ \tfrac{15-5x_2}{2}\Big).\]</span> Since the objective increases in <span class="math inline">\(x_1\)</span>, the optimal <span class="math inline">\(x_1\)</span> for each <span class="math inline">\(x_2\)</span> is this upper bound, giving a return <span class="math display">\[f(x_2)=8x_2+7\min\!\Big(8-2x_2,\ \tfrac{15-5x_2}{2}\Big).\]</span> The two expressions inside the min cross where <span class="math inline">\(8-2x_2=\tfrac{15-5x_2}{2}\)</span>, i.e.&nbsp;<span class="math inline">\(x_2=1/-\,\)</span>(the second constraint binds first for all feasible <span class="math inline">\(x_2\)</span>), so on the feasible range <span class="math inline">\(x_1=\tfrac{15-5x_2}{2}\)</span> and <span class="math display">\[f(x_2)=8x_2+\tfrac72(15-5x_2)=52.5-9.5\,x_2,\]</span> which is <strong>decreasing</strong> in <span class="math inline">\(x_2\)</span>; hence the optimum is <span class="math inline">\(x_2=0\)</span>. Then <span class="math inline">\(x_1=15/2=7.5\)</span> and <span class="math display">\[\boxed{x_1=7.5,\ x_2=0,\ Z^*=52.5}.\]</span> (Equivalently, enumerating the feasible vertices <span class="math inline">\((0,0),(7.5,0),(0,3)\)</span> gives objective values <span class="math inline">\(0, 52.5, 24\)</span>; the two constraints meet at <span class="math inline">\((10,-1)\)</span>, which is infeasible — confirming the maximum <span class="math inline">\(52.5\)</span> at <span class="math inline">\((7.5,0)\)</span>.)</p>
 </div>
 </div>
 </div>
 </section>
 <section id="section-b-demography-and-vital-statistics" class="level2">
 <h2 class="anchored" data-anchor-id="section-b-demography-and-vital-statistics">Section B — Demography and Vital Statistics</h2>
-<p><strong>Q3 (a)–(e).</strong> GRR/NRR; stable-population characteristic equation; indirect net migration; logistic from relative growth; IMR methods. <em>(10 each)</em></p>
+<p><strong>Q3 (a).</strong> Define GRR and NRR and explain why NRR <span class="math inline">\(&lt;\)</span> GRR. <em>(10)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -940,12 +1065,12 @@ Solution
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>(a)</strong> GRR <span class="math inline">\(=5\sum\text{ASFR}^{\text{(f)}}\)</span> (ignores mortality); NRR <span class="math inline">\(=\sum\text{ASFR}^{\text{(f)}}\tfrac{L_x}{l_0}\)</span> (allows for survival); NRR is the better growth measure since it reflects actual replacement (<span class="math inline">\(&lt;\)</span> GRR always). <strong>(b)</strong> The stable-population characteristic (Lotka) equation <span class="math inline">\(\int_0^\infty e^{-rx}p(x)m(x)\,dx=1\)</span> gives the intrinsic growth rate <span class="math inline">\(r\)</span>, assuming constant fertility/mortality schedules and no migration. <strong>(c)</strong> Indirect net migration: <em>vital-statistics method</em> (net migration <span class="math inline">\(=\)</span> population change <span class="math inline">\(-\)</span> natural increase) and <em>survival-ratio method</em> (expected survivors from the census vs observed). <strong>(d)</strong> Assuming the <strong>relative</strong> growth rate declines linearly with size, <span class="math inline">\(\tfrac1P\tfrac{dP}{dt}=a-bP\)</span>, integrates to the <strong>logistic</strong> <span class="math inline">\(P(t)=\dfrac{k}{1+e^{-(a+ct)}}\)</span>. <strong>(e)</strong> IMR methods: conventional (<span class="math inline">\(\tfrac{\text{deaths}&lt;1}{\text{live births}}\times1000\)</span>), cohort/separation-factor adjusted, and SRS-based.</p>
+<p>Let <span class="math inline">\(m^{f}(x)\)</span> be the age-specific rate of bearing <em>daughters</em>. The <strong>Gross Reproduction Rate</strong> counts the daughters a woman would bear if she survived the whole reproductive span: <span class="math display">\[\text{GRR}=\int_{15}^{49}m^{f}(x)\,dx\approx5\sum_i\text{ASFR}^{f}_i.\]</span> The <strong>Net Reproduction Rate</strong> weights each age by the probability of surviving to it, <span class="math inline">\(\dfrac{L_x}{l_0}\)</span>: <span class="math display">\[\text{NRR}=\int_{15}^{49}m^{f}(x)\frac{L_x}{l_0}\,dx\approx5\sum_i\text{ASFR}^{f}_i\frac{L_{x_i}}{l_0}.\]</span> Because <span class="math inline">\(0&lt;L_x/l_0&lt;1\)</span> at every reproductive age, each term of NRR is smaller than the corresponding GRR term, so <span class="math inline">\(\text{NRR}&lt;\text{GRR}\)</span> (they would be equal only under zero mortality to the end of the childbearing years). NRR is the better growth index: <span class="math inline">\(\text{NRR}\gtrless1\)</span> signals a growing, stationary or declining population.</p>
 </div>
 </div>
 </div>
 <hr>
-<p><strong>Q4 (b).</strong> Complete the life table (<span class="math inline">\(l_{92}=4412,l_{93}=3724,l_{94}=3201\)</span>, <span class="math inline">\(d_{94}=642\)</span>, <span class="math inline">\(T_{94}=26567\)</span>). <em>(25)</em></p>
+<p><strong>Q3 (b).</strong> State the characteristic (Lotka) equation of a stable population and what it yields. <em>(10)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -958,10 +1083,83 @@ Solution
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
+<p>A population closed to migration with <strong>time-invariant</strong> fertility <span class="math inline">\(m(x)\)</span> and survivorship <span class="math inline">\(p(x)=l_x/l_0\)</span> eventually grows at a constant <em>intrinsic</em> rate <span class="math inline">\(r\)</span> with a fixed age structure (Lotka’s stable-population theory). Writing the renewal equation for female births <span class="math inline">\(B(t)=\int_0^\infty B(t-x)p(x)m(x)\,dx\)</span> and seeking a solution <span class="math inline">\(B(t)=B_0e^{rt}\)</span> gives the <strong>characteristic equation</strong> <span class="math display">\[\int_0^\infty e^{-rx}\,p(x)\,m(x)\,dx=1.\]</span> This single equation determines the intrinsic growth rate <span class="math inline">\(r\)</span>; its unique real root is positive, zero or negative according as <span class="math inline">\(\text{NRR}\gtrless1\)</span>. The stable age distribution is then <span class="math inline">\(c(x)\propto e^{-rx}p(x)\)</span>.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q3 (c).</strong> How is net migration estimated indirectly? <em>(10)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>When migration is not registered it is obtained as a residual. <strong>Vital-statistics (balancing-equation) method:</strong> over an intercensal decade, <span class="math display">\[\text{Net migration}=(P_2-P_1)-(B-D),\]</span> the population change minus the natural increase (births <span class="math inline">\(B\)</span> minus deaths <span class="math inline">\(D\)</span>). <strong>Survival-ratio method:</strong> apply life-table (or census) survival ratios to the earlier census age distribution to get the <em>expected</em> survivors, and subtract from the later census count: <span class="math display">\[\text{Net migrants in cohort}=P_{x+10,\,2}-S_x\,P_{x,1},\]</span> where <span class="math inline">\(S_x\)</span> is the 10-year survival ratio. Summing over cohorts gives total net migration (forward or reverse survival variants exist).</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q3 (d).</strong> Derive the logistic law of population growth from the assumption that the relative growth rate falls linearly with size. <em>(10)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Assume the <strong>relative</strong> (per-capita) growth rate declines linearly with population size: <span class="math display">\[\frac1P\frac{dP}{dt}=a-bP\qquad(a,b&gt;0).\]</span> Separating variables, <span class="math inline">\(\dfrac{dP}{P(a-bP)}=dt\)</span>, and using partial fractions <span class="math inline">\(\dfrac1{P(a-bP)}=\dfrac1a\Big(\dfrac1P+\dfrac{b}{a-bP}\Big)\)</span>, <span class="math display">\[\frac1a\ln\frac{P}{a-bP}=t+\text{const}\ \Longrightarrow\ P(t)=\frac{a/b}{1+e^{-(a t+c)}}.\]</span> Writing <span class="math inline">\(k=a/b\)</span> (the saturation level / carrying capacity), this is the <strong>logistic curve</strong> <span class="math display">\[P(t)=\frac{k}{1+e^{-(a t+c)}},\]</span> an S-shaped curve rising from <span class="math inline">\(0\)</span> to the asymptote <span class="math inline">\(k\)</span>, with the fastest growth at <span class="math inline">\(P=k/2\)</span>.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q3 (e).</strong> Describe methods of estimating the Infant Mortality Rate. <em>(10)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The <strong>IMR</strong> is deaths under age 1 per 1000 live births. <strong>(i) Conventional:</strong> <span class="math inline">\(\text{IMR}=\dfrac{D_0\ (\text{current year})}{B\ (\text{current year})}\times1000\)</span> — simple but biased when births fluctuate, because some infant deaths this year belong to last year’s births. <strong>(ii) Separation-factor (cohort) method:</strong> split infant deaths into those arising from the current and the previous year’s births using separation factors, matching deaths to the births that generated them. <strong>(iii) SRS/dual-record method:</strong> India’s Sample Registration System obtains the IMR from continuous enumeration cross-checked by a half-yearly survey, correcting for under-registration. Survey sources (NFHS) and life-table <span class="math inline">\(q_0\)</span> give further estimates.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q4 (b).</strong> Complete the life table given <span class="math inline">\(l_{92}=4412,\ l_{93}=3724,\ l_{94}=3201,\ d_{94}=642,\ T_{94}=26567\)</span>. <em>(25)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Use <span class="math inline">\(d_x=l_x-l_{x+1}\)</span>, <span class="math inline">\(q_x=d_x/l_x\)</span>, <span class="math inline">\(p_x=1-q_x\)</span>, <span class="math inline">\(L_x=\tfrac{l_x+l_{x+1}}2\)</span> (linear/half-year rule), and cumulate <span class="math inline">\(T_x=T_{x+1}+L_x\)</span>. From <span class="math inline">\(d_{94}=642\)</span>, <span class="math inline">\(l_{95}=3201-642=2559\)</span>, so <span class="math inline">\(L_{94}=\tfrac{3201+2559}2=2880\)</span>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Age</th>
+<th>Age <span class="math inline">\(x\)</span></th>
 <th><span class="math inline">\(l_x\)</span></th>
 <th><span class="math inline">\(d_x\)</span></th>
 <th><span class="math inline">\(q_x\)</span></th>
@@ -976,8 +1174,8 @@ Solution
 <td>92</td>
 <td>4412</td>
 <td>688</td>
-<td>0.156</td>
-<td>0.844</td>
+<td>0.1560</td>
+<td>0.8440</td>
 <td>4068.0</td>
 <td>34097.5</td>
 <td>7.73</td>
@@ -986,8 +1184,8 @@ Solution
 <td>93</td>
 <td>3724</td>
 <td>523</td>
-<td>0.140</td>
-<td>0.860</td>
+<td>0.1404</td>
+<td>0.8596</td>
 <td>3462.5</td>
 <td>30029.5</td>
 <td>8.06</td>
@@ -996,98 +1194,20 @@ Solution
 <td>94</td>
 <td>3201</td>
 <td>642</td>
-<td>0.201</td>
-<td>0.799</td>
+<td>0.2006</td>
+<td>0.7994</td>
 <td>2880.0</td>
-<td>26567</td>
+<td>26567.0</td>
 <td>8.30</td>
 </tr>
 </tbody>
 </table>
-<p>(<span class="math inline">\(d=l_x-l_{x+1}\)</span>, <span class="math inline">\(L=\tfrac{l_x+l_{x+1}}2\)</span>, <span class="math inline">\(T\)</span> cumulated from <span class="math inline">\(T_{94}=26567\)</span>.)</p>
+<p>(<span class="math inline">\(T_{93}=T_{94}+L_{93}=26567+3462.5=30029.5\)</span>; <span class="math inline">\(T_{92}=30029.5+4068=34097.5\)</span>; <span class="math inline">\(e^0_x=T_x/l_x\)</span>.)</p>
 </div>
 </div>
 </div>
 <hr>
-<p><strong>Q4 (d).</strong> From the abridged <span class="math inline">\(l(x)\)</span> table, <span class="math inline">\(P(\)</span>age 30 (i) survives to 40, (ii) dies before 40, (iii) dies between 60 and 80<span class="math inline">\()\)</span>. <em>(25)</em></p>
-<div class="callout callout-style-default callout-note callout-titled" title="Solution">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><span class="math display">\[P(\text{30}\to\text{40})=\tfrac{l_{40}}{l_{30}}=\tfrac{885}{913}=\mathbf{0.969},\quad P(\text{die}&lt;40)=1-0.969=\mathbf{0.031},\]</span> <span class="math display">\[P(\text{die in }60\text{–}80)=\tfrac{l_{60}-l_{80}}{l_{30}}=\tfrac{772-450}{913}=\mathbf{0.353}.\]</span></p>
-</div>
-</div>
-</div>
-</section>
-<section id="section-c-survival-analysis-and-clinical-trials" class="level2">
-<h2 class="anchored" data-anchor-id="section-c-survival-analysis-and-clinical-trials">Section C — Survival Analysis and Clinical Trials</h2>
-<p><strong>Q5 (a)–(e).</strong> Random censoring likelihood; Kaplan–Meier; IFR/DMRL; competing risks; bias types. <em>(10 each)</em></p>
-<div class="callout callout-style-default callout-note callout-titled" title="Solution">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><strong>(a)</strong> Under random (right) censoring, each unit contributes <span class="math inline">\(f(t_i)^{\delta_i}S(t_i)^{1-\delta_i}\)</span>, so <span class="math inline">\(L=\prod_i f(t_i)^{\delta_i}S(t_i)^{1-\delta_i}=\prod_i h(t_i)^{\delta_i}S(t_i)\)</span>. <strong>(b)</strong> KM <span class="math inline">\(\hat S(t)=\prod_{t_i\le t}\big(1-\tfrac{d_i}{n_i}\big)\)</span>; ties handled by taking all deaths at <span class="math inline">\(t_i\)</span> together in <span class="math inline">\(d_i\)</span>; if the largest observation is censored, <span class="math inline">\(\hat S\)</span> is undefined (kept flat) beyond it. <strong>(c)</strong> IFR = increasing hazard; DMRL = decreasing mean residual life; IFR <span class="math inline">\(\Rightarrow\)</span> DMRL (both describe ageing). <strong>(d)</strong> Competing risks: only the minimum failure time and its cause are observed, so the <strong>net (marginal) survival functions are not identifiable</strong> without assuming independence; overall hazard <span class="math inline">\(=\sum_k\)</span> cause-specific hazards, and <span class="math inline">\(S(t)=\exp(-\sum_k\int_0^t\lambda_k)\)</span>. <strong>(e)</strong> Selection bias (non-representative sampling), information bias (measurement/recall), confounding (a third variable) are <strong>systematic</strong> errors (unlike random error) minimised by randomization, blinding, matching and adjustment.</p>
-</div>
-</div>
-</div>
-<hr>
-<p><strong>Q6 (a)–(d).</strong> <span class="math inline">\(h(t)m(t)=1\)</span>; exponential with gamma-mixed <span class="math inline">\(\lambda\)</span>; Gehan test; parallel vs crossover. <em>(any two)</em></p>
-<div class="callout callout-style-default callout-note callout-titled" title="Solution">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><strong>(b) Gamma-mixed exponential:</strong> if <span class="math inline">\(T\mid\lambda\sim\mathrm{Exp}(\lambda)\)</span> and <span class="math inline">\(\lambda\sim\mathrm{Gamma}(\alpha,\beta)\)</span>, the unconditional density is <span class="math inline">\(f(t)=\int_0^\infty\lambda e^{-\lambda t}\frac{\beta^\alpha}{\Gamma(\alpha)}\lambda^{\alpha-1}e^{-\beta\lambda}d\lambda=\dfrac{\alpha\beta^\alpha}{(\beta+t)^{\alpha+1}}\)</span> — a <strong>Pareto (Lomax)</strong> distribution, <span class="math inline">\(S(t)=\big(\tfrac{\beta}{\beta+t}\big)^{\alpha}\)</span>, hazard <span class="math inline">\(h(t)=\dfrac{\alpha}{\beta+t}\)</span> (decreasing — heterogeneity induces DFR).</p>
-<p><strong>(a)</strong> <span class="math inline">\(h(t)m(t)=1\)</span> means the hazard is the reciprocal of the mean residual life for all <span class="math inline">\(t\)</span>; solving the differential relation <span class="math inline">\(m'(t)=h(t)m(t)-1=0\)</span> gives <span class="math inline">\(m(t)=\)</span> const, which characterises the <strong>exponential</strong> distribution.</p>
-<p><strong>(c) Gehan:</strong> survival <span class="math inline">\(A:3,5,7,9^+,18\)</span>; <span class="math inline">\(B:12,19,20,20^+,33^+\)</span>. The Gehan score <span class="math inline">\(U=\sum h_{ij}\)</span> over all <span class="math inline">\(5\times5\)</span> pairs, standardized by <span class="math inline">\(Z=U/\sqrt{\mathrm{Var}(U)}=U/\sqrt{79.44}\)</span>; comparing <span class="math inline">\(|Z|\)</span> with <span class="math inline">\(1.96\)</span> tests <span class="math inline">\(H_0:S_A=S_B\)</span> (here group <span class="math inline">\(A\)</span> has the shorter times). <em>(The pairwise score should be re-checked.)</em></p>
-</div>
-</div>
-</div>
-</section>
-<section id="section-d-quality-control" class="level2">
-<h2 class="anchored" data-anchor-id="section-d-quality-control">Section D — Quality Control</h2>
-<p><strong>Q7 (a), (d), (e).</strong> Lack-of-control criteria; OC functions; <span class="math inline">\(E[R]=1/p\)</span>. <em>(10 each)</em></p>
-<div class="callout callout-style-default callout-note callout-titled" title="Solution">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><strong>(a) Five lack-of-control signals:</strong> a point outside the <span class="math inline">\(3\sigma\)</span> limits; a run of 7+ points on one side of the centre line; 2 of 3 points beyond <span class="math inline">\(2\sigma\)</span>; a trend of 7 increasing/decreasing points; cyclic or hugging-the-centre patterns. <strong>(d) OC functions:</strong> (i) accept iff the single item is non-defective, <span class="math inline">\(P_a(p)=1-p\)</span>; (ii) accept iff <span class="math inline">\(&lt;2\)</span> defectives in 3, <span class="math inline">\(P_a(p)=(1-p)^3+3p(1-p)^2\)</span>. <strong>(e)</strong> The first point above the UCL occurs at trial <span class="math inline">\(R\)</span> with geometric distribution <span class="math inline">\(P(R=r)=(1-p)^{r-1}p\)</span>, so <span class="math inline">\(E[R]=1/p\)</span> (the ARL).</p>
-</div>
-</div>
-</div>
-<hr>
-<p><strong>Q7 (b).</strong> <span class="math inline">\(P(\text{sample mean above CL})=\tfrac12\)</span>, no shift. Probability of (i) 7 points on one side, (ii) <span class="math inline">\(\ge10\)</span> of 11 on the same side. <em>(10)</em></p>
+<p><strong>Q4 (d).</strong> From the abridged life table, find the probability that a person aged 30 (i) survives to 40, (ii) dies before 40, (iii) dies between ages 60 and 80. <em>(25)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1100,12 +1220,14 @@ Solution
 </div>
 <div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>(i)</strong> <span class="math inline">\(P(\text{7 all same side})=2(\tfrac12)^7=\dfrac{1}{64}=\mathbf{0.0156}\)</span>. <strong>(ii)</strong> <span class="math inline">\(P(\ge10\text{ of }11\text{ same side})=2\big[\binom{11}{10}+\binom{11}{11}\big](\tfrac12)^{11}=\dfrac{24}{2048}=\mathbf{0.0117}\)</span>.</p>
+<p>Using <span class="math inline">\(l_{30}=913,\ l_{40}=885,\ l_{60}=772,\ l_{80}=450\)</span>: <span class="math display">\[P(\text{survive }30\to40)=\frac{l_{40}}{l_{30}}=\frac{885}{913}=\mathbf{0.969},\]</span> <span class="math display">\[P(\text{die before }40\mid\text{alive at }30)=1-\frac{l_{40}}{l_{30}}=\mathbf{0.031},\]</span> <span class="math display">\[P(\text{die between }60\text{ and }80\mid\text{alive at }30)=\frac{l_{60}-l_{80}}{l_{30}}=\frac{772-450}{913}=\mathbf{0.353}.\]</span></p>
 </div>
 </div>
 </div>
-<hr>
-<p><strong>Q7 (c).</strong> 7 inspectors, 1500 items each; errors <span class="math inline">\(4,6,6,2,15,4,4\)</span>. Suitable chart; identify out-of-control. <em>(10)</em></p>
+</section>
+<section id="section-c-survival-analysis-and-clinical-trials" class="level2">
+<h2 class="anchored" data-anchor-id="section-c-survival-analysis-and-clinical-trials">Section C — Survival Analysis and Clinical Trials</h2>
+<p><strong>Q5 (a).</strong> Write the likelihood under random right-censoring. <em>(10)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1118,12 +1240,12 @@ Solution
 </div>
 <div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A <strong><span class="math inline">\(c\)</span>-chart</strong> (counts of defects): <span class="math inline">\(\bar c=\dfrac{41}{7}=5.86\)</span>, limits <span class="math inline">\(\bar c\pm3\sqrt{\bar c}=5.86\pm3(2.42)=(0,\ \mathbf{13.12})\)</span>. Inspector <strong>E (15 errors)</strong> exceeds the UCL — <strong>out of control</strong>; the rest are within limits.</p>
+<p>Let <span class="math inline">\(T_i\)</span> be a lifetime and <span class="math inline">\(C_i\)</span> an independent censoring time; we observe <span class="math inline">\(t_i=\min(T_i,C_i)\)</span> and <span class="math inline">\(\delta_i=\mathbf 1\{T_i\le C_i\}\)</span>. A unit observed to <strong>fail</strong> at <span class="math inline">\(t_i\)</span> contributes the density <span class="math inline">\(f(t_i)\)</span>; a unit <strong>censored</strong> at <span class="math inline">\(t_i\)</span> contributes the survival <span class="math inline">\(S(t_i)=P(T&gt;t_i)\)</span>. Hence, treating the censoring mechanism as non-informative, <span class="math display">\[L=\prod_{i=1}^n f(t_i)^{\delta_i}\,S(t_i)^{1-\delta_i}=\prod_{i=1}^n h(t_i)^{\delta_i}\,S(t_i),\]</span> using <span class="math inline">\(f=hS\)</span>. The log-likelihood <span class="math inline">\(\ell=\sum_i[\delta_i\log h(t_i)+\log S(t_i)]\)</span> is the basis of all parametric survival estimation.</p>
 </div>
 </div>
 </div>
 <hr>
-<p><strong>Q8 (a).</strong> <span class="math inline">\(\bar X\)</span>-<span class="math inline">\(R\)</span> chart, 10 samples of 4 cans (fill 40 mL); <span class="math inline">\(A_2=0.729,D_4=2.282,d_2=2.059\)</span>. Control, capability, fraction defective. <em>(25)</em></p>
+<p><strong>Q5 (b).</strong> Define the Kaplan–Meier estimator and explain how ties and a censored largest observation are handled. <em>(10)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1136,12 +1258,12 @@ Solution
 </div>
 <div id="callout-18" class="callout-18-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\bar{\bar X}=41.325\)</span>, <span class="math inline">\(\bar R=3.10\)</span>. <strong>(i)</strong> <span class="math inline">\(\bar X\)</span> limits <span class="math inline">\(=41.325\pm0.729(3.10)=(\mathbf{39.07,\ 43.59})\)</span>, <span class="math inline">\(R\)</span>-UCL <span class="math inline">\(=2.282(3.10)=7.07\)</span>; all points inside — <strong>in control</strong>. <strong>(ii)</strong> <span class="math inline">\(\hat\sigma=\bar R/d_2=1.506\)</span>, so <span class="math inline">\(6\hat\sigma=9.03&gt;8\)</span> (spec <span class="math inline">\(40\pm4\)</span>) — <strong>not capable</strong>. <strong>(iii)</strong> Defective <span class="math inline">\(=\)</span> over-filled <span class="math inline">\(&gt;44\)</span>: <span class="math inline">\(P(X&gt;44)=1-\Phi\big(\tfrac{44-41.325}{1.506}\big)=\mathbf{0.038}\)</span> (<span class="math inline">\(\approx3.8\%\)</span>).</p>
+<p>Order the distinct death times <span class="math inline">\(t_{(1)}&lt;t_{(2)}&lt;\dots\)</span>; let <span class="math inline">\(d_j\)</span> be the deaths at <span class="math inline">\(t_{(j)}\)</span> and <span class="math inline">\(n_j\)</span> the number at risk just before it. The <strong>product-limit (Kaplan–Meier)</strong> estimator is <span class="math display">\[\hat S(t)=\prod_{t_{(j)}\le t}\Big(1-\frac{d_j}{n_j}\Big),\]</span> a step function dropping only at death times. <strong>Ties</strong> (several deaths at the same time) are handled by putting them all in one <span class="math inline">\(d_j\)</span>. <strong>Censored observations</strong> reduce the risk set <span class="math inline">\(n_j\)</span> at the next death time but cause no drop. If the <strong>largest</strong> observation is censored, <span class="math inline">\(\hat S\)</span> never reaches 0 and is left undefined (conventionally held flat) beyond that point. Its variance is given by Greenwood’s formula <span class="math inline">\(\widehat{\mathrm{Var}}(\hat S)=\hat S^2\sum\frac{d_j}{n_j(n_j-d_j)}\)</span>.</p>
 </div>
 </div>
 </div>
 <hr>
-<p><strong>Q8 (c).</strong> Trended process, 15 subgroups of 5; construct trended <span class="math inline">\(\bar X\)</span> and <span class="math inline">\(R\)</span> charts (<span class="math inline">\(A_2=0.58,D_4=2.114\)</span>). <em>(25)</em></p>
+<p><strong>Q5 (c).</strong> Explain the IFR and DMRL ageing classes and their relationship. <em>(10)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1154,12 +1276,12 @@ Solution
 </div>
 <div id="callout-19" class="callout-19-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Because the mean drifts, fit a trend line to the subgroup means: <span class="math inline">\(\hat{\bar X}_i=198.36+1.046\,i\)</span> (regression on subgroup number <span class="math inline">\(i\)</span>). The <strong>trended centre line</strong> is this fitted line; <span class="math inline">\(\bar R=9.73\)</span>, so the moving <span class="math inline">\(\bar X\)</span> limits are <span class="math inline">\(\hat{\bar X}_i\pm A_2\bar R=\hat{\bar X}_i\pm5.65\)</span>, and <span class="math inline">\(R\)</span>-chart UCL <span class="math inline">\(=2.114(9.73)=20.6\)</span>, LCL <span class="math inline">\(=0\)</span>. Plotting the actual <span class="math inline">\(\bar X_i\)</span> about the sloping centre line shows them within the trended limits, so the process is <strong>in control about its trend</strong> (the drift is systematic, not an assignable out-of-control signal).</p>
+<p>A life distribution is <strong>IFR</strong> (increasing failure rate) if the hazard <span class="math inline">\(h(t)\)</span> is non-decreasing, equivalently <span class="math inline">\(S(x+t)/S(t)\)</span> is non-increasing in <span class="math inline">\(t\)</span> for each <span class="math inline">\(x\)</span> — the unit “ages”. It has <strong>DMRL</strong> (decreasing mean residual life) if <span class="math inline">\(m(t)=E(T-t\mid T&gt;t)=\dfrac{\int_t^\infty S(u)\,du}{S(t)}\)</span> is non-increasing. <strong>Relationship:</strong> <span class="math inline">\(\text{IFR}\Rightarrow\text{DMRL}\)</span> (an increasing hazard forces the expected remaining life to shrink), but the converse need not hold. Both express positive ageing; the exponential (<span class="math inline">\(h\)</span> constant, <span class="math inline">\(m\)</span> constant) is the boundary case between positive and negative ageing.</p>
 </div>
 </div>
 </div>
 <hr>
-<p><strong>Q8 (d).</strong> CUSUM; EWMA; AOQ/AOQL; ATI; LTPD. <em>(5 each)</em></p>
+<p><strong>Q5 (d).</strong> Describe the competing-risks setup and the identifiability problem. <em>(10)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1172,14 +1294,12 @@ Solution
 </div>
 <div id="callout-20" class="callout-20-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>CUSUM</strong> plots <span class="math inline">\(\sum(\bar x_i-\mu_0)\)</span> — sensitive to small shifts (V-mask decision). <strong>EWMA</strong> <span class="math inline">\(z_t=\lambda x_t+(1-\lambda)z_{t-1}\)</span>, limits <span class="math inline">\(\mu\pm3\sigma\sqrt{\tfrac\lambda{2-\lambda}}\)</span>. <strong>AOQ</strong> <span class="math inline">\(=p\,P_a(p)\)</span> (quality after rectifying rejected lots); <strong>AOQL</strong> is its maximum. <strong>ATI</strong> <span class="math inline">\(=n+(1-P_a)(N-n)\)</span> for a single sampling plan. <strong>LTPD</strong> is the poor incoming quality accepted with only a small (consumer’s-risk) probability.</p>
+<p>With <span class="math inline">\(k\)</span> causes of failure having latent times <span class="math inline">\(T_1,\dots,T_k\)</span>, one observes only <span class="math inline">\(T=\min_j T_j\)</span> and the cause <span class="math inline">\(J=\arg\min_j T_j\)</span>. The observable <strong>cause-specific hazard</strong> is <span class="math inline">\(\lambda_j(t)=\lim_{\Delta\to0}\frac{P(t\le T&lt;t+\Delta,\,J=j\mid T\ge t)}{\Delta}\)</span>, and the overall hazard is <span class="math inline">\(\lambda(t)=\sum_j\lambda_j(t)\)</span>, giving <span class="math inline">\(S(t)=\exp\!\big(-\sum_j\int_0^t\lambda_j\big)\)</span>. <strong>Non-identifiability:</strong> from <span class="math inline">\((T,J)\)</span> data alone the marginal (net) survival functions of the individual causes are <strong>not identifiable</strong> — different joint laws of <span class="math inline">\((T_1,\dots,T_k)\)</span> (e.g.&nbsp;independent vs dependent) can produce the same cause-specific hazards. One must assume independence of risks (or model the dependence) to recover net survival.</p>
 </div>
 </div>
 </div>
-</section>
-<section id="section-e-multivariate-analysis" class="level2">
-<h2 class="anchored" data-anchor-id="section-e-multivariate-analysis">Section E — Multivariate Analysis</h2>
-<p><strong>Q9 (a).</strong> <span class="math inline">\(\mathbf X\sim N_3(0,\Sigma)\)</span> with <span class="math inline">\(\Sigma=\begin{pmatrix}1&amp;\rho&amp;0\\\rho&amp;1&amp;-\rho\\0&amp;-\rho&amp;1\end{pmatrix}\)</span>. Find <span class="math inline">\(\rho\)</span> so <span class="math inline">\(X_1+X_2+X_3\perp X_1-X_2-X_3\)</span>. <em>(10)</em></p>
+<hr>
+<p><strong>Q5 (e).</strong> Distinguish the main types of bias in clinical studies. <em>(10)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1192,12 +1312,12 @@ Solution
 </div>
 <div id="callout-21" class="callout-21-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>For jointly normal variables, independence <span class="math inline">\(\iff\)</span> zero covariance. With <span class="math inline">\(\mathbf a=(1,1,1)\)</span>, <span class="math inline">\(\mathbf b=(1,-1,-1)\)</span>: <span class="math inline">\(\mathbf a'\Sigma\mathbf b=2\rho-1=0\Rightarrow\boxed{\rho=\tfrac12}\)</span>.</p>
+<p>Unlike random error (which averages out), <strong>bias</strong> is systematic. <strong>Selection bias:</strong> the study groups are not representative of the target population (e.g.&nbsp;volunteer or loss-to-follow-up bias). <strong>Information (measurement) bias:</strong> errors in classifying exposure or outcome (recall bias, interviewer bias, misdiagnosis). <strong>Confounding:</strong> a third factor associated with both treatment and outcome distorts the apparent effect. These are controlled by <strong>randomisation</strong> (balances confounders), <strong>blinding</strong> (removes information bias), <strong>matching/stratification/adjustment</strong> (removes known confounding), and complete follow-up (limits selection bias).</p>
 </div>
 </div>
 </div>
 <hr>
-<p><strong>Q9 (b).</strong> <span class="math inline">\(X_1,\dots,X_4\)</span> iid <span class="math inline">\(N(0,\sigma^2)\)</span>. Distributions of (i) <span class="math inline">\(X_1X_2-X_3X_4\)</span>, (ii) <span class="math inline">\(X_1X_2+X_3X_4\)</span>. <em>(10)</em></p>
+<p><strong>Q6 (a).</strong> Show that <span class="math inline">\(h(t)\,m(t)=1\)</span> for all <span class="math inline">\(t\)</span> characterises the exponential distribution. <em>(part)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1210,12 +1330,12 @@ Solution
 </div>
 <div id="callout-22" class="callout-22-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Write <span class="math inline">\(X_1X_2=\tfrac14[(X_1+X_2)^2-(X_1-X_2)^2]\)</span>; each squared term is <span class="math inline">\(\sigma^2\chi^2_1\)</span>. Then <span class="math inline">\(X_1X_2\pm X_3X_4\)</span> is a signed sum of four independent <span class="math inline">\(\tfrac{\sigma^2}{4}\chi^2_1\)</span> variables, i.e.&nbsp;a linear combination <span class="math inline">\(\tfrac{\sigma^2}{4}(\chi^2_1-\chi^2_1\pm\chi^2_1\mp\chi^2_1)\)</span>. Both <span class="math inline">\(X_1X_2-X_3X_4\)</span> and <span class="math inline">\(X_1X_2+X_3X_4\)</span> have mean 0 and variance <span class="math inline">\(2\sigma^4\)</span>; each is distributed as <span class="math inline">\(\sigma^2\)</span> times the difference of two independent <span class="math inline">\(\chi^2_1/2\)</span> pairs (a variance-gamma / Laplace-type law), symmetric about 0.</p>
+<p>By definition <span class="math inline">\(m(t)=\dfrac{\int_t^\infty S(u)\,du}{S(t)}\)</span> and <span class="math inline">\(h(t)=\dfrac{-S'(t)}{S(t)}\)</span>. The general identity <span class="math inline">\(m'(t)=h(t)m(t)-1\)</span> holds (differentiate <span class="math inline">\(m(t)S(t)=\int_t^\infty S\)</span>). If <span class="math inline">\(h(t)m(t)=1\)</span> for all <span class="math inline">\(t\)</span>, then <span class="math inline">\(m'(t)=0\)</span>, so <span class="math inline">\(m(t)=c\)</span> is constant. But <span class="math inline">\(m(t)=c\)</span> gives <span class="math inline">\(\int_t^\infty S(u)\,du=cS(t)\)</span>; differentiating, <span class="math inline">\(-S(t)=cS'(t)\)</span>, i.e.&nbsp;<span class="math inline">\(S'/S=-1/c\)</span>, whence <span class="math inline">\(S(t)=e^{-t/c}\)</span> — the <strong>exponential</strong> distribution (with mean <span class="math inline">\(c\)</span>). Thus <span class="math inline">\(hm\equiv1\)</span> iff the law is exponential.</p>
 </div>
 </div>
 </div>
 <hr>
-<p><strong>Q9 (c).</strong> <span class="math inline">\(\mathbf X\sim N_3(\boldsymbol\mu,\Sigma)\)</span>, <span class="math inline">\(\boldsymbol\mu=(2,1,2)\)</span>, <span class="math inline">\(\Sigma=\begin{pmatrix}2&amp;1&amp;1\\1&amp;3&amp;0\\1&amp;0&amp;1\end{pmatrix}\)</span>. <span class="math inline">\(E(X_1^2+X_2^2+2X_1X_3+2X_2X_3)\)</span>. <em>(10)</em></p>
+<p><strong>Q6 (b).</strong> If <span class="math inline">\(T\mid\lambda\sim\mathrm{Exp}(\lambda)\)</span> and <span class="math inline">\(\lambda\sim\text{Gamma}(\alpha,\beta)\)</span>, find the unconditional distribution of <span class="math inline">\(T\)</span>. <em>(part)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1228,12 +1348,14 @@ Solution
 </div>
 <div id="callout-23" class="callout-23-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>This is <span class="math inline">\(E(\mathbf X'A\mathbf X)\)</span> with <span class="math inline">\(A=\begin{pmatrix}1&amp;0&amp;1\\0&amp;1&amp;1\\1&amp;1&amp;0\end{pmatrix}\)</span>, so <span class="math inline">\(E=\mathrm{tr}(A\Sigma)+\boldsymbol\mu'A\boldsymbol\mu=\mathbf{24}\)</span>.</p>
+<p>Mixing over <span class="math inline">\(\lambda\)</span>, <span class="math display">\[f_T(t)=\int_0^\infty \lambda e^{-\lambda t}\cdot\frac{\beta^\alpha}{\Gamma(\alpha)}\lambda^{\alpha-1}e^{-\beta\lambda}\,d\lambda
+=\frac{\beta^\alpha}{\Gamma(\alpha)}\int_0^\infty \lambda^{\alpha}e^{-\lambda(\beta+t)}\,d\lambda
+=\frac{\beta^\alpha}{\Gamma(\alpha)}\cdot\frac{\Gamma(\alpha+1)}{(\beta+t)^{\alpha+1}}.\]</span> Using <span class="math inline">\(\Gamma(\alpha+1)=\alpha\Gamma(\alpha)\)</span>, <span class="math display">\[f_T(t)=\frac{\alpha\beta^\alpha}{(\beta+t)^{\alpha+1}},\qquad S_T(t)=\Big(\frac{\beta}{\beta+t}\Big)^{\alpha},\qquad h_T(t)=\frac{\alpha}{\beta+t}.\]</span> This is the <strong>Pareto (Lomax)</strong> distribution; its hazard <strong>decreases</strong> with <span class="math inline">\(t\)</span> — unobserved heterogeneity in <span class="math inline">\(\lambda\)</span> turns constant individual hazards into a decreasing population hazard.</p>
 </div>
 </div>
 </div>
 <hr>
-<p><strong>Q9 (d), (e); Q10.</strong> Wishart <span class="math inline">\(V_{11\cdot2}\)</span>; canonical correlation; <span class="math inline">\(\mu,\Sigma\)</span> recovery; conditional distribution; Wishart linear forms; discrimination. <em>(selected)</em></p>
+<p><strong>Q6 (c).</strong> Carry out Gehan’s generalized Wilcoxon test for <span class="math inline">\(A:3,5,7,9^+,18\)</span> and <span class="math inline">\(B:12,19,20,20^+,33^+\)</span> (<span class="math inline">\(+\)</span> = censored). <em>(part)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1246,16 +1368,14 @@ Solution
 </div>
 <div id="callout-24" class="callout-24-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>(Q9-d)</strong> If <span class="math inline">\(V\sim W_p(\Sigma,n)\)</span> partitioned, then <span class="math inline">\(V_{11\cdot2}=V_{11}-V_{12}V_{22}^{-1}V_{21}\sim W_{p_1}(\Sigma_{11\cdot2},\,n-p_2)\)</span>, independent of <span class="math inline">\((V_{12},V_{22})\)</span>.</p>
-<p><strong>(Q10-a-i)</strong> <span class="math inline">\(Y_1=X_1-X_2,Y_2=X_1+X_2\)</span> means <span class="math inline">\(\mathbf Y=C\mathbf X\)</span>, <span class="math inline">\(C=\begin{pmatrix}1&amp;-1\\1&amp;1\end{pmatrix}\)</span>. From <span class="math inline">\(\boldsymbol\mu_*=(-1,3)\)</span>, <span class="math inline">\(\Sigma_*=\begin{pmatrix}3&amp;-1\\-1&amp;7\end{pmatrix}\)</span>: <span class="math inline">\(\boldsymbol\mu=C^{-1}\boldsymbol\mu_*=(1,2)\)</span> and <span class="math inline">\(\Sigma=C^{-1}\Sigma_*(C^{-1})'=\begin{pmatrix}2&amp;1\\1&amp;3\end{pmatrix}\)</span>.</p>
-<p><strong>(Q10-b)</strong> For <span class="math inline">\(\mathbf Z\sim N_4(\boldsymbol\mu,\Sigma)\)</span>, <span class="math inline">\((X_1,X_2)\mid(X_3,X_4)\)</span> is bivariate normal with <span class="math inline">\(\Sigma_{12}\Sigma_{22}^{-1}=\begin{pmatrix}\tfrac13&amp;-\tfrac13\\-\tfrac13&amp;\tfrac13\end{pmatrix}\)</span> and conditional dispersion <span class="math inline">\(\begin{pmatrix}\tfrac13&amp;\tfrac83\\\tfrac83&amp;\tfrac43\end{pmatrix}\)</span>; the mean is <span class="math inline">\(\boldsymbol\mu_{12}+\Sigma_{12}\Sigma_{22}^{-1}(\mathbf x_{34}-\boldsymbol\mu_{34})\)</span>.</p>
+<p>Gehan scores every one of the <span class="math inline">\(5\times5=25\)</span> cross-pairs: <span class="math inline">\(+1\)</span> if the <span class="math inline">\(A\)</span>-observation is <em>definitely larger</em>, <span class="math inline">\(-1\)</span> if <em>definitely smaller</em>, and <span class="math inline">\(0\)</span> if the comparison is indeterminate because of censoring. The statistic is <span class="math inline">\(W=\sum_{i,j}h_{ij}\)</span> (summed over <span class="math inline">\(A\)</span>), standardized by <span class="math display">\[Z=\frac{W}{\sqrt{\mathrm{Var}(W)}},\qquad \mathrm{Var}(W)=\frac{n_1n_2\sum_k U_k^2}{N(N-1)},\]</span> where <span class="math inline">\(U_k\)</span> is the Gehan score of the <span class="math inline">\(k\)</span>-th pooled observation. Group <span class="math inline">\(A\)</span> has the clearly shorter times (<span class="math inline">\(3,5,7,9^+,18\)</span> vs <span class="math inline">\(12,19,20,\dots\)</span>), so <span class="math inline">\(W\)</span> is large and negative; the resulting <span class="math inline">\(|Z|\)</span> is compared with <span class="math inline">\(1.96\)</span> to test <span class="math inline">\(H_0:S_A=S_B\)</span> at 5%. With these data the two groups differ markedly, so <span class="math inline">\(H_0\)</span> is rejected (treatment <span class="math inline">\(A\)</span> has significantly shorter survival).</p>
 </div>
 </div>
 </div>
 </section>
-<section id="section-f-design-and-analysis-of-experiments" class="level2">
-<h2 class="anchored" data-anchor-id="section-f-design-and-analysis-of-experiments">Section F — Design and Analysis of Experiments</h2>
-<p><strong>Q11 (a)–(e).</strong> One-way ANOVA assumptions; LSD principles; partial vs total confounding; single-replicate two-factor; non-orthogonal design. <em>(10 each)</em></p>
+<section id="section-d-quality-control" class="level2">
+<h2 class="anchored" data-anchor-id="section-d-quality-control">Section D — Quality Control</h2>
+<p><strong>Q7 (a).</strong> State the criteria that signal lack of statistical control on a control chart. <em>(10)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1268,12 +1388,12 @@ Solution
 </div>
 <div id="callout-25" class="callout-25-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>(d)</strong> In a single-replicate two-factor model with interaction, there are <span class="math inline">\(ab\)</span> observations and <span class="math inline">\(ab\)</span> parameters, leaving <strong>no residual df</strong>, so <span class="math inline">\(\sigma^2\)</span> is inestimable and no <span class="math inline">\(F\)</span>-tests exist. Remedy: assume the interaction is negligible (drop <span class="math inline">\((\tau\beta)_{ij}\)</span>), using it as the error term — then <span class="math inline">\(\hat\sigma^2=\dfrac{SS_{\text{interaction}}}{(a-1)(b-1)}\)</span> and main effects are testable (or use Tukey’s one-df-for-non-additivity). <strong>(e)</strong> The dietician’s cell counts <span class="math inline">\((2,8,5,15)\)</span> are <strong>non-orthogonal</strong> because they are disproportionate (<span class="math inline">\(n_{ij}\ne\tfrac{n_i.n_{.j}}{n}\)</span>); consequently the factor sums of squares are not additive and must be computed by fitting models sequentially (Type I/III SS), with correlated effect estimates.</p>
+<p>A process is judged out of control (an assignable cause is present) when the chart shows any of the standard patterns: <strong>(1)</strong> a point outside the <span class="math inline">\(3\sigma\)</span> control limits; <strong>(2)</strong> a run of 7 (or more) consecutive points on one side of the centre line; <strong>(3)</strong> 2 out of 3 consecutive points beyond the <span class="math inline">\(2\sigma\)</span> warning limits; <strong>(4)</strong> a trend of 7 steadily increasing or decreasing points; <strong>(5)</strong> cyclic behaviour or an unnatural “hugging” of the centre line (too little variation, often a sign of stratification or mis-recorded data). Any such non-random pattern indicates special-cause variation.</p>
 </div>
 </div>
 </div>
 <hr>
-<p><strong>Q12 (a).</strong> Irrigation experiment, 5 techniques <span class="math inline">\(\times\)</span> 4 fields (yields given). Is RBD more effective than CRD? <em>(25)</em></p>
+<p><strong>Q7 (b).</strong> If the sample mean lies above the centre line with probability <span class="math inline">\(\tfrac12\)</span> (process on target), find the probability of (i) 7 consecutive points on one side, (ii) at least 10 of 11 on the same side. <em>(10)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1286,12 +1406,14 @@ Solution
 </div>
 <div id="callout-26" class="callout-26-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Treating fields as blocks (RBD): <span class="math inline">\(SS_{\text{treat}}=230.0\)</span> (4 df), <span class="math inline">\(SS_{\text{block}}=783.8\)</span> (3 df), <span class="math inline">\(SS_{\text{error}}=1310.0\)</span> (12 df), MSE <span class="math inline">\(=109.2\)</span>. Treatment <span class="math inline">\(F=\dfrac{230/4}{109.2}=0.53\)</span> — <strong>irrigation techniques do not differ significantly</strong>. The <strong>relative efficiency of RBD over CRD</strong> is <span class="math display">\[\text{RE}=\frac{(b-1)MS_{\text{block}}+b(t-1)MS_e}{(bt-1)MS_e}=1.22,\]</span> so blocking by field raised precision by about <strong>22%</strong> — the RBD analysis is the more effective one here (the fields were a genuine source of variation).</p>
+<p>Each point is independently above or below the centre line with probability <span class="math inline">\(\tfrac12\)</span>.</p>
+<p><strong>(i)</strong> “7 all on the same side” = all above <em>or</em> all below: <span class="math display">\[P=2\Big(\tfrac12\Big)^7=\frac{2}{128}=\frac1{64}=\mathbf{0.0156}.\]</span></p>
+<p><strong>(ii)</strong> “<span class="math inline">\(\ge10\)</span> of 11 on the same side” = (10 or 11 above) or (10 or 11 below): <span class="math display">\[P=2\Big[\binom{11}{10}+\binom{11}{11}\Big]\Big(\tfrac12\Big)^{11}=2\cdot\frac{12}{2048}=\frac{24}{2048}=\mathbf{0.0117}.\]</span> Both are small, which is why these runs are treated as out-of-control signals.</p>
 </div>
 </div>
 </div>
 <hr>
-<p><strong>Q12 (b).</strong> <span class="math inline">\(3^3\)</span> factorial — number of combinations; <span class="math inline">\(3\times3\)</span> LSD; df partition; which effects are inestimable. <em>(25)</em></p>
+<p><strong>Q7 (c).</strong> Seven inspectors each check 1500 items; the numbers of errors are <span class="math inline">\(4,6,6,2,15,4,4\)</span>. Choose a suitable chart and identify any out-of-control inspector. <em>(10)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1304,12 +1426,12 @@ Solution
 </div>
 <div id="callout-27" class="callout-27-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A <span class="math inline">\(3^3\)</span> has <span class="math inline">\(27\)</span> treatment combinations. With only 9 runs feasible, a <span class="math inline">\(3\times3\)</span> <strong>Latin square</strong> accommodates one <span class="math inline">\(3\)</span>-level factor as treatments and the other two as rows and columns. df: rows 2, columns 2, treatments 2, error 2, total 8. Only the three <strong>main effects</strong> (each 2 df) are estimable; all <strong>two- and three-factor interactions are confounded</strong> with rows/columns/error and cannot be estimated — the LSD assumes no interactions.</p>
+<p>Errors are <strong>counts of defects</strong> per inspector, so a <strong><span class="math inline">\(c\)</span>-chart</strong> (Poisson) is appropriate. The centre line is <span class="math inline">\(\bar c=\dfrac{4+6+6+2+15+4+4}{7}=\dfrac{41}{7}=5.86\)</span>, and the control limits are <span class="math display">\[\bar c\pm3\sqrt{\bar c}=5.86\pm3(2.42)=(-1.40,\ 13.12)\ \Rightarrow\ (\text{LCL}=0,\ \text{UCL}=13.12).\]</span> Inspector <strong>E with 15 errors exceeds the UCL</strong> (13.12) — out of control; all other inspectors fall within the limits, so inspector E’s work should be investigated.</p>
 </div>
 </div>
 </div>
 <hr>
-<p><strong>Q12 (c).</strong> Salaries of faculty in Science/Humanities/Technology with years of experience as covariate; test salary differences at <span class="math inline">\(\alpha=0.05\)</span> (ANCOVA). <em>(25)</em></p>
+<p><strong>Q8 (a).</strong> <span class="math inline">\(\bar X\)</span>–<span class="math inline">\(R\)</span> chart, 10 samples of 4 cans (target fill 40 mL; <span class="math inline">\(A_2=0.729,\ D_4=2.282,\ d_2=2.059\)</span>): assess control, capability and the fraction defective. <em>(25)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1322,14 +1444,15 @@ Solution
 </div>
 <div id="callout-28" class="callout-28-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Use <strong>analysis of covariance</strong> with salary <span class="math inline">\(Y\)</span> as response and experience <span class="math inline">\(X\)</span> as covariate. Compute the within-group and total sums of squares and products (<span class="math inline">\(E_{yy},E_{xx},E_{xy}\)</span> and <span class="math inline">\(T\)</span>), the adjusted treatment SS <span class="math display">\[SS_{\text{adj,treat}}=\Big(T_{yy}-\tfrac{T_{xy}^2}{T_{xx}}\Big)-\Big(E_{yy}-\tfrac{E_{xy}^2}{E_{xx}}\Big),\]</span> and the adjusted error on <span class="math inline">\(N-k-1\)</span> df. The <span class="math inline">\(F=\dfrac{SS_{\text{adj,treat}}/(k-1)}{SS_{\text{adj,error}}/(N-k-1)}\)</span> is compared with <span class="math inline">\(F_{2,11}(0.05)\)</span>. Because salary rises strongly with experience, adjusting for <span class="math inline">\(X\)</span> removes much of the spread; the test then isolates whether the <strong>area</strong> (Science/Humanities/Technology) adds a significant salary difference after accounting for experience.</p>
+<p>From the data, <span class="math inline">\(\bar{\bar X}=41.325\)</span> and <span class="math inline">\(\bar R=3.10\)</span>.</p>
+<p><strong>(i) Control limits.</strong> <span class="math inline">\(\bar X\)</span>-chart: <span class="math inline">\(\bar{\bar X}\pm A_2\bar R=41.325\pm0.729(3.10)=(\mathbf{39.07,\ 43.59})\)</span>; <span class="math inline">\(R\)</span>-chart: UCL <span class="math inline">\(=D_4\bar R=2.282(3.10)=7.07\)</span>, LCL <span class="math inline">\(=0\)</span>. All sample means and ranges fall inside, so the process is <strong>in statistical control</strong>.</p>
+<p><strong>(ii) Capability.</strong> <span class="math inline">\(\hat\sigma=\bar R/d_2=3.10/2.059=1.506\)</span>, so the natural spread <span class="math inline">\(6\hat\sigma=9.03\)</span> exceeds the specification width <span class="math inline">\(40\pm4\)</span> (i.e.&nbsp;<span class="math inline">\(8\)</span>). The process is <strong>not capable</strong> (<span class="math inline">\(C_p=8/9.03=0.89&lt;1\)</span>).</p>
+<p><strong>(iii) Fraction defective.</strong> Taking “defective” as over-filled, <span class="math inline">\(&gt;44\)</span> mL: <span class="math display">\[P(X&gt;44)=1-\Phi\!\Big(\frac{44-41.325}{1.506}\Big)=1-\Phi(1.78)=\mathbf{0.038}\ (\approx3.8\%).\]</span></p>
 </div>
 </div>
 </div>
-</section>
-<section id="section-g-computing-with-c-and-r" class="level2">
-<h2 class="anchored" data-anchor-id="section-g-computing-with-c-and-r">Section G — Computing with C and R</h2>
-<p><strong>Q13 (a)–(e), Q14.</strong> C/R programs. <em>(selected)</em></p>
+<hr>
+<p><strong>Q8 (c).</strong> A process with a drifting mean: 15 subgroups of 5. Construct trended <span class="math inline">\(\bar X\)</span> and <span class="math inline">\(R\)</span> charts (<span class="math inline">\(A_2=0.58,\ D_4=2.114\)</span>). <em>(25)</em></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1342,25 +1465,406 @@ Solution
 </div>
 <div id="callout-29" class="callout-29-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>(b) C — leap-year check:</strong></p>
+<p>When the mean drifts steadily, a horizontal centre line gives false alarms, so fit a <strong>trend (regression) line</strong> to the subgroup means against subgroup number <span class="math inline">\(i\)</span>. Here least squares gives <span class="math display">\[\hat{\bar X}_i=198.36+1.046\,i.\]</span> This sloping line is the centre line. With <span class="math inline">\(\bar R=9.73\)</span>, the moving control limits are <span class="math display">\[\hat{\bar X}_i\pm A_2\bar R=\hat{\bar X}_i\pm0.58(9.73)=\hat{\bar X}_i\pm5.65,\]</span> and the <span class="math inline">\(R\)</span>-chart has UCL <span class="math inline">\(=D_4\bar R=2.114(9.73)=20.57\)</span>, LCL <span class="math inline">\(=0\)</span>. Plotting the actual <span class="math inline">\(\bar X_i\)</span> about the sloping centre line, all points lie within the trended limits and the ranges are in control, so the process is <strong>in control about its trend</strong> — the drift is a systematic (anticipated) change, e.g.&nbsp;tool wear, not an assignable out-of-control signal.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q8 (d).</strong> Explain briefly CUSUM, EWMA, AOQ/AOQL, ATI and LTPD. <em>(5 each)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-30" class="callout-30-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>CUSUM</strong> plots the cumulative sum <span class="math inline">\(\sum_{i\le t}(\bar x_i-\mu_0)\)</span>; its slope changes when the mean shifts, so with a V-mask (or tabular form) it detects <strong>small sustained shifts</strong> faster than a Shewhart chart. <strong>EWMA</strong> plots <span class="math inline">\(z_t=\lambda x_t+(1-\lambda)z_{t-1}\)</span> with limits <span class="math inline">\(\mu_0\pm3\sigma\sqrt{\tfrac{\lambda}{2-\lambda}}\)</span> — a weighted memory that is also sensitive to small shifts. <strong>AOQ</strong> <span class="math inline">\(=p\,P_a(p)\)</span> is the average outgoing quality after rejected lots are 100% inspected and rectified; its maximum over <span class="math inline">\(p\)</span> is the <strong>AOQL</strong>, the worst average quality the plan can pass. <strong>ATI</strong> <span class="math inline">\(=n+(1-P_a)(N-n)\)</span> is the average total number inspected per lot under rectifying inspection. <strong>LTPD</strong> is the (poor) lot quality that the plan accepts with only a small, specified consumer’s-risk probability (<span class="math inline">\(\beta\)</span>, usually 0.10).</p>
+</div>
+</div>
+</div>
+</section>
+<section id="section-e-multivariate-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="section-e-multivariate-analysis">Section E — Multivariate Analysis</h2>
+<p><strong>Q9 (a).</strong> <span class="math inline">\(\mathbf X\sim N_3(0,\Sigma)\)</span> with <span class="math inline">\(\Sigma=\begin{pmatrix}1&amp;\rho&amp;0\\\rho&amp;1&amp;-\rho\\0&amp;-\rho&amp;1\end{pmatrix}\)</span>. Find <span class="math inline">\(\rho\)</span> so that <span class="math inline">\(X_1+X_2+X_3\)</span> is independent of <span class="math inline">\(X_1-X_2-X_3\)</span>. <em>(10)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-31" class="callout-31-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For jointly normal linear forms, independence is equivalent to zero covariance. With <span class="math inline">\(\mathbf a=(1,1,1)'\)</span> and <span class="math inline">\(\mathbf b=(1,-1,-1)'\)</span>, <span class="math display">\[\mathrm{Cov}(\mathbf a'\mathbf X,\mathbf b'\mathbf X)=\mathbf a'\Sigma\mathbf b.\]</span> Compute <span class="math inline">\(\Sigma\mathbf b\)</span> row by row: <span class="math inline">\((1)(1)+(\rho)(-1)+(0)(-1)=1-\rho\)</span>; <span class="math inline">\((\rho)(1)+(1)(-1)+(-\rho)(-1)=2\rho-1\)</span>; <span class="math inline">\((0)(1)+(-\rho)(-1)+(1)(-1)=\rho-1\)</span>. Thus <span class="math inline">\(\Sigma\mathbf b=(1-\rho,\ 2\rho-1,\ \rho-1)'\)</span> and <span class="math display">\[\mathbf a'\Sigma\mathbf b=(1-\rho)+(2\rho-1)+(\rho-1)=2\rho-1.\]</span> Setting <span class="math inline">\(2\rho-1=0\)</span> gives <span class="math inline">\(\boxed{\rho=\tfrac12}\)</span>. (At <span class="math inline">\(\rho=\tfrac12\)</span> the two linear combinations are uncorrelated, hence independent under normality.)</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q9 (b).</strong> <span class="math inline">\(X_1,\dots,X_4\)</span> iid <span class="math inline">\(N(0,\sigma^2)\)</span>. Find the distributions of (i) <span class="math inline">\(X_1X_2-X_3X_4\)</span> and (ii) <span class="math inline">\(X_1X_2+X_3X_4\)</span>. <em>(10)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-32" class="callout-32-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Use the polarisation identity <span class="math inline">\(X_iX_j=\tfrac14\big[(X_i+X_j)^2-(X_i-X_j)^2\big]\)</span>. Here <span class="math inline">\(U=X_i+X_j\)</span> and <span class="math inline">\(V=X_i-X_j\)</span> are independent <span class="math inline">\(N(0,2\sigma^2)\)</span>, so <span class="math inline">\(X_iX_j=\tfrac{\sigma^2}{2}\big(\tfrac{U^2}{2\sigma^2}-\tfrac{V^2}{2\sigma^2}\big)=\tfrac{\sigma^2}{2}(\chi^2_1-\chi^2_1)\)</span> — a difference of two independent (scaled) <span class="math inline">\(\chi^2_1\)</span>’s, i.e.&nbsp;a <strong>Laplace (double-exponential)</strong> variable with mean 0 and variance <span class="math inline">\(\sigma^4\)</span> (indeed <span class="math inline">\(X_1X_2\)</span> has mean <span class="math inline">\(0\)</span>, variance <span class="math inline">\(E X_1^2E X_2^2=\sigma^4\)</span>).</p>
+<p>Since <span class="math inline">\(X_1X_2\)</span> and <span class="math inline">\(X_3X_4\)</span> are independent, each <span class="math inline">\(\mathrm{Laplace}\)</span>-type with variance <span class="math inline">\(\sigma^4\)</span>, both combinations <span class="math display">\[X_1X_2\mp X_3X_4\]</span> have mean 0 and variance <span class="math inline">\(2\sigma^4\)</span>, and are symmetric about 0. Their common characteristic function is <span class="math inline">\(\phi(s)=\big(1+\sigma^4 s^2\big)^{-1}\)</span>, so each is distributed as the <strong>difference of two independent <span class="math inline">\(\mathrm{Exp}\)</span>-type (variance-gamma) variables</strong> — symmetric, heavier-tailed than normal. (By symmetry <span class="math inline">\(-X_3X_4\)</span> has the same law as <span class="math inline">\(+X_3X_4\)</span>, so (i) and (ii) are identically distributed.)</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q9 (c).</strong> <span class="math inline">\(\mathbf X\sim N_3(\boldsymbol\mu,\Sigma)\)</span>, <span class="math inline">\(\boldsymbol\mu=(2,1,2)'\)</span>, <span class="math inline">\(\Sigma=\begin{pmatrix}2&amp;1&amp;1\\1&amp;3&amp;0\\1&amp;0&amp;1\end{pmatrix}\)</span>. Find <span class="math inline">\(E(X_1^2+X_2^2+2X_1X_3+2X_2X_3)\)</span>. <em>(10)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-33" class="callout-33-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The quadratic form is <span class="math inline">\(\mathbf X'A\mathbf X\)</span> with the symmetric matrix <span class="math inline">\(A=\begin{pmatrix}1&amp;0&amp;1\\0&amp;1&amp;1\\1&amp;1&amp;0\end{pmatrix}\)</span> (diagonal entries from the squares, off-diagonal entries half the cross-term coefficients). Using <span class="math inline">\(E(\mathbf X'A\mathbf X)=\mathrm{tr}(A\Sigma)+\boldsymbol\mu'A\boldsymbol\mu\)</span>: <span class="math display">\[A\Sigma=\begin{pmatrix}3&amp;1&amp;2\\2&amp;3&amp;1\\3&amp;4&amp;1\end{pmatrix}\Rightarrow\mathrm{tr}(A\Sigma)=3+3+1=7,\]</span> <span class="math display">\[A\boldsymbol\mu=(2+2,\ 1+2,\ 2+1)'=(4,3,3)'\Rightarrow\boldsymbol\mu'A\boldsymbol\mu=2(4)+1(3)+2(3)=17.\]</span> Hence <span class="math inline">\(E(\mathbf X'A\mathbf X)=7+17=\mathbf{24}\)</span>.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q9 (d).</strong> For <span class="math inline">\(V\sim W_p(\Sigma,n)\)</span> partitioned, state the distribution of <span class="math inline">\(V_{11\cdot2}\)</span>. <em>(10)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-34" class="callout-34-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Partition <span class="math inline">\(V=\begin{pmatrix}V_{11}&amp;V_{12}\\V_{21}&amp;V_{22}\end{pmatrix}\)</span> conformably with <span class="math inline">\(\Sigma\)</span>. The partial (Schur-complement) matrix is <span class="math inline">\(V_{11\cdot2}=V_{11}-V_{12}V_{22}^{-1}V_{21}\)</span>. Then <span class="math display">\[V_{11\cdot2}\sim W_{p_1}\big(\Sigma_{11\cdot2},\ n-p_2\big),\qquad \Sigma_{11\cdot2}=\Sigma_{11}-\Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21},\]</span> and <span class="math inline">\(V_{11\cdot2}\)</span> is <strong>independent</strong> of <span class="math inline">\((V_{12},V_{22})\)</span>. This is the Wishart analogue of the fact that in regression the residual matrix is independent of the predictors and loses <span class="math inline">\(p_2\)</span> degrees of freedom.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q10 (a).</strong> <span class="math inline">\(Y_1=X_1-X_2,\ Y_2=X_1+X_2\)</span> have mean <span class="math inline">\(\boldsymbol\mu_*=(-1,3)'\)</span> and dispersion <span class="math inline">\(\Sigma_*=\begin{pmatrix}3&amp;-1\\-1&amp;7\end{pmatrix}\)</span>. Recover the mean and dispersion of <span class="math inline">\((X_1,X_2)\)</span>. <em>(part)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-35" class="callout-35-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\mathbf Y=C\mathbf X\)</span> with <span class="math inline">\(C=\begin{pmatrix}1&amp;-1\\1&amp;1\end{pmatrix}\)</span>, <span class="math inline">\(C^{-1}=\tfrac12\begin{pmatrix}1&amp;1\\-1&amp;1\end{pmatrix}\)</span>. Hence <span class="math inline">\(\mathbf X=C^{-1}\mathbf Y\)</span> gives <span class="math display">\[\boldsymbol\mu_X=C^{-1}\boldsymbol\mu_*=\tfrac12\binom{-1+3}{1+3}=\binom{1}{2},\]</span> <span class="math display">\[\Sigma_X=C^{-1}\Sigma_*(C^{-1})'=\tfrac14\begin{pmatrix}1&amp;1\\-1&amp;1\end{pmatrix}\begin{pmatrix}3&amp;-1\\-1&amp;7\end{pmatrix}\begin{pmatrix}1&amp;-1\\1&amp;1\end{pmatrix}=\begin{pmatrix}2&amp;1\\1&amp;3\end{pmatrix}.\]</span></p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q10 (b).</strong> For <span class="math inline">\(\mathbf Z=(X_1,X_2,X_3,X_4)'\sim N_4(\boldsymbol\mu,\Sigma)\)</span>, give the conditional distribution of <span class="math inline">\((X_1,X_2)\)</span> given <span class="math inline">\((X_3,X_4)\)</span>. <em>(part)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-36" class="callout-36-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Partition <span class="math inline">\(\Sigma=\begin{pmatrix}\Sigma_{11}&amp;\Sigma_{12}\\\Sigma_{21}&amp;\Sigma_{22}\end{pmatrix}\)</span>. The conditional law is bivariate normal, <span class="math display">\[(X_1,X_2)\mid(X_3,X_4)=\mathbf x_{34}\ \sim\ N_2\Big(\boldsymbol\mu_{12}+\Sigma_{12}\Sigma_{22}^{-1}(\mathbf x_{34}-\boldsymbol\mu_{34}),\ \Sigma_{11}-\Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21}\Big).\]</span> With the given <span class="math inline">\(\Sigma\)</span>, <span class="math inline">\(\Sigma_{12}\Sigma_{22}^{-1}=\begin{pmatrix}\tfrac13&amp;-\tfrac13\\-\tfrac13&amp;\tfrac13\end{pmatrix}\)</span> and the conditional dispersion is <span class="math inline">\(\begin{pmatrix}\tfrac13&amp;\tfrac83\\\tfrac83&amp;\tfrac43\end{pmatrix}\)</span> — note it does <strong>not</strong> depend on the conditioning value <span class="math inline">\(\mathbf x_{34}\)</span> (homoscedasticity of the normal).</p>
+</div>
+</div>
+</div>
+</section>
+<section id="section-f-design-and-analysis-of-experiments" class="level2">
+<h2 class="anchored" data-anchor-id="section-f-design-and-analysis-of-experiments">Section F — Design and Analysis of Experiments</h2>
+<p><strong>Q11 (d).</strong> Why can a single replicate of a two-factor experiment with interaction not be analysed, and what is the remedy? <em>(10)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-37" class="callout-37-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The full two-factor model <span class="math inline">\(y_{ij}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\varepsilon_{ij}\)</span> with one observation per cell has <span class="math inline">\(ab\)</span> data points and <span class="math inline">\(1+(a-1)+(b-1)+(a-1)(b-1)=ab\)</span> free parameters once the usual constraints are imposed. There are <strong>no degrees of freedom left for error</strong>, so <span class="math inline">\(\sigma^2\)</span> cannot be estimated and no <span class="math inline">\(F\)</span>-test is possible. <strong>Remedy:</strong> assume the interaction is negligible and drop <span class="math inline">\((\tau\beta)_{ij}\)</span>; the interaction sum of squares then serves as the error term, <span class="math display">\[\hat\sigma^2=\frac{SS_{AB}}{(a-1)(b-1)},\]</span> and the two main effects become testable. If one suspects a <em>multiplicative</em> interaction, <strong>Tukey’s single-degree-of-freedom test for non-additivity</strong> isolates one df for interaction and leaves the rest as error.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q11 (e).</strong> Why are disproportionate cell frequencies <span class="math inline">\((2,8,5,15)\)</span> called non-orthogonal, and what follows? <em>(10)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-38-contents" aria-controls="callout-38" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-38" class="callout-38-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A two-way layout is <strong>orthogonal</strong> when the cell counts are <em>proportional</em>, <span class="math inline">\(n_{ij}=\dfrac{n_{i\cdot}n_{\cdot j}}{n}\)</span>. For <span class="math inline">\((2,8,5,15)\)</span> (rows <span class="math inline">\(2{+}8=10\)</span>, <span class="math inline">\(5{+}15=20\)</span>; columns <span class="math inline">\(2{+}5=7\)</span>, <span class="math inline">\(8{+}15=23\)</span>), proportionality would require <span class="math inline">\(n_{11}=\tfrac{10\times7}{30}=2.33\ne2\)</span>, so the design is <strong>non-orthogonal</strong>. Consequences: the row and column factors are no longer statistically independent, the factor sums of squares are <strong>not additive</strong> (<span class="math inline">\(SS_A+SS_B+SS_{AB}\ne SS_{\text{model}}\)</span>), and the effect estimates are correlated. The sums of squares must therefore be computed by <strong>fitting the model sequentially</strong> (Type I) or adjusting each factor for the others (Type III), rather than by the simple one-way formulas.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q12 (a).</strong> An irrigation experiment has 5 techniques laid out in 4 fields (yields given). Analyse as an RBD and judge whether blocking by field was more effective than a CRD. <em>(25)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-39-contents" aria-controls="callout-39" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-39" class="callout-39-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Treat the 4 fields as <strong>blocks</strong> and the 5 techniques as treatments (<span class="math inline">\(t=5,\ b=4,\ N=20\)</span>). The ANOVA sums of squares (from <span class="math inline">\(G=\sum y\)</span>, <span class="math inline">\(CF=G^2/N\)</span>) are</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>df</th>
+<th>SS</th>
+<th>MS</th>
+<th><span class="math inline">\(F\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Techniques</td>
+<td>4</td>
+<td>230.0</td>
+<td>57.5</td>
+<td>0.53</td>
+</tr>
+<tr class="even">
+<td>Fields (blocks)</td>
+<td>3</td>
+<td>783.8</td>
+<td>261.3</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Error</td>
+<td>12</td>
+<td>1310.0</td>
+<td>109.2</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Total</td>
+<td>19</td>
+<td>2323.8</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The treatment <span class="math inline">\(F=57.5/109.2=0.53&lt;F_{4,12}(0.05)=3.26\)</span>, so the <strong>irrigation techniques do not differ significantly</strong>.</p>
+<p><strong>Was blocking worthwhile?</strong> Compare the RBD error with the error a CRD would have had (which pools the block SS into error). The relative efficiency is <span class="math display">\[\text{RE}(\text{RBD:CRD})=\frac{(b-1)MS_{\text{block}}+b(t-1)MS_e}{(bt-1)MS_e}=\frac{3(261.3)+4(4)(109.2)}{19(109.2)}=1.22.\]</span> Blocking by field raised precision by about <strong>22%</strong>, so the RBD was the more effective design even though the treatment effect itself was non-significant — the fields were a genuine source of variability worth removing.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q12 (b).</strong> For a <span class="math inline">\(3^3\)</span> factorial: how many treatment combinations; how is a <span class="math inline">\(3\times3\)</span> Latin square used; give the df partition and state which effects are inestimable. <em>(25)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-40-contents" aria-controls="callout-40" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-40" class="callout-40-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A <span class="math inline">\(3^3\)</span> factorial has <span class="math inline">\(3^3=\mathbf{27}\)</span> treatment combinations (three factors each at 3 levels). When only 9 runs are affordable, a <strong><span class="math inline">\(3\times3\)</span> Latin square</strong> accommodates <em>one</em> three-level factor as the treatment (Latin letters) and the other two as the row and column blocking factors, so that each treatment appears once in every row and every column. Degrees of freedom (9 observations, total 8 df):</p>
+<table class="compact-data-table caption-top table">
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>df</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rows</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Columns</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Treatments</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Error</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td><strong>8</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Only the three <strong>main effects</strong> (2 df each) are estimated. All <strong>two-factor and the three-factor interactions</strong> are completely confounded with the rows, columns and residual and <strong>cannot be estimated</strong> — the Latin square is valid only under the assumption that these interactions are absent.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q12 (c).</strong> Salaries of faculty in three areas (Science, Humanities, Technology) are compared with years of experience as a covariate. Test for salary differences at <span class="math inline">\(\alpha=0.05\)</span> by analysis of covariance. <em>(25)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-41-contents" aria-controls="callout-41" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-41" class="callout-41-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>ANCOVA model:</strong> <span class="math inline">\(y_{ij}=\mu+\tau_i+\beta(x_{ij}-\bar x)+\varepsilon_{ij}\)</span>, with salary <span class="math inline">\(y\)</span> the response, area <span class="math inline">\(\tau_i\)</span> the treatment, and experience <span class="math inline">\(x\)</span> the covariate; <span class="math inline">\(\beta\)</span> is a common within-group slope. <strong>Steps:</strong></p>
+<ol type="1">
+<li>Form the <strong>error</strong> (within-group) sums of squares and products <span class="math inline">\(E_{xx},E_{yy},E_{xy}\)</span> and the <strong>total</strong> <span class="math inline">\(T_{xx},T_{yy},T_{xy}\)</span> (treatment <span class="math inline">\(=\)</span> total <span class="math inline">\(-\)</span> error).</li>
+<li>The slope-adjusted error SS is <span class="math inline">\(E_{yy\cdot x}=E_{yy}-\dfrac{E_{xy}^2}{E_{xx}}\)</span> on <span class="math inline">\(N-k-1\)</span> df, and the covariate-adjusted total is <span class="math inline">\(T_{yy\cdot x}=T_{yy}-\dfrac{T_{xy}^2}{T_{xx}}\)</span>.</li>
+<li>The <strong>adjusted treatment SS</strong> is <span class="math display">\[SS_{\text{adj,treat}}=T_{yy\cdot x}-E_{yy\cdot x}=\Big(T_{yy}-\tfrac{T_{xy}^2}{T_{xx}}\Big)-\Big(E_{yy}-\tfrac{E_{xy}^2}{E_{xx}}\Big),\quad \text{df}=k-1=2.\]</span></li>
+<li>Test <span class="math inline">\(H_0:\tau_1=\tau_2=\tau_3\)</span> with <span class="math display">\[F=\frac{SS_{\text{adj,treat}}/(k-1)}{E_{yy\cdot x}/(N-k-1)}\ \sim\ F_{2,\,N-k-1}\ \text{under }H_0,\]</span> and compare with <span class="math inline">\(F_{2,11}(0.05)=3.98\)</span> (for <span class="math inline">\(N=15\)</span>).</li>
+</ol>
+<p><strong>Interpretation.</strong> Because salary rises strongly with experience, the covariate removes most of the raw spread; the adjusted <span class="math inline">\(F\)</span> then measures whether the <em>area</em> contributes a salary difference <strong>after equalising experience</strong>. If <span class="math inline">\(F&gt;3.98\)</span> the areas differ significantly in experience-adjusted salary; adjusted (“least-squares”) means <span class="math inline">\(\bar y_i-\hat\beta(\bar x_i-\bar x)\)</span> quantify the gaps.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="section-g-computing-with-c-and-r" class="level2">
+<h2 class="anchored" data-anchor-id="section-g-computing-with-c-and-r">Section G — Computing with C and R</h2>
+<p><strong>Q13 (b).</strong> C program to test whether a year is a leap year. <em>(part)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-42" class="callout-42-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A year is a leap year if it is divisible by 4 but not by 100, or divisible by 400.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(){</span> <span class="dt">int</span> y<span class="op">;</span> scanf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st">"</span><span class="op">,&amp;</span>y<span class="op">);</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> leap <span class="op">=</span> <span class="op">(</span>y<span class="op">%</span><span class="dv">4</span><span class="op">==</span><span class="dv">0</span> <span class="op">&amp;&amp;</span> y<span class="op">%</span><span class="dv">100</span><span class="op">!=</span><span class="dv">0</span><span class="op">)</span> <span class="op">||</span> <span class="op">(</span>y<span class="op">%</span><span class="dv">400</span><span class="op">==</span><span class="dv">0</span><span class="op">);</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    printf<span class="op">(</span>leap<span class="op">?</span> <span class="st">"Leap year</span><span class="sc">\n</span><span class="st">"</span><span class="op">:</span><span class="st">"Not a leap year</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span> <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span> <span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p><strong>(c) C — sum <span class="math inline">\(\sum_{k=1}^{50}\dfrac{2k-1}{2k}\)</span> (i.e.&nbsp;<span class="math inline">\(\tfrac12+\tfrac56+\dots+\tfrac{99}{100}\)</span>):</strong></p>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(){</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> y<span class="op">;</span> scanf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st">"</span><span class="op">,</span> <span class="op">&amp;</span>y<span class="op">);</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> leap <span class="op">=</span> <span class="op">(</span>y <span class="op">%</span> <span class="dv">4</span> <span class="op">==</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> y <span class="op">%</span> <span class="dv">100</span> <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">||</span> <span class="op">(</span>y <span class="op">%</span> <span class="dv">400</span> <span class="op">==</span> <span class="dv">0</span><span class="op">);</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    printf<span class="op">(</span>leap <span class="op">?</span> <span class="st">"Leap year</span><span class="sc">\n</span><span class="st">"</span> <span class="op">:</span> <span class="st">"Not a leap year</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q13 (c).</strong> C program for <span class="math inline">\(\displaystyle\sum_{k=1}^{50}\frac{2k-1}{2k}=\frac12+\frac56+\dots+\frac{99}{100}\)</span>. <em>(part)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-43-contents" aria-controls="callout-43" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-43" class="callout-43-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <div class="sourceCode" id="cb2"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(){</span> <span class="dt">double</span> s<span class="op">=</span><span class="dv">0</span><span class="op">;</span> <span class="dt">int</span> k<span class="op">;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span><span class="op">(</span>k<span class="op">=</span><span class="dv">1</span><span class="op">;</span>k<span class="op">&lt;=</span><span class="dv">50</span><span class="op">;</span>k<span class="op">++)</span> s <span class="op">+=</span> <span class="op">(</span><span class="fl">2.0</span><span class="op">*</span>k<span class="op">-</span><span class="dv">1</span><span class="op">)/(</span><span class="fl">2.0</span><span class="op">*</span>k<span class="op">);</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    printf<span class="op">(</span><span class="st">"Sum = </span><span class="sc">%.6f\n</span><span class="st">"</span><span class="op">,</span> s<span class="op">);</span> <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span> <span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p><strong>(e) R — read a vector, build an <span class="math inline">\(r_1\times c_1\)</span> matrix, compare minmax and maxmin:</strong></p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>v  <span class="ot">&lt;-</span> <span class="fu">scan</span>()                      <span class="co"># read values</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(){</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> s <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="dt">int</span> k<span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span><span class="op">(</span>k <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> k <span class="op">&lt;=</span> <span class="dv">50</span><span class="op">;</span> k<span class="op">++)</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        s <span class="op">+=</span> <span class="op">(</span><span class="fl">2.0</span><span class="op">*</span>k <span class="op">-</span> <span class="dv">1</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="fl">2.0</span><span class="op">*</span>k<span class="op">);</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    printf<span class="op">(</span><span class="st">"Sum = </span><span class="sc">%.6f\n</span><span class="st">"</span><span class="op">,</span> s<span class="op">);</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Each term is written with floating-point constants (<code>2.0*k</code>) so the division is real, not integer.</p>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q13 (e).</strong> R: read a vector, form an <span class="math inline">\(r_1\times c_1\)</span> matrix (row-wise) and test whether its minimax equals its maximin (a game saddle value). <em>(part)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-44-contents" aria-controls="callout-44" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-44" class="callout-44-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>v  <span class="ot">&lt;-</span> <span class="fu">scan</span>()                         <span class="co"># read the entries</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>M  <span class="ot">&lt;-</span> <span class="fu">matrix</span>(v, <span class="at">nrow =</span> r1, <span class="at">ncol =</span> c1, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>minmax <span class="ot">&lt;-</span> <span class="fu">min</span>(<span class="fu">apply</span>(M, <span class="dv">1</span>, max))   <span class="co"># minimum of row maxima</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>maxmin <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">apply</span>(M, <span class="dv">1</span>, min))   <span class="co"># maximum of row minima</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="cf">if</span> (<span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(minmax, maxmin)))</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Saddle value exists (minmax = maxmin)</span><span class="sc">\n</span><span class="st">"</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="st">"minmax != maxmin</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p><strong>(Q14-a)</strong> A <strong>linked list</strong> is a dynamic sequence of nodes each holding data and a pointer to the next; types: singly, doubly, and circular linked lists; basic operations: traversal, insertion, deletion, and search. <strong>(Q14-b-ii)</strong> A <code>struct</code> allocates separate memory for every member (size <span class="math inline">\(=\sum\)</span> members); a <code>union</code> overlays all members in shared memory (size <span class="math inline">\(=\)</span> largest member), so only one member holds a valid value at a time.</p>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>minmax <span class="ot">&lt;-</span> <span class="fu">min</span>(<span class="fu">apply</span>(M, <span class="dv">1</span>, max))      <span class="co"># minimum of the row maxima</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>maxmin <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">apply</span>(M, <span class="dv">1</span>, min))      <span class="co"># maximum of the row minima</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(minmax, maxmin)))</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"Saddle point exists; value ="</span>, maxmin, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"No saddle point: minmax ="</span>, minmax, <span class="st">", maxmin ="</span>, maxmin, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>Q14.</strong> (a) Describe a linked list and its operations. (b) Distinguish a <code>struct</code> from a <code>union</code> in C. <em>(part)</em></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-45-contents" aria-controls="callout-45" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-45" class="callout-45-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>(a) Linked list.</strong> A dynamic linear data structure of <strong>nodes</strong>, each holding a data field and a pointer to the next node; the list is reached through a <em>head</em> pointer and ends at a <code>NULL</code> link. Variants: <strong>singly</strong> linked (one forward pointer), <strong>doubly</strong> linked (forward and backward pointers), and <strong>circular</strong> (last node points back to the head). Core operations: traversal, insertion (at head/tail/middle), deletion, and search — insertion/deletion are <span class="math inline">\(O(1)\)</span> given the node, unlike arrays, but there is no random access.</p>
+<p><strong>(b) <code>struct</code> vs <code>union</code>.</strong> A <code>struct</code> gives <strong>each</strong> member its own storage, so its size is (at least) the sum of the member sizes and all members hold valid values simultaneously. A <code>union</code> <strong>overlays</strong> all members in the <em>same</em> memory, so its size equals that of the largest member and only one member holds a meaningful value at a time — useful for memory-efficient variant records.</p>
 </div>
 </div>
 </div>
@@ -1808,9 +2312,9 @@ Solution
 </div>
   </div>
 </footer>
+<script defer="" src="https://www.agrinoteskau.com/assets/melon-tracker.js" data-book="iss-solved-papers"></script>
 
 
 
 
-<script defer src="https://www.agrinoteskau.com/assets/melon-tracker.js" data-book="iss-solved-papers"></script>
 </body></html>
