@@ -179,3 +179,18 @@ main table td,
 main table th {
   overflow-wrap: normal;
 }
+
+// Solved-paper answer badge (dark)
+.answer{
+  display:inline-block;
+  margin:.2em 0;
+  padding:.5em .9em;
+  background:#20361f;
+  border:1px solid #56c700;
+  border-left:5px solid #56c700;
+  border-radius:8px;
+  color:#eafff0;
+  font-size:.98em;
+}
+.answer p{margin:0;}
+.callout.callout-style-default .callout-title{font-weight:700;}

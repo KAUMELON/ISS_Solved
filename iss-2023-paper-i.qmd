@@ -1,0 +1,1413 @@
+# ISS 2023 (Paper I) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+**Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.**
+:::
+
+**1.** A firm rents cars: 60% from Agency-1, 30% from Agency-2, 10% from Agency-3. Oil-change needed by 9% (A-1), 20% (A-2), 6% (A-3). Probability a delivered car needs an oil change?
+
+a. 0.006
+b. 0.054
+c. 0.06
+d. 0.12
+
+:::: {.callout-note collapse="true" title="Solution"}
+By total probability: $0.6(0.09)+0.3(0.20)+0.1(0.06)=0.054+0.06+0.006=0.12.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**2.** If $X\sim N(0,1)$ and $Y\mid X=x\sim U(x-1,x+1)$, what is $E(E^2(Y\mid X))$?
+
+a. 1
+b. 2
+c. 3
+d. 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(Y\mid X)=X$, so $E^2(Y\mid X)=X^2$ and $E(X^2)=\mathrm{Var}(X)=1.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**3.** If $X\sim\exp(\theta)$ (rate $\theta$), which statements are correct? (1) Variance > Mean if $0<\theta<1$; (2) Minimum order statistic is chi-square; (3) Lack of memory exists only if $\theta>1$.
+
+a. 1 only
+b. 3 only
+c. 1 and 2
+d. 1 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+With rate $\theta$: mean $=1/\theta$, variance $=1/\theta^2$; variance $>$ mean $\iff\theta<1$ (1 true). The minimum of $n$ i.i.d. exponentials is **exponential** $(n\theta)$, not chi-square (2 false). The exponential is memoryless for **every** $\theta$ (3 false).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**4.** $P(X=x)=\dfrac{1}{5^{10}}\binom{10}{x}2^x3^{10-x}$, $x=0,\dots,10$. Mean and variance of $X$?
+
+a. 2, 4
+b. 2.4, 4
+c. 4, 2.4
+d. 4, 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+This is Binomial $(n=10,\ p=2/5)$ since $\binom{10}{x}(2/5)^x(3/5)^{10-x}$. Mean $=np=4$, variance $=npq=10(0.4)(0.6)=2.4.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**5.** If $X\sim$ log-normal$(\mu,\sigma^2)$ and $Y=\sigma X^\mu$ ($\sigma>0$), what is $\mathrm{Var}\!\left(\big(\log\tfrac Y\sigma-\mu^2\big)^2\right)$?
+
+a. $105\mu^4\sigma^4$
+b. $15\mu^4\sigma^4$
+c. $3\mu^4\sigma^4$
+d. $2\mu^4\sigma^4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\log(Y/\sigma)=\mu\log X$ with $\log X\sim N(\mu,\sigma^2)$, so $\mu\log X\sim N(\mu^2,\mu^2\sigma^2)$ and $Z=\log(Y/\sigma)-\mu^2\sim N(0,\mu^2\sigma^2)$. For $Z\sim N(0,\tau^2)$, $\mathrm{Var}(Z^2)=2\tau^4$; here $\tau^2=\mu^2\sigma^2$, giving $2\mu^4\sigma^4.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**6.** $f(x)=0.2$ for $0\le x\le5$. How many of the following are correct? (1) $P(2\le X\le3)=0.2$; (2) $P(X>3.5)=0.3$; (3) $P(|x|\ge2)=0.6$; (4) $P(X<4)=0.8$.
+
+a. Only one
+b. Only two
+c. Only three
+d. All four
+
+:::: {.callout-note collapse="true" title="Solution"}
+Uniform$(0,5)$: $P(2\le X\le3)=0.2(1)=0.2$; $P(X>3.5)=0.2(1.5)=0.3$; $P(X\ge2)=0.2(3)=0.6$; $P(X<4)=0.2(4)=0.8$. All four hold.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**7.** If $\varphi(\cdot)$ is the $N(0,1)$ pdf and $A$ is a disc of unit area centred at the origin, what is $\iint_A\varphi(x)\varphi(y)\,dx\,dy$?
+
+a. $\tfrac12+e^{-\pi}$
+b. $1-e^{-1/(2\pi)}$
+c. $1-e^{-2\pi}$
+d. $1-e^{-1/\sqrt\pi}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\varphi(x)\varphi(y)$ is the standard bivariate normal density; integrated over a disc of radius $r$ it gives $1-e^{-r^2/2}$. Unit area $\pi r^2=1\Rightarrow r^2=1/\pi$, so the value is $1-e^{-1/(2\pi)}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 3 items (Q8–Q10):**
+
+The joint pdf of $X$ and $Y$ is $f(x,y)=\dfrac{1}{\sqrt{2\pi y}}\,e^{-\frac{1}{2y}(x-12y)^2}$, $-\infty<x<\infty$, $0<y<1$. (So $X\mid Y=y\sim N(12y,\,y)$ and $Y\sim U(0,1)$.)
+:::
+
+**8.** What is $E(X)$?
+
+a. 1
+b. 2
+c. 4
+d. 6
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X)=E(E(X\mid Y))=E(12Y)=12\cdot\tfrac12=6.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**9.** What is $\mathrm{Var}(X)$?
+
+a. 1
+b. 2
+c. 12
+d. 12.5
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Var}(X)=E(\mathrm{Var}(X\mid Y))+\mathrm{Var}(E(X\mid Y))=E(Y)+\mathrm{Var}(12Y)=\tfrac12+144\cdot\tfrac1{12}=\tfrac12+12=12.5.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**10.** What is $\mathrm{Cov}(X,Y)$?
+
+a. 1
+b. 2
+c. 2.5
+d. 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Cov}(X,Y)=\mathrm{Cov}(E(X\mid Y),Y)=\mathrm{Cov}(12Y,Y)=12\,\mathrm{Var}(Y)=12\cdot\tfrac1{12}=1.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**11.** If $X\sim$ Binomial$(10,\tfrac14)$, what is the third cumulant of $Y=10-X$?
+
+a. $-\dfrac{15}{16}$
+b. $\dfrac{15}{16}$
+c. $\dfrac58$
+d. $\dfrac{5}{16}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Third cumulant of a binomial is $np(1-p)(1-2p)=10\cdot\tfrac14\cdot\tfrac34\cdot\tfrac12=\tfrac{15}{16}$. Since $\kappa_3(10-X)=(-1)^3\kappa_3(X)=-\tfrac{15}{16}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**12.** If $X,Y,Z$ are i.i.d. exponential(1), the distribution of $(X+Y+Z)/3$ is:
+
+a. Exponential(1/3)
+b. Exponential(3)
+c. Gamma$(n=3,\lambda=1/3)$
+d. Gamma$(n=3,\lambda=3)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X+Y+Z\sim$ Gamma$(3,1)$; dividing by 3 scales the rate to 3: $(X+Y+Z)/3\sim$ Gamma$(n=3,\lambda=3).$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**13.** If $X$ takes non-negative integer values and $P(s)=E(s^X)$, what is $\displaystyle\sum_{n=0}^\infty s^{2n}P(X\le n)$?
+
+a. $\dfrac{P(\sqrt s)}{1-s^2}$
+b. $\dfrac{P(s)}{1-s^2}$
+c. $\dfrac{P(s^2)}{1-s^2}$
+d. $\dfrac{P(\sqrt s)}{1-s}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Swapping the order: $\sum_{n}s^{2n}\sum_{k\le n}p_k=\sum_k p_k\sum_{n\ge k}s^{2n}=\sum_k p_k\dfrac{s^{2k}}{1-s^2}=\dfrac{P(s^2)}{1-s^2}.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**14.** If $X$ takes non-negative integer values with $E(X)=\mu$, $\mathrm{Var}(X)=\sigma^2$, what is $2\displaystyle\sum_{x=0}^\infty xP(X>x)$?
+
+a. $\sigma^2+\mu^2$
+b. $\sigma^2+\mu^2-\mu$
+c. $(\sigma^2-\mu)/2$
+d. $(\sigma^2+\mu^2-\mu)/2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Using $E(X^2)=\sum_x(2x+1)P(X>x)=2\sum_x xP(X>x)+E(X)$, we get $2\sum_x xP(X>x)=E(X^2)-E(X)=(\sigma^2+\mu^2)-\mu.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 3 items (Q15–Q17):**
+
+The joint pmf of $X$ and $Y$ ($X\in\{-1,0,1\}$, $Y\in\{-2,-1,0,1,2\}$):
+
+| $X\backslash Y$ | −2 | −1 | 0 | 1 | 2 |
+|---|---|---|---|---|---|
+| −1 | $\theta$ | $2\theta$ | $3\theta$ | $\theta$ | $\theta$ |
+| 0 | $2\theta$ | $3\theta$ | $\theta$ | 0 | 0 |
+| 1 | $\theta$ | $\theta$ | $\theta$ | $\theta$ | $2\theta$ |
+
+where $0<\theta<1$ (here $\sum=21\theta=1$, so $\theta=1/21$).
+:::
+
+**15.** What is the moment generating function of $X\mid Y=2$?
+
+a. $\dfrac{e^{-t}+2e^{t}}{3}$
+b. $\dfrac{1+e^{-t}+e^{t}}{3}$
+c. $\dfrac{2e^{-t}+e^{t}}{3}$
+d. $(1-2t)^{-1}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Column $Y=2$: $P(X=-1)=\theta$, $P(X=1)=2\theta$, total $3\theta$; so $P(X=-1\mid Y=2)=\tfrac13$, $P(X=1\mid Y=2)=\tfrac23$. Hence $M(t)=\tfrac13 e^{-t}+\tfrac23 e^{t}=\dfrac{e^{-t}+2e^{t}}{3}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**16.** What is $\mathrm{Var}(X\mid Y=2)$?
+
+a. 1/3
+b. 2/3
+c. 8/9
+d. 2/9
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X\mid Y=2)=\tfrac13(-1)+\tfrac23(1)=\tfrac13$; $E(X^2\mid Y=2)=1$. $\mathrm{Var}=1-\tfrac19=\tfrac89.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**17.** What is $E(XY\mid Y=2)$?
+
+a. 1
+b. 1/3
+c. 2/3
+d. 8/9
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(XY\mid Y=2)=2\,E(X\mid Y=2)=2\cdot\tfrac13=\tfrac23.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 3 items (Q18–Q20):**
+
+Joint pdf $f(x,y)=\dfrac{\lambda x^{12}}{(1+xy)^{20}}$, $x>0,\ y>1$ (and 0 otherwise), where $B(m,n)=\int_0^1 x^{m-1}(1-x)^{n-1}dx$.
+:::
+
+**18.** What is the value of $\lambda$?
+
+a. $\dfrac{1}{B(12,7)}$
+b. $\dfrac{19}{B(12,7)}$
+c. $\dfrac{7}{B(12,7)}$
+d. $\dfrac{84}{B(12,7)}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Integrating over $y>1$: $\int_1^\infty(1+xy)^{-20}dy=\dfrac{(1+x)^{-19}}{19x}$. Then $\int_0^\infty\dfrac{\lambda}{19}x^{11}(1+x)^{-19}dx=\dfrac{\lambda}{19}B(12,7)=1$, so $\lambda=\dfrac{19}{B(12,7)}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**19.** What is the marginal distribution of $X$?
+
+a. Beta Type-II with parameters (12, 7)
+b. Beta Type-II with parameters (13, 7)
+c. Beta Type-I with parameters (12, 7)
+d. Beta Type-I with parameters (13, 7)
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f_X(x)=\dfrac{\lambda}{19}x^{11}(1+x)^{-19}=\dfrac{x^{12-1}}{B(12,7)(1+x)^{12+7}}$, which is the **Beta Type-II (beta-prime)** density with parameters $(12,7)$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**20.** The marginal distribution of $Y$ has pdf:
+
+a. $\dfrac{7}{y^8}$, $y>1$
+b. $\dfrac{11}{y^{12}}$, $y>1$
+c. $\dfrac{18}{y^{19}}$, $y>1$
+d. $\dfrac{12}{y^{13}}$, $y>1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Substituting $u=xy$: $f_Y(y)=\dfrac{\lambda}{y^{13}}\int_0^\infty\dfrac{u^{12}}{(1+u)^{20}}du=\dfrac{\lambda B(13,7)}{y^{13}}=\dfrac{12}{y^{13}}$ for $y>1.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**21.** Which are examples of data condensing? (1) Data array; (2) Frequency distribution; (3) Histogram; (4) Ogives.
+
+a. 1, 2 and 4 only
+b. 1 and 3 only
+c. 2, 3 and 4 only
+d. 1, 2, 3 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+A frequency distribution condenses raw data into classes, and histograms and ogives display that condensed (grouped) data. A plain data array merely re-orders the observations without reducing them, so it is not condensation.
+
+::: {.answer}
+**✓ Correct answer: c** *(verify)*
+:::
+::::
+
+* * *
+
+**22.** For $X=2,5,0,6,3,8,1,3,0,2$, what is $\mathrm{Var}(2X+2)$?
+
+a. 24.8
+b. 26.8
+c. 28.8
+d. 29.6
+
+:::: {.callout-note collapse="true" title="Solution"}
+Mean $=3$; $\mathrm{Var}(X)=\tfrac{152}{10}-9=6.2$. $\mathrm{Var}(2X+2)=4\,\mathrm{Var}(X)=24.8.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**23.** What is the 3rd central moment of Binomial$(10,\tfrac12)$?
+
+a. 25
+b. 5
+c. 2.5
+d. 0
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mu_3=np(1-p)(1-2p)=10\cdot\tfrac12\cdot\tfrac12\cdot(1-1)=0$ (symmetric distribution).
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**24.** For the contingency table (Male: 30 skilled, 30 unskilled; Female: 20 skilled, 20 unskilled), what is $\chi^2$ for association between gender and nature of work?
+
+a. 50
+b. 16.66
+c. 12.07
+d. 0
+
+:::: {.callout-note collapse="true" title="Solution"}
+Row totals $60,40$; column totals $50,50$; $N=100$. Expected frequencies equal the observed values exactly ($30,30,20,20$), so $\chi^2=0$ — gender and nature of work are independent here.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**25.** If $\mathrm{Var}(X)=4$, $\mathrm{Cov}(X,Y)=32$ and $r(X,Y)=0.8$, what is $V(Y)$?
+
+a. 400
+b. 200
+c. $200\sqrt2$
+d. $400\sqrt2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$r=\dfrac{\mathrm{Cov}}{\sqrt{V(X)V(Y)}}\Rightarrow0.8=\dfrac{32}{2\sqrt{V(Y)}}\Rightarrow\sqrt{V(Y)}=20\Rightarrow V(Y)=400.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 5 items (Q26–…):**
+
+The bivariate normal pdf is $f(x,y)=\lambda e^{-(2x^2+3xy+4y^2-7x-11y)}$, $-\infty<x,y<\infty$.
+:::
+
+**26.** What is the value of $E(X)+E(Y)+3$?
+
+a. 0
+b. 1
+c. 4
+d. 5
+
+:::: {.callout-note collapse="true" title="Solution"}
+The mean equals the mode: minimise the exponent. $\partial_x:4x+3y-7=0$, $\partial_y:3x+8y-11=0\Rightarrow x=1,\ y=1$. So $E(X)+E(Y)+3=1+1+3=5.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**27.** What is the value of $23(\mathrm{Var}(X)+\mathrm{Var}(Y))$? *(continuation of Q26 bivariate normal)*
+
+a. 4
+b. 8
+c. 12
+d. 17
+
+:::: {.callout-note collapse="true" title="Solution"}
+From the exponent, $\Sigma^{-1}=\begin{pmatrix}4&3\\3&8\end{pmatrix}$, so $\Sigma=\frac{1}{23}\begin{pmatrix}8&-3\\-3&4\end{pmatrix}$: $\mathrm{Var}(X)=\tfrac{8}{23}$, $\mathrm{Var}(Y)=\tfrac{4}{23}$. Thus $23(\tfrac{8}{23}+\tfrac{4}{23})=12.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**28.** If $r$ is the correlation between $X$ and $Y$, what is $\sqrt2\,r$?
+
+a. $-\dfrac34$
+b. $-\dfrac14$
+c. $-\dfrac{1}{\sqrt2}$
+d. $-\dfrac12$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$r=\dfrac{-3/23}{\sqrt{(8/23)(4/23)}}=\dfrac{-3}{\sqrt{32}}=-\dfrac{3}{4\sqrt2}$, so $\sqrt2\,r=-\tfrac34.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**29.** What is the distribution of $Y\mid X=x$?
+
+a. $N\!\left(\dfrac{11-3x}{8},\dfrac18\right)$
+b. $N\!\left(1,\dfrac18\right)$
+c. $N\!\left(\dfrac{1+x}{2},\dfrac18\right)$
+d. $N\!\left(\dfrac{4-3x}{8},\dfrac78\right)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Completing the square in $y$ in the exponent $4y^2+(3x-11)y$ gives conditional mean $\dfrac{11-3x}{8}$ and conditional variance $\dfrac{1}{2\cdot4}=\dfrac18.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**30.** If $E(X)=\mu_1$ and $E(Y)=\mu_2$, what is $2\pi f(\mu_1,\mu_2)$?
+
+a. $\sqrt{23}$
+b. $\sqrt6$
+c. $4\sqrt2$
+d. $16\sqrt2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+At the mean, $f(\mu_1,\mu_2)=\dfrac{1}{2\pi\sqrt{|\Sigma|}}$ with $|\Sigma|=1/23$, so $2\pi f(\mu)=\sqrt{23}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**31.** If $(X,Y)\sim$ BVN$(0,0,1,1;\rho)$, what is $\dfrac{E((Y-\rho X)^4\mid X)}{(1-\rho^2)^2}$?
+
+a. 1
+b. 3
+c. 9
+d. 81
+
+:::: {.callout-note collapse="true" title="Solution"}
+$Y-\rho X\mid X\sim N(0,1-\rho^2)$, so $E((Y-\rho X)^4\mid X)=3(1-\rho^2)^2$; dividing gives 3.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**32.** For $h$ families each with $k$ members, the range of the intra-class correlation coefficient $\rho$ is:
+
+a. 0 to 1
+b. −1 to 1
+c. $-1/(k-1)$ to 0
+d. $-1/(k-1)$ to 1
+
+:::: {.callout-note collapse="true" title="Solution"}
+The intra-class correlation is bounded below by $-1/(k-1)$ (so that the within-family covariance matrix stays positive semi-definite) and above by 1.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**33.** The correlation between heights of fathers and sons from a sample of 900 is 0.67. What is the standard error?
+
+a. 0.018
+b. 0.04
+c. 0.18
+d. 1.8
+
+:::: {.callout-note collapse="true" title="Solution"}
+$SE(r)=\dfrac{1-r^2}{\sqrt n}=\dfrac{1-0.4489}{30}=0.0184\approx0.018.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**34.** Mean height from $n=100$ is 64 inches, $\sigma=3$ known. 95% CI for the population mean? ($Z_{0.025}=2$)
+
+a. (63.4, 64.6)
+b. (63.1, 64.1)
+c. (62.8, 65.8)
+d. (62, 66)
+
+:::: {.callout-note collapse="true" title="Solution"}
+$64\pm2\cdot\dfrac{3}{\sqrt{100}}=64\pm0.6=(63.4,\ 64.6).$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**35.** In an art school, 380 of 800 children are singers. If $E$ is the standard error of the proportion, what is $1280000\,E^2$?
+
+a. 39.9
+b. 399
+c. 3990
+d. 4399
+
+:::: {.callout-note collapse="true" title="Solution"}
+$p=0.475,\ E^2=\dfrac{pq}{n}=\dfrac{0.475\times0.525}{800}$. Then $1280000\,E^2=1280000\times\dfrac{0.249375}{800}=399.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**36.** For a sample of size $n$ from $N(\mu,\sigma^2)$, the distribution of $\dfrac{(n-1)s^2}{\sigma^2}$ is:
+
+a. Chi-square with $(n-1)$ df
+b. Chi-square with $n$ df
+c. Student-$t$ with $(n-1)$ df
+d. Student-$t$ with $n$ df
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\dfrac{(n-1)s^2}{\sigma^2}\sim\chi^2_{n-1}$ (standard sampling result).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**37.** Two least-squares models: E1 $Y=3X+5$ with residual SS $15.48$; E2 $Y=-X^2+8X+2$ with residual SS $13.36$. Estimated $Y$ for $X=6$?
+
+a. 4.5
+b. 14
+c. 18.5
+d. 23
+
+:::: {.callout-note collapse="true" title="Solution"}
+E2 has the smaller residual sum of squares ($13.36<15.48$), so it fits better. At $X=6$: $Y=-36+48+2=14.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**38.** For a sample from $N(\mu_0,\sigma^2)$ with sample mean $\bar X$, the distribution of $\dfrac{\bar X-\mu_0}{\sigma/\sqrt n}$ is:
+
+a. $N(0,1)$
+b. $t$ with $n$ df
+c. $t$ with $(n-1)$ df
+d. $\chi^2$ with $(n-1)$ df
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\sigma$ known, $\dfrac{\bar X-\mu_0}{\sigma/\sqrt n}\sim N(0,1).$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q39–Q40):**
+
+$(X,Y)\sim$ BVN$(0,0,1,1;\rho)$.
+:::
+
+**39.** What is the value of $\mathrm{Cov}(Y-\rho X,\ X)$?
+
+a. 0
+b. 0.5
+c. 0.75
+d. 1
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Cov}(Y-\rho X,X)=\mathrm{Cov}(Y,X)-\rho\mathrm{Var}(X)=\rho-\rho=0.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**40.** What is the moment generating function of $X^2+Y^2-2\rho XY$?
+
+a. $(1-2t)^{-1}$
+b. $(1-2\rho t)^{-1}$
+c. $(1-2t+2\rho^2 t)^{-1}$
+d. $(1-2t+2\rho t)^{-1}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X^2+Y^2-2\rho XY=(1-\rho^2)\,(X,Y)\Sigma^{-1}(X,Y)'\sim(1-\rho^2)\chi^2_2$. The MGF of $\chi^2_2$ is $(1-2u)^{-1}$, so with $u=(1-\rho^2)t$ the MGF is $(1-2(1-\rho^2)t)^{-1}=(1-2t+2\rho^2t)^{-1}.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**41.** What is the minimum number of arguments required to find the third divided difference of $f(x)=x^3-2x+1$?
+
+a. 2
+b. 3
+c. 4
+d. 5
+
+:::: {.callout-note collapse="true" title="Solution"}
+The $r$-th divided difference needs $r+1$ points; the third needs $4.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**42.** What is the second divided difference $\Delta^2_{y,z}\,x^3$ (of $t^3$ at nodes $x,y,z$)?
+
+a. $\dfrac1x+\dfrac1y+\dfrac1z$
+b. $x+y+z$
+c. $x^2+y^2+z^2$
+d. $\dfrac1{x^2}+\dfrac1{y^2}+\dfrac1{z^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For $f(t)=t^n$, the $k$-th divided difference equals the complete homogeneous symmetric polynomial of degree $n-k$ in the nodes. For $n=3,k=2$ that is degree 1: $x+y+z.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**43.** $U(x)$ is a cubic with $U(0)+U(4)=72$ and $U(1)+U(3)=42$. Find $U(2)$ ($h=1$).
+
+a. 1
+b. 2
+c. 4
+d. 16
+
+:::: {.callout-note collapse="true" title="Solution"}
+$U(2)$ is the combination $-\tfrac16[U(0)+U(4)]+\tfrac23[U(1)+U(3)]=-\tfrac16(72)+\tfrac23(42)=-12+28=16.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**44.** If the differencing interval is $h$, what is $(x^2+hx+1)\tan(\Delta\tan^{-1}x)$?
+
+a. 1
+b. $h$
+c. $h+1$
+d. $h^2+1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\tan(\Delta\tan^{-1}x)=\tan(\tan^{-1}(x+h)-\tan^{-1}x)=\dfrac{h}{1+x(x+h)}$. Multiplying by $(x^2+hx+1)$ gives $h.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**45.** With $x^{(r)}=x(x-1)\cdots(x-(r-1))$, what is the coefficient of $x^4$ in $2x^{(5)}-5x^{(4)}+3x^{(3)}+2x^{(2)}+1$?
+
+a. 2
+b. −1
+c. −10
+d. −25
+
+:::: {.callout-note collapse="true" title="Solution"}
+Coefficient of $x^4$ in $x^{(5)}$ is $-10$ (sum $0+1+2+3+4$) and in $x^{(4)}$ is $1$. So $2(-10)-5(1)=-25.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**46.** For equi-spaced tabular data, the error for linear interpolation is bounded by one-eighth of the:
+
+a. first difference
+b. second difference
+c. third difference
+d. fourth difference
+
+:::: {.callout-note collapse="true" title="Solution"}
+The linear interpolation error bound is $\dfrac18$ of the maximum second difference.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**47.** $\int_0^1 x^3\,dx$ by the trapezoidal rule with step $h$ has error:
+
+a. $h^2/12$
+b. $h^2/6$
+c. $h^2/4$
+d. $h^2/3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+By Euler–Maclaurin, the composite trapezoidal error is $-\dfrac{h^2}{12}[f'(1)-f'(0)]=-\dfrac{h^2}{12}(3-0)=-\dfrac{h^2}{4}.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**48.** For what $b$ does $\int_0^h f(x)\,dx=ahf(0)+bhf(h/3)+chf(h)$ hold exactly for the highest-degree polynomial?
+
+a. 1
+b. 3/4
+c. 1/2
+d. 0
+
+:::: {.callout-note collapse="true" title="Solution"}
+Matching $f=1,x,x^2$ gives $a+b+c=1,\ \tfrac b3+c=\tfrac12,\ \tfrac b9+c=\tfrac13$, solved by $a=0,\ b=\tfrac34,\ c=\tfrac14.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**49.** What is $\Delta^6\big((1-x)(1-3x^2)(1-4x^3)\big)$ with interval 1?
+
+a. 8640
+b. 2160
+c. −2160
+d. −8640
+
+:::: {.callout-note collapse="true" title="Solution"}
+The product is a degree-6 polynomial with leading term $-12x^6$; $\Delta^6$ of a degree-6 polynomial is $(\text{leading coef})\cdot6!=-12\cdot720=-8640.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**50.** If $\delta=\sqrt E-\tfrac{1}{\sqrt E}$ and $\mu=\tfrac12(\sqrt E+\tfrac{1}{\sqrt E})$, what is $2\sqrt{1+\delta^2\mu^2}\;y_x$?
+
+a. $y_{x+2}-2y_{x+1}+y_x$
+b. $y_{x+1}-y_{x-1}$
+c. $y_{x+1}+y_{x-1}$
+d. $y_{x+2}-y_x$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Since $\mu^2=1+\tfrac{\delta^2}{4}$, $1+\delta^2\mu^2=(1+\tfrac{\delta^2}{2})^2$, so $2\sqrt{1+\delta^2\mu^2}\,y_x=(2+\delta^2)y_x=2y_x+(y_{x+1}-2y_x+y_{x-1})=y_{x+1}+y_{x-1}.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q51–Q52):**
+
+$u_3=4.8,\ u_4=8.4,\ u_5=14.5,\ u_6=23.6,\ u_7=36.2,\ u_8=52.8,\ u_9=73.9$ (a cubic in the index).
+:::
+
+**51.** What is $u_2$ by the Newton–Gregory forward difference formula?
+
+a. 3.1
+b. 3.2
+c. 3.3
+d. 3.4
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\Delta u_3=3.6,\ \Delta^2u_3=2.5,\ \Delta^3u_3=0.5$ and $p=-1$: $u_2=4.8-3.6+2.5-0.5=3.2.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**52.** What is $u_{8.5}$ by the Newton–Gregory backward difference formula?
+
+a. 62.75
+b. 64.75
+c. 66.75
+d. 68.75
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\nabla u_9=21.1,\ \nabla^2u_9=4.5,\ \nabla^3u_9=0.5$ and $p=-0.5$: $u_{8.5}=73.9-10.55-0.5625-0.031\approx62.75.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**53.** For $t_0=0<t_1<\dots<t_n=1$ (not equi-spaced) with $f(t_i)$ given, which quadrature applies to $\int_0^1 f\,dx$?
+
+a. Trapezoidal rule
+b. Simpson's one-third rule
+c. Simpson's three-eighth rule
+d. No quadrature formula
+
+:::: {.callout-note collapse="true" title="Solution"}
+Only the trapezoidal rule works directly for **unequally spaced** nodes; Simpson's rules require equal spacing.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**54.** $f(t/10)$ given for $t=0,\dots,5$ and $f(t/20)$ for $t=11,\dots,20$. Which formula computes $\int_0^1 f\,dx$?
+
+a. Trapezoidal rule only
+b. Simpson's one-third rule only
+c. Simpson's three-eighth rule
+d. Trapezoidal rule or a combination of Trapezoidal and Simpson's one-third rule
+
+:::: {.callout-note collapse="true" title="Solution"}
+The two blocks have different step sizes (0.1 and 0.05) with a gap, and each has an odd number of sub-intervals, so pure Simpson's rule cannot be applied throughout; a trapezoidal rule or a mix of trapezoidal and Simpson's $\tfrac13$ is used.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**55.** For equi-spaced arguments (interval $h$): (1) $x^{(-r)}=\dfrac{2}{(x+rh)^{(r)}}$; (2) $\Delta^m x^{(-r)}=r(r+1)(r+2)\cdots(r+m)\,h^m x^{(-r-m)}$ for $m\le r$. Which is/are correct?
+
+a. 1 only
+b. 2 only
+c. Both 1 and 2
+d. Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+The reciprocal factorial is $x^{(-r)}=\dfrac{1}{(x+rh)^{(r)}}$ (no factor 2), so (1) is wrong. The correct difference is $\Delta^m x^{(-r)}=(-1)^m r(r+1)\cdots(r+m-1)h^m x^{(-r-m)}$ — the sign and product range in (2) are wrong. Neither holds as written.
+
+::: {.answer}
+**✓ Correct answer: d** *(verify)*
+:::
+::::
+
+* * *
+
+**56.** Which of these are valid? (1) $\Delta(u_xv_x)=u_x\Delta v_x+v_{x+1}\Delta u_x$; (2) $\Delta(u_xv_x)=v_x\Delta u_x+u_{x+1}\Delta v_x$.
+
+a. 1 only
+b. 2 only
+c. Both 1 and 2
+d. Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+Expanding $\Delta(u_xv_x)=u_{x+1}v_{x+1}-u_xv_x$ two ways gives both forms — the finite-difference product rule holds with either factor shifted.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**57.** Euler's method for $\tfrac{dy}{dx}=\lambda y$, $y(0)=1$, $\lambda<0$, is absolutely stable for step $h$ satisfying:
+
+a. $-2<\lambda h<2$
+b. $0<\lambda h<2$
+c. $-1<\lambda h<1$
+d. $-2<\lambda h<0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Euler gives $y_{n+1}=(1+\lambda h)y_n$; stability needs $|1+\lambda h|<1$, i.e. $-2<\lambda h<0$ (with $\lambda<0$).
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**58.** Classical RK4 applied to $\tfrac{dy}{dx}=-y$, $y(0)=1$, one step $h$, gives:
+
+a. $1-h+\tfrac{h^2}{2}$
+b. $1+h+\tfrac{h^2}{2}+\tfrac{h^3}{6}+\tfrac{h^4}{24}$
+c. $1-h+\tfrac{h^2}{2}-\tfrac{h^3}{6}+\tfrac{h^4}{24}$
+d. $1-h-\tfrac{h^2}{2}-\tfrac{h^3}{6}-\tfrac{h^4}{24}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+RK4 reproduces the Taylor expansion of $e^{-h}$ through $h^4$: $1-h+\tfrac{h^2}{2}-\tfrac{h^3}{6}+\tfrac{h^4}{24}.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q59–Q60):**
+
+The series $12, 40, 90, 168, 280, 432,\dots$; $f(x)$ is the polynomial of least degree fitting it.
+:::
+
+**59.** What is the degree of $f(x)$?
+
+a. 2
+b. 3
+c. 4
+d. 5
+
+:::: {.callout-note collapse="true" title="Solution"}
+Third differences are constant ($6,6,6$), so $f$ is a cubic ($f(x)=x(x+2)(x+3)$).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**60.** What is the constant term in $f(x)$?
+
+a. 0
+b. 1
+c. 8
+d. 12
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f(x)=x^3+5x^2+6x=x(x+2)(x+3)$, so the constant term $f(0)=0.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**61.** On CISC and RISC: (1) CISC instructions are variable length; (2) RISC supports parallel processing; (3) ARM is based on RISC. Which are correct?
+
+a. 1 and 2 only
+b. 2 and 3 only
+c. 1 and 3 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+CISC uses variable-length instructions (1); RISC's simple fixed instructions enable pipelining/parallelism (2); ARM (Advanced RISC Machine) is a RISC architecture (3). All three hold.
+
+::: {.answer}
+**✓ Correct answer: d** *(verify — "AMO" read as ARM)*
+:::
+::::
+
+* * *
+
+**62.** Which are audio file formats? (1) MPEG; (2) WAV; (3) TIFF; (4) WMA.
+
+a. 1, 2 and 3
+b. 1, 2 and 4
+c. 1, 3 and 4
+d. 2, 3 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+MPEG (audio layers), WAV and WMA are audio formats; TIFF is an **image** format.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**63.** The technique of dividing physical memory into multiple blocks is known as:
+
+a. Paging
+b. Segmentation
+c. Fragmentation
+d. Swapping
+
+:::: {.callout-note collapse="true" title="Solution"}
+Paging divides physical memory into fixed-size blocks (frames).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**64.** Which are Application-Layer protocols? (1) SMTP; (2) FTP; (3) DHCP; (4) IP; (5) TCP.
+
+a. 1, 2 and 3
+b. 1, 3 and 4
+c. 1, 3 and 5
+d. 3, 4 and 5
+
+:::: {.callout-note collapse="true" title="Solution"}
+SMTP, FTP and DHCP are application-layer; IP is network-layer and TCP is transport-layer.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**65.** On cache memory: (1) cache size is always higher than RAM; (2) cache is faster than RAM but slower than CPU registers; (3) effectiveness is measured by hit rate. Which are correct?
+
+a. 1 and 3 only
+b. 2 and 3 only
+c. 1 and 2 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Cache is **smaller** than RAM (1 false). It is faster than RAM but slower than registers (2 true), and its effectiveness is measured by the hit rate (3 true).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**66.** Which OS responds to an event within a predetermined time?
+
+a. Time Sharing OS
+b. Embedded OS
+c. Real-time OS
+d. Batch OS
+
+:::: {.callout-note collapse="true" title="Solution"}
+A real-time operating system guarantees a response within a fixed deadline.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**67.** Consider: (1) if $(110)_X=(1100)_2$ then $X=3$; (2) the Gray code of $(01010010)_2$ is $(01111011)$. Which is/are correct?
+
+a. 1 only
+b. 2 only
+c. Both 1 and 2
+d. Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(1100)_2=12$ and $(110)_X=X^2+X=12\Rightarrow X=3$ (1 true). Gray-coding $01010010$ (MSB kept, each later bit XOR the previous binary bit) gives $01111011$ (2 true).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**68.** Division of a computer program into functions and modules is a vital feature of:
+
+a. Assembly language
+b. Machine language
+c. Structural language
+d. Low level language
+
+:::: {.callout-note collapse="true" title="Solution"}
+Structured (structural) programming languages organise a program into functions and modules.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**69.** Which operating system is open source?
+
+a. Windows 10
+b. iOS 16
+c. Linux
+d. MS-DOS
+
+:::: {.callout-note collapse="true" title="Solution"}
+Linux is open source.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**70.** Consider: (1) TCP/IP is the communication protocol of the Internet; (2) a NIC connects a computer to the Internet; (3) the IP address is the hardware address uniquely assigned to every computer. Which are correct?
+
+a. 1 and 2 only
+b. 2 and 3 only
+c. 1 and 3 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) and (2) are true. The **hardware** address is the MAC address; the IP address is a logical address — so (3) is false.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**71.** On SQL: (1) SQL can execute queries against a database; (2) SQL can update records; (3) SQL query automatically eliminates duplicates. Which are correct?
+
+a. 1 and 2 only
+b. 2 and 3 only
+c. 1 and 3 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+SQL queries and updates databases (1, 2 true). Duplicates are removed only when `DISTINCT` is used — not automatically (3 false).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**72.** Which are correct? (1) Encryption converts cipher text into plain text; (2) a digital signature employs private and public keys; (3) secret-key cryptography uses a single key for both encryption and decryption.
+
+a. 2 only
+b. 2 and 3 only
+c. 3 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Encryption converts plain text **into** cipher text, not the reverse (1 false). Digital signatures use a public/private key pair (2 true); symmetric (secret-key) cryptography uses one shared key (3 true).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**73.** A device that converts a digital signal into analog and vice-versa is known as:
+
+a. Network switch
+b. Modem
+c. Network hub
+d. Network router
+
+:::: {.callout-note collapse="true" title="Solution"}
+A modem **mo**dulates/**dem**odulates between digital and analog signals.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**74.** Which is the core component of UNIX?
+
+a. Shell
+b. Kernel
+c. Process
+d. Directories
+
+:::: {.callout-note collapse="true" title="Solution"}
+The kernel is the core of the UNIX operating system.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**75.** Which device recognizes the characters in supermarkets?
+
+a. OCR device only
+b. OMR device only
+c. MICR device
+d. Both OCR and OMR devices
+
+:::: {.callout-note collapse="true" title="Solution"}
+Optical Character Recognition (OCR) reads printed characters; OMR reads marks and MICR reads magnetic ink (cheques).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**76.** RISC is preferred to CISC because of: (1) compact size; (2) small instruction set; (3) executing multiple clock cycles. Which are correct?
+
+a. 1 and 2 only
+b. 2 and 3 only
+c. 1 and 3 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+RISC has a small instruction set (2) and a compact, simple design (1). It executes instructions ideally in a **single** clock cycle, so (3) — multiple cycles — is a CISC characteristic, not a RISC advantage.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**77.** Which sorting algorithms are stable? (1) Bubble sort; (2) Quick sort; (3) Merge sort; (4) Insertion sort.
+
+a. 1, 2 and 3
+b. 1, 2 and 4
+c. 1, 3 and 4
+d. 2, 3 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+Bubble, merge and insertion sorts are stable; standard quick sort is **not** stable.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**78.** Consider: (1) software-development steps remain the same irrespective of the OS; (2) if a program uses `exp()`, its object code is taken from the `math` library and linked to the main program. Which is/are correct?
+
+a. 1 only
+b. 2 only
+c. Both 1 and 2
+d. Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+The software-development life cycle is OS-independent (1 true), and library functions such as `exp()` are linked from the math library (2 true).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**79.** What is the hexadecimal equivalent of the octal number 6251?
+
+a. 9CA
+b. AC9
+c. DB9
+d. CA9
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(6251)_8=3241_{10}=(CA9)_{16}.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**80.** Which are firewall-related terminology? (1) Gateway; (2) Proxy server; (3) Screening routers.
+
+a. 1 and 2 only
+b. 2 and 3 only
+c. 1 and 3 only
+d. 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Gateways, proxy servers and screening routers are all firewall components/architectures.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::

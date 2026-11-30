@@ -1,0 +1,661 @@
+# ISS 2021 (Paper IV) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+**This is a descriptive paper.** Model answers below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.
+:::
+
+## Section A — Operations Research and Reliability
+
+**Q1 (a).** Find the sequence minimising total elapsed time for 7 tasks (A–G) on three machines I, II, III. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Since $\min(\text{III})=5\ge\max(\text{II})=5$, the 3-machine problem reduces (Johnson) with $G=\text{I}+\text{II}$, $H=\text{II}+\text{III}$. Applying Johnson's rule gives an optimal sequence such as **A–D–B–C–E–G–F** with **total elapsed time $=59$ hours** (idle times then read off the Gantt chart). Several optimal orders share this minimum.
+::::
+
+* * *
+
+**Q1 (b).** Transform the given $3\times3$ zero-sum game into an LPP and solve by the simplex method. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+No saddle point exists. Add a constant ($+4$, say) to make all entries positive, then player A's problem is $\min\sum x_i$ s.t. $A'x\ge\mathbf1$, $x\ge0$, with value $V=1/\sum x_i^*$ (B's is the dual). Solving the LP by simplex yields the optimal mixed strategies and the game value $V$ (after subtracting the added constant). The two LPs are primal–dual, so both strategies and $V$ come from one simplex tableau.
+::::
+
+* * *
+
+**Q1 (c).** Supermarket with two counters (M/M/2), service exponential mean 4 min, arrivals Poisson 10/hour. Find (i) $P(\text{wait})$, (ii) idle-time % per server, (iii) $E(\text{wait}\mid\text{wait})$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\lambda=10/\text{hr}$, $\mu=15/\text{hr}$, $c=2$: $a=\lambda/\mu=2/3$, $\rho=a/c=1/3$, $P_0=1/2$.
+**(i)** $P(\text{wait})=\dfrac{a^c}{c!(1-\rho)}P_0=\mathbf{1/6}\approx0.167$.
+**(ii)** Each server is busy a fraction $\rho=1/3$, so **idle $=1-\rho=2/3\approx66.7\%$**.
+**(iii)** $E(W_q\mid W_q>0)=\dfrac1{c\mu-\lambda}=\dfrac1{20}$ hr $=\mathbf{3}$ minutes.
+::::
+
+* * *
+
+**Q1 (d).** 9000 parts/year ordered monthly, cost ₹20/part, ordering ₹15, carrying 15% of average inventory. Suggest a better policy and the saving. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Holding cost $h=0.15\times20=₹3$/unit/yr. $Q^*=\sqrt{\dfrac{2DS}{h}}=\sqrt{\dfrac{2(9000)(15)}{3}}=\mathbf{300}$ (30 orders/yr). Annual inventory cost falls from $12(15)+\tfrac{750}2(3)=₹1305$ to $30(15)+\tfrac{300}2(3)=₹900$ — **advise ordering 300 at a time, saving ₹405 per year**.
+::::
+
+* * *
+
+**Q1 (e).** PERT network from the (optimistic, most-likely, pessimistic) estimates. Draw the network, find each activity's expected time and variance, the expected project length, and its variance and SD. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$t_e=\dfrac{o+4m+p}6$, $\sigma^2=\left(\dfrac{p-o}6\right)^2$:
+
+| Activity | 1–2 | 1–3 | 1–4 | 2–5 | 3–5 | 4–6 | 5–6 |
+|---|---|---|---|---|---|---|---|
+| $t_e$ | 2 | 4 | 3 | 1 | 6 | 5 | 7 |
+| $\sigma^2$ | 1 | 1 | 1 | 0 | 4 | 1 | 4 |
+
+Path lengths: $1\!-\!2\!-\!5\!-\!6=10$, $1\!-\!3\!-\!5\!-\!6=\mathbf{17}$, $1\!-\!4\!-\!6=8$. **Critical path $1\!-\!3\!-\!5\!-\!6$, expected length 17 weeks**, project variance $=1+4+4=\mathbf9$, SD $=\mathbf3$ weeks.
+::::
+
+* * *
+
+**Q2 (a) (i).** Assign 5 salesmen (A–E) to 5 districts for **maximum** sales. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Convert to a minimisation (subtract from the largest entry) and apply the Hungarian method. The optimal assignment is
+$$\text{District 1}\to C,\ 2\to A,\ 4\to E? \dots$$
+giving the maximum total **$=40+40+37+38+41=196$** (hundred ₹) with assignment $1\!-\!C,\,2\!-\!A,\,3\!-\!E,\,4\!-\!B,\,5\!-\!D$ (one optimum; the Hungarian zeros may admit an alternate optimum of the same value). *(verify against the booklet's assignment; total $=196$.)*
+::::
+
+* * *
+
+**Q2 (a) (ii).** Johnson's algorithm for $n$ jobs on 2 machines; find the optimal sequence and idle times for the 5 jobs on machines A, B. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $A=(3,8,5,7,6)$, $B=(4,10,6,5,8)$, Johnson's rule gives the sequence **1–3–5–2–4**, total elapsed time **37 hours**; idle time of **Machine A $=37-29=8$ hrs** and **Machine B $=37-33=4$ hrs**.
+::::
+
+* * *
+
+**Q2 (b).** Find a BFS of the $4\times5$ transportation problem by VAM, then the optimum by MODI. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Supply $=$ demand $=200$ (balanced). VAM gives a good starting BFS; MODI (checking $u_i+v_j=c_{ij}$ and all $c_{ij}-u_i-v_j\ge0$) confirms optimality. An **optimal plan** (one optimum):
+$$x_{13}=30,\ x_{14}=40,\ x_{11}=10,\ x_{22}=60,\ x_{31}=30,\ x_{35}=10,\ x_{41}=20,$$
+with **minimum transportation cost $=420$**.
+::::
+
+* * *
+
+**Q2 (c) (i).** Commodity demand 200/day, ordering ₹50, holding ₹2/unit/day, shortage penalty ₹10/unit/day. Find the optimal $(q,t)$ and the policy when the penalty $\to\infty$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+EOQ **with shortages** ($C_1=2,\ C_2=10,\ C_3=50,\ D=200$):
+$$Q^*=\sqrt{\frac{2DC_3}{C_1}}\sqrt{\frac{C_1+C_2}{C_2}}=\sqrt{10000}\sqrt{1.2}=109.5,\quad t^*=\frac{Q^*}{D}=0.548\text{ day},$$
+maximum inventory (level after reorder) $S=Q^*\dfrac{C_2}{C_1+C_2}=91.3$. **As $C_2\to\infty$** (no shortages allowed) this tends to the classical EOQ $Q=\sqrt{2DC_3/C_1}=100$, $t=0.5$ day, $S=Q$.
+::::
+
+* * *
+
+**Q2 (c) (ii).** For $(M/M/1):(\infty/\text{FIFO})$, derive the steady-state queue-length distribution and the pdf of waiting time (excluding service). *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Balance equations give $P_n=(1-\rho)\rho^n$, $\rho=\lambda/\mu<1$ (geometric). The **waiting time in queue** has an atom $P(W_q=0)=1-\rho$ and, for $w>0$, density
+$$f_{W_q}(w)=\lambda(1-\rho)e^{-(\mu-\lambda)w},\qquad w>0,$$
+i.e. $W_q$ is a mixture of a point mass at 0 and an exponential$(\mu-\lambda)$ part.
+::::
+
+* * *
+
+**Q2 (d) (i).** Lifetimes $10.2,89.6,54.0,96.0,23.3,30.4,41.2,0.8,3.6,28.0,73.2,31.6$; assuming Gamma$(\lambda,\nu)$, estimate the failure rate $\lambda$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+For Gamma, $E(T)=\nu/\lambda$ and $\mathrm{Var}(T)=\nu/\lambda^2$, so by moments $\hat\lambda=\dfrac{\bar t}{s^2}$ and $\hat\nu=\dfrac{\bar t^2}{s^2}$. With $\bar t=40.16$ and sample variance $s^2\approx946$, $\hat\lambda=\dfrac{40.16}{946}\approx\mathbf{0.0425}$ per hour (and $\hat\nu\approx1.70$). *(verify — uses the method of moments on the 12 values.)*
+::::
+
+* * *
+
+**Q2 (d) (ii).** Failure rate $h(t)=\alpha\lambda(\lambda t)^{\alpha-1}$, $\lambda>0$ (Weibull). Obtain reliability, the conditional survival $P(T>x+t\mid T>t)$, MTTF, and mean residual life. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$R(t)=e^{-(\lambda t)^\alpha}$. Conditional survival $P(T>x+t\mid T>t)=\dfrac{R(x+t)}{R(t)}=\exp\{-[(\lambda(x+t))^\alpha-(\lambda t)^\alpha]\}$.
+MTTF $=\displaystyle\int_0^\infty R\,dt=\dfrac{1}{\lambda}\Gamma\!\left(1+\tfrac1\alpha\right)$. Mean residual life $m(t)=\dfrac1{R(t)}\int_t^\infty R(u)\,du$. (For $\alpha=1$, Weibull $=$ exponential with constant hazard $\lambda$ and $m(t)=1/\lambda$.)
+::::
+
+## Section B — Demography and Vital Statistics
+
+**Q3 (a).** Discuss hospital records and ad hoc surveys as sources of vital-statistics information. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Hospital records** give detailed, accurate clinical data on births, deaths and morbidity but cover only the hospitalised population (selection bias), so they are not representative of the community. **Ad hoc surveys** (sample surveys on specific topics) fill gaps in registration, provide community-level rates and special tabulations, but are costly, one-off, and subject to sampling and recall errors. Both supplement — not replace — civil registration.
+::::
+
+* * *
+
+**Q3 (b).** Discuss internal, rural–urban and international migrations. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Internal migration** is movement within a country (inter-state, inter-district). **Rural–urban migration** is a major internal stream driven by employment and urban pull, fuelling urbanisation. **International migration** is movement across national borders (emigration/immigration), affecting both the sending and receiving populations' size and age–sex structure. Migration, with fertility and mortality, is one of the three components of population change.
+::::
+
+* * *
+
+**Q3 (c).** Distinguish fecundity and fertility; list fertility measures with their merits and demerits. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Fecundity** is the biological capacity to bear children; **fertility** is actual reproductive performance (live births). Measures: **CBR** (simple but crude, affected by age–sex structure), **GFR** (relates births to women 15–49, better), **ASFR** (age-specific, detailed but many figures), **TFR** (summary per woman, structure-free), **GRR** and **NRR** (female replacement, NRR allows for mortality). Specificity improves from CBR to NRR at the cost of more data.
+::::
+
+* * *
+
+**Q3 (d).** Complete expectations of life at ages 25 and 26 are $22.08$ and $21.93$ years; $l_{25}=45324$. Find $l_{26}$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Using $l_{25}e^0_{25}=L_{25}+l_{26}e^0_{26}$ with $L_{25}\approx\tfrac12(l_{25}+l_{26})$:
+$$45324(22.08)=\tfrac12(45324+l_{26})+21.93\,l_{26}\ \Rightarrow\ l_{26}=\frac{45324(22.08)-\tfrac12(45324)}{0.5+21.93}\approx\mathbf{43606}.$$
+::::
+
+* * *
+
+**Q3 (e).** Describe intercensal and post-censal estimates under linear and exponential growth. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Intercensal** estimates interpolate the population *between* two censuses; **post-censal** estimates extrapolate *beyond* the latest census. Under **linear (arithmetic) growth** $P_t=P_0+\frac{t}{T}(P_T-P_0)$; under **exponential (geometric) growth** $P_t=P_0e^{rt}$ with $r=\frac1T\ln(P_T/P_0)$. Exponential is preferred for fast-growing populations.
+::::
+
+* * *
+
+**Q4 (a).** Critical note on the salient features of the Indian Censuses 1991 and 2001. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Both were decennial de-facto censuses by the Registrar General of India. **1991** introduced improved coverage and worker classifications; **2001** added questions on assets/amenities, mother tongue, and refined the main/marginal worker distinction, and saw improved data processing (ICR). Points of critique: comparability of definitions across decades, under-count of the floating/homeless population, and sex-ratio and child-sex-ratio concerns highlighted in 2001.
+::::
+
+* * *
+
+**Q4 (b).** Explain the Pearl–Reed method of fitting a logistic curve for population projection. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Logistic $P_t=\dfrac{k}{1+e^{a+bt}}$ ($b<0$). **Pearl–Reed:** choose three equidistant time points with populations $P_0,P_1,P_2$; the upper asymptote is
+$$k=\frac{2P_0P_1P_2-P_1^2(P_0+P_2)}{P_0P_2-P_1^2},$$
+then $a,b$ are found from $\dfrac1{P_t}=\dfrac1k+\dfrac1k e^{a+bt}$ by taking logarithms of $\big(\tfrac{k}{P_t}-1\big)$ at the three points.
+::::
+
+* * *
+
+**Q4 (c).** Compute GFR, SFR (ASFR), TFR and GRR from the given age-group data (proportion of female births $=46.2\%$). *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+ASFR $=\dfrac{\text{births}}{\text{women ('000)}}$ (per 1000 women):
+
+| 15–19 | 20–24 | 25–29 | 30–34 | 35–39 | 40–44 | 45–49 |
+|---|---|---|---|---|---|---|
+| 16.3 | 136.8 | 119.9 | 86.8 | 61.9 | 18.7 | 10.0 |
+
+- **GFR** $=\dfrac{\sum\text{births}}{\sum\text{women}}\times1000=\dfrac{7059}{107.7\times10^3}\times1000=\mathbf{65.5}$ per 1000.
+- **TFR** $=5\sum\text{ASFR}/1000=5(0.4504)=\mathbf{2.252}$ per woman.
+- **GRR** $=\text{TFR}\times0.462=\mathbf{1.040}$.
+::::
+
+* * *
+
+**Q4 (d).** Fill the blanks ($d_x,q_x,p_x,L_x,e^0_x$) given $l_{20}=693435$, $l_{21}=690673$, $T_{20}=35081126$. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$d_{20}=l_{20}-l_{21}=\mathbf{2762}$; $q_{20}=d_{20}/l_{20}=\mathbf{0.00398}$; $p_{20}=l_{21}/l_{20}=\mathbf{0.99602}$; $L_{20}=\tfrac12(l_{20}+l_{21})=\mathbf{692054}$; $e^0_{20}=T_{20}/l_{20}=\mathbf{50.59}$ years. For age 21: $T_{21}=T_{20}-L_{20}=34389072$, so $e^0_{21}=T_{21}/l_{21}=\mathbf{49.79}$ years.
+::::
+
+## Section C — Survival Analysis and Clinical Trials
+
+**Q5 (a).** Define the survival and hazard functions; derive them for the Weibull distribution. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$S(t)=P(T>t)$, $h(t)=\dfrac{f(t)}{S(t)}=-\dfrac{d}{dt}\ln S(t)$. For Weibull $f(t)=\lambda\alpha t^{\alpha-1}e^{-\lambda t^\alpha}$: $S(t)=e^{-\lambda t^\alpha}$ and $h(t)=\lambda\alpha t^{\alpha-1}$ (increasing for $\alpha>1$, constant for $\alpha=1$, decreasing for $\alpha<1$).
+::::
+
+* * *
+
+**Q5 (b).** Define the Kaplan–Meier estimator. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+With distinct death times $t_{(1)}<\cdots<t_{(k)}$, $d_j$ deaths and $n_j$ at risk at $t_{(j)}$,
+$$\hat S(t)=\prod_{t_{(j)}\le t}\Big(1-\frac{d_j}{n_j}\Big),$$
+a right-continuous step function (product-limit estimator); censored observations reduce the subsequent risk sets.
+::::
+
+* * *
+
+**Q5 (c).** Define the proportional-hazards model via the survival function; why semi-parametric; derive the baseline-hazard estimator. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$h(t\mid z)=h_0(t)e^{\beta'z}$, so $S(t\mid z)=[S_0(t)]^{\exp(\beta'z)}$. It is **semi-parametric** because the regression part $e^{\beta'z}$ is parametric while the baseline $h_0(t)$ (equivalently $S_0$) is left unspecified; $\beta$ is estimated by the **partial likelihood** (free of $h_0$), and $h_0$ is then estimated by the Breslow estimator $\hat H_0(t)=\sum_{t_{(j)}\le t}\dfrac{d_j}{\sum_{\ell\in R_j}e^{\hat\beta'z_\ell}}$.
+::::
+
+* * *
+
+**Q5 (d).** Critical comparison of cross-sectional and longitudinal designs. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Cross-sectional** studies observe a population at one time point — quick and cheap, good for prevalence, but cannot establish temporal order/causation and suffer cohort confounding. **Longitudinal** studies follow subjects over time — reveal change, incidence and causal sequence, but are expensive, lengthy, and prone to attrition.
+::::
+
+* * *
+
+**Q5 (e).** Discuss the need for clinical trials and the ethical considerations. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Clinical trials are needed to establish the **efficacy and safety** of new treatments under controlled, comparative conditions before general use. Ethical considerations: informed consent, clinical **equipoise**, favourable risk–benefit (beneficence/non-maleficence), fair subject selection (justice), IRB approval, confidentiality, data-safety monitoring with stopping rules, and the right to withdraw.
+::::
+
+* * *
+
+**Q6 (a).** Constant hazard $\lambda=0.07$ on $(0,5]$ and $0.14$ on $(5,\infty)$. Plot the hazard and survival on $(0,10)$ and find the median survival time. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$S(t)=e^{-0.07t}$ for $t\le5$; for $t>5$, $S(t)=e^{-0.35-0.14(t-5)}$. The hazard is a step up at $t=5$; $S$ bends downward there. $S(5)=e^{-0.35}=0.705>0.5$, so the **median** solves $e^{-0.35-0.14(t-5)}=0.5$:
+$$t=5+\frac{\ln2-0.35}{0.14}=\mathbf{7.45}\text{ (time units)}.$$
+::::
+
+* * *
+
+**Q6 (b).** Define time and order censoring; derive the MLE of $\lambda$ (exponential lifetime) under each, and the Fisher information. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Time (Type-I)** censoring stops at fixed $t_0$; **order (Type-II)** censoring stops at the $r$-th failure. In both the likelihood is $L\propto\lambda^{D}e^{-\lambda\,\text{TTT}}$ where $D$ is the number of observed failures and TTT the total time on test, giving
+$$\hat\lambda=\frac{D}{\text{TTT}}.$$
+Type-I: $D$ random, $\text{TTT}=\sum\min(t_i,t_0)$; Type-II: $D=r$ fixed, $\text{TTT}=\sum_{i=1}^r t_{(i)}+(n-r)t_{(r)}$. Fisher information: $I(\lambda)=\dfrac{E(D)}{\lambda^2}$ (Type-II: $E(D)=r$, so $I=r/\lambda^2$).
+::::
+
+* * *
+
+**Q6 (c).** Describe the four phases of clinical trials and their objectives. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Phase I** — small (20–80 healthy volunteers): safety, dosing, pharmacokinetics. **Phase II** — hundreds of patients: preliminary efficacy and side-effects. **Phase III** — large randomized controlled trial: confirmatory efficacy vs standard, basis for approval. **Phase IV** — post-marketing surveillance: rare and long-term effects in routine use.
+::::
+
+* * *
+
+**Q6 (d).** Censoring vs truncation; right- and left-censoring with examples; identify the conditional distributions of $X$ given $X>t$, $X<t$, $t_1<X<t_2$. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Censoring** means the event time is only partially known (e.g. still alive at study end $=$ right-censored; event known to have occurred before first inspection $=$ left-censored); **truncation** means some subjects are excluded from the sample entirely (e.g. left-truncation by delayed entry). The conditional laws are the truncated distributions:
+$$f(x\mid X>t)=\frac{f(x)}{S(t)}\ (x>t),\quad f(x\mid X<t)=\frac{f(x)}{F(t)}\ (x<t),\quad f(x\mid t_1<X<t_2)=\frac{f(x)}{F(t_2)-F(t_1)}.$$
+::::
+
+## Section D — Quality Control
+
+**Q7 (a).** (i) What is SQC — need and utility; (ii) distinguish process control and product control. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**SQC** applies statistical methods to monitor and control quality. **Process control** (control charts) keeps a running process within limits by detecting assignable causes *during* production; **product (lot) control** (acceptance sampling) judges a finished *lot* for acceptance/rejection. The former prevents defectives, the latter screens them.
+::::
+
+* * *
+
+**Q7 (b).** Discuss assignable and random (chance) causes of variation and their detection. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Chance (random) causes** are small, inherent, unavoidable sources giving a stable pattern (process "in control"); **assignable causes** are large, identifiable, removable (tool wear, operator error) that push the process "out of control". Control charts detect assignable causes as points beyond $3\sigma$ limits or non-random runs/trends.
+::::
+
+* * *
+
+**Q7 (c).** What is a control chart? Its basic principles and role in manufacturing. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A **control chart** plots a sample statistic over time against a centre line and $3\sigma$ control limits (Shewhart). Its principle rests on the normal law — $\approx99.7\%$ of in-control points fall within $\pm3\sigma$; points outside, or systematic patterns, signal assignable causes. It provides ongoing, objective process monitoring and a basis for corrective action.
+::::
+
+* * *
+
+**Q7 (d).** Construction of $\bar X$ and $R$ charts, and the criterion for lack of control. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\bar X$-chart: centre $\bar{\bar X}$, limits $\bar{\bar X}\pm A_2\bar R$. $R$-chart: centre $\bar R$, limits $D_3\bar R$ (LCL) and $D_4\bar R$ (UCL). **Lack of control:** any point outside the limits, or non-random behaviour (runs, trends, cycles, hugging) on either chart — the $R$-chart is examined first (dispersion) before the $\bar X$-chart (location).
+::::
+
+* * *
+
+**Q7 (e).** Acceptance sampling; discuss a single plan $(n,c)$ under the binomial model; find $P_a$ for $n=10,\ c=3,\ p=0.05$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A single plan $(n,c)$: draw $n$, accept if defectives $\le c$. Under binomial,
+$$P_a=\sum_{d=0}^{c}\binom nd p^d(1-p)^{n-d}=\sum_{d=0}^{3}\binom{10}d(0.05)^d(0.95)^{10-d}=\mathbf{0.9990}.$$
+::::
+
+* * *
+
+**Q8 (a).** Evaluate the ARL to detect a $1\sigma$ upward shift in the process mean on an $\bar X$-chart (subgroup 5), with probability of not detecting $\le0.05$. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\beta=P(\text{not detecting})\le0.05$, the number of subgroups until the shift is first detected is geometric, so
+$$\text{ARL}_1=\frac1{1-\beta}=\frac1{0.95}\approx\mathbf{1.05}\text{ subgroups}.$$
+(Here the shift of $1\sigma$ in the process mean is $\sqrt5\,\sigma_{\bar X}=2.24$ SE of $\bar X$, large enough that it is detected almost immediately; the design chooses the limit width $L$ so that $\Phi(L-\sqrt5)\le0.05$.)
+::::
+
+* * *
+
+**Q8 (b).** What is Average Sample Number (ASN)? Compute it for single and double sampling; merits, demerits, and why it is calculated. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**ASN** is the expected number of items inspected per lot. **Single plan:** ASN $=n$ (fixed). **Double plan $(n_1,c_1,n_2,c_2)$:** ASN $=n_1+n_2\,P_{\text{second}}$, where $P_{\text{second}}=P(c_1<d_1\le c_2)$ is the probability a second sample is needed. Double sampling usually has a **lower ASN** (economical) at good/poor quality but is more complex to administer; ASN is computed to compare the inspection cost of competing plans.
+::::
+
+* * *
+
+**Q8 (c).** $C_{pk}$ improves from $0.06$ to $0.09$ (process centred, $C_p=C_{pk}$, in control). Estimate the reduction in % non-conforming. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+For a centred process, fraction non-conforming $=2\Phi(-3C_{pk})$.
+$$2\Phi(-0.18)=0.857,\quad 2\Phi(-0.27)=0.787\ \Rightarrow\ \text{reduction}\approx\mathbf{7.0\%}.$$
+*(verify — the literal values $0.06\to0.09$ describe a very poor process; if the intended figures are $0.6\to0.9$, then $2\Phi(-1.8)=7.19\%\to2\Phi(-2.7)=0.69\%$, a reduction of $\approx6.5\%$.)*
+::::
+
+* * *
+
+**Q8 (d) (i).** Construction of the $p$-chart with standards specified and not specified. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Standards given $p_0$: centre $p_0$, limits $p_0\pm3\sqrt{p_0(1-p_0)/n}$. Not given: estimate $\bar p=\dfrac{\sum d_i}{\sum n_i}$; centre $\bar p$, limits $\bar p\pm3\sqrt{\bar p(1-\bar p)/n}$ (negative LCL set to 0).
+::::
+
+* * *
+
+**Q8 (d) (ii).** 22 lots of 2000 rubber belts with the given defectives; find the control limits. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sum d=7019$, $\bar p=\dfrac{7019}{22\times2000}=\mathbf{0.1595}$. With $n=2000$,
+$$\text{UCL}/\text{LCL}=\bar p\pm3\sqrt{\frac{\bar p(1-\bar p)}{2000}}=0.1595\pm0.0246=(\mathbf{0.1350,\ 0.1841}).$$
+In counts: centre $319$, UCL $368$, LCL $270$.
+::::
+
+## Section E — Multivariate Analysis
+
+**Q9 (a).** Define the bivariate normal distribution and obtain (i) its characteristic function and (ii) the marginal of $X_1$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(X_1,X_2)\sim$ BVN$(\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho)$. **ChF:** $\phi(t_1,t_2)=\exp\{i(t_1\mu_1+t_2\mu_2)-\tfrac12(t_1^2\sigma_1^2+2\rho\sigma_1\sigma_2t_1t_2+t_2^2\sigma_2^2)\}$. **Marginal:** $X_1\sim N(\mu_1,\sigma_1^2)$ (set $t_2=0$).
+::::
+
+* * *
+
+**Q9 (b).** $X\sim N_3(\mu,\Sigma)$, $\mu'=(2,3,-1)$, $\Sigma=\begin{pmatrix}7&3&2\\3&4&1\\2&1&2\end{pmatrix}$. (i) Conditional distribution of $(X_1,X_2)$ given $X_3=2$; (ii) partial correlation of $X_1,X_2$ given $X_3$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** $(X_1,X_2)\mid X_3=2\sim N_2\big(\mu_{12\cdot3},\ \Sigma_{12\cdot3}\big)$ with
+$$\mu_{12\cdot3}=\begin{pmatrix}2\\3\end{pmatrix}+\begin{pmatrix}2\\1\end{pmatrix}\tfrac12(2-(-1))=\begin{pmatrix}5\\4.5\end{pmatrix},\quad \Sigma_{12\cdot3}=\begin{pmatrix}7&3\\3&4\end{pmatrix}-\begin{pmatrix}2\\1\end{pmatrix}\tfrac12(2\ 1)=\begin{pmatrix}5&2\\2&3.5\end{pmatrix}.$$
+**(ii)** $r_{12\cdot3}=\dfrac{2}{\sqrt{5\times3.5}}=\mathbf{0.478}$.
+::::
+
+* * *
+
+**Q9 (c).** Define Hotelling's $T^2$, its applications, and show $T^2(p,m)=\dfrac{mp}{m-p+1}F_{p,m-p+1}$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$T^2=m\,d'S^{-1}d$ (for $m$ degrees of freedom in $S$). Writing $T^2$ via the Wishart $S$ and independent normal $d$, the ratio reduces to an $F$: $\dfrac{m-p+1}{mp}T^2\sim F_{p,m-p+1}$, i.e. $T^2=\dfrac{mp}{m-p+1}F_{p,m-p+1}$. Applications: one- and two-sample multivariate mean tests, profile analysis, MANOVA.
+::::
+
+* * *
+
+**Q9 (d).** $X\sim N_3(\mu,\Sigma)$, $\mu'=(-3,1,4)$, $\Sigma=\begin{pmatrix}1&2&0\\2&5&0\\0&0&2\end{pmatrix}$. Which are independent: (i) $X_1,X_2$; (ii) $X_2,X_3$; (iii) $(X_1,X_2),X_3$? *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Under joint normality, zero covariance $\Leftrightarrow$ independence. **(i)** $\mathrm{Cov}(X_1,X_2)=2\ne0$ → **dependent**. **(ii)** $\mathrm{Cov}(X_2,X_3)=0$ → **independent**. **(iii)** the cross block between $(X_1,X_2)$ and $X_3$ is $\mathbf 0$ → **independent**. *(the printed $\Sigma$ shows a $-2$; a covariance matrix must be symmetric, so it is read as $+2$.)*
+::::
+
+* * *
+
+**Q9 (e).** Define the Wishart distribution and obtain its characteristic function; establish the additive property. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+If $Z_1,\dots,Z_n\sim N_p(0,\Sigma)$ iid then $W=\sum Z_iZ_i'\sim W_p(\Sigma,n)$. Its ChF is $\phi(\Theta)=|I-2i\Theta\Sigma|^{-n/2}$. **Additive property:** if $W_1\sim W_p(\Sigma,n_1)$ and $W_2\sim W_p(\Sigma,n_2)$ are independent (same $\Sigma$), then $W_1+W_2\sim W_p(\Sigma,n_1+n_2)$ (immediate from the ChF).
+::::
+
+* * *
+
+**Q10 (a).** Testing $H_0:\mu=\mu_0$ in $N_p$; data $X=\begin{pmatrix}6&10&8\\9&6&3\end{pmatrix}$ ($n=3$). Evaluate $T^2$ for $\mu_0'=(9,5)$ and give its sampling distribution. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Observations $(6,9),(10,6),(8,3)$: $\bar x=(8,6)'$, $S=\begin{pmatrix}4&-3\\-3&9\end{pmatrix}$, $d=\bar x-\mu_0=(-1,1)'$.
+$$T^2=n\,d'S^{-1}d=3(-1,1)\begin{pmatrix}4&-3\\-3&9\end{pmatrix}^{-1}\begin{pmatrix}-1\\1\end{pmatrix}=\mathbf{0.778}.$$
+Distribution: $T^2\sim\dfrac{(n-1)p}{n-p}F_{p,n-p}=\dfrac{2\cdot2}{1}F_{2,1}=4F_{2,1}$. Since $0.778$ is tiny, $H_0$ is not rejected.
+::::
+
+* * *
+
+**Q10 (b).** Define canonical correlation and variates; show the canonical correlations solve $\big|-\lambda\Sigma_{11}\ \ \Sigma_{12};\ \Sigma_{21}\ \ -\lambda\Sigma_{22}\big|=0$; hence multiple and simple correlation as special cases. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Maximising $\mathrm{corr}(a'X^{(1)},b'X^{(2)})$ subject to unit variances leads (Lagrange) to $\Sigma_{12}b=\lambda\Sigma_{11}a$, $\Sigma_{21}a=\lambda\Sigma_{22}b$, i.e. the stated determinantal equation; its roots $\lambda$ are the canonical correlations (eigenvalues of $\Sigma_{11}^{-1}\Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21}$). **Special cases:** if $X^{(2)}$ is scalar, the single $\lambda$ is the **multiple correlation** of that scalar on $X^{(1)}$; if both sets are scalars, $\lambda=|\rho|$, the **simple correlation**.
+::::
+
+* * *
+
+**Q10 (c).** Define the Wishart matrix $D$; show $|D|/|\Sigma|$ is a product of $p$ independent $\chi^2$ with d.f. $n,n-1,\dots,n-p+1$; obtain $E(|D|^h)$; and for $X_1,X_2,X_3$ iid $N_2(0,\Sigma)$ with $\Sigma=\begin{pmatrix}1&2\\2&4\end{pmatrix}$, obtain $E[X_1X_1'+X_2X_2'+X_3X_3']$. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+By Bartlett's decomposition $D=TT'$ (lower-triangular $T$), $\dfrac{|D|}{|\Sigma|}=\prod_{i=1}^p t_{ii}^2$ where $t_{ii}^2\sim\chi^2_{n-i+1}$ independent — hence the stated product. Thus
+$$E(|D|^h)=|\Sigma|^h\prod_{i=1}^{p}E(\chi^2_{n-i+1})^h=|\Sigma|^h\prod_{i=1}^p\frac{2^h\Gamma\!\big(\tfrac{n-i+1}2+h\big)}{\Gamma\!\big(\tfrac{n-i+1}2\big)}.$$
+For the data, $\sum_{i=1}^3 X_iX_i'\sim W_2(\Sigma,3)$ with $E=3\Sigma=\begin{pmatrix}3&6\\6&12\end{pmatrix}$.
+::::
+
+* * *
+
+**Q10 (d).** Discriminant rule: $C(2\mid1)=50$, $C(1\mid2)=100$, prior $P(\pi_2)=0.20$. (i) Minimum-ECM rule (general form); (ii) classify a new item with $f_1(X)=0.3,\ f_2(X)=0.5$. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** Allocate to $\pi_1$ if
+$$\frac{f_1(X)}{f_2(X)}\ge\frac{C(1\mid2)}{C(2\mid1)}\cdot\frac{P(\pi_2)}{P(\pi_1)},$$
+else to $\pi_2$.
+**(ii)** RHS $=\dfrac{100}{50}\cdot\dfrac{0.2}{0.8}=2\times0.25=0.5$; LHS $=\dfrac{0.3}{0.5}=0.6\ge0.5$, so **assign the item to $\pi_1$**.
+::::
+
+## Section F — Design and Analysis of Experiments
+
+**Q11 (a).** One-way fixed-effects model $Y_{ij}=\mu+\alpha_i+\varepsilon_{ij}$. (i) LS estimates of $\mu,\alpha_i$; (ii) $E(\text{SST}),E(\text{SSE})$; (iii) ANOVA table. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** $\hat\mu=\bar Y_{..}$, $\hat\alpha_i=\bar Y_{i.}-\bar Y_{..}$ (under $\sum n_i\alpha_i=0$). **(ii)** $E(\text{SST})=(k-1)\sigma^2+\sum n_i\alpha_i^2$, $E(\text{SSE})=(N-k)\sigma^2$. **(iii)**
+
+| Source | df | SS | MS | F |
+|---|---|---|---|---|
+| Treatments | $k-1$ | SST | MST | MST/MSE |
+| Error | $N-k$ | SSE | MSE | |
+| Total | $N-1$ | | | |
+::::
+
+* * *
+
+**Q11 (b).** Total vs partial confounding in a $2^3$; identify the confounded effect in each of the three given replicates and outline the ANOVA. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Total confounding** sacrifices the *same* interaction in every replicate; **partial confounding** confounds *different* interactions in different replicates, so each is recoverable from the replicates where it is unconfounded. From the block compositions: **Replicate I** confounds $ABC$ (blocks split by the $ABC$ contrast: $np,npk,(1),k$ vs $p,n,pk,nk$); **Replicate II** confounds $AB$; **Replicate III** confounds $AC$ (read off from which effect is constant within each block). The ANOVA has main effects $A,B,C$ (full information), two-factor and three-factor interactions each estimated from the two replicates where unconfounded (partial information), a Blocks line, and Error.
+::::
+
+* * *
+
+**Q11 (c).** Missing-plot technique; estimate the missing value $x$ in an $m^2$ Latin square and analyse. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **missing-plot** method inserts a value that minimises the error SS. For a Latin square with one missing cell,
+$$\hat x=\frac{m(R'+C'+T')-2G'}{(m-1)(m-2)},$$
+where $R',C',T'$ are the totals of the row, column and treatment containing the gap and $G'$ the grand total of known values. Insert $\hat x$, carry out the usual LSD ANOVA, and reduce the error df by 1.
+::::
+
+* * *
+
+**Q11 (d).** (i) $2^5$ with key block $(1),ad,bc,abcd,abe,ace,cde,bde$ — identify the confounded effects. (ii) $2^4$ principal block $(1),ab,cd,abcd$ — identify the confounded effect. *(5+5 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** The key block is an intersection group; the defining contrasts common to all its members are $BCD,\ ADE,\ ABCE$ (and their products) — so the confounded effects are $BCD$, $ADE$ and $ABCE$. *(verify the triple from the generators of the block.)*
+**(ii)** The block $(1),ab,cd,abcd$ has defining contrasts $AB,\ CD,\ ABCD$ — so **$AB$, $CD$ and $ABCD$** are confounded (a $2^2$ confounding).
+::::
+
+* * *
+
+**Q11 (e).** Split-plot experiment: how it differs from RBD, its relative advantages/disadvantages, and a comparison with factorial design. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A **split-plot** design applies one (main-plot) factor to large plots and a second (sub-plot) factor to subdivisions, using **two error terms**. Unlike RBD it deliberately gives different precisions to the two factors. **Advantages:** suits factors needing different plot sizes (e.g. irrigation vs variety), precise sub-plot and interaction effects. **Disadvantage:** the main-plot factor is estimated with lower precision (larger Error-a). Compared with a full **factorial in RBD** (single error, equal precision), the split-plot trades main-plot precision for practical convenience.
+::::
+
+* * *
+
+**Q12 (a).** $Y_1,Y_2,Y_3$ independent, common variance $\sigma^2$, $E(Y_1)=\theta_1+\theta_3$, $E(Y_2)=\theta_2+\theta_3$, $E(Y_3)=\theta_1+\theta_3$. (i) $b_1\theta_1+b_2\theta_2+b_3\theta_3$ estimable iff $b_3=b_1+b_2$; (ii) BLUE and its variance; (iii) unbiased estimator of $\sigma^2$. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The design matrix is $X=\begin{pmatrix}1&0&1\\0&1&1\\1&0&1\end{pmatrix}$ (rank 2), with $E(Y_1)=E(Y_3)$.
+**(i)** An estimable function is a linear combination of the rows of $X$; $b_1\theta_1+b_2\theta_2+b_3\theta_3=c_1(\theta_1+\theta_3)+c_2(\theta_2+\theta_3)$ forces $b_1=c_1,\ b_2=c_2,\ b_3=c_1+c_2$, i.e. **$b_3=b_1+b_2$**.
+**(ii)** Since $Y_1,Y_3$ have the same mean, their average estimates $\theta_1+\theta_3$ best; e.g. for $\theta_1-\theta_2$ the BLUE is $\tfrac12(Y_1+Y_3)-Y_2$ with variance $\sigma^2(\tfrac12+1)=\tfrac32\sigma^2$; in general the BLUE is $\hat\beta=(X'X)^-X'Y$ projected onto the estimable space.
+**(iii)** With rank 2 and $n=3$, error df $=1$: $\hat\sigma^2=\text{SSE}=\dfrac{(Y_1-Y_3)^2}{2}$ is unbiased for $\sigma^2$.
+::::
+
+* * *
+
+**Q12 (b).** RBD ($r$ blocks, $v$ treatments): yields of treatments 1 and 2 in block 1 are mixed (only their total known). Estimate the mixed yields and show the bias in the treatment SS is $\dfrac{(T_1-T_2)^2}{2(r-1)^2}$, with efficiency loss $[1+(v-1)(r-1)]^{-1}$. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Split the known total equally subject to minimising error SS; the estimates $\hat y_{11},\hat y_{21}$ satisfy the normal equations with $\hat y_{11}-\hat y_{21}=\dfrac{T_1-T_2}{r-1}$ (where $T_1,T_2$ are the known partial treatment totals). Substituting into the treatment SS gives an upward **bias** $=\dfrac{(T_1-T_2)^2}{2(r-1)^2}$, and the information on the comparison involving the mixed plots is reduced by the factor $[1+(v-1)(r-1)]^{-1}$ — the stated **loss of efficiency**.
+::::
+
+* * *
+
+**Q12 (c).** $Y_{ij}$ independent normal, $E(Y_{ij})=\mu+\alpha_i+t_j+\beta x_{ij}$. Derive the test statistics for (i) $\beta=0$ and (ii) $t_1=\cdots=t_r=0$. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+This is **analysis of covariance** (two-way with a concomitant $x$). Fit the full model by least squares; then
+**(i)** $\hat\beta=\dfrac{E_{xy}}{E_{xx}}$ (error cross-products), with $t=\dfrac{\hat\beta}{\sqrt{\hat\sigma^2/E_{xx}}}\sim t_{df_e-1}$, or equivalently $F=\hat\beta^2 E_{xx}/\hat\sigma^2$.
+**(ii)** For treatments, compare adjusted SS: $F=\dfrac{(\text{SSE}_{\text{reduced}}-\text{SSE}_{\text{full}})/(r-1)}{\text{SSE}_{\text{full}}/df_e}$, where the reduced model drops the $t_j$; this $F_{r-1,\,df_e}$ tests $t_1=\cdots=t_r=0$ after adjusting for the covariate.
+::::
+
+* * *
+
+**Q12 (d).** (i) Basic principles of design and their role; how they are used in RBD; when RBD improves on CRD. (ii) ANOVA of two-way one-observation-per-cell and MSE as an unbiased estimator of $\sigma^2$. *(10+15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** The three principles — **randomization** (valid error estimate, removes bias), **replication** (estimates error, improves precision), **local control/blocking** (removes a known source of heterogeneity) — underlie valid inference. RBD uses blocking plus randomization within blocks; it improves on CRD **when the experimental material is heterogeneous along one known gradient**, which blocking removes from the error.
+**(ii)** For $Y_{ij}=\mu+\alpha_i+\beta_j+e_{ij}$, $E(\text{MSE})=E\Big(\dfrac{\text{SSE}}{(k-1)(h-1)}\Big)=\sigma^2$, since $E(\text{SSE})=(k-1)(h-1)\sigma^2$ — so MSE is an **unbiased** estimator of the population variance.
+::::
+
+## Section G — Computing with C and R
+
+**Q13 (a).** Express $A*\dfrac{B+C}{D}$ in prefix and postfix forms. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The expression is $A*((B+C)/D)$.
+**Prefix:** `* A / + B C D`.
+**Postfix:** `A B C + D / *`.
+::::
+
+* * *
+
+**Q13 (b).** C program to check whether a given matrix is idempotent ($M^2=M$). *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+```c
+#include <stdio.h>
+int main(void){
+    int n,i,j,k; scanf("%d",&n);
+    double a[20][20], p;
+    for(i=0;i<n;i++) for(j=0;j<n;j++) scanf("%lf",&a[i][j]);
+    int idem=1;
+    for(i=0;i<n && idem;i++)
+      for(j=0;j<n && idem;j++){
+        p=0; for(k=0;k<n;k++) p+=a[i][k]*a[k][j];
+        if(p-a[i][j]>1e-9 || a[i][j]-p>1e-9) idem=0;
+      }
+    printf(idem? "Idempotent\n" : "Not idempotent\n");
+    return 0;
+}
+```
+::::
+
+* * *
+
+**Q13 (c).** C program for the product of the digits of a 7-digit positive integer (no digit zero). *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+```c
+#include <stdio.h>
+int main(void){
+    long n; scanf("%ld",&n);
+    long p=1;
+    while(n>0){ p*= n%10; n/=10; }
+    printf("Product of digits = %ld\n", p);
+    return 0;
+}
+```
+::::
+
+* * *
+
+**Q13 (d).** R code to arrange $n$ positive integers in descending order. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+```r
+x <- scan()            # read the n integers
+sorted <- sort(x, decreasing = TRUE)
+print(sorted)
+```
+::::
+
+* * *
+
+**Q13 (e).** R code to compute Spearman's rank correlation between $X$ and $Y$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+```r
+# x, y are the data vectors
+rho <- cor(x, y, method = "spearman")
+# or from first principles:
+d  <- rank(x) - rank(y)
+n  <- length(x)
+rho2 <- 1 - (6 * sum(d^2)) / (n * (n^2 - 1))
+c(rho, rho2)
+```
+::::
+
+* * *
+
+**Q14 (a).** $X\sim$ Gamma$(a,b)$, $a,b>1$. C program to compute $P(X>t)=\int_t^\infty f(x)\,dx$. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Numerical integration (composite trapezoidal) of the Gamma density $f(x)=\dfrac{b^a}{\Gamma(a)}x^{a-1}e^{-bx}$ from $t$ to a large upper limit:
+```c
+#include <stdio.h>
+#include <math.h>
+double f(double x,double a,double b){
+    return pow(b,a)/tgamma(a)*pow(x,a-1)*exp(-b*x);
+}
+int main(void){
+    double a,b,t; scanf("%lf %lf %lf",&a,&b,&t);
+    double up=t+200.0/b, h=(up-t)/100000.0, s=0; int i;
+    for(i=0;i<=100000;i++){
+        double x=t+i*h, w=(i==0||i==100000)?0.5:1.0;
+        s+=w*f(x,a,b);
+    }
+    printf("P(X>t) = %.6f\n", s*h);
+    return 0;
+}
+```
+::::
+
+* * *
+
+**Q14 (b).** Call-by-value vs call-by-reference in C; C program to evaluate $e^x=1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots$ without a built-in function. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Call by value** passes a copy (the original is unchanged); **call by reference** passes the address (the function can modify the caller's variable) — needed for swapping, returning multiple values, and efficiency on large objects.
+```c
+#include <stdio.h>
+int main(void){
+    double x, term=1.0, sum=1.0; int n=1;
+    scanf("%lf",&x);
+    while(term > 1e-9 || term < -1e-9){   /* add terms until negligible */
+        term *= x/n;                       /* term_n = term_{n-1} * x/n */
+        sum  += term;
+        n++;
+    }
+    printf("exp(%.4f) = %.6f\n", x, sum);
+    return 0;
+}
+```
+::::

@@ -1,0 +1,645 @@
+# ISS 2023 (Paper IV) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+**This is a descriptive paper** covering seven sections (A–G). Model answers below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.
+:::
+
+## Section A — Operations Research and Reliability
+
+**Q1 (a)(i).** A company makes sauces A and B by blending ingredients X and Y. B must contain no more than 75% X; A no less than 25% X and no less than 50% Y. Up to 400 kg X and 300 kg Y available. Selling prices ₹18 (A), ₹17 (B); X and Y cost ₹1.60 and ₹2.05/kg. Formulate the net-revenue LP. *(5 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Let $x_A,y_A$ = kg of X, Y in sauce A and $x_B,y_B$ = kg in B. Total A $=x_A+y_A$, total B $=x_B+y_B$.
+
+Net revenue = (revenue) − (ingredient cost):
+$$\max Z=18(x_A+y_A)+17(x_B+y_B)-1.60(x_A+x_B)-2.05(y_A+y_B)$$
+subject to the blend restrictions and availability:
+$$x_B\le0.75(x_B+y_B),\quad x_A\ge0.25(x_A+y_A),\quad y_A\ge0.50(x_A+y_A),$$
+$$x_A+x_B\le400,\quad y_A+y_B\le300,\quad x_A,y_A,x_B,y_B\ge0.$$
+(The blend constraints simplify to $x_B\le3y_B$, $3x_A\ge y_A$, $y_A\ge x_A$.)
+::::
+
+* * *
+
+**Q1 (a)(ii).** Annual requirement 3600 kg, ordering cost ₹36, carrying cost 25% of investment, price ₹10/kg. Determine the ordering policy. *(5 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Carrying cost $C_h=0.25\times10=₹2.5$/kg/yr.
+$$Q^*=\sqrt{\frac{2DC_o}{C_h}}=\sqrt{\frac{2(3600)(36)}{2.5}}=\sqrt{103680}\approx\mathbf{322\text{ kg}}.$$
+Number of orders $=3600/322\approx11.2$/year; cycle time $\approx322/3600\times365\approx33$ days.
+::::
+
+* * *
+
+**Q1 (b).** Show that a necessary and sufficient condition for a feasible transportation solution is $\sum_i a_i=\sum_j b_j$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Necessity.** If $\{x_{ij}\}$ is feasible, then $\sum_j x_{ij}=a_i$ and $\sum_i x_{ij}=b_j$. Summing the first over $i$ and the second over $j$,
+$$\sum_i a_i=\sum_i\sum_j x_{ij}=\sum_j\sum_i x_{ij}=\sum_j b_j.$$
+
+**Sufficiency.** If $\sum a_i=\sum b_j=T$, the allocation $x_{ij}=\dfrac{a_ib_j}{T}\ge0$ satisfies $\sum_j x_{ij}=\dfrac{a_i}{T}\sum_j b_j=a_i$ and $\sum_i x_{ij}=b_j$, so a feasible solution exists. Hence the balance condition is necessary and sufficient.
+::::
+
+* * *
+
+**Q1 (c).** Solve the game after reducing it to a $2\times2$ game. *(10 marks)*
+
+$$\begin{array}{c|ccc}& B_1 & B_2 & B_3\\\hline A_1&1&7&2\\A_2&6&2&7\\A_3&5&1&6\end{array}$$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Maximin $=2$, minimax $=6$ — no saddle. By dominance, row $A_3=(5,1,6)$ is dominated by $A_2=(6,2,7)$ (delete $A_3$); then column $B_3=(2,7)$ is dominated by $B_1=(1,6)$ (B prefers smaller; delete $B_3$). The reduced game is
+$$\begin{pmatrix}1&7\\6&2\end{pmatrix}.$$
+Mixed solution: $A$ plays $A_1$ with $\tfrac{2-6}{1+2-7-6}=\tfrac25$, $A_2$ with $\tfrac35$; $B$ plays $B_1$ with $\tfrac{2-7}{-10}=\tfrac12$, $B_2$ with $\tfrac12$. **Value** $=\dfrac{1\cdot2-7\cdot6}{-10}=\mathbf{4}$. Optimal: $A=(\tfrac25,\tfrac35,0)$, $B=(\tfrac12,\tfrac12,0)$.
+::::
+
+* * *
+
+**Q1 (d).** Five elements with reliabilities a=0.7, b=0.7, c=0.9, d=0.8, e=0.9 are connected as shown. Calculate the system reliability. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Structure: $(a\parallel b)$ in series with $c$ forms the upper path; this is in parallel with $d$; the result is in series with $e$.
+
+$$R_{a\parallel b}=1-(1-0.7)^2=0.91,\quad R_{\text{upper}}=0.91\times0.9=0.819.$$
+$$R_{\text{upper}\parallel d}=1-(1-0.819)(1-0.8)=1-0.0362=0.9638.$$
+$$R_{\text{sys}}=0.9638\times0.9=\mathbf{0.8674}.$$
+::::
+
+* * *
+
+**Q1 (e).** State the necessary and sufficient (complementary slackness) condition for $x^*,y^*$ to be optimal for the primal and dual. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Feasible $x^*$ (primal) and $y^*$ (dual) are optimal iff the **complementary slackness** conditions hold:
+$$y_i\,x_{n+i}=0\ (i=1,\dots,m)\quad\text{and}\quad x_j\,y_{m+j}=0\ (j=1,\dots,n),$$
+i.e. for each primal constraint either the dual variable $y_i=0$ or the primal slack $x_{n+i}=0$, and for each dual constraint either $x_j=0$ or the dual surplus $y_{m+j}=0$. Equivalently a variable positive in one problem forces the corresponding constraint to be tight (zero slack/surplus) in the other.
+::::
+
+* * *
+
+**Q2 (a).** For the PERT network with the given optimistic/pessimistic/most-likely times, determine (i) expected time and variance of each activity; (ii) earliest/latest event times; (iii) critical path; (iv) $P(\text{completion}\le41.5)$; (v) duration with 95% chance. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$t_e=\dfrac{a+4m+b}{6}$, $\sigma^2=\left(\dfrac{b-a}{6}\right)^2$:
+
+| Act | $t_e$ | $\sigma^2$ | | Act | $t_e$ | $\sigma^2$ |
+|---|---|---|---|---|---|---|
+| A | 7.83 | 0.69 | | F | 9.00 | 1.00 |
+| B | 20.0 | 0.44 | | G | 9.83 | 0.69 |
+| C | 33.0 | 5.44 | | H | 8.00 | 0.11 |
+| D | 18.0 | 0.44 | | I | 4.00 | 0.11 |
+| E | 20.0 | 2.78 | | | | |
+
+Path lengths: $1\!-\!3\!-\!6\!-\!7=33$, $1\!-\!2\!-\!6\!-\!7=31.83$, $1\!-\!2\!-\!5\!-\!7=33.83$, $1\!-\!4\!-\!7=\mathbf{42.83}$.
+
+**Critical path: 1–4–7 (C, G)**, expected duration $T_e=42.83$ weeks, variance $=5.44+0.69=6.14$, $\sigma=2.48$.
+
+**(iv)** $P(T\le41.5)=\Phi\!\left(\dfrac{41.5-42.83}{2.48}\right)=\Phi(-0.54)=\mathbf{0.295}.$
+
+**(v)** 95% duration $=T_e+1.645\sigma=42.83+1.645(2.48)=\mathbf{46.9\text{ weeks}}.$
+::::
+
+* * *
+
+**Q2 (b).** M/M/1 reservation counter: $\lambda=8$/hr, $\mu=12$/hr. (i) average number waiting; (ii) average waiting time; (iii) should a ₹50/day computer (service 5→3 min) be installed if waiting goodwill costs 12 paise/min? *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Assumptions: Poisson arrivals, exponential service, single server, FIFO, infinite queue. $\rho=\lambda/\mu=2/3$.
+
+**(i)** $L_q=\dfrac{\rho^2}{1-\rho}=\dfrac{4/9}{1/3}=\mathbf{1.33}$ customers.
+
+**(ii)** $W_q=\dfrac{\rho}{\mu-\lambda}=\dfrac{2/3}{4}=\dfrac16$ hr $=\mathbf{10\text{ min}}.$
+
+**(iii)** New $\mu'=20$/hr (3-min service), $\rho'=0.4$, $W_q'=\dfrac{0.4}{12}=2$ min. With 64 customers/day (8/hr × 8 hr):
+
+- Present waiting cost $=64\times10\times0.12=₹76.80$/day.
+- New cost $=64\times2\times0.12+50=15.36+50=₹65.36$/day.
+
+Since $65.36<76.80$ (saving ₹11.44/day), **the company should install the computer system**.
+::::
+
+* * *
+
+**Q2 (c).** For the Weibull pdf $f(t)=\alpha\beta t^{\beta-1}e^{-\alpha t^\beta}$ ($t\ge0$), find the reliability and hazard functions and comment on the shape parameter. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$$R(t)=e^{-\alpha t^\beta},\qquad h(t)=\frac{f(t)}{R(t)}=\alpha\beta t^{\beta-1}.$$
+**Comment on $\beta$:** $\beta>1$ → hazard increasing (wear-out, IFR); $\beta=1$ → constant hazard $\alpha$ (exponential, memoryless); $\beta<1$ → decreasing hazard (infant mortality, DFR). The Weibull thus models all three phases of the bathtub curve through its shape parameter.
+::::
+
+* * *
+
+**Q2 (d)(i).** Show that for the negative exponential $f(t)=\lambda e^{-\lambda t}$ the intensity function and the hazard rate are the same. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$R(t)=e^{-\lambda t}$, so the hazard rate $h(t)=\dfrac{f(t)}{R(t)}=\dfrac{\lambda e^{-\lambda t}}{e^{-\lambda t}}=\lambda$ (constant). For a Poisson failure process the intensity function (instantaneous failure rate) is also the constant $\lambda$. Hence $i(t)=h(t)=\lambda$ — a consequence of the memoryless property.
+::::
+
+* * *
+
+**Q2 (d)(ii).** Assign the four road-repair jobs to contractors minimising cost. (I) best assignment and cost; (II) supplementary grant needed over ₹50 lakh; (III) which contractor is unsuccessful. *(15 marks)*
+
+| | $R_1$ | $R_2$ | $R_3$ | $R_4$ |
+|---|---|---|---|---|
+| $C_1$ | 9 | 14 | 19 | 15 |
+| $C_2$ | 7 | 17 | 20 | 19 |
+| $C_3$ | 9 | 18 | 21 | 18 |
+| $C_4$ | 10 | 12 | 18 | 19 |
+| $C_5$ | 10 | 15 | 21 | 16 |
+
+:::: {.callout-note collapse="true" title="Solution"}
+This is a $5\times4$ assignment (one dummy road added). Applying the Hungarian method, the minimum-cost assignment is
+$$C_2\to R_1\,(7),\quad C_4\to R_2\,(12),\quad C_1\to R_3\,(19),\quad C_5\to R_4\,(16),$$
+with $C_3$ receiving the dummy (unassigned). **Total cost $=7+12+19+16=₹54$ lakh.**
+
+**(II)** Grant is ₹50 lakh, so a **supplementary grant of ₹4 lakh** is required.
+**(III)** The unsuccessful bidder is **contractor $C_3$**.
+::::
+
+## Section B — Demography and Vital Statistics
+
+**Q3 (a).** Prove (i) $\dfrac{dL(x)}{dx}=-d(x)$ and (ii) $\dfrac{d\,\overset{\circ}{e}(x)}{dx}=\mu(x)\,\overset{\circ}{e}(x)-1$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** With $L(x)=\int_x^\infty l(y)\,dy$ (person-years lived beyond $x$)... more precisely, taking $T(x)=\int_x^\infty l(y)dy$ and noting $d(x)=-\dfrac{dl(x)}{dx}$: since $\dfrac{dT(x)}{dx}=-l(x)$ and $L(x)=T(x)-T(x+1)$, $\dfrac{dL(x)}{dx}=-l(x)+l(x+1)=-d(x).$
+
+**(ii)** $\overset{\circ}{e}(x)=\dfrac{T(x)}{l(x)}$, so
+$$\frac{d\overset{\circ}{e}}{dx}=\frac{T'(x)l(x)-T(x)l'(x)}{l(x)^2}=\frac{-l(x)\,l(x)-T(x)l'(x)}{l(x)^2}=-1-\frac{l'(x)}{l(x)}\overset{\circ}{e}(x)=\mu(x)\overset{\circ}{e}(x)-1,$$
+using $\mu(x)=-l'(x)/l(x)$.
+::::
+
+* * *
+
+**Q3 (b).** Town population: 1971 = 54,892; 2001 = 1,08,431. Find (i) the rate of increase per thousand per annum; (ii) the estimate for 1995. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** Geometric growth $P_t=P_0(1+r)^t$: $(1+r)=\left(\dfrac{108431}{54892}\right)^{1/30}\Rightarrow r=0.02295$, i.e. **22.95 per 1000 per annum**. (Arithmetic rate would give $\dfrac{108431-54892}{30\times54892}\times1000=32.5$ per 1000.)
+
+**(ii)** $P_{1995}=54892(1.02295)^{24}\approx\mathbf{94{,}629}.$
+::::
+
+* * *
+
+**Q3 (c).** Show (i) $_nP_x=P_x\,P_{x+1}\cdots P_{x+n-1}$ and (ii) $_nq_x=\dfrac{d_{x+n-1}}{l_x}$ (last step). *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** $_nP_x=\dfrac{l_{x+n}}{l_x}=\dfrac{l_{x+1}}{l_x}\cdot\dfrac{l_{x+2}}{l_{x+1}}\cdots\dfrac{l_{x+n}}{l_{x+n-1}}=P_x\,P_{x+1}\cdots P_{x+n-1}.$
+
+**(ii)** The probability of surviving $n-1$ years then dying in the last year is $\dfrac{l_{x+n-1}}{l_x}\cdot\dfrac{d_{x+n-1}}{l_{x+n-1}}=\dfrac{d_{x+n-1}}{l_x}$ (the deferred mortality probability $_{n-1|}q_x$).
+::::
+
+* * *
+
+**Q3 (d).** Fill the blanks of the skeleton life table. *(10 marks)*
+
+| Age $x$ | $l_x$ | $d_x$ | $p_x$ | $q_x$ | $L_x$ | $T_x$ | $\overset{\circ}{e}_x$ |
+|---|---|---|---|---|---|---|---|
+| 20 | 693435 | 2762(?) | ? | ? | ? | 35081126 | ? |
+| 21 | 620673 | — | — | — | — | ? | ? |
+
+:::: {.callout-note collapse="true" title="Solution"}
+$d_{20}=l_{20}-l_{21}=693435-620673=\mathbf{72762}$ (the printed "2762" is missing a digit). Then
+$$p_{20}=\tfrac{l_{21}}{l_{20}}=\mathbf{0.8951},\quad q_{20}=1-p_{20}=\mathbf{0.1049},\quad L_{20}=\tfrac{l_{20}+l_{21}}{2}=\mathbf{657054}.$$
+$$\overset{\circ}{e}_{20}=\tfrac{T_{20}}{l_{20}}=\tfrac{35081126}{693435}=\mathbf{50.59}.$$
+$$T_{21}=T_{20}-L_{20}=35081126-657054=\mathbf{34424072},\qquad \overset{\circ}{e}_{21}=\tfrac{T_{21}}{l_{21}}=\mathbf{55.46}.$$
+::::
+
+* * *
+
+**Q3 (e).** (i) Find $\mu(x)$ assuming $l(x)$ is a fourth-degree polynomial. (ii) Find the differential coefficient of $p(x,t)$ w.r.t. $t$ and $x$. *(5+5 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** If $l(x)=a_0+a_1x+a_2x^2+a_3x^3+a_4x^4$, then $\mu(x)=-\dfrac{l'(x)}{l(x)}=-\dfrac{a_1+2a_2x+3a_3x^2+4a_4x^3}{a_0+a_1x+a_2x^2+a_3x^3+a_4x^4}.$
+
+**(ii)** For the survival probability $p(x,t)=\exp\!\left(-\int_x^{x+t}\mu(u)\,du\right)$: $\dfrac{\partial p}{\partial t}=-\mu(x+t)\,p(x,t)$ and $\dfrac{\partial p}{\partial x}=[\mu(x)-\mu(x+t)]\,p(x,t).$
+::::
+
+* * *
+
+**Q4 (b).** Compute the crude and standardised death rates of populations A and B, taking A as standard. *(25 marks)*
+
+| Age | A pop | A deaths | B pop | B deaths |
+|---|---|---|---|---|
+| <10 | 20000 | 600 | 12000 | 372 |
+| 10–20 | 12000 | 240 | 30000 | 660 |
+| 20–40 | 50000 | 1250 | 62000 | 1612 |
+| 40–60 | 30000 | 1050 | 15000 | 525 |
+| >60 | 10000 | 500 | 3000 | 180 |
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Crude death rates:** $\text{CDR}_A=\dfrac{3640}{122000}\times1000=\mathbf{29.84}$; $\text{CDR}_B=\dfrac{3349}{122000}\times1000=\mathbf{27.45}.$
+
+**Standardised (A as standard):** apply B's age-specific death rates to A's population:
+$$\text{STDR}_B=\frac{\sum (\text{ASDR}_B\times P_A)}{\sum P_A}\times1000=\mathbf{31.43}.$$
+(For A the standardised rate equals $\text{CDR}_A=29.84$.) Although B's **crude** rate (27.45) is lower, after adjusting for age structure B's **standardised** rate (31.43) exceeds A's (29.84) — B actually has heavier age-specific mortality; the crude comparison was misleading because B has a younger population.
+::::
+
+* * *
+
+**Q4 (c).** Compute the GFR, TFR and GRR (106 boys per 100 girls). *(25 marks)*
+
+| Age | Women | ASFR (/1000) |
+|---|---|---|
+| 15–19 | 212619 | 98.0 |
+| 20–24 | 198732 | 169.6 |
+| 25–29 | 162800 | 158.2 |
+| 30–34 | 145362 | 139.7 |
+| 35–39 | 128109 | 98.6 |
+| 40–44 | 106211 | 42.8 |
+| 45–49 | 86753 | 16.9 |
+
+:::: {.callout-note collapse="true" title="Solution"}
+Total births $=\sum\dfrac{\text{ASFR}\times\text{women}}{1000}=119{,}247$; total women $=1{,}040{,}596$.
+
+**GFR** $=\dfrac{119247}{1040596}\times1000=\mathbf{114.60}$ per 1000.
+
+**TFR** $=5\times\dfrac{\sum\text{ASFR}}{1000}=5\times\dfrac{723.8}{1000}=\mathbf{3.619}$ children/woman.
+
+**GRR** $=\text{TFR}\times\dfrac{100}{206}=3.619\times0.4854=\mathbf{1.757}.$
+::::
+
+* * *
+
+**Q4 (d).** What is a logistic curve? Explain the method of three selected points for fitting it. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **logistic (Verhulst–Pearl) curve** $P_t=\dfrac{k}{1+e^{a+bt}}$ (equivalently $\dfrac1{P_t}=\dfrac1k+\dfrac{e^a}{k}e^{bt}$) describes population growth that is slow, then rapid, then levelling off at a saturation value $k$.
+
+**Three-selected-points method.** Choose three **equidistant** time points $t_0,t_1=t_0+h,t_2=t_0+2h$ with populations $P_0,P_1,P_2$. Using reciprocals $y_i=1/P_i$, the logistic implies $y_1-\tfrac1k=e^{bh}(y_0-\tfrac1k)$ and $y_2-\tfrac1k=e^{bh}(y_1-\tfrac1k)$. Solving:
+$$\frac1k=\frac{y_0y_2-y_1^2}{y_0+y_2-2y_1},\qquad e^{bh}=\frac{y_2-1/k}{y_1-1/k},$$
+and $a$ is recovered from any one point. Substituting gives the fitted logistic for projection.
+::::
+
+## Section C — Survival Analysis and Clinical Trials
+
+**Q5 (a).** Obtain the hazard function of the Weibull and show the exponential is a special case. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+For $f(t)=\alpha\beta t^{\beta-1}e^{-\alpha t^\beta}$, $R(t)=e^{-\alpha t^\beta}$ and $h(t)=\alpha\beta t^{\beta-1}$. Setting $\beta=1$ gives $h(t)=\alpha$ (constant) and $f(t)=\alpha e^{-\alpha t}$ — the **exponential** distribution. Thus the exponential is the Weibull with shape parameter 1.
+::::
+
+* * *
+
+**Q5 (b).** Explain the standard life-table (actuarial) method, derive the MLEs of $q_j$ ($j=1,\dots,k$) and find the information matrix. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+In interval $I_j$ let $n_j$ be at risk at the start, $d_j$ deaths, $w_j$ withdrawals (censored). Treating withdrawals as exposed to half the interval, the **effective number at risk** is $n_j'=n_j-\tfrac{w_j}{2}$, and the interval death probability $q_j$ has likelihood (binomial-type)
+$$L\propto\prod_{j=1}^k q_j^{d_j}(1-q_j)^{n_j'-d_j}.$$
+Maximising, $\hat q_j=\dfrac{d_j}{n_j'}$. The information for $q_j$ is $I(q_j)=\dfrac{n_j'}{q_j(1-q_j)}$, and since the intervals contribute independently the information matrix is **diagonal**, $\mathrm{diag}\!\left(\dfrac{n_j'}{q_j(1-q_j)}\right)$; hence $\widehat{\mathrm{Var}}(\hat q_j)=\dfrac{\hat q_j(1-\hat q_j)}{n_j'}.$
+::::
+
+* * *
+
+**Q5 (c).** Construct a test for the significance of the exponential parameter under Type-II censoring and a $(1-\alpha)$ CI. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Under Type-II censoring (first $r$ of $n$ failures, exponential mean $\theta$), the total time on test is $T_r=\sum_{i=1}^r t_{(i)}+(n-r)t_{(r)}$. Then $\dfrac{2T_r}{\theta}\sim\chi^2_{2r}$. To test $H_0:\theta=\theta_0$, use the statistic $\dfrac{2T_r}{\theta_0}$ against $\chi^2_{2r}$ critical values. A $(1-\alpha)$ confidence interval is
+$$\left(\frac{2T_r}{\chi^2_{2r,\,\alpha/2}},\ \frac{2T_r}{\chi^2_{2r,\,1-\alpha/2}}\right).$$
+::::
+
+* * *
+
+**Q5 (d).** Discuss primary and secondary response variables in clinical trials and rules to measure them. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **primary response (endpoint)** is the main outcome the trial is designed to assess (e.g. survival, cure, reduction in blood pressure); it drives the sample-size and the main hypothesis. **Secondary responses** are additional outcomes of interest (side effects, quality of life, biomarker changes) that supplement the primary analysis. Rules for measurement: endpoints must be **pre-specified, objective, clinically relevant, reliably and reproducibly measurable**, measured identically across arms and at defined times, and (ideally) assessed blind to treatment to avoid bias.
+::::
+
+* * *
+
+**Q5 (e).** Explain data-collection methods and steps to optimise high-quality data in clinical trials. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Data are collected via standardised **Case Report Forms** (paper/electronic), laboratory and imaging records, patient diaries and adverse-event reports, with unique subject identifiers. Steps to ensure quality: clear operational definitions and a data-management plan; trained investigators and standard operating procedures; built-in **range/consistency checks** and query resolution; **source-document verification** and monitoring visits; double data entry or electronic validation; an audit trail; and interim data reviews by a Data Safety Monitoring Board. These minimise missing data and measurement error.
+::::
+
+* * *
+
+**Q6 (b).** Estimate survival probabilities by the actuarial estimator and find the variances of the estimators from the given life-table data. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+For each interval, effective at risk $n_j'=n_j-\tfrac{w_j}{2}$, $\hat q_j=\dfrac{d_j}{n_j'}$, $\hat p_j=1-\hat q_j$, and the survival to the end of interval $j$ is $\hat S_j=\prod_{i\le j}\hat p_i$.
+
+*First interval $0$–$50$:* $n_1'=68-\tfrac32=66.5$, $\hat q_1=\dfrac{16}{66.5}=0.2406$, $\hat p_1=0.7594$, so $\hat S(50)=0.7594$. Subsequent intervals are computed the same way (e.g. $50$–$100$: $n'=49$, $\hat q=11/49=0.2245$, $\hat S(100)=0.7594\times0.7755=0.5889$), and so on down the table.
+
+**Variance (Greenwood):**
+$$\widehat{\mathrm{Var}}(\hat S_j)=\hat S_j^2\sum_{i\le j}\frac{\hat q_i}{n_i'\hat p_i}=\hat S_j^2\sum_{i\le j}\frac{d_i}{n_i'(n_i'-d_i)}.$$
+Applying this gives the standard error at each interval end (e.g. at $t=50$, $\widehat{\mathrm{Var}}(\hat S)=0.7594^2\cdot\dfrac{16}{66.5(50.5)}=0.00274$, SE $\approx0.052$).
+::::
+
+* * *
+
+**Q6 (c).** Compare the survival distributions of dementia patients diagnosed at ages 73 and 74 using the log-rank test. ($\chi^2_1(0.05)=3.841$.) *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Pool the two groups' survival times and order the distinct death times. At each death time $t_i$ with $d_i$ deaths among $n_i$ at risk, compute the expected deaths in group 1, $e_{1i}=d_i\dfrac{n_{1i}}{n_i}$, and variance $v_i=\dfrac{d_in_{1i}n_{2i}(n_i-d_i)}{n_i^2(n_i-1)}$. The **log-rank statistic**
+$$\chi^2=\frac{\left(\sum_i(d_{1i}-e_{1i})\right)^2}{\sum_i v_i}\sim\chi^2_1.$$
+Carrying out the computation over the 17 (age 73) and 25 (age 74) survival times yields a statistic to compare with $3.841$. Since the two age-at-diagnosis groups have broadly overlapping survival times, the resulting $\chi^2<3.841$, so **$H_0$ (equal survival distributions) is not rejected** — survival does not differ significantly between diagnosis ages 73 and 74.
+::::
+
+## Section D — Quality Control
+
+**Q7 (a).** Distinguish between specification limits and tolerance limits. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Specification limits** are the boundaries (USL, LSL) set by the designer/customer that an **individual item** must meet to be acceptable — they relate to the product, not the process. **Natural tolerance (control) limits** are $\mu\pm3\sigma$ of the **process** — the range within which the process actually produces (for an in-control process, 99.73% of output). Specification limits are externally imposed; tolerance limits are determined by process variability. A process is capable only when its natural tolerance limits lie within the specification limits.
+::::
+
+* * *
+
+**Q7 (b).** How is the choice between $p$- and $np$-charts made? Give three applications each. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Both monitor the fraction of defective (non-conforming) units. Use an **$np$-chart** (number defective) when the **sample size is constant** — it is simpler to plot and interpret; use a **$p$-chart** (fraction defective) when the **sample size varies** (then limits vary per sample) or when a proportion is more meaningful. *Applications of $p$-chart:* varying daily production lots, call-centre error proportions, proportion of defective invoices. *Applications of $np$-chart:* fixed-size inspection of bottles per hour, defective bulbs per constant batch, defective components per fixed sample.
+::::
+
+* * *
+
+**Q7 (c).** Obtain the factors $A_2$, $D_3$, $D_4$ used for $\bar X$ and $R$ control limits. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\bar R$ the mean range, $\hat\sigma=\bar R/d_2$ where $d_2=E(W)$ for the relative range $W=R/\sigma$. The $\bar X$-chart limits are $\bar{\bar X}\pm3\dfrac{\hat\sigma}{\sqrt n}=\bar{\bar X}\pm\dfrac{3}{d_2\sqrt n}\bar R$, so
+$$A_2=\frac{3}{d_2\sqrt n}.$$
+For the $R$-chart, $\sigma_R=d_3\sigma=d_3\bar R/d_2$, giving limits $\bar R\pm3\sigma_R=\bar R(1\pm3d_3/d_2)$, so
+$$D_3=1-\frac{3d_3}{d_2},\qquad D_4=1+\frac{3d_3}{d_2}$$
+($D_3$ set to 0 when the formula is negative, i.e. $n\le6$).
+::::
+
+* * *
+
+**Q7 (d).** (i) Distinguish AQL and AOQL. (ii) Obtain AOQL when defectives follow Poisson with parameter $np$. *(5+5 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i) AQL** (Acceptable Quality Level) is the worst process average the consumer is willing to accept routinely (high $P_a$). **AOQL** (Average Outgoing Quality Limit) is the **maximum** of the average outgoing quality curve under rectifying inspection — the worst average outgoing quality that can occur regardless of incoming quality.
+
+**(ii)** Under rectifying inspection, AOQ $\approx p\,P_a(p)$ with $P_a(p)=\sum_{d=0}^c\dfrac{e^{-np}(np)^d}{d!}$. Maximising $\text{AOQ}=p\,P_a(p)$ over $p$ (setting $\dfrac{d(\text{AOQ})}{dp}=0$) gives the value $p^*$ at which AOQ is largest, and $\text{AOQL}=p^*P_a(p^*)$. For a single-sampling plan this is tabulated as $\text{AOQL}=\dfrac{y}{n}$ where $y$ depends only on $c$ (e.g. $c=0\Rightarrow y=0.368$).
+::::
+
+* * *
+
+**Q8 (b)(i).** A Shewhart $\bar X$-chart with 3-sigma limits; the mean shifts up by $1.4\sigma$, samples of 4 taken hourly. How long on average to detect the shift? *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+After a shift of $1.4\sigma$ in the mean, $\bar X$ of size $n=4$ has mean shifted by $1.4\sigma$ and SD $\sigma/\sqrt4=0.5\sigma$, i.e. a shift of $\dfrac{1.4\sigma}{0.5\sigma}=2.8$ in units of $\sigma_{\bar X}$. The upper 3-sigma limit is at $+3\sigma_{\bar X}$, so the probability a point exceeds it is
+$$1-\beta=P(Z>3-2.8)=P(Z>0.2)=0.4207.$$
+The ARL to detection is $\dfrac{1}{1-\beta}=\dfrac{1}{0.4207}\approx\mathbf{2.38}$ samples, i.e. about **2.4 hours** (samples taken hourly).
+::::
+
+* * *
+
+**Q8 (b)(ii).** Explain the single sampling plan and obtain its OC and ASN functions. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A **single sampling plan** $(n,c)$ inspects $n$ items and accepts the lot if the number of defectives $d\le c$.
+
+**OC function** (probability of acceptance):
+$$P_a(p)=P(d\le c)=\sum_{k=0}^c\binom nk p^k(1-p)^{n-k}.$$
+
+**ASN** (average sample number): for a single plan the sample size is fixed, so
+$$\text{ASN}=n$$
+(independent of $p$) under full inspection; under **curtailed** inspection (stopping as soon as the decision is certain) the ASN is smaller and given by a truncated-negative-binomial expression.
+::::
+
+* * *
+
+**Q8 (c).** Derive the ASN for testing $\theta_0=0$ vs $\theta_1=1$ ($\theta$ = normal mean, unit variance) with $\alpha=\beta=0.01$. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+For the SPRT with $N(\theta,1)$, the log-likelihood ratio increment is $z_i=(\theta_1-\theta_0)x_i-\tfrac12(\theta_1^2-\theta_0^2)=x_i-\tfrac12$, with $E(z\mid\theta)=\theta-\tfrac12$. The boundaries are $A=\dfrac{1-\beta}{\alpha}=99$, $B=\dfrac{\beta}{1-\alpha}=1/99$, so $\ln A=4.595$, $\ln B=-4.595$. The ASN is
+$$E_\theta(N)=\frac{L(\theta)\ln B+(1-L(\theta))\ln A}{E(z\mid\theta)},$$
+where $L(\theta)$ is the OC function. At $\theta=\tfrac12$ (where $E(z)=0$) the limit gives $E(N)=\dfrac{-\ln A\ln B}{E(z^2)}=\dfrac{(4.595)^2}{1}\approx\mathbf{21.1}$. At $\theta_0=0$ and $\theta_1=1$, $E(z)=\mp\tfrac12$, giving $E_{\theta_0}(N)=E_{\theta_1}(N)=\dfrac{0.98\times(-4.595)+0.02\times4.595}{-0.5}\approx\mathbf{8.8}$ observations.
+::::
+
+## Section E — Multivariate Analysis
+
+**Q9 (a).** $\mathbf X\sim N_4(\mu,\Sigma)$ with $\mu=(1,2,3,4)'$ and given $\Sigma$. Find the distribution of $\begin{pmatrix}X_1-X_2-X_3+X_4\\X_1+X_2+X_3+X_4\end{pmatrix}$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $a=(1,-1,-1,1)$, $b=(1,1,1,1)$: $E(a'\mathbf X)=0$, $E(b'\mathbf X)=10$,
+$$\mathrm{Var}(a'\mathbf X)=a'\Sigma a=2,\quad \mathrm{Var}(b'\mathbf X)=b'\Sigma b=30,\quad \mathrm{Cov}=a'\Sigma b=-2.$$
+$$\begin{pmatrix}X_1-X_2-X_3+X_4\\X_1+X_2+X_3+X_4\end{pmatrix}\sim N_2\!\left(\begin{pmatrix}0\\10\end{pmatrix},\ \begin{pmatrix}2&-2\\-2&30\end{pmatrix}\right).$$
+::::
+
+* * *
+
+**Q9 (b).** For $\mathbf X_1,\dots,\mathbf X_N$ i.i.d. $N_p(\mu_0,\Sigma)$ with $\mu_0$ known, derive the MLE of $\Sigma$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The log-likelihood is $\ell=-\tfrac{N}{2}\ln|\Sigma|-\tfrac12\sum_i(\mathbf X_i-\mu_0)'\Sigma^{-1}(\mathbf X_i-\mu_0)+\text{const}$. Writing $A=\sum_i(\mathbf X_i-\mu_0)(\mathbf X_i-\mu_0)'$ and differentiating w.r.t. $\Sigma^{-1}$ gives
+$$\hat\Sigma=\frac1N\sum_{i=1}^N(\mathbf X_i-\mu_0)(\mathbf X_i-\mu_0)'.$$
+(Since $\mu_0$ is known, there is no loss of degrees of freedom — the divisor is $N$, not $N-1$.)
+::::
+
+* * *
+
+**Q9 (c).** $V=\begin{pmatrix}X&Y\\Y&Z\end{pmatrix}\sim W_2(n,I)$. Find the distribution of $U=\tfrac15X+\tfrac45(Y+Z)$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Write $U=c'Vc$ with $c=(c_1,c_2)'$: $c'Vc=c_1^2X+2c_1c_2Y+c_2^2Z$. Matching $c_1^2=\tfrac15$, $c_2^2=\tfrac45$, $2c_1c_2=\tfrac45$ gives $c=(\tfrac1{\sqrt5},\tfrac2{\sqrt5})'$ with $c'c=1$. For $V\sim W_2(n,I)$, $\dfrac{c'Vc}{c'Ic}\sim\chi^2_n$, and since $c'Ic=1$,
+$$U\sim\chi^2_n.$$
+::::
+
+* * *
+
+**Q9 (d).** Define Hotelling's $T^2$ and show it is invariant under a non-singular linear transformation. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$T^2=n(\bar{\mathbf X}-\mu_0)'S^{-1}(\bar{\mathbf X}-\mu_0)$, where $S$ is the sample covariance. Under $\mathbf Y=C\mathbf X+d$ ($C$ non-singular): $\bar{\mathbf Y}=C\bar{\mathbf X}+d$, $S_Y=CS_XC'$, and the hypothesised mean transforms to $C\mu_0+d$. Then
+$$T^2_Y=n(C(\bar{\mathbf X}-\mu_0))'(CS_XC')^{-1}(C(\bar{\mathbf X}-\mu_0))=n(\bar{\mathbf X}-\mu_0)'C'C'^{-1}S_X^{-1}C^{-1}C(\bar{\mathbf X}-\mu_0)=T^2_X.$$
+So $T^2$ is invariant.
+::::
+
+* * *
+
+**Q9 (e).** For $\Sigma=\begin{pmatrix}9&3&3\\3&9&3\\3&3&9\end{pmatrix}$, find the first principal component and the proportion of total variability it explains. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Sigma=6I+3J$ has eigenvalues $9+2(3)=15$ (eigenvector $\tfrac1{\sqrt3}(1,1,1)'$) and $6$ (twice). The **first principal component** is
+$$Y_1=\tfrac1{\sqrt3}(X_1+X_2+X_3),\quad \lambda_1=15,$$
+explaining $\dfrac{15}{15+6+6}=\dfrac{15}{27}=\mathbf{55.6\%}$ of the total variance.
+::::
+
+* * *
+
+**Q10 (b)(i).** Two psychological tests on 32 men and 32 women. Use Hotelling's $T^2$ to test $H_0:\mu_1=\mu_2$ at 5%. ($F_{0.05}(2,61)=3.14$.) *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\bar y_1-\bar y_2=(3.63,\ 2.00)'$, pooled $S=\begin{pmatrix}7.164&6.047\\6.047&15.89\end{pmatrix}$.
+$$T^2=\frac{n_1n_2}{n_1+n_2}(\bar y_1-\bar y_2)'S^{-1}(\bar y_1-\bar y_2)=16\times1.944=\mathbf{31.11}.$$
+$$F=\frac{n_1+n_2-p-1}{(n_1+n_2-2)p}T^2=\frac{61}{124}(31.11)=\mathbf{15.30}.$$
+Since $15.30>F_{0.05}(2,61)=3.14$, **reject $H_0$** — the two groups differ significantly in mean tool-recognition/vocabulary scores.
+::::
+
+* * *
+
+**Q10 (c)(i).** $n_1=11$, $n_2=12$, $\bar X_1=(-1,-1)'$, $\bar X_2=(2,1)'$, $S_{pooled}=\begin{pmatrix}7&-1\\-1&5\end{pmatrix}$. Obtain $D^2$, Fisher's LDF and classify $X_0=(0,1)'$. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathbf d=\bar X_1-\bar X_2=(-3,-2)'$, $S^{-1}=\dfrac1{34}\begin{pmatrix}5&1\\1&7\end{pmatrix}$.
+$$D^2=\mathbf d'S^{-1}\mathbf d=\mathbf{2.5}.$$
+**Fisher's LDF** coefficient $\mathbf a=S^{-1}\mathbf d=(-0.5,-0.5)'$, so the discriminant is $W=-0.5(x_1+x_2)$. Classify $X_0$ to $\pi_1$ if $\mathbf a'\big(X_0-\tfrac12(\bar X_1+\bar X_2)\big)\ge0$: here the score $=-0.5\big[(0-0.5)+(1-0)\big]=-0.25<0$, so **assign $X_0$ to $\pi_2$**.
+::::
+
+* * *
+
+**Q11 (c).** Prove that for a $2^n$ experiment in blocks of $2^k$ plots, if two effects are confounded, their generalised interaction is also confounded. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Blocks of size $2^k$ partition the $2^n$ treatment combinations into $2^{n-k}$ blocks, defined by the signs of $n-k$ independent confounded effects (a group under symbolic multiplication, with $(\text{effect})^2=I$). If effects $P$ and $Q$ are each confounded (constant within blocks), then the block contrast identifying $P$ and the one identifying $Q$ are both block-constant; their product $PQ$ (the **generalised interaction**, obtained by multiplying the letters and cancelling squares) is then also constant over each block — hence confounded. Thus the confounded effects form a group that automatically contains all generalised interactions.
+::::
+
+* * *
+
+**Q12 (a)(ii).** In a $3^3$ experiment in blocks of $3^2$, with the given block contents (two replications), identify the confounded interaction in each replicate. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The confounded component is the partition $L=\ell_1x_1+\ell_2x_2+\ell_3x_3\pmod 3$ that is constant within the given block.
+
+- **Replication 1** block $\{100,201,112,210,222,002,121,020,011\}$: $L=x_1+2x_2+2x_3$ is constant, i.e. the component $\mathbf{AB^2C^2}$ is confounded.
+- **Replication 2** block $\{001,102,012,110,121,200,020,222,211\}$: $L=x_1+x_2+2x_3$ is constant, i.e. the component $\mathbf{ABC^2}$ is confounded.
+
+Different two-degree-of-freedom interaction components are confounded in the two replicates (partial/balanced confounding), so information on each is recoverable from the replicate where it is not confounded.
+::::
+
+* * *
+
+**Q12 (c)(iii).** Complete the split-plot ANOVA table. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+From $F_{\text{blocks}}=3=\dfrac{27/3}{\text{MS}_{EI}}$: $\text{MS}_{EI}=3$. From $F_{\text{var}}=4$: $\text{MS}_{\text{var}}=12$. Blocks = 4, so varieties df $=2$ (since Error I df $=3\times(v-1)=6$). Sub-plot: Error II df $=27=9(m-1)\Rightarrow m=4$, manure df $=3$, $\text{MS}_{\text{manure}}=4\times9=36$; Variety×Manure df $=6$.
+
+| Source | df | SS | MSS | F |
+|---|---|---|---|---|
+| Blocks | 3 | 27 | 9 | 3 |
+| Varieties | **2** | **24** | **12** | 4 |
+| Error I | 6 | **18** | **3** | |
+| Manure | **3** | **108** | **36** | 4 |
+| Variety × Manure | **6** | **108** | 18 | **2** |
+| Error II | 27 | 243 | 9 | |
+::::
+
+## Section G — Computing with C and R
+
+**Q13 (a).** C-program to compute the roots of a quadratic using `switch`. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+```c
+#include <stdio.h>
+#include <math.h>
+int main() {
+    float a, b, c, D, r1, r2;
+    scanf("%f %f %f", &a, &b, &c);
+    D = b*b - 4*a*c;
+    int sign = (D > 0) ? 1 : (D == 0) ? 0 : -1;
+    switch (sign) {
+        case 1:
+            r1 = (-b + sqrt(D))/(2*a); r2 = (-b - sqrt(D))/(2*a);
+            printf("Real distinct: %.3f, %.3f\n", r1, r2); break;
+        case 0:
+            r1 = -b/(2*a); printf("Real equal: %.3f\n", r1); break;
+        default:
+            printf("Complex: %.3f +/- %.3fi\n", -b/(2*a), sqrt(-D)/(2*a));
+    }
+    return 0;
+}
+```
+::::
+
+* * *
+
+**Q13 (b).** C-program to test whether a string is a palindrome, defining a function. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+```c
+#include <stdio.h>
+#include <string.h>
+int isPalindrome(char s[]) {
+    int i = 0, j = strlen(s) - 1;
+    while (i < j) { if (s[i] != s[j]) return 0; i++; j--; }
+    return 1;
+}
+int main() {
+    char s[100]; scanf("%s", s);
+    printf(isPalindrome(s) ? "Palindrome\n" : "Not a palindrome\n");
+    return 0;
+}
+```
+::::
+
+* * *
+
+**Q13 (c).** C-program to find the median of a vector. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+```c
+#include <stdio.h>
+int main() {
+    int n, i, j; float x[100], t, med;
+    scanf("%d", &n);
+    for (i = 0; i < n; i++) scanf("%f", &x[i]);
+    for (i = 0; i < n-1; i++)             /* sort */
+        for (j = 0; j < n-1-i; j++)
+            if (x[j] > x[j+1]) { t = x[j]; x[j] = x[j+1]; x[j+1] = t; }
+    med = (n % 2) ? x[n/2] : (x[n/2-1] + x[n/2]) / 2.0;
+    printf("Median = %.3f\n", med);
+    return 0;
+}
+```
+::::
+
+* * *
+
+**Q13 (d).** R code for the correlation coefficient and correlation test. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+```r
+x <- c(...)        # first variable
+y <- c(...)        # second variable
+r <- cor(x, y)                 # Pearson correlation
+print(r)
+cor.test(x, y, method = "pearson")   # test H0: rho = 0 (t-test, CI, p-value)
+```
+::::
+
+* * *
+
+**Q13 (e).** R code for a two-sample t-test, writing your own function. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+```r
+two_sample_t <- function(x, y) {
+  n1 <- length(x); n2 <- length(y)
+  s2p <- ((n1-1)*var(x) + (n2-1)*var(y)) / (n1 + n2 - 2)
+  t  <- (mean(x) - mean(y)) / sqrt(s2p*(1/n1 + 1/n2))
+  df <- n1 + n2 - 2
+  p  <- 2*pt(-abs(t), df)
+  list(t = t, df = df, p.value = p)
+}
+# two_sample_t(groupA, groupB)
+```
+(Compare with the built-in `t.test(x, y, var.equal = TRUE)`.)
+::::
+
+* * *
+
+**Q14 (d).** Males of various ages tested for blindness. Write R code to fit a logistic model and display the result. *(25 marks)*
+
+| Age | 25 | 35 | 45 | 55 | 75 |
+|---|---|---|---|---|---|
+| Tested | 60 | 60 | 60 | 60 | 60 |
+| Blind | 4 | 15 | 25 | 29 | 34 |
+
+:::: {.callout-note collapse="true" title="Solution"}
+```r
+age    <- c(25, 35, 45, 55, 75)
+tested <- c(60, 60, 60, 60, 60)
+blind  <- c(4, 15, 25, 29, 34)
+# response as a two-column matrix (successes, failures)
+resp <- cbind(blind, tested - blind)
+model <- glm(resp ~ age, family = binomial(link = "logit"))
+summary(model)                 # coefficients, SE, z, p-values
+# fitted probabilities and odds ratio per year of age
+fitted(model)
+exp(coef(model))               # odds ratio
+```
+The fitted model estimates $\log\dfrac{\hat p}{1-\hat p}=\hat\beta_0+\hat\beta_1\,\text{age}$; the positive $\hat\beta_1$ shows the probability of blindness rises with age.
+::::

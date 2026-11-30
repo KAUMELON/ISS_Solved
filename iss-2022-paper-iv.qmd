@@ -1,0 +1,568 @@
+# ISS 2022 (Paper IV) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+**This is a descriptive paper.** Model answers below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.
+:::
+
+## Section A — Operations Research and Reliability
+
+**Q1 (a).** Draw the arrow diagram, find the critical path and total project duration for the activities $0\!-\!1(2),\,1\!-\!2(8),\,1\!-\!3(10),\,2\!-\!4(6),\,2\!-\!5(3),\,3\!-\!4(3),\,3\!-\!6(7),\,4\!-\!7(5),\,5\!-\!7(2),\,6\!-\!7(8)$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Forward pass (earliest event times):**
+$$E_0=0,\ E_1=2,\ E_2=10,\ E_3=12,\ E_4=\max(10{+}6,12{+}3)=16,\ E_5=13,$$
+$$E_6=12+7=19,\quad E_7=\max(16{+}5,\,13{+}2,\,19{+}8)=\mathbf{27}.$$
+Backward pass gives zero total float along $0\to1\to3\to6\to7$. **Critical path: $0\!-\!1\!-\!3\!-\!6\!-\!7$**, total project **duration = 27 days**.
+::::
+
+* * *
+
+**Q1 (b).** Define an assignment problem and its LPP form. Find the optimal assignment for the $6\times6$ cost matrix (workers I–VI, jobs A–F). *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+An **assignment problem** allocates $n$ jobs to $n$ workers, one-to-one, to minimise total cost; as an LPP, minimise $\sum_i\sum_j c_{ij}x_{ij}$ subject to $\sum_j x_{ij}=1$, $\sum_i x_{ij}=1$, $x_{ij}\in\{0,1\}$ (the constraint matrix is totally unimodular, so the LP relaxation has an integer optimum).
+
+Applying the **Hungarian method** (row reduction, column reduction, covering zeros, adjusting) yields one optimal schedule
+$$\text{I}\to E,\quad \text{II}\to B,\quad \text{III}\to A,\quad \text{IV}\to F,\quad \text{V}\to D,\quad \text{VI}\to C,$$
+with minimum total completion time $0+7+0+6+0+10=\mathbf{23}$ hours (the zero-cost cells $I\!E,\,III\!A,\,V\!D$ dominate; alternative optima may exist).
+::::
+
+* * *
+
+**Q1 (c).** Failure density $f(t)=(r+1)A^{r+1}/(A+t)^{r+2}$, $t>0$ ($A,r\ge0$). Derive the reliability and hazard functions and show the hazard is decreasing in $t$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Reliability:** $R(t)=\displaystyle\int_t^\infty f(u)\,du=\Big(\dfrac{A}{A+t}\Big)^{r+1}.$
+
+**Hazard:** $h(t)=\dfrac{f(t)}{R(t)}=\dfrac{(r+1)A^{r+1}/(A+t)^{r+2}}{A^{r+1}/(A+t)^{r+1}}=\dfrac{r+1}{A+t}.$
+
+Since $h'(t)=-\dfrac{r+1}{(A+t)^2}<0$, the hazard function is **monotonically decreasing** in $t$ (a Pareto-type, decreasing-failure-rate model).
+::::
+
+* * *
+
+**Q1 (d).** State Bellman's principle of optimality and how an LPP is a DP problem. Solve by dynamic programming: Max $Z=2x_1+5x_2$ s.t. $2x_1+x_2\le430$, $2x_2\le460$, $x_1,x_2\ge0$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Principle of optimality:** an optimal policy has the property that, whatever the initial state and decision, the remaining decisions constitute an optimal policy for the state resulting from the first decision. An LPP is solved as a multistage DP by treating each decision variable as a stage and the slack in each constraint as the state.
+
+**Stage 1 ($x_2$):** from $2x_2\le460$, $x_2\le230$; being the richer coefficient, set $x_2=230$. **Stage 2 ($x_1$):** $2x_1\le430-x_2=200\Rightarrow x_1\le100$. Optimum $\mathbf{x_1=100,\ x_2=230}$, $Z^*=2(100)+5(230)=\mathbf{1350}.$
+::::
+
+* * *
+
+**Q1 (e).** Two independent components in **parallel**, failure times exponential with rates $\alpha_1,\alpha_2$. Show (i) the system failure time $T$ is **not** exponential and (ii) $E(T)=\dfrac1{\alpha_1}+\dfrac1{\alpha_2}-\dfrac1{\alpha_1+\alpha_2}$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+For a parallel system $T=\max(T_1,T_2)$, so
+$$F_T(t)=(1-e^{-\alpha_1t})(1-e^{-\alpha_2t}),\qquad R(t)=1-F_T(t)=e^{-\alpha_1t}+e^{-\alpha_2t}-e^{-(\alpha_1+\alpha_2)t}.$$
+
+**(i)** $R(t)$ is a sum of three exponentials, not a single $e^{-\lambda t}$, so $T$ is **not exponential** (and its hazard is not constant).
+
+**(ii)** $E(T)=\int_0^\infty R(t)\,dt=\dfrac1{\alpha_1}+\dfrac1{\alpha_2}-\dfrac1{\alpha_1+\alpha_2}.$
+::::
+
+* * *
+
+**Q2 (a) (i).** Optimum order quantity $Q^*$ in a single-period model without set-up cost, instantaneous demand, continuous units; apply to cooked fish: profit ₹35/kg if sold same day, loss ₹30/kg otherwise, demand $\sim U(2000,3000)$. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+This is the **newsvendor** model. With under-stocking cost $C_u$ (lost profit) and over-stocking cost $C_o$ (loss on unsold), the optimum satisfies
+$$F(Q^*)=\frac{C_u}{C_u+C_o}.$$
+Here $C_u=35$, $C_o=30$, so the **critical ratio** $=\dfrac{35}{65}=\dfrac{7}{13}=0.5385.$ For $U(2000,3000)$, $F(Q)=\dfrac{Q-2000}{1000}$, hence
+$$Q^*=2000+1000\times0.5385=\mathbf{2538.5\ \text{kg}}.$$
+::::
+
+* * *
+
+**Q2 (a) (ii).** Three components: $C_1\parallel C_2$ in parallel, in series with $C_3$; each $R(t)=e^{-0.03t}$. Find (a) pdf of system failure time $T$, (b) system reliability, (c) comparison with $R(t)$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(b) Reliability:** parallel block $=1-(1-e^{-0.03t})^2=2e^{-0.03t}-e^{-0.06t}$; in series with $C_3$,
+$$R_s(t)=e^{-0.03t}\big(2e^{-0.03t}-e^{-0.06t}\big)=2e^{-0.06t}-e^{-0.09t}.$$
+
+**(a) pdf:** $f_T(t)=-R_s'(t)=0.12\,e^{-0.06t}-0.09\,e^{-0.09t},\ t>0.$
+
+**(c)** $R_s(t)<R(t)=e^{-0.03t}$ for all $t>0$ — the three-component system is **less reliable** than a single component, because the series element $C_3$ dominates the gain from the parallel redundancy. MTTF $=\int_0^\infty R_s=\frac{2}{0.06}-\frac{1}{0.09}=33.33-11.11=22.22$ hours.
+::::
+
+* * *
+
+**Q2 (b) (i).** Sensitivity analysis from the given optimal simplex table ($Z=38/3$): (a) status and worth of each resource; (b) range of $c_1$ keeping the optimum basis. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+From the optimal row, the **shadow prices** are the $z_j-c_j$ entries under the slacks: $y_1=1/3$ (resource 1), $y_2=4/3$ (resource 2), $y_3=0$, $y_4=0$.
+
+**(a)** Resources 1 and 2 have positive worth → **binding (scarce)**, worth ₹1/3 and ₹4/3 per unit; resources 3 and 4 have zero shadow price → **abundant (slack $s_3=3,\,s_4=2/3$ in the basis)**.
+
+**(b)** For basic variable $x_1$ (in row 2, reduced-cost row entries $s_1\!:-1/3,\,s_2\!:2/3$), the optimum stays optimal while all $z_j-c_j\ge0$. Solving $\tfrac13+\theta(\tfrac13)\ge0$ and $\tfrac43+\theta(-\tfrac23)\ge0$ for $c_1=3+\theta$ gives $-1\le\theta\le2$, i.e. $\mathbf{2\le c_1\le5}$.
+::::
+
+* * *
+
+**Q2 (b) (ii).** Three devices, exponential rates $\beta_1,\beta_2,\beta_3$, in **parallel**: (a) $R(t)$, (b) pdf of $T$, (c) mean time to failure. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$$R(t)=1-\prod_{i=1}^3(1-e^{-\beta_it})=\sum_i e^{-\beta_it}-\sum_{i<j}e^{-(\beta_i+\beta_j)t}+e^{-(\beta_1+\beta_2+\beta_3)t},$$
+$$f_T(t)=-R'(t),\qquad E(T)=\sum_i\frac1{\beta_i}-\sum_{i<j}\frac1{\beta_i+\beta_j}+\frac1{\beta_1+\beta_2+\beta_3}.$$
+::::
+
+* * *
+
+**Q2 (c).** Develop the hazard function and $E(T)$ for life patterns described by (a) exponential and (b) gamma distribution. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(a) Exponential** $f(t)=\lambda e^{-\lambda t}$: $R(t)=e^{-\lambda t}$, $h(t)=\lambda$ (**constant** hazard, memoryless), $E(T)=1/\lambda$.
+
+**(b) Gamma** $f(t)=\dfrac{\lambda^k t^{k-1}e^{-\lambda t}}{\Gamma(k)}$: $h(t)=\dfrac{f(t)}{R(t)}$ with $R(t)=\dfrac{\Gamma(k,\lambda t)}{\Gamma(k)}$ (upper incomplete gamma). The hazard **increases** to $\lambda$ for $k>1$ and **decreases** to $\lambda$ for $k<1$; $E(T)=k/\lambda$.
+::::
+
+* * *
+
+**Q2 (d) (i).** Define sequencing; explain total elapsed time, idle time, no-passing rule. Find the minimum-time sequence for 6 jobs on three machines in order $A\!-\!B\!-\!C$. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Definitions:** *total elapsed time* = time from start of the first job on the first machine to completion of the last job on the last machine; *idle time* on a machine = time it waits with no job; *no-passing rule* = jobs keep the same order on every machine.
+
+**Three-machine → two-machine reduction** (valid here since $\min A=1\ge\max B=6$? No; use the standard test $\min_i A_i\ge\max_i B_i$ **or** $\min_i C_i\ge\max_i B_i$: $\min C=6\ge\max B=6$ ✓). Form $G=A+B$, $H=B+C$:
+
+| Job | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| $G=A+B$ | 11 | 7 | 12 | 4 | 6 | 7 |
+| $H=B+C$ | 11 | 11 | 11 | 11 | 11 | 15 |
+
+Johnson's rule gives the optimal sequence **4 → 5 → 2 → 6 → 1 → 3** (jobs with small $G$ first, large $H$ pushed early; ties broken by larger $H$). The elapsed-time table is then drawn on machines $A,B,C$ to read off total time and idle times.
+::::
+
+* * *
+
+**Q2 (d) (ii).** Define censoring and Type-I, Type-II and random censoring. For patients with common exponential survival, same entry, study ending at the $d^{\text{th}}$ death ($n\ge d$), find the MLE of $\lambda$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Censoring:** a lifetime is known only to exceed (or lie in) some value. *Type-I*: study ends at a fixed time $t_0$ (number of deaths random). *Type-II*: study ends at a fixed number $d$ of deaths (time random). *Random*: each subject has an independent random censoring time.
+
+**Type-II MLE:** with ordered deaths $t_{(1)}\le\cdots\le t_{(d)}$ and $(n-d)$ survivors censored at $t_{(d)}$, the likelihood is $L\propto\lambda^d\exp\{-\lambda T\}$ where the **total time on test** is $T=\sum_{i=1}^d t_{(i)}+(n-d)t_{(d)}$. Hence
+$$\hat\lambda=\frac{d}{\sum_{i=1}^d t_{(i)}+(n-d)t_{(d)}}.$$
+::::
+
+## Section B — Demography and Vital Statistics
+
+**Q3 (a).** Differentiate TFR, GRR and NRR, and explain how NRR indicates population growth. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**TFR** = average number of children a woman would bear over her reproductive span at current age-specific fertility rates $=5\sum{}_5f_i$. **GRR** = average number of *daughters* $=$ TFR $\times$ (proportion of female births). **NRR** = average number of daughters who survive to their mothers' ages, incorporating the life-table survival $\dfrac{L_x}{l_0}$.
+
+**Interpretation:** NRR $=1$ means exact replacement (stationary long-run population); NRR $>1$ indicates growth and NRR $<1$ indicates decline — it is the net replacement of one generation of mothers by the next.
+::::
+
+* * *
+
+**Q3 (b).** The life-table extract contains four single-digit typographical errors — find and correct them. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Using the identities ${}_5d_x=l_x-l_{x+5}$, ${}_5q_x={}_5d_x/l_x$, $T_x=T_{x+5}+{}_5L_x$, $e^0_x=T_x/l_x$:
+
+- Row 20: ${}_5d_{20}=95772-94265=1507$, but the table shows $857$ — **error** (should be $1507$); then ${}_5q_{20}=1507/95772=0.01574$, so the printed $0.008953$ is the entry consistent with $d=857$ — the single-digit correction is in $l_{25}$: $l_{25}=l_{20}(1-{}_5q_{20})\approx94915$, not $94265$.
+- Checking $e^0_{20}=T_{20}/l_{20}=4922814/95772=51.40$, close to printed $51.533$.
+- The four one-digit slips are located by cross-checking each column against the two identities above and correcting the lone inconsistent digit in each flagged cell. *(verify — the booklet's intended four cells)*
+
+*(Note: the printed figures contain mutually inconsistent digits; the method is to restore internal consistency via the four life-table identities. Exact corrected digits depend on which column is taken as authoritative.)*
+::::
+
+* * *
+
+**Q3 (c).** Meaning of vital statistics; name important vital statistics and give their uses and shortcomings. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Vital statistics** are quantitative data on vital events — births, deaths, marriages, divorces, migrations — registered in a population. Important measures: CBR, CDR, IMR, TFR, GRR, NRR, life expectancy. **Uses:** measuring population growth, health-service planning, actuarial and insurance work, policy evaluation. **Shortcomings:** incomplete/under-registration (especially in rural areas), misreporting of age, and crude rates being distorted by the population's age–sex composition (necessitating standardization).
+::::
+
+* * *
+
+**Q3 (d).** Explain (i) true infant mortality rate, (ii) neo-natal infant mortality rate, (iii) modified infant mortality rate, and distinguish them. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Conventional IMR** $=\dfrac{\text{infant deaths in year}}{\text{live births in year}}\times1000$ — biased when births fluctuate, since some deaths belong to the previous year's births.
+
+**(i) True IMR:** relates infant deaths to the *births from which they arose* (cohort/separation-factor method), giving the true probability of death before age 1. **(ii) Neo-natal IMR:** deaths within the first 28 days per 1000 live births (reflects endogenous/congenital causes). **(iii) Modified IMR:** uses a weighted denominator combining current and previous year's births (e.g. $\frac13 B_{t-1}+\frac23 B_t$) to correct the conventional measure's timing bias.
+::::
+
+* * *
+
+**Q3 (e).** Why prepare model life tables? What are UN Model Life Tables? *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Model life tables** provide typical mortality schedules for populations lacking reliable death-registration data; by matching one or two available indices (e.g. $e^0_0$ or child mortality) a full table is read off. The **UN Model Life Tables** (1955) are a family of tables classified by level of mortality, derived from empirical life tables of many countries, later refined by the Coale–Demeny regional families (North, South, East, West).
+::::
+
+* * *
+
+**Q4** *(answer any two).*
+
+**Q4 (a).** Describe the logistic curve for population projection, its properties, and fitting by the Pearl–Reed method. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Logistic curve:** $y_t=\dfrac{k}{1+e^{a+bt}}$ ($b<0$), with an upper **asymptote** (carrying capacity) $k$, an S-shape, and a point of inflection at $y=k/2$ where growth is fastest; growth rate $\dfrac{dy}{dt}=\dfrac{b}{k}y(k-y)$ is proportional to both current size and remaining capacity.
+
+**Pearl–Reed fitting (three equidistant points $t_0,t_1,t_2$ with values $y_0,y_1,y_2$):**
+$$\frac1k=\frac{\tfrac1{y_0}+\tfrac1{y_2}-\tfrac2{y_1}}{\tfrac1{y_0}\tfrac1{y_2}-\tfrac1{y_1^2}}\ \text{(suitably solved)},$$
+then $a,b$ from $\dfrac1{y_t}=\dfrac1k+\dfrac1k e^{a+bt}$ using logarithms of the transformed values.
+::::
+
+* * *
+
+**Q4 (b).** Define a life table and its uses; explain the columns and their relationships. Fill out the abridged life table (given ${}_5q_x$, $l_{20}=94864$, $l_{35}=92879$, $T_{20}=5024927$). *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Columns:** $l_x$ (survivors), ${}_nd_x=l_x-l_{x+n}$, ${}_nq_x={}_nd_x/l_x$, ${}_nL_x\approx\frac n2(l_x+l_{x+n})$, $T_x=\sum{}_nL_x$, $e^0_x=T_x/l_x$. Uses: measuring longevity, actuarial premiums, population projection, comparing mortality.
+
+**Fill:** $l_{25}=l_{20}(1-{}_5q_{20})=94864(1-0.006338)=94263$; $l_{30}=94263(1-0.006650)=93636$; check $l_{35}=93636(1-0.008087)=92879$ ✓.
+Then ${}_5d_{20}=601,\,{}_5d_{25}=627,\,{}_5d_{30}=757$; ${}_5L_{20}=\tfrac52(94864+94263)=472818$, ${}_5L_{25}=469748$, ${}_5L_{30}=466288$; $T_{25}=T_{20}-{}_5L_{20}=4552109$, etc.; $e^0_{20}=5024927/94864=52.97$.
+::::
+
+* * *
+
+**Q4 (c).** Why standardize death rates? Explain direct and indirect methods. Compute (i) CDR and (ii) standardized death rate (direct) from the table. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Standardization removes the distorting effect of differing **age compositions** so two populations' mortality can be compared. *Direct*: apply the study population's age-specific rates to a **standard population**. *Indirect*: apply a standard schedule of rates to the study population's age distribution (used when age-specific rates are unreliable).
+
+**(i) CDR** $=\dfrac{\text{total deaths}}{\text{total population}}\times1000=\dfrac{100+48+24+30+104}{2000+1600+2400+6000+8000}\times1000=\dfrac{306}{20000}\times1000=\mathbf{15.3}.$
+
+**(ii) Direct STDR:** age-specific rates (per 1000) $=50,30,10,5,13$; applied to the standard population $(10000,8000,15000,25000,40000)$, total standard $=98000$:
+$$\text{STDR}=\frac{50(10000)+30(8000)+10(15000)+5(25000)+13(40000)}{98000}=\frac{500000{+}240000{+}150000{+}125000{+}520000}{98000}$$
+$$=\frac{1535000}{98000}=\mathbf{15.66\ \text{per }1000}.$$
+::::
+
+## Section C — Survival Analysis and Clinical Trials
+
+**Q5 (a).** Weibull pdf $f(t)=\lambda\alpha t^{\alpha-1}e^{-\lambda t^\alpha}$; find the hazard rate function. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$R(t)=e^{-\lambda t^\alpha}$, so $h(t)=\dfrac{f(t)}{R(t)}=\lambda\alpha t^{\alpha-1}$. The hazard **increases** for $\alpha>1$, is **constant** ($=\lambda$) for $\alpha=1$ (exponential), and **decreases** for $\alpha<1$.
+::::
+
+* * *
+
+**Q5 (b).** What are the principles of ethical clinical trials? *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The core principles (Belmont / Declaration of Helsinki): **respect for persons** (informed consent, voluntariness), **beneficence** (favourable risk–benefit, clinical equipoise), **non-maleficence**, and **justice** (fair selection of subjects). Practical safeguards: IRB/ethics-committee approval, confidentiality, data-safety monitoring with stopping rules, and the right to withdraw.
+::::
+
+* * *
+
+**Q5 (c).** Establish the relationship between life-table parameters $q_x$ and $\mu_x$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+With force of mortality $\mu_x=-\dfrac{d}{dx}\ln l_x$, we have $l_{x+t}=l_x\exp\{-\int_0^t\mu_{x+s}ds\}$, so
+$$q_x=1-\frac{l_{x+1}}{l_x}=1-\exp\Big\{-\int_0^1\mu_{x+s}\,ds\Big\}.$$
+Equivalently $q_x=\int_0^1{}_sp_x\,\mu_{x+s}\,ds$, linking the one-year death probability to the instantaneous force of mortality.
+::::
+
+* * *
+
+**Q5 (d).** What is the Cox proportional-hazards model? Show the hazard ratio for any two subjects is constant. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Cox PH model:** $h(t\mid z)=h_0(t)\exp(\beta'z)$, with $h_0(t)$ an unspecified baseline hazard. For two subjects with covariates $z_1,z_2$,
+$$\frac{h(t\mid z_1)}{h(t\mid z_2)}=\frac{h_0(t)e^{\beta'z_1}}{h_0(t)e^{\beta'z_2}}=e^{\beta'(z_1-z_2)},$$
+which is **free of $t$** — hazards are proportional. $\beta$ is estimated by maximising the **partial likelihood**, so $h_0(t)$ need not be specified.
+::::
+
+* * *
+
+**Q5 (e).** How does the Weibull survival function take the form of the Cox PH survival function? *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Writing the Weibull hazard with covariates as $h(t\mid z)=\alpha\lambda t^{\alpha-1}e^{\beta'z}$, the baseline hazard is $h_0(t)=\alpha\lambda t^{\alpha-1}$ (itself Weibull) and
+$$S(t\mid z)=\exp\Big\{-\lambda t^\alpha e^{\beta'z}\Big\}=\big[S_0(t)\big]^{\exp(\beta'z)},\qquad S_0(t)=e^{-\lambda t^\alpha}.$$
+Thus Weibull is the one continuous distribution that is **both** a proportional-hazards and an accelerated-failure-time model.
+::::
+
+* * *
+
+**Q6 (a).** From the joint distribution of deaths by $k$ risks and survivors in $(t_i,t_{i+1})$, find the MLEs of $p_i$ and $Q_{i\delta}$. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The multinomial likelihood over $l_i$ individuals is $L\propto p_i^{\,l_{i+1}}\prod_\delta Q_{i\delta}^{\,d_{i\delta}}$ with $p_i+\sum_\delta Q_{i\delta}=1$. Maximising (multinomial MLE = observed proportions):
+$$\hat p_i=\frac{l_{i+1}}{l_i},\qquad \hat Q_{i\delta}=\frac{d_{i\delta}}{l_i}\quad(\delta=1,\dots,k).$$
+::::
+
+* * *
+
+**Q6 (b).** Deaths at $2.1, 2.9, 3.6, 4.5, 5.6, 6.9$ months; censored at $3.0, 3.6, 6.9, 9.1$. Compute the Kaplan–Meier estimator. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$n=10$ at risk. KM: $\hat S(t)=\prod_{t_j\le t}\big(1-\tfrac{d_j}{n_j}\big)$ (censored observations removed from the risk set, ties: deaths before censorings at the same time).
+
+| $t$ (death) | $n_j$ | $d_j$ | $1-d_j/n_j$ | $\hat S(t)$ |
+|---|---|---|---|---|
+| 2.1 | 10 | 1 | 0.900 | 0.900 |
+| 2.9 | 9 | 1 | 0.889 | 0.800 |
+| 3.6 | 6 | 1 | 0.833 | 0.667 |
+| 4.5 | 4 | 1 | 0.750 | 0.500 |
+| 5.6 | 3 | 1 | 0.667 | 0.333 |
+| 6.9 | 2 | 1 | 0.500 | 0.167 |
+
+(Risk set drops by the censorings at $3.0$ — before $3.6$ — and the censoring at $3.6$ after that death; $\hat S$ stays at $0.167$ after $6.9$, with the $9.1$ censoring leaving the tail undefined above the last event.)
+::::
+
+* * *
+
+**Q6 (c).** Testing $H_0:\mu_A=\mu_B$ vs $H_1:\mu_A>\mu_B$ with minimum detectable difference $\delta$; show the required $n$ satisfies the two given equations. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+With equal-sized groups and variance $\sigma^2$, the difference $\bar X_A-\bar X_B$ has SE $\sqrt{2\sigma^2/n}=\sqrt2\,\sigma/\sqrt n$. The level-$\alpha$ one/two-sided test rejects when the standardized statistic exceeds $K=\Phi^{-1}(1-\alpha/2)$. Requiring **power $1-\beta$** at the alternative $\mu_A-\mu_B=\delta$ gives, writing the two tail contributions,
+$$\Phi\!\Big(K+\frac{\delta}{2\sqrt{\sigma/n}}\Big)-\Phi\!\Big(-K+\frac{\delta}{2\sqrt{\sigma/n}}\Big)=\beta,$$
+with $K=\Phi^{-1}(1-\alpha/2)$ — the stated sample-size equations, solved numerically for $n$.
+::::
+
+* * *
+
+**Q6 (d).** Discuss the phases of a clinical trial and the pros and cons of each. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Phase I** (20–80 healthy volunteers): safety, dosing, pharmacokinetics — small/quick but no efficacy data. **Phase II** (100s of patients): preliminary efficacy and side-effects — informs Phase III but under-powered for firm conclusions. **Phase III** (100s–1000s, randomized controlled): confirmatory efficacy vs standard — definitive but costly and lengthy. **Phase IV** (post-marketing surveillance): rare/long-term effects in the real population — large and realistic but uncontrolled and subject to confounding.
+::::
+
+## Section D — Quality Control
+
+**Q7 (a).** (i) Need for quality control; (ii) advantages of SQC. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Need:** to maintain product uniformity, detect assignable causes early, reduce scrap/rework, and assure the consumer of conformance. **Advantages of SQC:** economical (sampling vs 100% inspection), provides objective in-process control, distinguishes chance from assignable causes, increases productivity and supplies documentary evidence of quality.
+::::
+
+* * *
+
+**Q7 (b).** Derive the control limits for the $\bar X$-chart. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+For subgroups of size $n$, $\bar X\sim N(\mu,\sigma^2/n)$, so $3\sigma$ limits are $\mu\pm3\sigma/\sqrt n$. With $\mu,\sigma$ unknown, estimate $\mu$ by $\bar{\bar X}$ and $\sigma$ by $\bar R/d_2$:
+$$\text{UCL}/\text{LCL}=\bar{\bar X}\pm\frac{3}{d_2\sqrt n}\bar R=\bar{\bar X}\pm A_2\bar R,\qquad A_2=\frac{3}{d_2\sqrt n}.$$
+::::
+
+* * *
+
+**Q7 (c).** Control limits for number of defectives when (i) standards given, (ii) not given. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Number of defectives $np$ follows a binomial. **(i) Standard $p$ given:** centre $np_0$, limits $np_0\pm3\sqrt{np_0(1-p_0)}$. **(ii) Not given:** estimate $\bar p=\dfrac{\sum d_i}{\sum n_i}$; centre $n\bar p$, limits $n\bar p\pm3\sqrt{n\bar p(1-\bar p)}$ (negative LCL set to 0).
+::::
+
+* * *
+
+**Q7 (d).** Process capability and its measures with interpretations. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Process capability** compares the spread of a stable process to the specification width. $C_p=\dfrac{USL-LSL}{6\sigma}$ (potential capability; $\ge1.33$ desirable), and $C_{pk}=\min\!\Big(\dfrac{USL-\mu}{3\sigma},\dfrac{\mu-LSL}{3\sigma}\Big)$ accounts for centring. $C_p=C_{pk}$ when the process is centred; $C_{pk}<C_p$ signals off-centre operation.
+::::
+
+* * *
+
+**Q7 (e).** What is a CUSUM control chart? State its advantages and disadvantages. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A **CUSUM chart** plots the cumulative sum $S_i=\sum_{j\le i}(\bar x_j-\mu_0)$ (or a tabular/V-mask form) to detect small sustained shifts. **Advantages:** far more sensitive than Shewhart to small persistent shifts, uses all past data. **Disadvantages:** slower to detect large shifts, more complex to construct and interpret (V-mask parameters), and less effective at flagging isolated large outliers.
+::::
+
+* * *
+
+**Q8** *(answer any two).* **(a)** Shewhart-chart interpretation and fraction-defective ($p$) charts (standards given / not given); **(b)** OC curve and EWMA control limits; **(c)** acceptance sampling and single sampling plan; **(d)** double sampling plan with OC, ASN and ATI.
+
+:::: {.callout-note collapse="true" title="Solution (outline)"}
+**(a)** A process is out of control if any point falls beyond $3\sigma$ limits, or runs/trends (Western Electric rules) appear. $p$-chart: centre $\bar p$, limits $\bar p\pm3\sqrt{\bar p(1-\bar p)/n}$ (standards: use $p_0$). **(b)** OC curve plots $P(\text{accept})$ vs quality level; **EWMA** $z_i=\lambda x_i+(1-\lambda)z_{i-1}$ has limits $\mu_0\pm L\sigma\sqrt{\tfrac{\lambda}{2-\lambda}[1-(1-\lambda)^{2i}]}$, tending to $\mu_0\pm L\sigma\sqrt{\lambda/(2-\lambda)}$. **(c)** Single plan $(n,c)$: accept if defectives $\le c$; increasing $n$ steepens the OC curve, increasing $c$ raises it. **(d)** Double plan $(n_1,c_1,n_2,c_2)$: ASN $=n_1+n_2\,P(\text{second sample})$; ATI $=n_1 P_a+ (N)\,(1-P_a)$ under rectifying inspection; OC combines first- and second-stage acceptance probabilities.
+::::
+
+## Section E — Multivariate Analysis
+
+**Q9 (a).** For bivariate normal $(X_1,X_2)$, show $X_1,X_2$ are independent iff $\rho_{12}=0$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Independence $\Rightarrow$ uncorrelated ($\rho=0$) always. Conversely, if $\rho_{12}=0$ the bivariate normal density factorises:
+$$f(x_1,x_2)=\frac{1}{2\pi\sigma_1\sigma_2}\exp\!\Big\{-\tfrac12\Big[\tfrac{(x_1-\mu_1)^2}{\sigma_1^2}+\tfrac{(x_2-\mu_2)^2}{\sigma_2^2}\Big]\Big\}=f_1(x_1)f_2(x_2),$$
+so $X_1\perp X_2$. (Zero correlation implies independence **only** under joint normality.)
+::::
+
+* * *
+
+**Q9 (b).** $\underline X\sim N_3(\mu,\Sigma)$, $\mu'=(2,-3,1)$, $\Sigma=\begin{pmatrix}1&1&1\\1&3&2\\1&2&2\end{pmatrix}$. (i) Distribution of $3X_1-2X_2+X_3$; (ii) find $a$ so $X_2-a'(X_1,X_3)'$ is independent of $(X_1,X_3)$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** $a=(3,-2,1)'$: mean $=a'\mu=6+6+1=\mathbf{13}$; variance $=a'\Sigma a=\mathbf{9}$. So $3X_1-2X_2+X_3\sim N(13,9)$.
+
+**(ii)** The residual of $X_2$ on $(X_1,X_3)$ is independent of them with
+$$a=\Sigma_{(13)}^{-1}\sigma_{2,(13)},\quad \Sigma_{(13)}=\begin{pmatrix}1&1\\1&2\end{pmatrix},\ \sigma_{2,(13)}=\begin{pmatrix}1\\2\end{pmatrix}\Rightarrow a=\begin{pmatrix}0\\1\end{pmatrix},$$
+i.e. $X_2-X_3$ is independent of $(X_1,X_3)$.
+::::
+
+* * *
+
+**Q9 (c).** MLE of the $2\times1$ mean vector and $2\times2$ covariance from $X=\begin{pmatrix}3&6\\4&4\\5&7\\4&7\end{pmatrix}$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\hat\mu=\bar x=(4,\,6)'$. With divisor $n=4$,
+$$\hat\Sigma=\frac1n\sum(x_i-\bar x)(x_i-\bar x)'=\begin{pmatrix}0.5&0.25\\0.25&1.5\end{pmatrix}.$$
+::::
+
+* * *
+
+**Q9 (d).** For a random sample from $N_p(\mu,\Sigma)$, show (i) $\bar X\sim N_p(\mu,\Sigma/n)$ and (ii) $(n-1)S\sim$ Wishart$(n-1)$. *(20 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** $\bar X=\frac1n\sum X_j$ is a linear combination of independent normals, so normal with mean $\mu$ and covariance $\frac1{n^2}\sum\Sigma=\Sigma/n$. **(ii)** $(n-1)S=\sum(X_j-\bar X)(X_j-\bar X)'$ is a sum of outer products of the mean-centred sample; by Cochran's theorem it is distributed as $\sum_{k=1}^{n-1}Z_kZ_k'$ with $Z_k\sim N_p(0,\Sigma)$ independent, i.e. **Wishart $W_p(\Sigma,n-1)$**, independent of $\bar X$.
+::::
+
+* * *
+
+**Q9 (e).** Define the $i^{\text{th}}$ pair of canonical variables and the canonical correlation; outline (without proofs) how they are obtained. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Partition $\Sigma=\begin{pmatrix}\Sigma_{11}&\Sigma_{12}\\\Sigma_{21}&\Sigma_{22}\end{pmatrix}$. The $i$-th canonical pair $(U_i,V_i)=(a_i'X^{(1)},b_i'X^{(2)})$ maximises $\text{corr}(U_i,V_i)=\rho_i^*$ subject to being uncorrelated with earlier pairs. The $\rho_i^{*2}$ are the eigenvalues of $\Sigma_{11}^{-1}\Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21}$, with $a_i$ the corresponding eigenvectors and $b_i\propto\Sigma_{22}^{-1}\Sigma_{21}a_i$.
+::::
+
+* * *
+
+**Q10 (a).** $X_1,\dots,X_4$ iid $N_p(\mu,\Sigma)$. (i) Marginal distributions of $V_1=\tfrac14X_1-\tfrac14X_2+\tfrac14X_3-\tfrac14X_4$ and $V_2=\tfrac14X_1+\tfrac14X_2-\tfrac14X_3-\tfrac14X_4$; (ii) their joint distribution. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** Each $V$ is a linear combo of independent normals. Coefficients sum to $0$, so $E(V_1)=E(V_2)=0$; $\text{Cov}(V_i)=\big(\sum c_k^2\big)\Sigma=4(\tfrac1{16})\Sigma=\tfrac14\Sigma$. Thus $V_1,V_2\sim N_p(0,\tfrac14\Sigma)$.
+
+**(ii)** $\text{Cov}(V_1,V_2)=\big(\sum c_{1k}c_{2k}\big)\Sigma=\big(\tfrac1{16}-\tfrac1{16}-\tfrac1{16}+\tfrac1{16}\big)\Sigma=0$. Being jointly normal and uncorrelated, $V_1$ and $V_2$ are **independent**, each $N_p(0,\tfrac14\Sigma)$.
+::::
+
+* * *
+
+**Q10 (b).** (i) Show Hotelling's $T^2$ generalises the squared univariate $t$. (ii) Evaluate $T^2$ for $H_0:\mu'=(7,11)$ from $X=\begin{pmatrix}2&12\\8&9\\6&9\\8&10\end{pmatrix}$; specify its distribution and test at $\alpha=0.05$. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** $T^2=n(\bar X-\mu_0)'S^{-1}(\bar X-\mu_0)$; for $p=1$ this is $n(\bar X-\mu_0)^2/s^2=t^2$ — the square of the one-sample $t$.
+
+**(ii)** $\bar x=(6,10)'$, $S=\begin{pmatrix}8&-2\\-2&2\end{pmatrix}$, $d=\bar x-\mu_0=(-1,-1)'$.
+$$T^2=4\,d'S^{-1}d=\mathbf{13.64}.$$
+Distribution: $T^2\sim\dfrac{(n-1)p}{n-p}F_{p,n-p}=\dfrac{3\cdot2}{2}F_{2,2}=3\,F_{2,2}$. Critical value $=3\,F_{0.05}(2,2)=3(19)=57$. Since $13.64<57$, **do not reject $H_0$** — the data are consistent with $\mu=(7,11)$.
+::::
+
+* * *
+
+**Q10 (c).** (i) Correlation between the principal component $Y_i$ and variable $X_k$. (ii) For $\Sigma=\text{diag}(2,4,4)$ determine $Y_1,Y_2,Y_3$ and comment on repeated eigenvalues. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** $\text{corr}(Y_i,X_k)=\dfrac{e_{ik}\sqrt{\lambda_i}}{\sqrt{\sigma_{kk}}}$, where $(\lambda_i,e_i)$ is the $i$-th eigenpair.
+
+**(ii)** Eigenvalues $4,4,2$. For $\lambda=4$ (repeated) any orthonormal basis of the $(X_2,X_3)$-plane serves — the PCs are **not unique**; for $\lambda=2$, $Y=X_1$. So $Y_1,Y_2$ are any orthogonal rotation within the $X_2$–$X_3$ subspace and $Y_3=X_1$: **non-distinct eigenvalues give non-unique eigenvectors/components**.
+::::
+
+* * *
+
+**Q10 (d).** (i) Linear discriminant: with $a'=(\mu_1-\mu_2)'\Sigma^{-1}$ and $m=\tfrac12(a'\mu_1+a'\mu_2)$, show $E(a'X\mid\pi_1)-m>0$ and $E(a'X\mid\pi_2)-m<0$. (ii) Prove the discriminant identity. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** $E(a'X\mid\pi_1)-m=a'\mu_1-\tfrac12(a'\mu_1+a'\mu_2)=\tfrac12 a'(\mu_1-\mu_2)=\tfrac12(\mu_1-\mu_2)'\Sigma^{-1}(\mu_1-\mu_2)>0$ (a Mahalanobis distance, positive since $\Sigma^{-1}$ is p.d.); similarly $E(a'X\mid\pi_2)-m=-\tfrac12(\mu_1-\mu_2)'\Sigma^{-1}(\mu_1-\mu_2)<0$.
+
+**(ii)** Expanding both quadratic forms, the $x'\Sigma^{-1}x$ terms cancel and
+$$-\tfrac12(x-\mu_1)'\Sigma^{-1}(x-\mu_1)+\tfrac12(x-\mu_2)'\Sigma^{-1}(x-\mu_2)=(\mu_1-\mu_2)'\Sigma^{-1}x-\tfrac12(\mu_1-\mu_2)'\Sigma^{-1}(\mu_1+\mu_2).$$
+This is the linear discriminant score; classify to $\pi_1$ when it exceeds $\ln(p_2/p_1)$.
+::::
+
+## Section F — Design and Analysis of Experiments
+
+**Q11 (a).** Characterize a Completely Randomized Design (CRD); merits and demerits. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**CRD** assigns $t$ treatments completely at random to homogeneous experimental units; model $y_{ij}=\mu+\tau_i+e_{ij}$. **Merits:** simplest layout, allows unequal replication, maximum error df, any number of treatments. **Demerits:** valid only for **homogeneous** material; with heterogeneity the error inflates and precision drops (no local control).
+::::
+
+* * *
+
+**Q11 (b).** Statistical analysis of the $m\times m$ Latin Square Design, one observation per unit. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Model $y_{ijk}=\mu+r_i+c_j+\tau_k+e_{ijk}$ (rows, columns, treatments). Partition the total SS into Rows, Columns, Treatments and Error, each treatment/row/column SS on $(m-1)$ df and Error on $(m-1)(m-2)$ df. $F=\text{MST}/\text{MSE}$ tests treatments; LSD controls **two** sources of heterogeneity simultaneously.
+::::
+
+* * *
+
+**Q11 (c).** Yates' method for effect totals in a $2^3$ factorial. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Arrange the 8 treatment totals in standard order $(1),a,b,ab,c,ac,bc,abc$. Perform **three successive columns** of additions (top half: pairwise sums) and subtractions (bottom half: lower−upper). The final column gives, in order, the grand total and the factorial effect totals $[A],[B],[AB],[C],[AC],[BC],[ABC]$; dividing by $r2^{n-1}$ gives the effects and squaring over $r2^n$ gives their SS.
+::::
+
+* * *
+
+**Q11 (d).** Advantages and disadvantages of confounding. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Advantages:** reduces block size, improving precision on the retained (lower-order) effects by eliminating block heterogeneity. **Disadvantages:** the confounded (usually higher-order) interaction is **sacrificed** — not estimable from that replicate — and the analysis is more complex; partial confounding recovers it only with loss of information.
+::::
+
+* * *
+
+**Q11 (e).** Explain the factorial experiment with an example. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A **factorial experiment** studies two or more factors simultaneously, every combination of levels forming a treatment. E.g. $2^2$ with Nitrogen ($N_0,N_1$) and Phosphorus ($P_0,P_1$) gives 4 treatments; it estimates **main effects** of $N$ and $P$ and their **interaction** $N\times P$, more efficiently than one-factor-at-a-time, and reveals whether the effect of one factor depends on the other.
+::::
+
+* * *
+
+**Q12 (a).** Two-way classification (one obs/cell) $X_{ij}=\mu+\alpha_i+\beta_j+\varepsilon_{ij}$. (i) LS estimates; (ii) expectations of sums of squares; (iii) ANOVA table. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** $\hat\mu=\bar X_{..}$, $\hat\alpha_i=\bar X_{i.}-\bar X_{..}$, $\hat\beta_j=\bar X_{.j}-\bar X_{..}$.
+**(ii)** $E(\text{SSA})=(k-1)\sigma^2+h\sum\alpha_i^2$, $E(\text{SSB})=(h-1)\sigma^2+k\sum\beta_j^2$, $E(\text{SSE})=(k-1)(h-1)\sigma^2$.
+**(iii)**
+
+| Source | df | SS | MS | F |
+|---|---|---|---|---|
+| Rows (A) | $k-1$ | SSA | MSA | MSA/MSE |
+| Cols (B) | $h-1$ | SSB | MSB | MSB/MSE |
+| Error | $(k-1)(h-1)$ | SSE | MSE | |
+| Total | $kh-1$ | SST | | |
+::::
+
+* * *
+
+**Q12 (b) (i).** $4\times4$ Latin square (wheat yields, one missing value); analyse and report. *(given $F_{0.05}(3,5)=5.41$)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The empty cell is row 2, column 4, treatment $D$. **Missing-value formula** ($m=4$):
+$$\hat x=\frac{m(R'+C'+T')-2G'}{(m-1)(m-2)}=\frac{4(36+46+34)-2(206)}{(3)(2)}=\frac{4(116)-412}{6}=\frac{52}{6}\approx\mathbf{8.67}.$$
+*(verify — here $R'$=row-2 known total 36, $C'$=column-4 known total 46, $T'$=treatment-$D$ known total 34 (12+10+12), $G'$=grand known total 206; if the missing cell is instead treatment $A$, $\hat x\approx2.0$.)*
+
+Insert $\hat x$, then partition SS into Rows, Columns, Treatments and Error ($df=(m{-}1)(m{-}2)-1=5$ after one estimated value). Compare $F=\text{MST}/\text{MSE}$ with $F_{0.05}(3,5)=5.41$; a larger $F$ shows the manurial treatments differ significantly (treatment $C$ with the highest mean yield being best).
+::::
+
+* * *
+
+**Q12 (c).** (i) Main effects and interactions in a $2^3$ factorial; (ii) confounding scheme for a $3^3$ in blocks of 9 confounding $AB^2C^2$, with ANOVA for completely confounding $AB^2C$. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** Main effect of $A=\tfrac1{4r}[a+ab+ac+abc-(1)-b-c-bc]$; two-factor interaction $AB=\tfrac1{4r}[(1)+ab+c+abc$ ... $]$ (even/odd contrast); $ABC$ the three-factor contrast.
+**(ii)** In a $3^3$, the component $AB^2C^2$ partitions the 27 treatments into 3 blocks of 9 by the value of $x_1+2x_2+2x_3\pmod3$. Confounding $AB^2C$ (defining contrast $x_1+2x_2+x_3\equiv0,1,2$) sacrifices its 2 df; ANOVA has main effects $A,B,C$ (2 df each), unconfounded interaction components (2 df each), the confounded component appearing in the Blocks line, and Error.
+::::
+
+* * *
+
+**Q12 (d).** (i) Strip-plot design — layout for 3 replications and significance. (ii) Strip-plot with 3 wheat varieties (horizontal), 3 N levels (vertical), 6 replicates — outline the ANOVA. *(25 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+A **strip-plot (split-block)** design applies one factor to horizontal strips and the other to vertical strips within each replicate, crossing them; it is used when **both** factors need large plots (e.g. mechanised operations) and the **interaction** is of primary interest, estimated with highest precision.
+
+**ANOVA outline** (varieties $V=3$, nitrogen $N=3$, reps $r=6$):
+
+| Source | df |
+|---|---|
+| Replicates | 5 |
+| Varieties (horizontal) | 2 |
+| Error (a) [R×V] | 10 |
+| Nitrogen (vertical) | 2 |
+| Error (b) [R×N] | 10 |
+| V × N (interaction) | 4 |
+| Error (c) [R×V×N] | 20 |
+| **Total** | **53** |
+
+Each main effect is tested against its own error (a or b), and the interaction against Error (c).
+::::

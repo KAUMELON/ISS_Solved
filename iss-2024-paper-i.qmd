@@ -1,0 +1,1459 @@
+# ISS 2024 (Paper I) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+**Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.**
+:::
+
+**1.** If $X_{(1)},X_{(2)},X_{(3)},X_{(4)},X_{(5)}$ are order statistics from a population with pdf $f(x)=2e^{-2x},\ x>0$, what is the density function of $X_{(1)}$?
+
+a. $10e^{-10X_{(1)}}$
+b. $1-e^{-2X_{(1)}}$
+c. $1-e^{-10X_{(1)}}$
+d. $10e^{-2X_{(1)}}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The minimum of $n=5$ iid $\text{Exp}(2)$ variables is $\text{Exp}(5\times2)=\text{Exp}(10)$, with density $10e^{-10x}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+**📋 Consider the following for the next two (02) items:** Let $X_1,\dots,X_n$ be a random sample from $N(\mu,\sigma^2)$ with $S^2=\dfrac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2$ and $\bar X=\dfrac1n\sum X_i$.
+:::
+
+**2.** What is the moment-generating function of $S^2$?
+
+a. $\left(1-\dfrac{2(n-1)t}{\sigma^2}\right)^{-\frac{n-1}{2}}$
+b. $\left(1-\dfrac{(n-1)t}{\sigma^2}\right)^{-\frac{n-1}{2}}$
+c. $\left(1-\dfrac{2\sigma^2 t}{n-1}\right)^{-\frac{n-1}{2}}$
+d. $\left(1-\dfrac{\sigma^2 t}{n-1}\right)^{-\frac{n-1}{2}}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\dfrac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}$, so $S^2=\dfrac{\sigma^2}{n-1}\chi^2_{n-1}$ and $M_{S^2}(t)=\left(1-\dfrac{2\sigma^2 t}{n-1}\right)^{-(n-1)/2}.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**3.** If $r=\dfrac12\dfrac{\Gamma\!\left(\frac{n-3}{2}\right)}{\Gamma\!\left(\frac{n-1}{2}\right)},\ n>3$, then what is the value of $E\!\left(\dfrac{1}{S^2}\right)$?
+
+a. $\dfrac{(n-1)r}{\sigma^2}$
+b. $\dfrac{nr}{\sigma^2}$
+c. $\dfrac{2nr}{\sigma^2}$
+d. $\dfrac{nr}{2\sigma^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E\!\left(\tfrac1{S^2}\right)=\dfrac{n-1}{\sigma^2}E\!\left(\tfrac{1}{\chi^2_{n-1}}\right)=\dfrac{n-1}{(n-3)\sigma^2}$. Since $r=\dfrac{1}{n-3}$, this equals $\dfrac{(n-1)r}{\sigma^2}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+**📋 Consider the following for the next three (03) items:** Let $X_1,\dots,X_n$ be iid $U(0,1)$ variates and $T=-\ln(X_1X_2X_3\cdots X_n)$.
+:::
+
+**4.** What is $E(T)$ equal to?
+
+a. $n$
+b. $2n$
+c. $4n$
+d. $n/2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$-\ln X_i\sim\text{Exp}(1)$ with mean 1, so $E(T)=\sum E(-\ln X_i)=n.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**5.** What is $\mathrm{Var}(T)$ equal to?
+
+a. $4n$
+b. $3n$
+c. $2n$
+d. $n$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Each $-\ln X_i\sim\text{Exp}(1)$ has variance 1, so $\mathrm{Var}(T)=n.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**6.** What is the moment-generating function of $T$?
+
+a. $(1-2t)^{-2n}$
+b. $(1-t)^{-2n}$
+c. $(1-t)^{-n}$
+d. $(1-2t)^{-n/2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$T$ is a sum of $n$ iid $\text{Exp}(1)$ variables, i.e. $\text{Gamma}(n,1)$, with MGF $(1-t)^{-n}.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+**📋 Consider the following for the next four (04) items:** Let $X_1,X_2,\dots,X_7$ be iid $N(0,1)$ random variables.
+:::
+
+**7.** What is the distribution of $\dfrac{\sqrt2(X_5-X_6+X_7)}{\sqrt{(X_1+X_2+X_3)^2+3X_4^2}}$?
+
+a. $N(0,1)$
+b. $t_{(2)}$
+c. $t_{(3)}$
+d. $t_{(7)}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Numerator: $X_5-X_6+X_7\sim N(0,3)$, so $\sqrt2(X_5-X_6+X_7)=\sqrt6\,Z$. Denominator: $(X_1+X_2+X_3)^2+3X_4^2=3\chi^2_2$. The ratio is $\dfrac{\sqrt6\,Z}{\sqrt3\sqrt{\chi^2_2}}=\dfrac{Z}{\sqrt{\chi^2_2/2}}=t_2.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**8.** What is $E\!\left(\dfrac{1}{X_1^2+X_2^2+X_3^2+X_4^2}\right)$ equal to?
+
+a. $0$
+b. $1$
+c. $1/2$
+d. $1/9$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X_1^2+\cdots+X_4^2\sim\chi^2_4$ and $E\!\left(\tfrac1{\chi^2_4}\right)=\dfrac{1}{4-2}=\dfrac12.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**9.** What is $E\!\left(\dfrac{X_1+X_2+X_3}{X_4^2+X_5^2+X_6^2+X_7^2}\right)$ equal to?
+
+a. $0$
+b. $1$
+c. $2$
+d. $\dfrac12$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Numerator and denominator are independent, and $E(X_1+X_2+X_3)=0$, so the expectation is $0.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**10.** If $\lambda\!\left(\dfrac{X_3+X_4+X_5+X_6+X_7}{X_1+X_2}\right)\sim\text{Cauchy}(0,1)$, then what is the value of $5\lambda^2$?
+
+a. $1$
+b. $2$
+c. $4$
+d. $5$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X_3+\cdots+X_7\sim N(0,5)$ and $X_1+X_2\sim N(0,2)$, so their ratio is $\text{Cauchy}(0,\sqrt{5/2})$. Setting $\lambda\sqrt{5/2}=1$ gives $\lambda^2=\tfrac25$, so $5\lambda^2=2.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**11.** Consider the following pairs:
+
+I. $x_1^2+2x_1x_2+x_2^2$ ; $y_1^2+2y_1y_2+2y_2^2$
+II. $x_1^2-2x_1x_2-x_2^2$ ; $2y_1^2+y_1y_2-y_2^2$
+III. $x_1^2+2x_1x_2-2x_2^2$ ; $2y_1^2+y_1y_2+2y_2^2$
+IV. $x_1^2+x_1x_2-x_2^2$ ; $y_1^2+y_1y_2-y_2^2$
+
+How many of the above are non-orthogonal pairs?
+
+a. Only one pair
+b. Only two pairs
+c. Only three pairs
+d. All four pairs
+
+:::: {.callout-note collapse="true" title="Solution"}
+Taking the coefficient vectors (coefficient of first square, cross term, second square) and testing orthogonality by their inner product: pair III gives $(1,2,-2)\cdot(2,1,2)=0$ (orthogonal), while I, II, IV give $7,1,3$ respectively (non-orthogonal). Hence three non-orthogonal pairs.
+
+*Note: the intended notion of "orthogonal" here is not fully unambiguous — confirm against the official key.*
+
+::: {.answer}
+**✓ Correct answer: c** *(verify)*
+:::
+::::
+
+* * *
+
+**12.** Suppose $X$ and $Y$ are zero-mean jointly normal with $\sigma_X^2=4,\ \sigma_Y^2=\tfrac{17}{9},\ E(XY)=2$. If $Z=2X-3Y$, what is the pdf of $Z$?
+
+a. $\dfrac{1}{\sqrt{12\pi}}e^{-z^2/12}$
+b. $\dfrac{1}{\sqrt{18\pi}}e^{-z^2/18}$
+c. $\dfrac{1}{\sqrt{6\pi}}e^{-z^2/9}$
+d. $\dfrac{1}{\sqrt{8\pi}}e^{-z^2/8}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Var}(Z)=4(4)+9\left(\tfrac{17}{9}\right)-12(2)=16+17-24=9$, so $Z\sim N(0,9)$ with pdf $\dfrac{1}{\sqrt{18\pi}}e^{-z^2/18}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**13.** If $X\sim N(\mu=1,\sigma^2=2)$, the asymptotic distribution of the sample median for $n=20$ is:
+
+a. $N(1,1/10)$
+b. $N(1,\pi/20)$
+c. $N(1,\pi/10)$
+d. $N(1,\pi/2)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The sample median is asymptotically $N\!\left(\mu,\dfrac{1}{4nf(\mu)^2}\right)$ with $f(\mu)=\dfrac{1}{\sqrt{2\pi\sigma^2}}=\dfrac{1}{\sqrt{4\pi}}$. So the variance is $\dfrac{1}{4(20)\cdot\frac{1}{4\pi}}=\dfrac{\pi}{20}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**14.** Suppose $X$ and $Y$ are independent chi-square with $m$ and $n$ degrees of freedom. Which statements is/are correct?
+
+I. $\dfrac{nX}{mY}$ follows $F_{m,n}$.
+II. $\dfrac{mY}{nX}$ follows $F_{n,m}$.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+$F_{m,n}=\dfrac{X/m}{Y/n}=\dfrac{nX}{mY}$ (I true), and its reciprocal $\dfrac{mY}{nX}\sim F_{n,m}$ (II true).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**15.** It is known that $8X-10Y+66=0$ and $40X-18Y=214$ are two regression equations. Consider:
+
+I. The regression coefficient of $X$ on $Y$ is $0.8$.
+II. The correlation coefficient is $0.6$.
+III. The most probable value of $Y$ when $X=30$ is $30.6$.
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+Taking the first as $Y$ on $X$ ($b_{YX}=0.8$) and the second as $X$ on $Y$ ($b_{XY}=0.45$) gives $r^2=0.36,\ r=0.6$ (valid). So $b_{XY}=0.45$ (not $0.8$) — I false; $r=0.6$ — II true; $Y=0.8(30)+6.6=30.6$ — III true.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**16.** The moment-generating function of $X$, when $X$ follows $\chi^2(10)$, is:
+
+a. $(1-t)^{-5}$
+b. $(1-t)^{-10}$
+c. $(1-2t)^{-5}$
+d. $(1-2t)^{-10}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$M_{\chi^2_k}(t)=(1-2t)^{-k/2}$; with $k=10$ this is $(1-2t)^{-5}.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**17.** The pdf $g_n(x)$ of $X_{(n)}$ in a random sample of size $n$ from the exponential distribution with pdf $f(x)=e^{-x},\ x\ge0$, is:
+
+a. $(1-e^{-x})^{n-1}$
+b. $n(1-e^{-x})^{n-1}e^{-x}$
+c. $(1-e^{-x})^{n}$
+d. $n(1-e^{-x})^{n-1}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$g_n(x)=n[F(x)]^{n-1}f(x)=n(1-e^{-x})^{n-1}e^{-x}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**18.** If $4\sigma_x^2=9\sigma_y^2=25$, where $x$ and $y$ are independently distributed, what is $\mathrm{Var}\!\left(\dfrac{2x+3y}{\sqrt2}\right)$?
+
+a. $25$
+b. $50$
+c. $62.5$
+d. $75$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sigma_x^2=\tfrac{25}{4},\ \sigma_y^2=\tfrac{25}{9}$. $\mathrm{Var}=\tfrac12(4\sigma_x^2+9\sigma_y^2)=\tfrac12(25+25)=25.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**19.** If $\mathrm{Cov}(2x,y)=4$, $\mathrm{Var}(x/4)=1$ and $\mathrm{Var}(y/9)=7$, what is the value of $(18\,r(x,y))^2$?
+
+a. $7$
+b. $1/7$
+c. $4$
+d. $1/4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Cov}(x,y)=2,\ \mathrm{Var}(x)=16,\ \mathrm{Var}(y)=567$. So $r=\dfrac{2}{4\cdot9\sqrt7}=\dfrac{1}{18\sqrt7}$ and $(18r)^2=\dfrac17.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**20.** If $X_{(1)},\dots,X_{(5)}$ are order statistics from $U[0,2]$, what is the value of the pdf $f_{X_{(1)}}(1)$?
+
+a. $1/16$
+b. $5/16$
+c. $1/32$
+d. $5/32$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f_{X_{(1)}}(x)=5\left(1-\tfrac{x}{2}\right)^4\cdot\tfrac12$. At $x=1$: $5(0.5)^4(0.5)=\dfrac{5}{32}.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**21.** A point $(x,y)$ is selected from the square $S=\{0\le x\le1,\ 0\le y\le1\}$. What is the probability that $0.5<(x+y)<1.5$?
+
+a. $0.15$
+b. $0.25$
+c. $0.45$
+d. $0.75$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The corner triangles $x+y<0.5$ and $x+y>1.5$ each have area $\tfrac{(0.5)^2}{2}=0.125$. So $P=1-0.125-0.125=0.75.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**22.** Let $(X_1,\dots,X_n)$ be a random sample from $U(0,1)$. Then $\ln X$ follows:
+
+a. gamma distribution
+b. negative exponential distribution
+c. half-normal distribution
+d. None of the above
+
+:::: {.callout-note collapse="true" title="Solution"}
+$-\ln X\sim\text{Exp}(1)$, so $\ln X$ follows a negative (reflected) exponential distribution.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**23.** If $X,Y,Z$ are iid $N(0,1)$, the characteristic function of $\dfrac{X+YZ}{\sqrt{1+Z^2}}$ is:
+
+a. $e^{-t^2/2}$
+b. $e^{-2t^2}$
+c. $\dfrac{1}{1+t^2}$
+d. $\dfrac{1}{\sqrt{1+t^2}}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Conditional on $Z=z$, $X+Yz\sim N(0,1+z^2)$, so the ratio is $N(0,1)$ for every $z$ — hence marginally $N(0,1)$ with characteristic function $e^{-t^2/2}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**24.** Two random variables $X$ and $Y$ are such that $P(X=\pm1)=0.5$ and $Y\sim N(0,1)$. What is the characteristic function of $2XY$?
+
+a. $e^{-t^2/2}$
+b. $e^{-2t^2}$
+c. $\dfrac{1}{4+t^2}$
+d. $\dfrac{1}{\sqrt{4+t^2}}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Given $X=\pm1$, $2XY=\pm2Y\sim N(0,4)$ either way, so $2XY\sim N(0,4)$ with characteristic function $e^{-2t^2}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**25.** If $X_1$ and $X_2$ are iid $N(0,1)$, the characteristic function of $X_1X_2$ is:
+
+a. $e^{-t^2}$
+b. $\dfrac{1}{1+t^2}$
+c. $\dfrac{1}{\sqrt{1+t^2}}$
+d. $e^{-2|t|}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Conditioning on $X_1$, $E[e^{itX_1X_2}\mid X_1]=e^{-t^2X_1^2/2}$; averaging over $X_1$ gives $\dfrac{1}{\sqrt{1+t^2}}.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**26.** Let $U(t)$ and $V(t)$ be the moment-generating functions of $X$ and $Y$, with $V(t)=U(\log U(t))$. If $E(X)=2$, what is $E(Y)$?
+
+a. $1$
+b. $2$
+c. $4$
+d. $\ln 2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$V'(t)=U'(\log U(t))\cdot\dfrac{U'(t)}{U(t)}$. At $t=0$, $U(0)=1,\ U'(0)=2$, so $E(Y)=V'(0)=2\cdot2=4.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+**📋 Consider the following for the next two (02) items:** Gambles are independent and each results in the player being equally likely to win or lose 1 unit. Let $W$ denote the net winnings of a gambler whose strategy is to stop immediately after his first win.
+:::
+
+**27.** If the first win is on trial $N$, then the winnings is:
+
+a. $2/N$
+b. $2-N$
+c. $2N$
+d. $(2-N)/N$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Before the first win there are $N-1$ losses and then one win: net $=1-(N-1)=2-N.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**28.** What is $P(W<0)$ equal to?
+
+a. $1/2$
+b. $1/4$
+c. $3/4$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$W<0\iff N>2$. With $N\sim\text{Geometric}(1/2)$, $P(N\ge3)=1-\tfrac12-\tfrac14=\tfrac14.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+**📋 Consider the following for the next two (02) items:** A balanced six-faced dice is rolled repeatedly until the same number appears on two successive rolls; $X$ is the number of rolls required.
+:::
+
+**29.** What is the value of $P(X=10)$?
+
+a. $\dfrac{5^8}{6^9}$
+b. $\dfrac{5^9}{6^{10}}$
+c. $\dfrac{5^{10}}{6^{10}}$
+d. $\dfrac{5^{11}}{6^{12}}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(X=k)=\left(\tfrac56\right)^{k-2}\tfrac16$. For $k=10$: $\left(\tfrac56\right)^8\tfrac16=\dfrac{5^8}{6^9}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**30.** What is the value of $E(X)$?
+
+a. $17$
+b. $7$
+c. $18/35$
+d. $17/25$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The number of transitions until the first "match" is Geometric$(1/6)$ with mean 6, and $X$ is one more, so $E(X)=7.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**31.** Two events $A$ and $B$ are such that $P(A)=1/3,\ P(B)=1/5$ and $P(A\mid B)+P(B\mid A)=2/3$. What is the value of $12P(\bar A\cup\bar B)$?
+
+a. $23/2$
+b. $11$
+c. $7$
+d. $5$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(A\mid B)+P(B\mid A)=P(A\cap B)\left(\tfrac1{P(B)}+\tfrac1{P(A)}\right)=8P(A\cap B)=\tfrac23$, so $P(A\cap B)=\tfrac1{12}$. Then $P(\bar A\cup\bar B)=1-\tfrac1{12}=\tfrac{11}{12}$, and $12\times\tfrac{11}{12}=11.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**32.** Let the joint distribution of $X$ and $Y$ be $f(x,y)=cxy\,e^{-(x^2+y^2)},\ x>0,y>0$ (and $0$ otherwise). Consider:
+
+I. The value of $c$ for $f(x,y)$ to be a proper pdf is 4.
+II. The probability $P(X^2>2Y^2)$ is $1/3$.
+III. $X$ and $Y$ are independently distributed.
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+Normalising gives $c=4$ (I). Since $X^2,Y^2\sim\text{Exp}(1)$ independently, $P(X^2>2Y^2)=\tfrac13$ (II). The density factorises as $(2xe^{-x^2})(2ye^{-y^2})$, so $X,Y$ are independent (III) — all three hold.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**33.** Let $X$ and $Y$ have joint pmf $P(X=x,Y=y)=\dfrac{e^{-2}}{x!\,(y-x)!}$, $x=0,1,\dots,y$ and $y=1,2,\dots$. Consider:
+
+I. $Y$ follows Poisson distribution with parameter $1/2$.
+II. $E(X)=1$.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+The pmf factorises as Poisson$(1)$ for $X$ and Poisson$(1)$ for $Y-X$ independently, so $Y\sim\text{Poisson}(2)$ (I false) and $E(X)=1$ (II true).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**34.** The pmf of $X$ is $P(X=n)=2^{-n},\ n=1,2,3,\dots$. Define $Y=-1$ if $X$ is odd, $+1$ if $X$ is even. Consider:
+
+I. $P(Y=1)=2/3$.
+II. $E(Y)=-1/3$.
+III. $V(Y)=8/9$.
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(Y=1)=P(X\text{ even})=\tfrac13$ (so I is false, it is $1/3$ not $2/3$). $E(Y)=-\tfrac23+\tfrac13=-\tfrac13$ (II true) and $V(Y)=1-\tfrac19=\tfrac89$ (III true).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**35.** Let $X$ and $Y$ have joint pmf $P(x,y)=\dfrac{1}{2^{y+2}(y+1)}\left(\dfrac{2y+1}{2y+2}\right)^{x},\ x,y=0,1,2,\dots$. Consider:
+
+I. The marginal distribution of $Y$ is geometric.
+II. $\mathrm{Var}(Y)=1$.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+Summing over $x$ gives $P(Y=y)=2^{-(y+1)}$, a geometric distribution with $p=\tfrac12$ (I true). Its variance is $\dfrac{1-p}{p^2}=2$, not $1$ (II false).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**36.** Let $X$ and $Y$ be jointly distributed as $BN(1,0,36,16,1/2)$ (bivariate normal: $\mu_X=1,\mu_Y=0,\sigma_X^2=36,\sigma_Y^2=16,\rho=\tfrac12$). Consider:
+
+I. $E(Y\mid X=7)=2$.
+II. $\mathrm{Cov}(X+Y,\ Y-X)=-20$.
+III. $V(X\mid Y=1)=27$.
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(Y\mid X=7)=0+\tfrac12\cdot\tfrac46(7-1)=2$ (I). $\mathrm{Cov}(X+Y,Y-X)=\mathrm{Var}(Y)-\mathrm{Var}(X)=16-36=-20$ (II). $V(X\mid Y=1)=36(1-\tfrac14)=27$ (III) — all three hold.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**37.** Let $X$ and $Y$ be independent with $M_X(t)=\left(\tfrac34+\tfrac14 e^t\right)^3$ and $M_Y(t)=e^{2(e^t-1)}$. What is $P[(X+Y)<2]$?
+
+a. $\dfrac{27}{64}e^{-2}$
+b. $\dfrac{27}{16}e^{-2}$
+c. $\dfrac{81}{32}e^{-2}$
+d. $\dfrac{27}{32}e^{-2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X\sim\text{Bin}(3,\tfrac14)$ and $Y\sim\text{Poisson}(2)$. $P(X+Y=0)=\tfrac{27}{64}e^{-2}$ and $P(X+Y=1)=\tfrac{81}{64}e^{-2}$, summing to $\tfrac{108}{64}e^{-2}=\tfrac{27}{16}e^{-2}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**38.** Let $x_1,\dots,x_{10}$ be a sample from an exponential distribution with mean $\theta$. The lower bound to $P(0<\bar X<2\theta)$, where $\bar X=\tfrac1{10}\sum X_i$, is:
+
+a. $0.01$
+b. $0.09$
+c. $0.1$
+d. $0.9$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(\bar X)=\theta,\ \mathrm{Var}(\bar X)=\theta^2/10$. The event is $|\bar X-\theta|<\theta=\sqrt{10}\,\sigma_{\bar X}$, so Chebyshev gives $P\ge1-\tfrac1{10}=0.9.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**39.** Suppose $Y=X^2$ and $f(x)=1,\ 0<x<1$. What is the pdf of $Y$?
+
+a. $\sqrt y,\ 0<y<1$
+b. $\dfrac{\sqrt y}{2},\ 0<y<1$
+c. $\dfrac{1}{2\sqrt y},\ 0<y<1$
+d. $y,\ 0<y<1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $X=\sqrt Y$, $f_Y(y)=f_X(\sqrt y)\left|\dfrac{dx}{dy}\right|=\dfrac{1}{2\sqrt y},\ 0<y<1.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**40.** If the moment-generating function of a distribution is $M_X(t)=\dfrac{\lambda}{\lambda-t}$ for $t<\lambda$, then what are the mean and variance respectively?
+
+a. $\dfrac{-1}{\lambda-t},\ \dfrac{\lambda^2}{(\lambda-t)^2}$
+b. $\dfrac{1}{\lambda},\ \dfrac{1}{\lambda^2}$
+c. $\lambda,\ \lambda^2$
+d. $1,\ \lambda^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+This is the MGF of an exponential with rate $\lambda$, so mean $=\dfrac1\lambda$ and variance $=\dfrac1{\lambda^2}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**41.** Consider the following statements about a debugger:
+
+I. A debugger is a program used to detect errors and bugs in a program.
+II. A debugger helps perform step-by-step execution of a program.
+III. A debugger helps stop the execution of the program until the errors are corrected.
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three correctly describe a debugger's role (error detection, stepping, and halting at breakpoints).
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**42.** Consider the following statements about an Operating System:
+
+I. It is the principal component of system software.
+II. It is responsible for overall management of the computer resources.
+III. It provides an interface between the computer and user and helps in implementing the application programs.
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three are standard descriptions of an operating system.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**43.** Consider the tasks: I. Search and replace  II. Encryption  III. Virus scanner  IV. Backup  V. Data recovery. How many are tasks of Utility Programs?
+
+a. Only two
+b. Only three
+c. Only four
+d. All five
+
+:::: {.callout-note collapse="true" title="Solution"}
+Encryption, virus scanning, backup and data recovery are utility-program tasks (four). "Search and replace" is a text-editor feature, not a utility program.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**44.** Which security service prevents either sender or receiver from denying a transmitted message?
+
+a. Authentication
+b. Confidentiality
+c. Non-repudiation
+d. Integrity
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Non-repudiation** ensures neither party can deny having sent/received a message.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**45.** At which layer of TCP/IP do ICMP and ARP function?
+
+a. Network layer
+b. Application layer
+c. Transport layer
+d. Physical layer
+
+:::: {.callout-note collapse="true" title="Solution"}
+ICMP and ARP operate at the Network (Internet) layer of the TCP/IP model.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**46.** What is the representation of $-59$ in the 2's complement system (8-bit)?
+
+a. $11000101$
+b. $11000100$
+c. $10000101$
+d. $11000001$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$59=00111011$; inverting gives $11000100$ and adding 1 gives $11000101.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**47.** Consider the statements:
+
+I. Both compiler and interpreter can translate a program written in high-level language into machine-level instructions.
+II. The interpreter translates the whole program into machine language before executing any of the instructions.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+Both translate high-level code (I true). An interpreter translates and executes statement-by-statement, not the whole program first (that is a compiler), so II is false.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**48.** Consider the statements about a Webcam:
+
+I. It is an input device.
+II. The quality of the video largely depends on frame rate and resolution.
+III. For a video to be smooth and clear, the frame rate is maximum and resolution is minimum.
+
+a. II only
+b. I and II only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+A webcam is an input device (I) and video quality depends on frame rate and resolution (II). For a smooth *and* clear video both should be high — minimum resolution is wrong, so III is false.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**49.** Which are main operations of the CPU? I. Fetching instructions  II. Decoding instructions  III. Executing instructions  IV. Storing results back in memory
+
+a. I, III and IV only
+b. I, II and IV only
+c. II and III only
+d. I, II, III and IV
+
+:::: {.callout-note collapse="true" title="Solution"}
+The CPU cycle is fetch–decode–execute–store, so all four are main operations.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**50.** In an e-mail service the protocols used are SMTP, POP3 and IMAP. What are the port numbers in sequence?
+
+a. $110,143,25$
+b. $25,143,110$
+c. $143,110,25$
+d. $25,110,143$
+
+:::: {.callout-note collapse="true" title="Solution"}
+SMTP = 25, POP3 = 110, IMAP = 143.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**51.** What are the functions of BIOS in a computer system? I. Performs power-on self-test  II. Boots the computer system  III. Provides hardware-independent access to the physical devices
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+BIOS performs POST, bootstraps the system, and provides low-level (hardware-independent) services for device access — all three.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**52.** Sending messages using the IPSEC protocol on the internet between two IPSEC-compliant router servers is also termed as:
+
+a. tunneling
+b. leased line
+c. packet filtering
+d. message switching
+
+:::: {.callout-note collapse="true" title="Solution"}
+IPSec in tunnel mode between two compliant routers is called **tunneling**.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**53.** Which method is used for interprocess communication in distributed systems?
+
+a. Shared cache memory
+b. Message passing
+c. Shared region
+d. Cache memory
+
+:::: {.callout-note collapse="true" title="Solution"}
+Distributed systems have no shared memory, so interprocess communication uses **message passing**.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**54.** Consider the statements:
+
+I. The hexadecimal equivalent of $(1101010101)_2$ is $355$.
+II. The complement of $(47)_{10}$ is $(53)_{10}$.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(1101010101)_2=853=(355)_{16}$ (I true). The 10's complement of $47$ is $100-47=53$ (II true).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**55.** Which of the following are network protocols? I. HTTP  II. FTP  III. NMP  IV. SMTP
+
+a. I, II and III
+b. I, II and IV
+c. I, III and IV
+d. II, III and IV
+
+:::: {.callout-note collapse="true" title="Solution"}
+HTTP, FTP and SMTP are standard networking (application-layer) protocols; "NMP" is not a standard protocol. So I, II and IV.
+
+*Note: as printed the question says "network layer", but HTTP/FTP/SMTP are application-layer protocols — the item is loosely worded. Confirm against the official key.*
+
+::: {.answer}
+**✓ Correct answer: b** *(verify)*
+:::
+::::
+
+* * *
+
+**56.** Which of the following are network connecting devices? I. Repeater  II. Bridge  III. Hub  IV. Bluetooth
+
+a. I, II and III
+b. I, II and IV
+c. I, III and IV
+d. II, III and IV
+
+:::: {.callout-note collapse="true" title="Solution"}
+Repeater, bridge and hub are network connecting devices; Bluetooth is a wireless communication technology, not a connecting device.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**57.** Consider the statements regarding a Database Management System (DBMS):
+
+I. It helps maintain data integrity while performing operations on database values.
+II. It helps maintain consistency in the information stored in the database.
+III. It allows maintaining security of confidential information by password-protecting the database.
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+A DBMS provides integrity, consistency and security (access control) — all three statements are correct.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**58.** Consider the statements:
+
+I. Light pen is an electro-optical pointing device generally connected to the VDU.
+II. Touchscreen is a pointing device that enables entering data by directly touching the screen.
+III. Joystick is a pointing device which controls the movement of the cursor by pointing in a particular direction.
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three correctly describe the respective pointing devices.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**59.** Which are looping statements in a programming language? I. While  II. Break  III. For  IV. Continue  V. Do while
+
+a. I and II
+b. II and IV only
+c. II, III and IV
+d. I, III and V
+
+:::: {.callout-note collapse="true" title="Solution"}
+While, For and Do-while are loops. Break and Continue are jump statements, not loops.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**60.** In which data model are records arranged in the form of a tree?
+
+a. Entity model
+b. Relational model
+c. Hierarchical model
+d. Network model
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **hierarchical** model organises records as a tree structure.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**61.** If $y$ satisfies $\dfrac{dy}{dx}=1+xy,\ y(2)=0$, what is the approximation of $y$ at $x=3$ using the second approximation of Picard's method?
+
+a. $3.0$
+b. $2.33$
+c. $1.33$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$y_1=x-2$; $y_2=\displaystyle\int_2^x\big(1+t(t-2)\big)dt=\dfrac{x^3}{3}-x^2+x-\dfrac23$. At $x=3$, $y_2=\dfrac73\approx2.33.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**62.** Consider the statements:
+
+I. Forward Euler and backward Euler methods have the same order.
+II. Classical fourth-order Runge-Kutta has higher order than forward Euler.
+III. Classical fourth-order Runge-Kutta has higher order than backward Euler.
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+Both Euler methods are first order (I), and RK4 is fourth order, exceeding both (II and III) — all three correct.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**63.** Use Simpson's one-third rule to evaluate $\displaystyle\int_1^3 x^4\,dx$ by dividing $[1,3]$ into two parts. What is the value of the error?
+
+a. $0.12$
+b. $0.19$
+c. $0.27$
+d. $0.33$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Exact $=\dfrac{242}{5}=48.4$. Simpson: $\tfrac13[1+4(16)+81]=\dfrac{146}{3}=48.67$. Error $\approx0.27.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**64.** The fourth-order Runge-Kutta method is used for $\dfrac{dy}{dx}=f(x),\ y(0)=0$, step $h$. If the solution is $y(h)=h\!\left[a f(0)+b f\!\left(\tfrac h2\right)+c f(h)\right]$, what are $a,b,c$?
+
+a. $1/6,\ 2/3,\ 2/3$
+b. $2/3,\ 2/3,\ 1/6$
+c. $2/3,\ 1/6,\ 1/6$
+d. $1/6,\ 2/3,\ 1/6$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For $f(x)$ alone, RK4 reduces to Simpson's rule: $y(h)=\dfrac h6[f(0)+4f(h/2)+f(h)]$, giving $a=\tfrac16,\ b=\tfrac23,\ c=\tfrac16.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**65.** $y=x^2+2x+3$ and $y_0,y_1,y_2$ are the values of $y$ at $x=a,a+h,a+2h$. What is $\displaystyle\int_a^{a+2h}y\,dx$ using the trapezoidal rule?
+
+a. $\dfrac h2(y_0+2y_1+y_2)$
+b. $\dfrac h2(2y_0+y_1+2y_2)$
+c. $\dfrac h2(y_0+2y_1+2y_2)$
+d. $\dfrac h2(y_0+y_1+y_2)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The composite trapezoidal rule over two intervals is $\dfrac h2(y_0+2y_1+y_2).$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**66.** What is the value of $4y_0+6\Delta y_0+4\Delta^2 y_0+\Delta^3 y_0$?
+
+a. $y_0-y_1+y_2-y_3$
+b. $y_0+y_1+y_2+y_3$
+c. $y_0+y_1-y_2-y_3$
+d. $y_0-y_1-y_2+y_3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Expanding the forward differences, the expression simplifies to $y_0+y_1+y_2+y_3.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**67.** What is the value of $\nabla^5 y_n$?
+
+a. $\nabla^5 y_{n-5}$
+b. $\nabla^4\Delta y_{n-5}$
+c. $\Delta^5 y_n$
+d. $\Delta^5 y_{n-5}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Since $\nabla=E^{-1}\Delta$, $\nabla^5=E^{-5}\Delta^5$, so $\nabla^5 y_n=\Delta^5 y_{n-5}.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**68.** To find the approximate value of $\displaystyle\int_a^b y\,dx$ where $b=a+8h$, which rules can be applied?
+
+a. Trapezoidal and Simpson's three-eighths rule
+b. Trapezoidal and Simpson's one-third rule
+c. Simpson's one-third rule and Weddle rule
+d. Simpson's three-eighths rule and Weddle rule
+
+:::: {.callout-note collapse="true" title="Solution"}
+With 8 intervals: the trapezoidal rule always applies, and Simpson's one-third applies (8 is even). Simpson's 3/8 needs a multiple of 3 and Weddle a multiple of 6, neither of which 8 is.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**69.** The value of $\displaystyle\int_1^3 f(x)\,dx$ is 5 by the trapezoidal rule and 3 by Simpson's one-third rule, each using the minimum number of intervals. What is the value of $f(2)$?
+
+a. $1/2$
+b. $1$
+c. $3/2$
+d. $2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Trapezoidal (1 interval): $f(1)+f(3)=5$. Simpson's one-third (2 intervals): $\tfrac13[f(1)+4f(2)+f(3)]=3\Rightarrow f(1)+4f(2)+f(3)=9$. Hence $4f(2)=9-5=4$, so $f(2)=1.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**70.** The third divided difference of a cubic polynomial is:
+
+a. always constant but not necessarily zero
+b. always zero
+c. equal to the sum of arguments
+d. equal to the product of arguments
+
+:::: {.callout-note collapse="true" title="Solution"}
+For a degree-$n$ polynomial the $n$th divided difference equals the leading coefficient — constant, and non-zero in general. For a cubic, the 3rd divided difference is a non-zero constant.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**71.** If $\Delta^2(ab^x)=\alpha b^x$ (interval of differencing 1), what is the value of $\alpha$?
+
+a. $a(b-1)^2$
+b. $a$
+c. $(b-1)^2$
+d. $a(b-1)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Delta(b^x)=b^x(b-1)$, so $\Delta^2(ab^x)=a(b-1)^2 b^x$, giving $\alpha=a(b-1)^2.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**72.** If $\left(\dfrac{\Delta^2}{E}\right)x^3=\alpha x+\beta$ (interval of differencing 1), what are $\alpha$ and $\beta$?
+
+a. $6,6$
+b. $6,0$
+c. $0,6$
+d. $3,3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Delta^2 x^3=6x+6$, and $E^{-1}(6x+6)=6(x-1)+6=6x$. So $\alpha=6,\ \beta=0.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**73.** If $\delta=\alpha\nabla E^{n}$ (interval of differencing 1), what are $\alpha$ and $n$?
+
+a. $1,-1/2$
+b. $1,1/2$
+c. $1/2,-1/2$
+d. $-1/2,1/2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\delta=E^{1/2}-E^{-1/2}$ and $\nabla E^n=(1-E^{-1})E^n=E^n-E^{n-1}$. Matching gives $\alpha=1,\ n=\tfrac12.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**74.** Which is the best choice for the step size $h$ to tabulate $f(x)=\sin x$ on $[0,\pi/4]$ so that the truncation error for linear interpolation is at most $10^{-5}$?
+
+a. $\pi/520$
+b. $\pi/320$
+c. $\pi/120$
+d. $\pi/92$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Linear-interpolation error $\le\dfrac{h^2}{8}\max|f''|=\dfrac{h^2}{8}\sin(\pi/4)\le10^{-5}$ gives $h\le0.01064$. The largest listed $h$ satisfying this is $\pi/320=0.00982.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**75.** The roots of the least-degree polynomial satisfied by $(0,1),(1/2,3/2),(1,3)$ are:
+
+a. real and distinct
+b. complex with real part zero
+c. real and repeated
+d. complex with non-zero real part
+
+:::: {.callout-note collapse="true" title="Solution"}
+The interpolating quadratic is $2x^2+1$, whose roots are $\pm\dfrac{i}{\sqrt2}$ — purely imaginary (complex with real part zero).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**76.** The bound on the truncation error of the Lagrange linear interpolating polynomial of $f(x)$ on $[a,b]$ is $\varepsilon$. What is the bound on the truncation error of the Newton forward interpolating polynomial of $f(x)$ on $[a,b]$?
+
+a. $\varepsilon/2$
+b. $\varepsilon$
+c. $2\varepsilon$
+d. $4\varepsilon$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Newton's forward formula and Lagrange's formula produce the **same** interpolating polynomial, so the error bound is unchanged: $\varepsilon.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**77.** If the formula $\displaystyle\int_{x_0}^{x_2}f(x)\,dx=\alpha f(x_0)+\beta f(x_0+h)+\gamma f(x_0+2h)$ is exact for a polynomial of as high an order as possible for any $h>0$, what are $\alpha,\beta,\gamma$?
+
+a. $\dfrac h3,\ \dfrac{4h}3,\ \dfrac h3$
+b. $\dfrac{4h}3,\ \dfrac h3,\ \dfrac h3$
+c. $h,\ \dfrac h2,\ h$
+d. $\dfrac h2,\ h,\ \dfrac h2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+This is Simpson's one-third rule: $\int=\dfrac h3[f(x_0)+4f(x_0+h)+f(x_0+2h)]$, so $\alpha=\tfrac h3,\ \beta=\tfrac{4h}3,\ \gamma=\tfrac h3.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**78.** For $\displaystyle\int_0^1 f(x)\,dx$ where $f(x)$ is a cubic polynomial, consider:
+
+I. Trapezoidal rule gives the exact value.
+II. Simpson's one-third rule gives the exact value.
+III. Simpson's three-eighths rule gives the exact value.
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+Trapezoidal is exact only to degree 1 (I false). Both Simpson's rules are exact up to degree 3, so they are exact for a cubic (II, III true).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**79.** The depth $y$ of a river 40 m wide at distance $x$ from one side:
+
+| $x$ (m) | 0 | 10 | 20 | 30 | 40 |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| $y$ (m) | 0 | 4 | 7 | 9 | 12 |
+
+What is the approximate cross-sectional area (Simpson's one-third rule)?
+
+a. $780$ sq m
+b. $390$ sq m
+c. $260$ sq m
+d. $195$ sq m
+
+:::: {.callout-note collapse="true" title="Solution"}
+$A=\dfrac{10}{3}[0+4(4+9)+2(7)+12]=\dfrac{10}{3}(78)=260$ square metres.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**80.** Consider $\dfrac{dy}{dx}=-8y,\ y(0)=1$. What is the largest interval for step size $h$ so that the forward Euler method is absolutely stable?
+
+a. $(0,\ 1/8)$
+b. $(0,\ 1/4)$
+c. $(0,\ 1/3)$
+d. $(0,\ 1/2)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Forward Euler stability for $y'=\lambda y$ needs $|1+h\lambda|<1$. With $\lambda=-8$: $|1-8h|<1\Rightarrow 0<h<\tfrac14.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::

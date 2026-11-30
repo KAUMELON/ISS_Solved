@@ -129,3 +129,19 @@ main table td,
 main table th {
   overflow-wrap: normal;
 }
+
+// Solved-paper answer badge (light)
+.answer{
+  display:inline-block;
+  margin:.2em 0;
+  padding:.5em .9em;
+  background:#e8f6ec;
+  border:1px solid #3faa5a;
+  border-left:5px solid #1d6b3a;
+  border-radius:8px;
+  color:#13351f;
+  font-size:.98em;
+}
+.answer p{margin:0;}
+// Make the collapsible "Solution" title clearly tappable on mobile
+.callout.callout-style-default .callout-title{font-weight:700;}

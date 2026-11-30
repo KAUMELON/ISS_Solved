@@ -1,0 +1,1479 @@
+# ISS 2025 (Paper II) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+**Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.**
+:::
+
+**1.** Consider the following statements:
+
+I. MLEs are unbiased but not necessarily unique.
+II. Unbiased estimator is always unique.
+III. If $U$ and $W$ are consistent estimators of $\theta_1$ and $\theta_2$, then $UW$ is also consistent for $\theta_1\theta_2$.
+
+a. I and II
+b. I and III
+c. II and III
+d. III only
+
+:::: {.callout-note collapse="true" title="Solution"}
+MLEs need **not** be unbiased (I false); unbiased estimators are generally not unique (II false). Consistency is preserved under products (Slutsky), so III holds.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**2.** With an increase in sample size, if the estimator becomes closer and closer to the parameter, then it is called:
+
+a. Completeness
+b. Consistent
+c. Sufficient
+d. Unbiasedness
+
+:::: {.callout-note collapse="true" title="Solution"}
+Convergence (in probability) to the parameter as $n\to\infty$ is the definition of a **consistent** estimator.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**3.** Let $X_1,\dots,X_n\sim N(\mu,\sigma^2)$ with $\mu,\sigma^2$ unknown. Let $S^2=\tfrac1n\sum(X_i-\bar X)^2$ and $s^2=\tfrac1{n-1}\sum(X_i-\bar X)^2$. According to the efficiency criterion, which is correct?
+
+a. $s^2$ is more efficient than $S^2$.
+b. $s^2$ is less efficient than $S^2$.
+c. $s^2$ and $S^2$ cannot be compared.
+d. Efficiency of $s^2$ equals efficiency of $S^2$.
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Var}(s^2)=\dfrac{2\sigma^4}{n-1}$ while $\mathrm{Var}(S^2)=\dfrac{2(n-1)\sigma^4}{n^2}$, and $\mathrm{Var}(s^2)>\mathrm{Var}(S^2)$. So $s^2$ has the larger variance and is **less efficient** than $S^2$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**4.** Let $X_1,\dots,X_n$ be a random sample of size $n$ from a Poisson$(\lambda)$ distribution. The UMVUE of $\lambda$ is:
+
+a. $\dfrac{\sum_{i=1}^n X_i^2}{n}$
+b. $\dfrac{\sum_{i=1}^n X_i}{n+1}$
+c. $\dfrac{\sum_{i=1}^n X_i}{n}$
+d. $\dfrac{\sum_{i=1}^n X_i^2}{n+1}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The sample mean $\bar X=\dfrac{\sum X_i}{n}$ is unbiased for $\lambda$ and is a function of the complete sufficient statistic $\sum X_i$, hence it is the UMVUE.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**5.** Let $S$ be the set of all unbiased estimators $T$ of $\theta$ with $E_\theta T^2<\infty$. An estimator $T_0\in S$ is a UMVUE of $\theta$ if, for all $T\in S$:
+
+a. $E_\theta(T_0-\theta)\le E_\theta(T-\theta)$
+b. $E_\theta(T_0-\theta)^2>E_\theta(T-\theta)^2$
+c. $E_\theta(T_0-\theta)^2\le E_\theta(T-\theta)^2$
+d. $E_\theta(T_0-\theta)>E_\theta(T-\theta)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For unbiased estimators $E_\theta(T-\theta)^2=\mathrm{Var}(T)$, so UMVUE means $E_\theta(T_0-\theta)^2\le E_\theta(T-\theta)^2$ for all $T\in S$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**6.** Let $X_1,\dots,X_n$ be a random sample from $N(\mu,\sigma^2)$ and $s^2=\tfrac1{n-1}\sum_{i=1}^n(X_i-\bar X)^2$. What is $V(s^2)$?
+
+a. $\dfrac{2\sigma^4}{n-1}$
+b. $\dfrac{2\sigma^2}{n-2}$
+c. $\dfrac{2\sigma^2}{n-1}$
+d. $\dfrac{2\sigma}{n-1}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\dfrac{(n-1)s^2}{\sigma^2}\sim\chi^2_{n-1}$, which has variance $2(n-1)$. Hence $\mathrm{Var}(s^2)=\dfrac{\sigma^4}{(n-1)^2}\cdot 2(n-1)=\dfrac{2\sigma^4}{n-1}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**7.** Let $X_i\sim N(\mu,\sigma^2),\ i=1,\dots,n$. Which statements is/are correct?
+
+I. At confidence level $(1-\alpha)$, if $\alpha$ and $\sigma$ are known, we can choose sample size $n$ to get a confidence interval of fixed length.
+II. At confidence level $(1-\alpha)$, if $\sigma$ is unknown, we cannot choose a sample size $n$ to get a fixed-width confidence interval of level $(1-\alpha)$.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\sigma$ known the CI length $2z_{\alpha/2}\sigma/\sqrt n$ is fixed by $n$ (I true). With $\sigma$ unknown the $t$-interval width depends on the random $s$, and no fixed sample size guarantees a fixed width at level $(1-\alpha)$ (II true).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**8.** Let $X_1,\dots,X_n$ be a random sample from $U(\theta-0.5,\theta+0.5),\ \theta\in(-\infty,\infty)$. With $T_1,T_2$ the minimum and maximum order statistics, which statements about $T=T_2-T_1$ are correct?
+
+I. $T$ is a sufficient statistic of $\theta$.
+II. $T$ has a complete family of distributions.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+The range $T=T_2-T_1$ of a uniform **location** family is **ancillary** — its distribution does not depend on $\theta$. An ancillary statistic is neither sufficient (I false) nor complete (II false).
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**9.** Let $X_1,\dots,X_n,X_{n+1}$ be $(n+1)$ observations from $N(\mu,1)$. With $\bar X_n=\tfrac1n\sum_{i=1}^n X_i$ and $T=\tfrac{\bar X_n+X_{n+1}}{2}$, which is correct?
+
+a. $T$ is unbiased but inconsistent for $\mu$.
+b. $T$ is biased but consistent for $\mu$.
+c. $T$ is unbiased and consistent for $\mu$.
+d. $T$ is neither unbiased nor consistent for $\mu$.
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(T)=\mu$ (unbiased), but $\mathrm{Var}(T)=\tfrac14\left(\tfrac1n+1\right)\to\tfrac14\ne0$ as $n\to\infty$, so $T$ is **inconsistent**.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**10.** In sampling from a location–scale family $f(x;\theta,\sigma)=\tfrac1\sigma f\!\left(\tfrac{x-\theta}{\sigma}\right)$, which one is a pivot?
+
+a. $(\bar X-\theta)$
+b. $(X_{(2)}+X_{(1)}-2\theta)$
+c. $\dfrac{\bar X-2\theta}{s/\sqrt n}$
+d. $\dfrac{X_{(2)}+X_{(1)}-2\theta}{s}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Writing $X_i=\theta+\sigma Z_i$: $\dfrac{X_{(1)}+X_{(2)}-2\theta}{s}=\dfrac{Z_{(1)}+Z_{(2)}}{s_Z}$, free of both $\theta$ and $\sigma$ — a pivot. The others still depend on $\sigma$ or $\theta$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**11.** If $C$ is the critical region and $H_0$ is a composite hypothesis, then the level of significance $\alpha$ is:
+
+a. $\alpha=\sup_{h\in H_0}P(x\in C\mid h)$
+b. $\alpha=\sup_{h\in H_0}P(x\in C^c\mid h)$
+c. $\alpha=\inf_{h\in H_0}P(x\in C\mid h)$
+d. $\alpha=\sup_{h\in H_1}P(x\in C^c\mid h)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For a composite null, the size is the worst-case rejection probability under $H_0$: $\alpha=\sup_{h\in H_0}P(x\in C\mid h).$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**12.** For testing $H_0:f(x)=\tfrac{x}{2},\ 0<x<2$ against $H_1:f(x)=\tfrac{3x^2}{8},\ 0<x<2$ based on a single observation, the size is $\alpha=0.36$. Which statements is/are correct?
+
+I. The power of the most powerful test of given size is $0.488$.
+II. The specified test is unbiased.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+The likelihood ratio $\tfrac{3x}{4}$ is increasing, so the MP test rejects for $x>k$. Size $0.36$ gives $k=1.6$, and power $=\int_{1.6}^2\tfrac{3x^2}{8}dx=0.488$ (I true). Since power $0.488>\alpha=0.36$, the test is unbiased (II true).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**13.** For testing $H_0:f(x)=2x,\ 0<x<1$ against $H_1:f(x)=3x^2,\ 0<x<1$ based on a single observation, the power of the most powerful test of size $\alpha=0.19$ is:
+
+a. $0.271$
+b. $0.275$
+c. $0.729$
+d. $0.810$
+
+:::: {.callout-note collapse="true" title="Solution"}
+LR $\tfrac{3x}{2}$ is increasing, so reject for $x>k$. Size $0.19$: $1-k^2=0.19\Rightarrow k=0.9$. Power $=\int_{0.9}^1 3x^2\,dx=1-0.729=0.271.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**14.** What is the distribution having the MLR property required for a UMP test?
+
+a. Hypergeometric distribution
+b. Poisson distribution
+c. Cauchy distribution
+d. Normal distribution
+
+:::: {.callout-note collapse="true" title="Solution"}
+One-parameter exponential families possess the monotone likelihood ratio (MLR) property, which guarantees a UMP test; the normal distribution is the standard such example. The Cauchy distribution does **not** have MLR.
+
+*Note: Poisson and hypergeometric families also have MLR, so this item is ambiguous as posed — the intended key answer is taken to be the normal distribution. Please confirm against the official key.*
+
+::: {.answer}
+**✓ Correct answer: d** *(verify)*
+:::
+::::
+
+* * *
+
+**15.** Let $(1.25,\,0.85,\,1.35)$ be a random sample from $U(\theta,2\theta),\ \theta>0$. What is the moment estimate of $\theta$?
+
+a. $0.77$
+b. $1.25$
+c. $2.30$
+d. $3.45$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Mean of $U(\theta,2\theta)$ is $\tfrac{3\theta}{2}$. Sample mean $=\tfrac{3.45}{3}=1.15$, so $\tfrac{3\theta}{2}=1.15\Rightarrow\theta=0.767\approx0.77.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**16.** Consider a sequential probability ratio test (SPRT) for testing $H_0:\mu=\mu_0$ against $H_1:\mu=\mu_1$, where $\mu$ is the mean of a normal distribution with variance unity. Which statements is/are correct?
+
+I. The OC function $L(\mu)$ may be obtained for a given $\mu$ using $h(\mu)=\dfrac{\mu_1-\mu_0-2\mu}{\mu_1+\mu_0}$ in $L(\mu)$.
+II. If the error probabilities $\alpha$ and $\beta$ are equal, then the average sample numbers under $H_0$ and $H_1$ are equal.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+Wald's OC function uses $h(\mu)=\dfrac{\mu_0+\mu_1-2\mu}{\mu_1-\mu_0}$, **not** the expression in I, so I is false. When $\alpha=\beta$, the ASN under $H_0$ and $H_1$ coincide (both equal $\tfrac{(1-2\alpha)\ln A}{d}$), confirmed by simulation, so II is true.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**17.** The largest order statistic $X_{(n)}$ is complete and sufficient for which of the following?
+
+I. $X\sim U(0,\theta),\ \theta\in(0,\infty)$
+II. $X\sim f(x)=\tfrac1N,\ x=1,2,\dots,N$ ($N\ge1$)
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+For both the continuous $U(0,\theta)$ and the discrete uniform on $\{1,\dots,N\}$, the maximum $X_{(n)}$ is a complete sufficient statistic for the parameter.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**18.** Let $X_i\sim N(\theta,\theta^2)$. Then for the parameter $\theta$, $T=\left(\sum_{i=1}^n X_i,\ \sum_{i=1}^n X_i^2\right)$ is:
+
+a. Sufficient
+b. Complete
+c. Sufficient and complete
+d. Neither sufficient nor complete
+
+:::: {.callout-note collapse="true" title="Solution"}
+$N(\theta,\theta^2)$ is a **curved** exponential family (one parameter, two statistics). $(\sum X_i,\sum X_i^2)$ is jointly sufficient but **not complete**.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**19.** In random sampling from $F_\theta(X_i)\sim U(0,1)$, a pivot is:
+
+a. $\sum_{i=1}^n F_\theta(X_i)$
+b. $\sum_{i=1}^n \log F_\theta(X_i)$
+c. $\exp\{-F_\theta(X_i)\}$
+d. $-\sum_{i=1}^n \log F_\theta(X_i)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Since $F_\theta(X_i)\sim U(0,1)$, $-\log F_\theta(X_i)\sim\text{Exp}(1)$ and $-\sum\log F_\theta(X_i)\sim\text{Gamma}(n,1)$, a distribution free of $\theta$ — the classical pivot.
+
+*Note: because $F_\theta(X_i)\sim U(0,1)$ regardless of $\theta$, several options here are technically free of $\theta$; (d) is the standard pivot used for confidence intervals. Confirm against the official key.*
+
+::: {.answer}
+**✓ Correct answer: d** *(verify)*
+:::
+::::
+
+* * *
+
+**20.** Let $X_i\sim U(0,\theta),\ \theta\in(0,\infty)$. Which statements are correct?
+
+I. $X_{(n)}$ is the maximum likelihood estimate of $\theta$.
+II. $X_{(n)}$ is sufficient for $\theta$.
+III. The family of pdfs of $X$ is complete.
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+For $U(0,\theta)$: the MLE is $X_{(n)}$ (I), it is sufficient (II), and the family is complete (III) — all three hold.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**21.** Let $X_1,\dots,X_n$ be a random sample from $f(x)=1,\ \theta\le x\le\theta+1$ (and $0$ otherwise). Which one is correct?
+
+a. The smallest sample observation is a consistent estimator of $\theta$.
+b. The largest sample observation is a consistent estimator of $\theta$.
+c. The sample mean is a consistent estimator of $\theta$.
+d. None of the above
+
+:::: {.callout-note collapse="true" title="Solution"}
+On $[\theta,\theta+1]$ the minimum $X_{(1)}\xrightarrow{P}\theta$, so the smallest observation is consistent for $\theta$. (The max $\to\theta+1$ and the mean $\to\theta+\tfrac12$.)
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**22.** Consider the statements:
+
+I. Sample mean is an unbiased estimator of the parameter of a Poisson distribution.
+II. Sample mean is a consistent estimator of the population mean of a normal distribution.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(\bar X)=\lambda$ for Poisson (I true) and $\bar X\xrightarrow{P}\mu$ for the normal mean (II true).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**23.** Let $X_i\sim N(\mu,\sigma^2)$. The width of the $(1-\alpha)$ level confidence interval $(\bar X-c_1,\ \bar X+c_2)$ of $\mu$ is:
+
+a. $\dfrac{2c\sqrt n}{\sigma}$ if $c_1=c_2=c$
+b. $\dfrac{2c\sigma}{\sqrt n}$ if $c_1=c_2=c$
+c. $\dfrac{(c_1+c_2)\sigma}{2\sqrt n}$
+d. $\dfrac{\sqrt2\,(c_2-c_1)\sigma}{\sqrt n}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The interval $\bar X\pm c\,\sigma/\sqrt n$ (with $c$ the critical value) has width $\dfrac{2c\sigma}{\sqrt n}$ when $c_1=c_2=c$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**24.** Let $X\sim f(x;\theta)=\dfrac{2(x-\theta)}{(1-\theta)^2},\ \theta<x<1,\ 0<\theta<1$. An unbiased estimator of $\theta$ based on a sample of size one is:
+
+a. $\tfrac23(1-X)$
+b. $3(1-2X)$
+c. $3X-2$
+d. $2(X-3)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X)=\dfrac{2+\theta}{3}$, so $E(3X-2)=(2+\theta)-2=\theta$. Thus $3X-2$ is unbiased for $\theta$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**25.** Let $X_1,\dots,X_n$ be a random sample from $f(x)=e^{-(x-\theta)},\ x>\theta$. The unbiased estimator of $\theta$ is:
+
+a. $\bar X$
+b. $\sum_{i=1}^n X_i-n$
+c. $\sum_{i=1}^n X_i-1$
+d. $\bar X-1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X)=\theta+1$, so $E(\bar X-1)=\theta$. Hence $\bar X-1$ is unbiased for $\theta$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**26.** Let $x_1,\dots,x_n$ be a random sample from a Bernoulli population with parameter $p$. Define $T=\dfrac{1}{3n}$ if $x_1+x_2+x_3=1$, and $0$ otherwise. Then $T$ is an unbiased estimator of:
+
+a. $\dfrac{p(1-p)}{n}$
+b. $\dfrac{p^2}{n}$
+c. $\dfrac{(1-p)^2}{n}$
+d. $\dfrac{p(1-p)^2}{n}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(x_1+x_2+x_3=1)=3p(1-p)^2$, so $E(T)=\dfrac{1}{3n}\cdot3p(1-p)^2=\dfrac{p(1-p)^2}{n}.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**27.** Let $X_1,\dots,X_n$ be a random sample from $U[0,\theta]$. If $T=X_{(n)}=\max(X_i)$, then the MVUE for $\theta$ is:
+
+a. $\dfrac{(n+2)T}{n}$
+b. $\dfrac{(n+2)T}{n+1}$
+c. $\dfrac{(n+1)(n+2)T}{n}$
+d. $\dfrac{(n+1)T}{n}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X_{(n)})=\dfrac{n\theta}{n+1}$, so the unbiased (and MVUE, being a function of the complete sufficient statistic) estimator is $\dfrac{(n+1)}{n}X_{(n)}.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**28.** Consider the statements:
+
+I. If $X_i\sim U(0,\theta),\ \theta\in(0,\infty)$, then $\max(X_1,\dots,X_n)$ is sufficient for $\theta$.
+II. If $X_i\sim f_\theta(x)=1,\ \theta-0.5<x<\theta+0.5$, then $(\min X_i,\max X_i)$ is jointly sufficient for $\theta$.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+For $U(0,\theta)$ the maximum is sufficient (I); for the location-uniform $U(\theta-0.5,\theta+0.5)$ the pair $(\min,\max)$ is jointly sufficient (II).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**29.** A box contains $N$ unknown items marked $1$ through $N$ ($N\ge2$). The unbiased estimate of $N$ after making $n$ random selections and observing $X_1,\dots,X_n$ is:
+
+a. $\dfrac{\bar X+1}{2}$
+b. $\dfrac{\bar X-1}{2}$
+c. $2\bar X+1$
+d. $2\bar X-1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For a discrete uniform on $\{1,\dots,N\}$, $E(X)=\dfrac{N+1}{2}$, so $E(2\bar X-1)=N$. Hence $2\bar X-1$ is unbiased.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**30.** Let $x_1=3,\ x_2=4,\ x_3=3.5,\ x_4=2.5$ be four observations from $f(x\mid\theta)=\dfrac13\!\left[\dfrac1\theta e^{-x/\theta}+\dfrac1{\theta^2}e^{-x/\theta^2}+e^{-x}\right],\ \theta>0$. The method-of-moments estimate of $\theta$ is:
+
+a. $1$
+b. $2.5$
+c. $3.25$
+d. $3.5$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X)=\tfrac13(\theta+\theta^2+1)$ and $\bar x=\tfrac{13}{4}=3.25$. Solving $\theta^2+\theta+1=9.75$ gives $\theta^2+\theta-8.75=0$, i.e. $\theta=2.5.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**31.** Which one provides a lower bound to the variance of an unbiased estimator?
+
+a. Factorization theorem
+b. Rao–Blackwell theorem
+c. Neyman–Pearson fundamental lemma
+d. Cramér–Rao inequality
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **Cramér–Rao inequality** gives the lower bound (the reciprocal of Fisher information) for the variance of an unbiased estimator.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**32.** Let $X_1,\dots,X_n$ be a random sample from $f(x,\theta)=\theta x^{\theta-1},\ 0<x<1,\ \theta>0$. The sufficient statistic for $\theta$ is:
+
+a. $\sum_{i=1}^n X_i$
+b. $\sum_{i=1}^n X_i+1$
+c. $\sum_{i=1}^n X_i^2$
+d. $\prod_{i=1}^n X_i$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The likelihood is $\theta^n\left(\prod X_i\right)^{\theta-1}$, so by factorization the sufficient statistic is $\prod_{i=1}^n X_i$ (equivalently $\sum\ln X_i$).
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**33.** Let $X_1,X_2$ be a random sample of size 2 from Bernoulli$(\theta)$. Then $X_1+X_2$ is sufficient for $\theta$ if $P[X_1=x_1,X_2=x_2\mid X_1+X_2=t]$ equals:
+
+a. $\dfrac{1}{\binom{t}{2}}$
+b. $\dfrac{1}{\binom{2}{t}}$
+c. $\dfrac{1}{\binom{t+1}{2}}$
+d. $\dfrac{1}{\binom{2}{t+1}}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Given the total $t$, the outcomes are uniformly distributed over the $\binom{2}{t}$ arrangements, free of $\theta$: $P=\dfrac{1}{\binom{2}{t}}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**34.** The 95% confidence interval for $\mu$ in $N(\mu,\sigma^2)$ when $\sigma$ is known is $(200,220)$. The value of the sample mean is:
+
+a. $420$
+b. $220$
+c. $210$
+d. $200$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The interval is symmetric about $\bar X$, so $\bar X=\dfrac{200+220}{2}=210.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**35.** In a paired $t$-test with 20 pairs, testing $H_0:\mu_d=0$ against $H_1:\mu_d\ne0$, the degrees of freedom are:
+
+a. $19$
+b. $18$
+c. $10$
+d. $9$
+
+:::: {.callout-note collapse="true" title="Solution"}
+A paired $t$-test uses the $n$ differences, giving $n-1=20-1=19$ degrees of freedom.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**36.** For testing $H_0:\theta=\theta_0$ against $H_1:\theta=\theta_1$, the critical region $\omega$ (and the test based on it) is said to be unbiased if:
+
+a. $1-P(\text{Type-I error})=P(\text{Type-II error})$
+b. $P(\text{Type-I error})>P(\text{Type-II error})$
+c. $1-P(\text{Type-II error})>P(\text{Type-I error})$
+d. $P(\text{Type-I error})<P(\text{Type-II error})$
+
+:::: {.callout-note collapse="true" title="Solution"}
+A test is unbiased if its power is at least its size: $1-P(\text{Type-II})\ge P(\text{Type-I}).$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+**📋 Consider the following for the next two (02) items:** Let the pdf be $f_\theta(x)=\dfrac1\theta e^{-x/\theta},\ 0<x<\infty$.
+:::
+
+**37.** What is the maximum likelihood estimator of $\theta$?
+
+a. $\tfrac12\bar x$
+b. $\bar x$
+c. $2\bar x$
+d. $4\bar x$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For the exponential with mean $\theta$, the MLE is the sample mean $\bar x$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**38.** Consider the statements:
+
+I. The estimator of $\theta$ by the method of moments is $2\bar x$.
+II. The maximum likelihood estimator and the method of moments estimator are the same.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X)=\theta$, so the MoM estimator is $\bar x$ (not $2\bar x$) — I false. Both MLE and MoM equal $\bar x$ — II true.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+**📋 Consider the following for the next two (02) items:** Let $X_1,\dots,X_n$ be a sample from $f(x)=\dfrac{1}{b-a},\ a<x<b$ (and $0$ otherwise).
+:::
+
+**39.** What is the estimator of $a$ obtained by the method of moments?
+
+a. $\bar X+\sqrt{\dfrac{4\sum(X_i-\bar X)^2}{n}}$
+b. $\bar X-\sqrt{\dfrac{3\sum(X_i-\bar X)^2}{n}}$
+c. $\bar X-\sqrt{\dfrac{2\sum(X_i-\bar X)^2}{n}}$
+d. $\bar X+\sqrt{\dfrac{\sum(X_i-\bar X)^2}{n}}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X)=\tfrac{a+b}{2},\ \mathrm{Var}(X)=\tfrac{(b-a)^2}{12}$. Equating moments, the half-width $\tfrac{b-a}{2}=\sqrt{3m_2}$ where $m_2=\tfrac1n\sum(X_i-\bar X)^2$. Hence $\hat a=\bar X-\sqrt{\dfrac{3\sum(X_i-\bar X)^2}{n}}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**40.** What is the estimator of $b$ obtained by the method of moments?
+
+a. $\bar X-\sqrt{\dfrac{4\sum(X_i-\bar X)^2}{n}}$
+b. $\bar X+\sqrt{\dfrac{3\sum(X_i-\bar X)^2}{n}}$
+c. $\bar X+\sqrt{\dfrac{2\sum(X_i-\bar X)^2}{n}}$
+d. $\bar X-\sqrt{\dfrac{\sum(X_i-\bar X)^2}{n}}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+By the same moment matching, $\hat b=\bar X+\sqrt{\dfrac{3\sum(X_i-\bar X)^2}{n}}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**41.** Consider the statements:
+
+I. A minimal sufficient statistic is always complete.
+II. A statistic that is independent of every ancillary statistic need not be complete.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+Minimal sufficiency does **not** imply completeness (e.g. curved exponential families) — I false. Independence from every ancillary is necessary but not sufficient for completeness — II true.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**42.** Let $X_i\sim\text{Binomial}(1,p),\ i=1,\dots,n$. For the parameter $p$, $T=\sum_{i=1}^n X_i$ is:
+
+a. Sufficient
+b. Complete
+c. Both sufficient and complete
+d. Neither sufficient nor complete
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sum X_i\sim\text{Binomial}(n,p)$ is a one-parameter exponential family statistic — both sufficient and complete for $p$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**43.** Consider the statements:
+
+I. If a statistic is sufficient for a class of distributions, then it is sufficient for any subclass of those distributions.
+II. A sufficient statistic is always a complete statistic.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+Sufficiency for a class carries over to any subclass (I true). Sufficiency does not imply completeness (II false).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**44.** Blackwellisation is a process of finding:
+
+a. an unbiased estimator with higher consistency
+b. a biased estimator with lesser variance
+c. an unbiased estimator such that it is complete but not sufficient
+d. an unbiased estimator with lesser variance
+
+:::: {.callout-note collapse="true" title="Solution"}
+Rao–Blackwellisation conditions an unbiased estimator on a sufficient statistic to produce an unbiased estimator with **smaller variance**.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**45.** Let $P_\theta[\theta\in S(X)]\ge1-\alpha$ for all $\theta\in\Theta$ constitute a family of confidence sets. Which statements is/are correct?
+
+I. $S(X)$ is a random set.
+II. For a given $X=x$, either $S(x)$ covers $\theta$ or it does not.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+Before observation $S(X)$ is random (I true); once $X=x$ is observed, $S(x)$ is fixed and either contains $\theta$ or not (II true).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**46.** Let $X$ follow a Poisson distribution with parameter $\lambda$. Then $(-a)^{X}$ (where $a$ is a constant) is an unbiased estimator of:
+
+a. $e^{-\lambda}$
+b. $e^{-a\lambda}$
+c. $e^{-(a+1)\lambda}$
+d. $e^{-(a-1)\lambda}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Using the pgf, $E[(-a)^X]=e^{\lambda(-a-1)}=e^{-(a+1)\lambda}$, so $(-a)^X$ is unbiased for $e^{-(a+1)\lambda}.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+**📋 Consider the following for the next two (02) items:** Consider a random sample from a normal $N(\mu,\sigma^2)$.
+:::
+
+**47.** What is the maximum likelihood estimator (MLE) of $\mu$?
+
+a. $\bar x/2$
+b. $\bar x$
+c. $3\bar x/2$
+d. None of the above
+
+:::: {.callout-note collapse="true" title="Solution"}
+The MLE of the normal mean is the sample mean $\bar x$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**48.** What is the maximum likelihood estimator (MLE) of $\sigma^2$ when $\mu$ is not known?
+
+a. $\dfrac{1}{n-1}\sum_{i=1}^n(x_i-\bar x)^2$
+b. $\dfrac{1}{n+1}\sum_{i=1}^n(x_i-\bar x)^2$
+c. $\dfrac{1}{n}\sum_{i=1}^n(x_i-\bar x)^2$
+d. None of the above
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\mu$ unknown, the MLE of $\sigma^2$ divides by $n$: $\hat\sigma^2=\dfrac1n\sum(x_i-\bar x)^2.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+**📋 Consider the following for the next two (02) items:** Let the SPRT of strength $(\alpha,\beta)$ with boundary points $(A,B)$ terminate with probability 1.
+:::
+
+**49.** Which one is correct?
+
+a. $A\ge\dfrac{1-\beta}{\alpha}$
+b. $A\le\dfrac{1-\beta}{\alpha}$
+c. $A\ge\dfrac{\alpha}{1-\beta}$
+d. $A\le\dfrac{\alpha}{1-\beta}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Wald's inequality for the upper boundary gives $A\le\dfrac{1-\beta}{\alpha}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**50.** Which one is correct?
+
+a. $B\le\dfrac{\beta}{1-\alpha}$
+b. $B\ge\dfrac{\beta}{1-\alpha}$
+c. $B\le\dfrac{1-\alpha}{\beta}$
+d. $B\ge\dfrac{1-\alpha}{\beta}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Wald's inequality for the lower boundary gives $B\ge\dfrac{\beta}{1-\alpha}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**51.** In the analysis of two-way classified data with $m$ observations per cell, factor $A$ at $p$ levels and factor $B$ at $q$ levels, the degrees of freedom for the error sum of squares are:
+
+a. $pq(m-1)$
+b. $m(pq-1)$
+c. $m(p-1)(q-1)$
+d. $(m-1)(p-1)(q-1)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Total observations $pqm$; the within-cell (error) degrees of freedom are $pq(m-1).$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**52.** The mean hourly outputs of three machines $A,B,C$ are $32,37,27$. At the 5% level the critical difference between any two means is $5.62$. Which one is correct?
+
+a. Machines $A$ and $B$ differ significantly
+b. Machines $A$ and $C$ differ significantly
+c. Machines $B$ and $C$ differ significantly
+d. No conclusion can be drawn
+
+:::: {.callout-note collapse="true" title="Solution"}
+$|A-B|=5,\ |A-C|=5$ (both $<5.62$), while $|B-C|=10>5.62$. Only $B$ and $C$ differ significantly.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**53.** If the inner product of the columns of the design matrix $\mathbf X$ is equal to zero, then such experimental designs are said to be:
+
+a. Incomplete Block Design
+b. Non-orthogonal Design
+c. Orthogonal design
+d. Linear design
+
+:::: {.callout-note collapse="true" title="Solution"}
+Columns of $\mathbf X$ being orthogonal (zero inner product) characterises an **orthogonal design**.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**54.** In an RBD with $b$ blocks and $v$ treatments, if both could be considered as a sample from a larger population, the appropriate two-way model is:
+
+a. Two-way fixed effect model of treatments and blocks
+b. Two-way random effect model of treatments and blocks
+c. Two-way mixed effect model (treatments fixed, blocks random)
+d. Two-way mixed effect model (blocks fixed, treatments random)
+
+:::: {.callout-note collapse="true" title="Solution"}
+When both treatments and blocks are regarded as random samples from larger populations, both are random effects — a two-way **random** effects model.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**55.** Consider the statements:
+
+I. If $\mathbf A$ is an idempotent matrix, then $\text{rank}(\mathbf A)=\text{Trace}(\mathbf A)$.
+II. Given a matrix $\mathbf A$, there exists $\mathbf A^{-}$ with $\mathbf{AA^{-}A=A}$ and $\text{trace}(\mathbf{A^{-}A})=\text{rank}(\mathbf A)$.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+For an idempotent matrix rank equals trace (I true). Every matrix has a generalised inverse $\mathbf A^{-}$ with $\mathbf{AA^-A=A}$ and $\text{trace}(\mathbf{A^-A})=\text{rank}(\mathbf A)$ (II true).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**56.** In the ANOVA table below, some entries are missing:
+
+| Source | df | SS | Variance ratio |
+|:--|:--:|:--:|:--:|
+| Treatment | 4 | 16.4 | 2.05 |
+| Variety | $x$ | 28 | 7 |
+| Error | $y$ | $z$ | |
+| Total | 15 | | |
+
+What are $x,y,z$ respectively?
+
+a. $4,9,18$
+b. $2,9,16$
+c. $9,2,18$
+d. $2,9,18$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Treatment MS $=16.4/4=4.1$, so error MS $=4.1/2.05=2$. Variety: $7=\dfrac{28/x}{2}\Rightarrow x=2$. Then $y=15-4-2=9$ and $z=2\times9=18.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**57.** For a linear model $\mathbf Y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon$, $E(\boldsymbol\varepsilon)=0$, $D(\boldsymbol\varepsilon)=\sigma^2\mathbf I$. Consider:
+
+I. The observational equation $\mathbf Y=\mathbf X\boldsymbol\beta$ is always consistent.
+II. The normal equation $\mathbf{X'X}\boldsymbol\beta=\mathbf{X'Y}$ always admits a solution.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathbf Y=\mathbf X\boldsymbol\beta$ need not be consistent ($\mathbf Y$ may lie outside the column space of $\mathbf X$) — I false. The normal equations are always consistent — II true.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**58.** For uncorrelated observations $Y$, Model-I is $\mathbf Y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon$ with $D(\boldsymbol\varepsilon)=\sigma^2\mathbf I$. A more general Model-II has $E(\mathbf Y)=\mathbf X\boldsymbol\beta$, $D(\mathbf Y)=\sigma^2\mathbf G$ with $|\mathbf G|\ne0$ known. Model-II reduces to Model-I by the transformation:
+
+a. $\mathbf Z=\mathbf G^{1/2}\mathbf Y\mathbf G^{-1/2}$
+b. $\mathbf Z=\mathbf G^{-1/2}\mathbf Y$
+c. $\mathbf Z=\mathbf Y\mathbf G^{-1/2}$
+d. None of the above
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\mathbf Z=\mathbf G^{-1/2}\mathbf Y$, $D(\mathbf Z)=\mathbf G^{-1/2}\sigma^2\mathbf G\,\mathbf G^{-1/2}=\sigma^2\mathbf I$, recovering Model-I.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**59.** Let $E(Y_1)=2\beta_1+\beta_2,\ E(Y_2)=\beta_1-\beta_2,\ E(Y_3)=\beta_1+\alpha\beta_2$, with $Y_i$ uncorrelated and constant variance $\sigma^2$. What value of $\alpha$ makes the least-squares estimates of $\beta_1$ and $\beta_2$ uncorrelated?
+
+a. $2$
+b. $1$
+c. $-1$
+d. $-2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The off-diagonal of $\mathbf{X'X}$ is $2(1)+1(-1)+1(\alpha)=1+\alpha$. The LSEs are uncorrelated when this is zero, i.e. $\alpha=-1.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**60.** Consider the model $Y_i=\alpha+(-1)^i\beta+u_i,\ i=1,\dots,2n$, with $u_i$ independent, $E(u_i)=0$, $V(u_i)=\sigma^2$. The least-squares estimators are:
+
+I. $\hat\alpha=\dfrac{1}{2n}\sum_{i=1}^{2n}Y_i$
+II. $\hat\beta=\dfrac{1}{2n}\left[\sum_{i=1}^n Y_{2i}-\sum_{i=1}^n Y_{2i-1}\right]$
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+Even-indexed observations have mean $\alpha+\beta$, odd-indexed have mean $\alpha-\beta$. Hence $\hat\alpha$ is the overall mean (I) and $\hat\beta$ is half the difference of the even and odd sums (II) — both correct.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+**📋 Consider the following for the next two (02) items:** Let $X_i,Y_i,Z_i\ (i=1,2,3)$ be 9 independent observations with common variance $\sigma^2$ and $E(X_i)=\theta_1-\theta_2,\ E(Y_i)=\theta_2,\ E(Z_i)=\theta_1+\theta_2$. Let $X,Y,Z$ denote $\sum_{i=1}^3 X_i,\ \sum_{i=1}^3 Y_i,\ \sum_{i=1}^3 Z_i$.
+:::
+
+**61.** What is the BLUE of $\theta_1$?
+
+a. $\tfrac13[X+Y]$
+b. $\tfrac19[-X+Y+Z]$
+c. $\tfrac16[X+Z]$
+d. $\tfrac19[X-Y+Z]$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The normal equations give $\mathbf{X'X}=\begin{pmatrix}6&0\\0&9\end{pmatrix}$ with RHS $(X+Z,\ -X+Y+Z)$. Hence $\hat\theta_1=\dfrac{X+Z}{6}.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**62.** What is the BLUE of $\theta_2$?
+
+a. $\tfrac16[-X+Z]$
+b. $\tfrac16[X+Z]$
+c. $\tfrac19[X-Y+Z]$
+d. $\tfrac19[-X+Y+Z]$
+
+:::: {.callout-note collapse="true" title="Solution"}
+From the same normal equations, $\hat\theta_2=\dfrac{-X+Y+Z}{9}.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+**📋 Consider the following for the next two (02) items:** Let the regression model be $Y_i=i\beta+u_i,\ i=1,2,3$, where $u_i$ are independent with $E(u_i)=0$ and $V(u_i)=i\sigma^2$.
+:::
+
+**63.** The best linear unbiased estimator of $\beta$ is:
+
+a. $\tfrac16(Y_1+Y_2+Y_3)$
+b. $\tfrac1{14}(Y_1+2Y_2+3Y_3)$
+c. $\tfrac16(Y_1+2Y_2+3Y_3)$
+d. $\tfrac1{36}(6Y_1+3Y_2+2Y_3)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Weighted least squares with weights $1/(i\sigma^2)$: $\hat\beta=\dfrac{\sum (x_i/V_i)Y_i}{\sum x_i^2/V_i}=\dfrac{\sum Y_i/\sigma^2}{\sum i/\sigma^2}=\dfrac{Y_1+Y_2+Y_3}{6}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**64.** The variance of the best linear unbiased estimator of $\beta$ is:
+
+a. $\dfrac{\sigma^2}{14}$
+b. $\dfrac{\sigma^2}{6}$
+c. $\dfrac{49\sigma^2}{36}$
+d. $49\sigma^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Var}(\hat\beta)=\dfrac{1}{\sum x_i^2/V_i}=\dfrac{1}{\sum i/\sigma^2}=\dfrac{\sigma^2}{6}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**65.** Consider the model $E(Y_{ij})=\alpha_i+\beta_j,\ i=1,2,\ j=1,2$, with $Y_{ij}$ uncorrelated and common variance $\sigma^2$. The function $l_1\alpha_1+l_2\alpha_2+m_1\beta_1+m_2\beta_2$ is estimable if and only if:
+
+a. $l_1-l_2=m_1-m_2$
+b. $l_1+l_2=m_1+m_2$
+c. $l_1+l_2+m_1+m_2=0$
+d. $l_1+l_2+m_1+m_2=1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Writing the function as $\sum c_{ij}(\alpha_i+\beta_j)$ forces $l_1+l_2=\sum c_{ij}=m_1+m_2$, which is the estimability condition.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**66.** Official Statistics are termed a "Public Good". Which reasons justify this term?
+
+I. They are financed from general tax revenue.
+II. Their use by one person does not affect the use by others.
+III. They are costly to produce but easily disseminated.
+IV. They are used only by public officials and private persons are denied access.
+
+a. I, II, III and IV
+b. I, II and III only
+c. II and IV only
+d. III and IV only
+
+:::: {.callout-note collapse="true" title="Solution"}
+Public-good features — tax financing (I), non-rivalry (II), and high production cost with cheap dissemination (III) — all apply. Statement IV (denying access) contradicts the non-excludable nature, so it is wrong.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**67.** Consider the following: I. Power consumption  II. E-way bills  III. Rail freight traffic  IV. Port cargo traffic. How many of the above are High Frequency Indicators?
+
+a. None
+b. Only two
+c. Only three
+d. All four
+
+:::: {.callout-note collapse="true" title="Solution"}
+Power consumption, e-way bills, rail freight and port cargo traffic are all commonly used high-frequency indicators of economic activity.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**68.** Which one is a correct definition of "Census House" in the Indian Census?
+
+a. A house identified during the housing census used primarily for residential purpose.
+b. A building used for residential or non-residential purpose which is marked and numbered for the population census.
+c. A building or part of a building used or recognized as a separate unit because of having a separate main entrance, which may be used for residential or non-residential purpose or both.
+d. A house in which a group of persons live together and take their meals from a common kitchen.
+
+:::: {.callout-note collapse="true" title="Solution"}
+A "Census House" is defined by a separate main entrance marking it as a distinct unit, usable for residential or non-residential purposes or both. (Option (d) describes a *household*.)
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**69.** Consider the following statements about National Sample Surveys (NSS):
+
+I. The 80th Round of NSS commenced from 1st January 2025.
+II. The 80th Round covers a "Survey on Household Social Consumption–Health" and a "Comprehensive Modular Survey–Telecom".
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+Both statements describe the announced scope and start of the 80th NSS round. *(This is a current-affairs item about 2025 that cannot be code-verified here — please confirm against the official answer key.)*
+
+::: {.answer}
+**✓ Correct answer: c** *(verify)*
+:::
+::::
+
+* * *
+
+**70.** Which of the following regarding the Indian Census Act, 1948 is correct?
+
+I. The Population Census and the Housing Census are both taken under it.
+II. The Census may be taken in India or any part thereof.
+III. The Census may be taken whenever necessary or desirable.
+IV. The Census Act, 1948 was amended in 1994.
+
+a. I, II and III only
+b. II, III and IV only
+c. I and IV only
+d. I, II, III and IV
+
+:::: {.callout-note collapse="true" title="Solution"}
+The Act governs both population and housing censuses (I), permits a census of the whole or any part of the territory (II) whenever notified (III), and was amended by the Census (Amendment) Act, 1994 (IV). *(The amendment-year detail is a factual point worth confirming against the official key.)*
+
+::: {.answer}
+**✓ Correct answer: d** *(verify)*
+:::
+::::
+
+* * *
+
+**71.** Which of the following constitute "normal" sources of financing the statistical infrastructure of a nation?
+
+I. Government budgets  II. Multilateral trust funds  III. Market borrowings  IV. Bilateral donors and technical assistance
+
+a. I, II and III
+b. I, II and IV
+c. I, III and IV
+d. II, III and IV
+
+:::: {.callout-note collapse="true" title="Solution"}
+Statistical systems are normally financed from government budgets (I), multilateral trust funds (II) and bilateral donors/technical assistance (IV). Market borrowings are not a normal source for statistical infrastructure.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**72.** In the Houselisting and Housing Census (which precedes population enumeration), which information is canvassed?
+
+I. Amenities available to the household  II. Assets possessed by the household  III. Details regarding floor, wall and roof of the Census house
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+The houselisting/housing schedule records household amenities, assets, and building materials (floor, wall, roof) — all three.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**73.** The Socio Economic Caste Census (SECC) conducted in 2011 has been used primarily for:
+
+a. Preparation of caste-wise list of households
+b. Identification of beneficiaries for various welfare programmes of the Central Government
+c. Selection of persons below poverty line in every State
+d. Transfer of subsidies by direct benefit transfer into bank account
+
+:::: {.callout-note collapse="true" title="Solution"}
+The SECC 2011 data are used mainly to identify beneficiaries for Central Government welfare programmes (the caste data were not released as a caste-wise list).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**74.** Which of the following satisfy the Time Reversal Test?
+
+I. Marshall-Edgeworth Index  II. Laspeyres Index  III. Fisher's Ideal Index  IV. Paasche Index
+
+a. I, II and III
+b. I and III only
+c. I, III and IV
+d. II and IV only
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P_{01}\times P_{10}=1$ holds for the Fisher Ideal index and the Marshall-Edgeworth index, but not for Laspeyres or Paasche (verified numerically). Hence I and III.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**75.** Which of the following are part of the UN Fundamental Principles of Official Statistics?
+
+I. The laws, regulations and measures under which the statistical systems operate are to be made public.
+II. Bilateral and multilateral cooperation in statistics contributes to the improvement of systems of official statistics in all countries.
+III. Individual data collected by statistical agencies, whether referring to natural or legal persons, are to be strictly confidential and used exclusively for statistical purposes.
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+Transparency of laws (Principle 3), confidentiality of individual data (Principle 6) and international cooperation (Principle 10) are all UN Fundamental Principles — all three hold.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**76.** Consider the following statements about the United Nations Statistical Commission (UNSC):
+
+I. It has 24 member countries elected by the United Nations Economic and Social Council.
+II. India is a member of UNSC at present and the four-year term of India began from January 2024.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+UNSC has 24 members elected by ECOSOC (I), and India was elected for the 2024–2027 term beginning January 2024 (II) — both correct.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**77.** Which one is **not** an objective of the Periodic Labour Force Survey (PLFS) conducted by the National Statistical Office?
+
+a. To generate estimates of Labour Force Participation Rate
+b. To generate estimates of Wage Rates and Average Earnings of Workers
+c. To generate estimates of Worker Population Ratio
+d. To generate estimates of Unemployment Rate
+
+:::: {.callout-note collapse="true" title="Solution"}
+PLFS's stated objectives are the key employment–unemployment rates (LFPR, WPR, UR). Estimating wage rates and average earnings is not among its primary stated objectives. *(GK item — confirm against the official key.)*
+
+::: {.answer}
+**✓ Correct answer: b** *(verify)*
+:::
+::::
+
+* * *
+
+**78.** If the consumption pattern of a society remains static for a longer period, which method is most convenient and economic for compilation of an index?
+
+a. Laspeyres' method
+b. Paasche's method
+c. Fisher's method
+d. Dorbish and Bowley's method
+
+:::: {.callout-note collapse="true" title="Solution"}
+With a static consumption pattern, base-year weights remain valid, so **Laspeyres'** method (base-year quantities) is the most convenient and economical — no need to collect current-year quantities each period.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**79.** The usual reference point of Population enumeration in India is normally:
+
+a. $00{:}00$ Hours of 1st January
+b. $00{:}00$ Hours of 1st March
+c. $00{:}00$ Hours of 31st March
+d. $00{:}00$ Hours of 31st December
+
+:::: {.callout-note collapse="true" title="Solution"}
+The reference moment for the Indian census population enumeration is $00{:}00$ hours of 1st March.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**80.** Consider the following statements about the Livestock Census in India:
+
+I. The Livestock Census in India is conducted every 5 years.
+II. The Livestock Census enumerates 25 species of wild and domesticated animals.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+The Livestock Census is quinquennial (I true). It enumerates **domesticated** animals and poultry, not wild animals, so II is false.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::

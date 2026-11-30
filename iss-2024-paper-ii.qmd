@@ -1,0 +1,1461 @@
+# ISS 2024 (Paper II) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+**Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.**
+:::
+
+**1.** Consider the statements:
+
+I. The concentration of the distribution of a statistic $T(x)$ around its true value $f(\theta)$ is high when the mean square error is low, but the converse is not true.
+II. There exists no estimator for which the mean square error is least for all $\theta\in\Theta$.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+Low MSE forces high concentration (via Chebyshev), but a highly concentrated distribution need not have low MSE (I true). No estimator minimises MSE uniformly over all $\theta$ — a constant estimator beats it at one point (II true).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**2.** Consider the statements:
+
+I. For an unbiased estimator, the variance is the same as its mean square error.
+II. For a highly precise estimator, its bias is proportional to its mean square error.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\text{MSE}=\text{Var}+\text{bias}^2$, so for an unbiased estimator MSE $=$ variance (I true). For a highly precise estimator (variance $\approx0$), $\text{MSE}\approx\text{bias}^2$, so bias $\propto\sqrt{\text{MSE}}$, not MSE (II false).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**3.** For a Minimum Variance Unbiased (MVU) estimator $T_1$ and another unbiased estimator $T_2$ with efficiency $E_\theta$, which statement is correct?
+
+a. An unbiased linear combination of $T_1$ and $T_2$ is an MVU estimator.
+b. $T_1$ and $T_2$ are unique.
+c. The correlation coefficient between $T_1$ and $T_2$ is $(E_\theta)^{1/2}$.
+d. None of the above
+
+:::: {.callout-note collapse="true" title="Solution"}
+A standard result: the correlation between the MVUE and any other unbiased estimator equals the square root of the latter's efficiency, $\rho(T_1,T_2)=\sqrt{E_\theta}$ (confirmed numerically).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**4.** Consider $X_i\sim N(\theta_1,\theta_2),\ i=1,\dots,n$, with $\theta_1,\theta_2$ both unknown. The Cramér–Rao lower bound is:
+
+a. attained for both the parameters
+b. attained for $\theta_1$ but not for $\theta_2$
+c. attained for $\theta_2$ but not for $\theta_1$
+d. not attained for either of the two parameters
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\bar X$ attains the CR bound for the mean $\theta_1$, but the usual estimator of the variance $\theta_2$ does not attain its CR bound.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**5.** Let $X_i\sim f_\theta(x)=1$ if $\theta-\tfrac12<x<\theta+\tfrac12$ (and $0$ otherwise), $\theta\in(-\infty,\infty)$. Consider:
+
+I. The distribution of $X_{(n)}-X_{(1)}$ is independent of $\theta$.
+II. $E_\theta\big[(X_{(n)}-X_{(1)})-E(X_{(n)}-X_{(1)})\big]=0$ for all $\theta$.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+The range of a location-uniform family is ancillary, so its distribution is free of $\theta$ (I true). The expected deviation from the mean is always zero (II true).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**6.** Let $U=U(X_1,\dots,X_n)$ be an unbiased estimator of $\gamma(\theta)$ and $T$ a sufficient statistic for $\theta$. Define $\phi(t)=E[U\mid T=t]$. Consider:
+
+I. $\phi(t)$ is always independent of $\theta$.
+II. The variance of $\phi(t)$ is less than the variance of $U$.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+Because $T$ is sufficient, $E[U\mid T]$ does not depend on $\theta$ (I true). By the Rao–Blackwell theorem $\mathrm{Var}(\phi(T))\le\mathrm{Var}(U)$, the improvement being strict unless $U$ is already a function of $T$ (II true).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**7.** Consider the statements:
+
+I. The least attainable variance may be greater than the Cramér-Rao lower bound.
+II. The Cramér-Rao inequality provides a means of judging whether or not a given unbiased estimator is also a minimum variance estimator.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+The CR bound is not always attainable, so the actual minimum variance can exceed it (I true). If an unbiased estimator attains the CR bound it is MVU, so the inequality serves as a test (II true).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**8.** Consider the statements:
+
+I. It is possible to have a minimum variance unbiased estimator which is not a minimum variance bound estimator.
+II. A sufficient statistic should have a complete family of distributions to enable obtaining a minimum variance unbiased estimator from any unbiased estimator.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+An MVUE need not attain the Cramér–Rao (minimum variance) bound (I true). Completeness of the sufficient statistic is what guarantees a unique MVUE via Lehmann–Scheffé (II true).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**9.** Consider Bernoulli trials with success probability $p\ (0<p<1)$, where $f$ is the frequency of success in $n$ trials. Consider:
+
+I. $\dfrac fn\left(1-\dfrac fn\right)$ is a consistent estimator of $p(1-p)$.
+II. $\dfrac fn$ is a consistent estimator of $\dfrac1p$.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\dfrac fn\xrightarrow{P}p$, so by continuity $\dfrac fn(1-\dfrac fn)\xrightarrow{P}p(1-p)$ (I true). But $\dfrac fn\to p\ne\dfrac1p$, so II is false.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**10.** Which statements about maximum likelihood estimates (MLEs) are correct?
+
+I. MLEs are always functions of sufficient statistics.
+II. Sometimes an MLE may not even exist.
+III. MLEs are not necessarily unbiased.
+IV. MLEs are unique.
+
+a. I, II and III
+b. I, II and IV
+c. I, III and IV
+d. II, III and IV
+
+:::: {.callout-note collapse="true" title="Solution"}
+MLEs are functions of the sufficient statistic (I), may fail to exist (II), and are generally biased (III). They are **not** necessarily unique (IV false).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**11.** Let $X_i\sim f(x)=\tfrac1N,\ x=1,2,\dots,N$ (and $0$ otherwise), $i=1,\dots,n$. The MLE of $N$ has which property?
+
+a. Consistent, sufficient and complete
+b. Unbiased, sufficient and complete
+c. Unbiased and sufficient only
+d. Unbiased, complete and consistent
+
+:::: {.callout-note collapse="true" title="Solution"}
+The MLE of $N$ is $X_{(n)}=\max$, which is consistent, sufficient and complete, but **biased** ($E(X_{(n)})<N$).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**12.** Let $X_i\sim N(\mu,\theta),\ 0<\theta<\infty$, with $\mu$ known and $\theta$ unknown. What is the sufficient statistic for $\theta$?
+
+a. $\dfrac{1}{n-1}\left[\sum_{i=1}^n(X_i-\mu)\right]^2$
+b. $\dfrac1n\left[\sum_{i=1}^n(X_i-\mu)\right]^2$
+c. $\dfrac1n\sum_{i=1}^{n-1}(X_i-\mu)^2$
+d. $\sum_{i=1}^n(X_i-\mu)^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\mu$ known, the likelihood depends on the data only through $\sum_{i=1}^n(X_i-\mu)^2$, which is sufficient for $\theta$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**13.** Which statement is correct regarding a parametric function?
+
+a. A parametric function is estimable if its unbiased estimator exists.
+b. A parametric function is estimable if its minimum variance unbiased estimator exists.
+c. A parametric function is estimable if its mean square error is minimum.
+d. None of the above
+
+:::: {.callout-note collapse="true" title="Solution"}
+A parametric function is **estimable** precisely when an unbiased estimator of it exists.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**14.** The variance of the sample mean coincides with the Cramér-Rao lower bound for every $\theta$, for:
+
+I. $X_i\sim N(\theta,\sigma^2)$, $\sigma^2$ known, $\theta$ unknown.
+II. $X_i\sim\text{Bernoulli}(\theta)$, $\theta$ unknown.
+
+a. I only
+b. II only
+c. both I and II
+d. neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+For the normal mean $\mathrm{Var}(\bar X)=\sigma^2/n=$ CR bound; for Bernoulli $\mathrm{Var}(\bar X)=\theta(1-\theta)/n=$ CR bound. Both attain it.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**15.** Consider the statements:
+
+I. A uniformly most accurate lower confidence bound has the smallest probability of false coverage.
+II. The confidence level has the smallest probability of true coverage.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+A uniformly most accurate bound minimises the probability of covering false parameter values (I true). Statement II mis-describes confidence level (which is the guaranteed true-coverage probability), so it is false.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**16.** Let $x_1,\dots,x_n$ be a random sample from Poisson$(\theta),\ \theta>0$, and $T=\sum_{i=1}^n x_i$. The UMVUE of $e^{-2\theta}\theta^3$ is:
+
+a. $\dfrac{(n-2)^{T-3}}{n^T}$
+b. $\dfrac{(n-2)^T\,T(T-1)(T-2)}{T!}$
+c. $\dfrac{T(T-1)(T-2)}{n^T}$
+d. $\dfrac{(n-2)^{T-3}\,T(T-1)(T-2)}{n^T}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$T\sim\text{Poisson}(n\theta)$ is complete sufficient. Solving $E[g(T)]=e^{-2\theta}\theta^3$ gives $g(T)=\dfrac{(n-2)^{T-3}T(T-1)(T-2)}{n^T}$ (verified symbolically).
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**17.** Let $x_1,\dots,x_n$ be a random sample from $N(0,\sigma^2),\ \sigma>0$. For which hypotheses is $\sum_{i=1}^n x_i^2\ge2\chi^2_{(n,\alpha)}$ the UMP critical region of level $\alpha$ (where $P(\chi^2_{(n)}>\chi^2_{(n,\alpha)})=\alpha$)?
+
+a. $H_0:\sigma^2=2$ versus $H_1:\sigma^2>2$
+b. $H_0:\sigma^2=1$ versus $H_1:\sigma^2>1$
+c. $H_0:\sigma^2=4$ versus $H_1:\sigma^2<4$
+d. $H_0:\sigma^2=2$ versus $H_1:\sigma^2<2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Under $\sigma^2=2$, $\sum x_i^2/2\sim\chi^2_n$, so $P(\sum x_i^2\ge2\chi^2_{n,\alpha})=\alpha$. Rejecting for large $\sum x_i^2$ is UMP against $\sigma^2>2$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**18.** Let $x_1,\dots,x_n$ be a random sample from $f(x,\mu)=3e^{-3(x-\mu)},\ x>\mu,\ \mu\in R$. If $X_{(1)}=\min\{X_1,\dots,X_n\}$, which is correct?
+
+a. $X_{(1)}$ is MVUE for $\mu$.
+b. $X_{(1)}$ is unbiased but not MVUE for $\mu$.
+c. $X_{(1)}$ is biased and consistent for $\mu$.
+d. $X_{(1)}$ is neither biased nor consistent for $\mu$.
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X_{(1)}-\mu\sim\text{Exp}(3n)$, so $E(X_{(1)})=\mu+\tfrac1{3n}$ (biased, bias $\to0$) and $X_{(1)}\xrightarrow{P}\mu$ (consistent).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**19.** Let $X_1,\dots,X_n$ be iid exponential with mean $\tfrac1\theta,\ \theta>0$. To test $H_0:\theta=1$ versus $H_1:\theta=2$, SPRT is used. What is the probability that the procedure has no decision at the first stage when $\alpha=\beta=0.1$ and $H_0$ is true?
+
+a. $\dfrac1{18}$
+b. $\dfrac29$
+c. $\dfrac89$
+d. $\dfrac{17}{18}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Boundaries $A=\tfrac{1-\beta}\alpha=9,\ B=\tfrac\beta{1-\alpha}=\tfrac19$. The LR after one observation is $2e^{-x}$; "no decision" means $\tfrac19<2e^{-x}<9$, i.e. $x<\ln18$. Under $H_0$ ($\text{Exp}(1)$), $P(X<\ln18)=1-\tfrac1{18}=\tfrac{17}{18}.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**20.** If $x_1,\dots,x_n$ is a random sample from $N(0,\theta)$, which statements is/are correct?
+
+I. $T_1=x_1$ is a complete statistic for $\theta$.
+II. $T_2=x_1^2$ is a complete statistic for $\theta$.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+$x_1\sim N(0,\theta)$ is symmetric, so any odd $g$ has $E_\theta[g(x_1)]=0$ without $g\equiv0$ — not complete (I false). $x_1^2$ is a one-parameter exponential-family statistic, hence complete (II true).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**21.** Let $x_1,\dots,x_{16}$ be a random sample from $N(\mu,1),\ \mu\in R$. Consider two tests of $H_0:\mu=3$ versus $H_1:\mu=4$: $\varphi_1(x)=1$ if $x_1\ge5$ (else 0), and $\varphi_2(x)=1$ if $\bar x\ge3.5$ (else 0). If $\alpha_i,\beta_i$ are the size and type-II error, which is correct?
+
+a. $\alpha_1>\alpha_2$ and $\beta_1>\beta_2$
+b. $\alpha_1=\alpha_2$ and $\beta_1=\beta_2$
+c. $\alpha_1=\alpha_2$ and $\beta_1>\beta_2$
+d. $\alpha_1<\alpha_2$ and $\beta_1=\beta_2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\alpha_1=P(x_1\ge5\mid\mu=3)=1-\Phi(2)=0.0228$; $\alpha_2=P(\bar x\ge3.5\mid\mu=3)=1-\Phi(2)=0.0228$ (equal). $\beta_1=\Phi(1)=0.841$, $\beta_2=\Phi(-2)=0.023$, so $\beta_1>\beta_2$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**22.** Let $x_1,\dots,x_n$ be a random sample from $f(x,\theta)=\dfrac1\theta e^{-(x-\theta)/\theta},\ x\ge\theta,\ \theta>0$. The MLE of $\ln\theta$ is:
+
+a. $\ln\!\left[\dfrac{\sum_{i=1}^n x_i}{n}+x_{(1)}\right]$
+b. $\ln\!\left[\dfrac{\sum_{i=1}^n x_{(i)}}{n}-x_{(1)}\right]$
+c. $\ln[x_{(1)}]$
+d. $\ln\!\left[\sum_{i=1}^n x_{(i)}-n\right]$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The log-likelihood increases in $\theta$ up to $\bar x$, but the support constraint requires $\theta\le x_{(1)}<\bar x$. So the MLE is $\hat\theta=x_{(1)}$ and the MLE of $\ln\theta$ is $\ln x_{(1)}.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**23.** Let $x_1,\dots,x_n$ be a random sample from the gamma pdf $f(x;\theta,\mu)=\dfrac{1}{\Gamma(\theta)\mu^\theta}e^{-x/\mu}x^{\theta-1},\ x>0,\ \theta>0$, with $\mu>0$ a known constant. What is the sufficient statistic for $\theta$?
+
+a. $\sum_{i=1}^n x_i$
+b. $x_{(1)}=\min\{x_i\}$
+c. $x_{(n)}=\max\{x_i\}$
+d. $\prod_{i=1}^n x_i$
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\mu$ known, the likelihood depends on $\theta$ through $(\prod x_i)^{\theta-1}$, so $\prod_{i=1}^n x_i$ is sufficient for $\theta$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**24.** Let $X$ have pmf under $H_0$ and $H_1$:
+
+| $X$ | 1 | 2 | 3 | 4 | 5 | 6 |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| $f_0(x)$ | 0.01 | 0.01 | 0.01 | 0.01 | 0.01 | 0.95 |
+| $f_1(x)$ | 0.05 | 0.04 | 0.03 | 0.02 | 0.01 | 0.85 |
+
+The Neyman-Pearson MP size-$0.03$ test rejects $H_0$ if $x\le3$. What is $P(\text{type II error})$?
+
+a. $0.09$
+b. $0.12$
+c. $0.85$
+d. $0.88$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Type-II error $=P(\text{accept }H_0\mid H_1)=P(X\in\{4,5,6\}\mid H_1)=0.02+0.01+0.85=0.88.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**25.** Consider the statements:
+
+**Statement-I:** Every Borel measurable mapping $f$ of $R_n\to[0,1]$ is called a test function.
+**Statement-II:** Whenever $f$ is the indicator function of some Borel subset $A$ of $R_n$, then $A$ is called the acceptance region of the test $f$.
+
+a. Both correct and II explains I
+b. Both correct but II does not explain I
+c. Statement-I is correct but Statement-II is incorrect
+d. Statement-I is incorrect but Statement-II is correct
+
+:::: {.callout-note collapse="true" title="Solution"}
+A test function is indeed any Borel map into $[0,1]$ (I correct). But where $f=1$ (the indicator set $A$) the test **rejects** $H_0$, so $A$ is the **critical/rejection** region, not the acceptance region (II incorrect).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**26.** Consider the statements:
+
+I. Smaller the $P$-value, more extreme is the outcome and stronger is the evidence in favour of $H_0$.
+II. The Neyman-Pearson most powerful test is not always a function of the sufficient statistic, provided the latter exists.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+A smaller $P$-value is stronger evidence **against** $H_0$, not in favour (I false). The NP most powerful test **is** always a function of the sufficient statistic when it exists (II false).
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**27.** Let $X_1,\dots,X_n$ be independent $N(\mu,\sigma^2)$ with $\mu,\sigma^2$ both unknown. The UMVUEs of $\mu$ and $\sigma^2$ respectively are:
+
+a. $\sum_{i=1}^n X_i$ and $\sum_{i=1}^n X_i^2$
+b. $\sum_{i=1}^n X_i^2$ and $\sum_{i=1}^n X_i$
+c. $\bar X$ and $\dfrac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2$
+d. $\bar X$ and $\dfrac1n\sum_{i=1}^n(X_i-\bar X)^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\bar X$ is the UMVUE of $\mu$, and the unbiased sample variance $s^2=\dfrac{1}{n-1}\sum(X_i-\bar X)^2$ is the UMVUE of $\sigma^2$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**28.** The Neyman-Pearson lemma gives a general method for finding a most powerful test for testing:
+
+a. simple null hypothesis against composite alternative hypothesis
+b. composite null hypothesis against simple alternative hypothesis
+c. simple null hypothesis against simple alternative hypothesis
+d. composite null hypothesis against composite alternative hypothesis
+
+:::: {.callout-note collapse="true" title="Solution"}
+The Neyman-Pearson lemma applies to a **simple null versus simple alternative**.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**29.** Consider the statements regarding likelihood ratio tests:
+
+I. For a given size $\alpha$, the non-randomized Neyman-Pearson and likelihood ratio tests of a simple hypothesis against a simple alternative are equivalent.
+II. The likelihood ratio $\lambda$ always lies between 0 and 1.
+III. For testing a null against any alternative, the likelihood ratio test is a function of every sufficient statistic for $\theta$.
+IV. If $\lambda$ is the likelihood ratio, the asymptotic distribution of $-2\ln\lambda$ is normal with mean 0 and variance 1.
+
+a. I, II and III
+b. I, II and IV
+c. I, III and IV
+d. II, III and IV
+
+:::: {.callout-note collapse="true" title="Solution"}
+I–III are correct; IV is false — the asymptotic distribution of $-2\ln\lambda$ is **chi-square**, not normal.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**30.** Let $x_1,\dots,x_n$ be a random sample from the double exponential pdf $f(x,\theta)=\tfrac12 e^{-|x-\theta|},\ \theta\in R,\ x\in R$. Which one is correct?
+
+a. No single sufficient statistic $T$ exists for $\theta$, other than the sample itself.
+b. The sample median is an unbiased estimator of $\theta$.
+c. $X_{(n)}$ is sufficient as well as MLE for $\theta$.
+d. The sample mean is the MLE and is consistent for $\theta$.
+
+:::: {.callout-note collapse="true" title="Solution"}
+For the Laplace location family the minimal sufficient statistic is the full set of order statistics — there is no reduced (scalar) sufficient statistic. (The MLE is the sample **median**, not the mean, so (c) and (d) are wrong.)
+
+*Note: option (b) is also defensible — by symmetry the sample median is unbiased for $\theta$ — so this item has two arguably-correct statements; confirm against the official key.*
+
+::: {.answer}
+**✓ Correct answer: a** *(verify)*
+:::
+::::
+
+* * *
+
+**31.** If $T_1$ and $T_2$ are equally efficient estimators of $g(\theta)$ with efficiency $0.8$, then the correlation coefficient between them lies in the interval:
+
+a. $(0.8,1)$
+b. $(-1,0.8)$
+c. $(-0.64,0.64)$
+d. $(0.6,1)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For two estimators of efficiency $e$ each, the correlation satisfies $\rho\ge2e-1$. With $e=0.8$, $\rho\ge0.6$, so $\rho\in(0.6,1).$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**32.** Let $x_1,\dots,x_{10}$ be a random sample from $U(-\theta,\theta),\ \theta>0$. The largest and smallest observations are $7$ and $-12$. The MLE of $\theta$ is:
+
+a. $-12$
+b. $-\dfrac52$
+c. $7$
+d. $12$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The likelihood $(2\theta)^{-n}$ decreases in $\theta$ subject to $\theta\ge\max|x_i|$. So the MLE is $\max|x_i|=\max(7,12)=12.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**33.** Let $\{0,4,2,3\}$ be a random sample from a Poisson distribution with mean $\theta>0$. The asymptotic 95% confidence interval for $\theta$ is:
+
+a. $(0.78,3.72)$
+b. $(0.78,4.72)$
+c. $(2.25,3.72)$
+d. $(2.25,4.72)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\bar x=2.25$ and SE $=\sqrt{\bar x/n}=\sqrt{2.25/4}=0.75$. The interval is $2.25\pm1.96(0.75)=(0.78,3.72).$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**34.** Let $\{x_1,x_2,x_3\}$ be a random sample of size 3 from Poisson$(\lambda)$. To test $H_0:\lambda=\tfrac18$ versus $H_1:\lambda=1$, reject $H_0$ when $\sum_{i=1}^3 x_i>1$. The power is approximately (given $e^{-3}=0.04978$):
+
+a. $0.80$
+b. $0.90$
+c. $0.95$
+d. $0.99$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Under $H_1$, $\sum x_i\sim\text{Poisson}(3)$. Power $=P(\sum x_i>1)=1-e^{-3}-3e^{-3}=1-4(0.04978)=0.80.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**35.** Consider the statements:
+
+I. A Bayes estimator with constant risk is a minimax estimator.
+II. If a minimax estimator of a parametric function is unique, then it must be admissible.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+A Bayes rule with constant risk is minimax (I true), and a unique minimax estimator is admissible (II true).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**36.** A biased coin with probability of head $p$ is tossed $m$ times independently, where $p\in\{1/4,3/4\}$ and $m\in\{3,5\}$. If 3 heads are observed, which is correct?
+
+a. $(5,3/4)$ is MLE of $m$ and $p$
+b. $(5,1/4)$ is MLE of $m$ and $p$
+c. $(3,3/4)$ is MLE of $m$ and $p$
+d. MLE of $m$ and $p$ is not unique
+
+:::: {.callout-note collapse="true" title="Solution"}
+Evaluating $\binom m3 p^3(1-p)^{m-3}$ over the four cases gives the maximum $0.4219$ at $(m,p)=(3,3/4).$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**37.** For a sample $\{x_1,x_2,x_3,x_4\}$ from $N(\mu,\sigma^2)$ with $\bar x=\tfrac14\sum x_i$ and $S^2=\tfrac13\sum(x_i-\bar x)^2$, the size-$0.05$ LRT of $H_0:\mu=0$ vs $H_1:\mu\ne0$ rejects iff $\tfrac{|\bar x|}{S}>k$. The value of $k$ (with $P(X>t_{(n,\alpha)})=\alpha$) is:
+
+a. $\tfrac12 t_{(3,0.05)}$
+b. $\tfrac12 t_{(3,0.025)}$
+c. $2t_{(4,0.025)}$
+d. $2t_{(4,0.05)}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The $t$-statistic is $\dfrac{\bar x}{S/\sqrt4}=\dfrac{2\bar x}{S}$ with $3$ d.f. Rejecting when $\left|\dfrac{2\bar x}{S}\right|>t_{3,0.025}$ means $\dfrac{|\bar x|}{S}>\tfrac12 t_{3,0.025}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**38.** Let $x_1,\dots,x_n$ be a random sample from $f(x,\theta)=\theta x^{\theta-1},\ 0<x<1$ (and $0$ elsewhere), $\theta>0$. The sufficient statistic for $\theta$ is:
+
+a. $\sum_{i=1}^n x_i$
+b. $\prod_{i=1}^n x_i$
+c. $[\min x_i,\max x_i]$
+d. $\max x_i-1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The likelihood is $\theta^n(\prod x_i)^{\theta-1}$, so $\prod_{i=1}^n x_i$ is sufficient.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**39.** Let $x_1,\dots,x_n$ be a random sample from $f(x;\theta)=\dfrac{2x}{\theta}e^{-x^2/\theta},\ x>0,\ \theta>0$. Which statements about $\theta$ are correct?
+
+I. The MLE is $\hat\theta_{MLE}=\tfrac1n\sum_{i=1}^n x_i^2$.
+II. $\hat\theta_{MLE}$ is an unbiased estimator of $\theta$.
+III. $\hat\theta_{MLE}$ is a sufficient estimator of $\theta$.
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+Maximising the likelihood gives $\hat\theta=\tfrac1n\sum x_i^2$ (I). Since $X^2\sim\text{Exp}(\theta)$, $E(X^2)=\theta$, so it is unbiased (II) and $\sum x_i^2$ is sufficient (III) — all three hold.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**40.** Let $x_1,\dots,x_m$ be a random sample from binomial $B(n,p)$. Define $u=\dfrac{1}{2n}$ if $x_1+x_2=1$, and $0$ otherwise. Which statements is/are correct?
+
+I. $u$ is an unbiased estimator of $\dfrac{p(1-p)}{n}$.
+II. $u$ is a uniformly minimum variance unbiased estimator of $p$.
+III. $\sum_{i=1}^m x_i$ is a complete sufficient statistic for $p$.
+
+a. I and II
+b. III only
+c. II and III
+d. I and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sum x_i\sim\text{Bin}(mn,p)$ is complete sufficient for $p$ (III true). For general $B(n,p)$, $E(u)=p(1-p)^{2n-1}\ne\dfrac{p(1-p)}{n}$, so I is false, and $u$ does not estimate $p$ itself (II false).
+
+*Note: statement I holds in the Bernoulli case $n=1$; if the intended distribution is Bernoulli the key may be (d). Confirm against the official key.*
+
+::: {.answer}
+**✓ Correct answer: b** *(verify)*
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q41–Q42):**
+
+Let $(X_1,\dots,X_n)$ be a random sample of size $n$ from $N(\mu,1)$. $w_0=\{(x_1,\dots,x_n):\bar X>\theta\}$ is the critical region of size $\alpha$ for testing $H_0:\mu=0$ against $H_1:\mu=4$.
+:::
+
+**41.** What is the value of $\theta$?
+
+a. $Z_\alpha$
+b. $\dfrac{Z_\alpha}{n}$
+c. $\dfrac{Z_\alpha}{\sqrt n}$
+d. $\sqrt n\,Z_\alpha$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Under $H_0$, $\bar X\sim N(0,1/n)$, so $\sqrt n\,\bar X\sim N(0,1)$. Size $\alpha$: $P(\bar X>\theta)=P(Z>\sqrt n\,\theta)=\alpha\Rightarrow\sqrt n\,\theta=Z_\alpha$, giving $\theta=Z_\alpha/\sqrt n.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**42.** What is the power of the test?
+
+a. $\Phi\!\left(\dfrac{4}{\sqrt n}-Z_\alpha\right)$
+b. $\Phi(4\sqrt n-Z_\alpha)$
+c. $\Phi\!\left(-\dfrac{Z_\alpha}{2}\right)$
+d. $\Phi(4Z_\alpha-\sqrt n)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Power $=P(\bar X>\theta\mid\mu=4)=P\!\left(Z>\sqrt n(\theta-4)\right)=P(Z>Z_\alpha-4\sqrt n)=\Phi(4\sqrt n-Z_\alpha).$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q43–Q44):**
+
+To test the mean of a Poisson distribution $H_0:\lambda=1$ versus $H_1:\lambda=2$ from a single observed value, the procedure is: "Reject $H_0$ with probability one when the observed value $x>1$. If $x=1$ is observed, toss an unbiased coin and reject $H_0$ if a head comes up."
+:::
+
+**43.** What is the type I error in the experiment?
+
+a. $1-e^{-1}$
+b. $1-0.5e^{-1}$
+c. $1-1.5e^{-1}$
+d. $1-2e^{-1}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Type I $=P(X>1\mid\lambda=1)+\tfrac12 P(X=1\mid\lambda=1)=(1-2e^{-1})+\tfrac12 e^{-1}=1-1.5e^{-1}\approx0.448.$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**44.** What is the type II error in the experiment?
+
+a. $1-e^{-2}$
+b. $1-0.5e^{-2}$
+c. $1-2e^{-2}$
+d. $2e^{-2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Type II $=P(\text{accept }H_0\mid\lambda=2)=P(X=0)+\tfrac12 P(X=1)=e^{-2}+\tfrac12(2e^{-2})=2e^{-2}\approx0.271.$
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 4 items (Q45–Q46):**
+
+Assume a sample of continuous random variables $X_1,\dots,X_n$ with $E(X_i)=\mu$, $\mathrm{Var}(X_i)=\sigma^2>0$. Define $\hat\mu_{1,n}=X_n$ and $\hat\mu_{2,n}=\dfrac{1}{n+1}\sum_{i=1}^n X_i$.
+:::
+
+**45.** Which of the statements is/are correct? (I) $\hat\mu_{1,n}$ is unbiased for $\mu$; (II) $\hat\mu_{2,n}$ is unbiased for $\mu$.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(\hat\mu_{1,n})=E(X_n)=\mu$ (unbiased). $E(\hat\mu_{2,n})=\dfrac{n\mu}{n+1}\ne\mu$ (biased).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**46.** Which of the statements is/are correct? (I) $\hat\mu_{1,n}$ is consistent for $\mu$; (II) $\hat\mu_{2,n}$ is consistent for $\mu$.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Var}(\hat\mu_{1,n})=\sigma^2\not\to0$, so $X_n$ is not consistent. $\hat\mu_{2,n}=\dfrac{n}{n+1}\bar X\to\mu$ with variance $\to0$, so it is consistent.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q47–Q48):**
+
+Let $(X_1,\dots,X_n)$ be a random sample from a distribution with pdf $f(x\mid\alpha,\beta)=\dfrac{e^{-x/\beta}\,x^{\alpha-1}}{\beta^\alpha\Gamma(\alpha)}$, $x>0$, $\alpha>1$, $\beta>0$ (Gamma).
+:::
+
+**47.** What is the estimator of $\alpha$ obtained by the method of moments?
+
+a. $\dfrac{n\bar X^2}{\sum_{i=1}^n(X_i-\bar X)^2}$
+b. $\dfrac{\bar X^2}{\sum_{i=1}^n(X_i-\bar X)^2}$
+c. $\dfrac{\bar X}{\sum_{i=1}^n(X_i-\bar X)^2}$
+d. $\dfrac{n\bar X}{\sum_{i=1}^n(X_i-\bar X)^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Mean $=\alpha\beta$, variance $=\alpha\beta^2$. So $\hat\alpha=\dfrac{\bar X^2}{m_2}$ with $m_2=\tfrac1n\sum(X_i-\bar X)^2$, i.e. $\hat\alpha=\dfrac{n\bar X^2}{\sum(X_i-\bar X)^2}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**48.** What is the estimator of $\beta$ obtained by the method of moments?
+
+a. $\dfrac{\sum_{i=1}^n(X_i-\bar X)^2}{n\bar X}$
+b. $\dfrac{\sum_{i=1}^n(X_i-\bar X)^2}{\bar X}$
+c. $\dfrac{\sum_{i=1}^n(X_i-\bar X)^2}{\bar X^2}$
+d. $\dfrac{\sum_{i=1}^n(X_i-\bar X)^2}{n\bar X^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\hat\beta=\dfrac{m_2}{\bar X}=\dfrac{\sum(X_i-\bar X)^2}{n\bar X}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+📋 **Consider the following for the next 2 items (Q49–Q50):**
+
+Let $(X_1,\dots,X_n)$ be i.i.d. with pdf $f(x)=\theta x^{\theta-1}$, $0\le x\le1$, $0<\theta<\infty$.
+:::
+
+**49.** What is $E(X)$ equal to?
+
+a. $\dfrac{\theta}{\theta+1}$
+b. $\dfrac{\theta}{\theta-1}$
+c. $\dfrac{2\theta}{\theta+1}$
+d. $\dfrac{2\theta}{\theta-1}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X)=\int_0^1 x\,\theta x^{\theta-1}\,dx=\theta\int_0^1 x^\theta\,dx=\dfrac{\theta}{\theta+1}.$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**50.** What is the moment estimator of $\theta$?
+
+a. $\dfrac{\sum_{i=1}^n X_i}{n}$
+b. $\dfrac{\sum_{i=1}^n X_i}{n-\sum_{i=1}^n X_i}$
+c. $\dfrac{\sum_{i=1}^n X_i}{1+\sum_{i=1}^n X_i}$
+d. $\dfrac{\sum_{i=1}^n X_i}{n+\sum_{i=1}^n X_i}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Set $\bar X=\dfrac{\theta}{\theta+1}\Rightarrow\hat\theta=\dfrac{\bar X}{1-\bar X}=\dfrac{\sum X_i}{n-\sum X_i}.$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**51.** Consider the following statements in respect of a symmetric matrix $A$: (I) Generalized inverse of $A$ is not necessarily symmetric; (II) A symmetric generalized inverse of $A$ can always be found. Which is/are correct?
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+A g-inverse of a symmetric matrix need not be symmetric (I true), but a symmetric g-inverse always exists — e.g. via the spectral decomposition (II true).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**52.** Let $A$ be an $n\times p$ matrix of rank $r$ with g-inverse $A^-$. (I) $\mathrm{Trace}(AA^-)=\mathrm{Trace}(A^-A)$; (II) $\mathrm{Trace}(AA^-)\ne r$. Which is/are correct?
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+$AA^-$ and $A^-A$ are idempotent of rank $r$, so both traces equal $r$. Thus I is true and II is false.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**53.** If the system $Ax=c$ has at least one solution, which is/are correct? (I) $\mathrm{Rank}(A)=\mathrm{Rank}(A,c)$; (II) $AA^-c=c$.
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+Consistency of $Ax=c$ is equivalent to $\mathrm{Rank}(A)=\mathrm{Rank}(A,c)$, and also to $AA^-c=c$. Both hold.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**54.** If $A=\begin{pmatrix}2&2&3\\1&0&1\\3&2&4\end{pmatrix}$ and $A^-$ is a g-inverse, consider: (I) $\mathrm{Rank}(A)=2$; (II) $\mathrm{Trace}(A^-A)=2$; (III) $\mathrm{Trace}(AA^-)=\mathrm{Trace}(A^-A)$; (IV) $\mathrm{Trace}(A)=6$. How many are correct?
+
+a. Only one statement
+b. Only two statements
+c. Only three statements
+d. All four statements
+
+:::: {.callout-note collapse="true" title="Solution"}
+Row 3 = Row 1 + Row 2, so $\mathrm{Rank}(A)=2$ (I). $\mathrm{Trace}(A^-A)=\mathrm{Trace}(AA^-)=\mathrm{Rank}(A)=2$ (II, III). $\mathrm{Trace}(A)=2+0+4=6$ (IV). All four hold.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**55.** Let $A^-$ be *any* g-inverse of $A$ with $A^-A=H$. (I) $AH=A$ and $HA^-=A^-$; (II) $\mathrm{Trace}(H)=\mathrm{Rank}(H)$. Which is/are correct?
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+$AH=AA^-A=A$ always, but $HA^-=A^-AA^-$ equals $A^-$ only for a *reflexive* g-inverse — not for an arbitrary one — so I fails in general. $H$ is idempotent, so $\mathrm{Trace}(H)=\mathrm{Rank}(H)$ (II true).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**56.** For $A=\begin{pmatrix}4&2&2\\2&2&0\\2&0&2\end{pmatrix}$ and $B=\begin{pmatrix}0&0&0\\0&\tfrac12&0\\0&0&\tfrac12\end{pmatrix}$, consider: (I) $ABA=A$; (II) $BA$ is idempotent; (III) $\mathrm{Rank}(A)\ne\mathrm{Rank}(BA)$; (IV) $\mathrm{Rank}(BA)=\mathrm{Trace}(BA)$. How many are correct?
+
+a. Only one statement
+b. Only two statements
+c. Only three statements
+d. All four statements
+
+:::: {.callout-note collapse="true" title="Solution"}
+$ABA=A$ (I true), so $B$ is a g-inverse and $BA$ is idempotent (II true). $\mathrm{Rank}(A)=\mathrm{Rank}(BA)=2$, so III (claiming they differ) is **false**. $\mathrm{Rank}(BA)=\mathrm{Trace}(BA)=2$ (IV true). Three statements correct.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**57.** Which statements are correct regarding the ANOVA technique? (I) Used to test equality of several population means; (II) Used to test equality of several population variances; (III) Its origin lies in agricultural experiments.
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+ANOVA tests equality of several means (I true) and originated in Fisher's agricultural work at Rothamsted (III true). It does **not** test equality of variances (II false) — it assumes homoscedasticity.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**58.** In ANOVA for one-way classified data, which statements are correct? (I) SS is independent of change of origin; (II) SS is independent of change of scale; (III) variance ratio is independent of change of origin; (IV) variance ratio is independent of change of scale.
+
+a. I, II and III
+b. I, II and IV
+c. I, III and IV
+d. II, III and IV
+
+:::: {.callout-note collapse="true" title="Solution"}
+Sums of squares are invariant to change of **origin** but scale by $c^2$ under change of **scale** — so I true, II false. The variance ratio $F$ (a ratio of mean squares) is invariant to both origin and scale — III and IV true.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**59.** For the random-effect model of two-way classified data with $m$ observations per cell, which is/are correct? (I) Error MS is the error variance for testing $H_{0(A\times B)}:\sigma^2_{ab}=0$; (II) Error MS is used for $H_{0A}:\sigma^2_a=0$.
+
+a. I
+b. II only
+c. III only
+d. II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+In the two-way random model with interaction, the interaction is tested against error MS (I true), but the main effects $A$ and $B$ are tested against the **interaction** MS, not error MS — so II (and the analogous III) are false.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**60.** For the validity of the $F$-test in ANOVA, which are assumed? (I) Observations are independent; (II) Parent population is normal; (III) Variances of the populations may differ from one another; (IV) Different effects are additive.
+
+a. I, II and III
+b. I, II and IV
+c. I, III and IV
+d. II, III and IV
+
+:::: {.callout-note collapse="true" title="Solution"}
+The $F$-test assumes independence (I), normality (II), and additivity of effects (IV). It requires **homogeneity** of variances — so III, which asserts unequal variances, is not an assumption.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**61.** The Registrar General of India is responsible for which activities? (I) Civil Registration System; (II) Socio-economic Indicators; (III) Housing and Population Census; (IV) Mother Tongue Survey.
+
+a. I, II and III
+b. I, II and IV
+c. I, III and IV
+d. II, III and IV
+
+:::: {.callout-note collapse="true" title="Solution"}
+The Office of the RGI & Census Commissioner handles the Census (Housing & Population), the Civil Registration System, and linguistic/Mother Tongue surveys. Socio-economic indicators fall under MoSPI/NSO, not the RGI.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**62.** Which resources fall under the category of Natural Capital? (I) Computer and life-saving devices; (II) Energy; (III) Timber; (IV) Agricultural land.
+
+a. I, II and III
+b. I, II and IV
+c. I, III and IV
+d. II, III and IV
+
+:::: {.callout-note collapse="true" title="Solution"}
+Natural capital = natural resource stocks: energy, timber (forests) and land. Computers and devices are produced/manufactured capital, not natural capital.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**63.** Data for handicraft/handloom establishments were collected for the first time during which Economic Census?
+
+a. Third Economic Census
+b. Fourth Economic Census
+c. Fifth Economic Census
+d. Sixth Economic Census
+
+:::: {.callout-note collapse="true" title="Solution"}
+The Sixth Economic Census (2013–14) identified handicraft/handloom establishments separately for the first time.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**64.** Who is the Secretary of the National Statistical Commission?
+
+a. The Director General, Central Statistics Office
+b. The Secretary, Ministry of Statistics and Programme Implementation
+c. The Chief Statistician of India
+d. The Registrar General and Census Commissioner of India
+
+:::: {.callout-note collapse="true" title="Solution"}
+The Chief Statistician of India (head of the NSO, in the rank of Secretary to the Government) is the ex-officio Secretary of the NSC.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**65.** In the estimates of GDP, how many of the following comprise the 'primary sector'? (I) Crops; (II) Livestock; (III) Forestry and logging; (IV) Fishing and aquaculture; (V) Mining and quarrying.
+
+a. Only two
+b. Only three
+c. Only four
+d. All five
+
+:::: {.callout-note collapse="true" title="Solution"}
+The primary sector covers agriculture (crops and livestock), forestry and logging, fishing and aquaculture, and mining and quarrying — all five listed activities.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**66.** Regarding a 'longitudinal panel survey', how many are correct? (I) A variable set of respondents surveyed once; (II) A random set surveyed twice; (III) A fixed set surveyed repeatedly over time; (IV) A new set surveyed whenever required.
+
+a. Only one
+b. Only two
+c. Only three
+d. All four
+
+:::: {.callout-note collapse="true" title="Solution"}
+A longitudinal panel survey follows the **same (fixed) set** of respondents repeatedly over time — only statement III is correct.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**67.** Which statements regarding official statistics are correct? (I) Official statistics that fulfil the test of practical utility are to be compiled; (II) Official statistics may be drawn from all types of sources (surveys or administrative records); (III) The laws, regulations and measures under which the statistical systems operate must be made public.
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three are among the UN Fundamental Principles of Official Statistics — relevance/practical utility, use of all appropriate sources, and transparency of the governing laws.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**68.** Statistics regarding which aspects may be collected under the Collection of Statistics Act, 2008? (I) Economic and demographic; (II) Social and scientific; (III) Environmental.
+
+a. I and II only
+b. II and III only
+c. I and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+The Act permits collection of statistics on economic, demographic, social, scientific and environmental aspects — all three categories.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**69.** Which statements regarding CPI-IW are correct? (I) Computed by the Labour Bureau; (II) Used as a tool for measuring inflation; (III) Utilized for regulation of wages and dearness allowance; (IV) Computed for male, female, rural and urban areas.
+
+a. I and III only
+b. II and IV only
+c. I, II and III only
+d. I, II, III and IV
+
+:::: {.callout-note collapse="true" title="Solution"}
+CPI-IW is compiled by the Labour Bureau, centre-wise and all-India for industrial workers' families, and is used to measure inflation and regulate DA/wages (I, II, III). It is **not** broken down by male/female or rural/urban — so IV is false.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**70.** Consider the Censuses: (I) Economic Census; (II) Minor Irrigation Census; (III) Labour Census; (IV) Livestock Census. How many are conducted by the Government of India?
+
+a. Only one
+b. Only two
+c. Only three
+d. All four
+
+:::: {.callout-note collapse="true" title="Solution"}
+The Economic Census, Minor Irrigation Census and Livestock Census are regular Government of India censuses. There is no "Labour Census" (labour data come from surveys), so only three are conducted.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**71.** Consider the statements on the National Statistical Commission (NSC): (I) Set up by the Government of India through a resolution in 2005; (II) NSC is a constitutional body; (III) NSC has four Members besides a Chairperson. Which is/are correct?
+
+a. I only
+b. I and III only
+c. II and III only
+d. I, II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+The NSC was created by an executive resolution in 2005 (I true) and comprises a part-time Chairperson and four part-time Members plus an ex-officio member (III true). It is **not** a constitutional (nor statutory) body (II false).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**72.** Which provide legal support for the collection of official statistics in India? (I) The Government of India (Allocation of Business) Rules, 1961; (II) The Census Act, 1948; (III) The Representation of the People Act, 1951; (IV) The Collection of Statistics Act, 2008.
+
+a. I, II and III
+b. I, II and IV
+c. I, III and IV
+d. II, III and IV
+
+:::: {.callout-note collapse="true" title="Solution"}
+The Allocation of Business Rules (assigning statistical functions to MoSPI), the Census Act 1948 and the Collection of Statistics Act 2008 form the legal framework. The Representation of the People Act 1951 governs elections, not statistics.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**73.** Which features differentiate GDP from Gross National Income? (I) Monetary; (II) Geographic; (III) Strategic; (IV) Political.
+
+a. I
+b. II only
+c. II and III
+d. III and IV
+
+:::: {.callout-note collapse="true" title="Solution"}
+GDP is defined over a **geographic** territory (production within the domestic boundary), whereas GNI is based on residents/nationals and adds net factor income from abroad. The distinguishing feature is geographic.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**74.** Which are computed as per the prevalent methodology of estimation of national income? (I) State Domestic Product; (II) District Domestic Product; (III) Urban Domestic Product; (IV) Rural Domestic Product.
+
+a. I and II
+b. II and III
+c. III and IV
+d. I and IV
+
+:::: {.callout-note collapse="true" title="Solution"}
+State Domestic Product (GSDP) and District Domestic Product (DDP) are regularly compiled by the states under NAD/MoSPI guidelines. "Urban" and "Rural" Domestic Product are not standard estimates.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**75.** Which are accepted methods of data collection? (I) Census and surveys; (II) Administrative records; (III) Management information systems; (IV) Remote sensing.
+
+a. I, II and III only
+b. II, III and IV only
+c. I and IV only
+d. I, II, III and IV
+
+:::: {.callout-note collapse="true" title="Solution"}
+All four — censuses/surveys, administrative records, management information systems and remote sensing — are recognised modern methods of statistical data collection.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**76.** In constructing a price index number, which factors must be considered? (I) The selection of commodities must be representative; (II) Comparison across different places (national or international) must be possible; (III) It must be applicable to each individual within the group.
+
+a. I only
+b. I and II
+c. I and III
+d. II and III
+
+:::: {.callout-note collapse="true" title="Solution"}
+A price index requires a representative basket (I) and comparability across places (II). It describes the **group as a whole**, not each individual within it — so III is incorrect.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**77.** Consider: (I) Index numbers measure changes in the magnitude of a group of related variables; (II) Index numbers measure the extent to which a value in a distribution differs from the average value. Which is/are correct?
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+Index numbers measure relative change in a group of related variables (I true). Measuring how values differ from the average is **dispersion**, not an index number (II false).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**78.** The major source of data for the Index of Industrial Production (IIP) is the:
+
+a. Confederation of Indian Industry
+b. Department for Promotion of Industry and Internal Trade
+c. National Sample Survey
+d. All India Association of Industries
+
+:::: {.callout-note collapse="true" title="Solution"}
+Production data for the majority of IIP items are collected from manufacturing units by the Department for Promotion of Industry and Internal Trade (DPIIT) and furnished to MoSPI for compilation.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**79.** Consider: (I) The Gross Enrolment Ratio (GER) of India indicates that, in principle, India is able to accommodate all of its primary school-age population; (II) The Gender Parity Index shows a decreasing trend at Primary and Higher Education level over 2016-17 to 2021-22. Which is/are correct?
+
+a. I only
+b. II only
+c. Both I and II
+d. Neither I nor II
+
+:::: {.callout-note collapse="true" title="Solution"}
+A GER at or above 100% at the primary level means enrolment capacity can, in principle, accommodate the whole primary-age cohort (I true). The Gender Parity Index has broadly **improved** (not decreased) over this period, so II is false.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**80.** If the money wage of an individual is ₹8,000 and the Consumer Price Index (2012 = 100) is 200 in January 2023, which one is correct?
+
+a. The real wage will be ₹4,000 in January 2023
+b. The equivalent of a rupee in January 2023 is 40 paise in 2012
+c. If the individual was getting ₹6,000 in 2012, she/he maintains the same standard of living in 2023
+d. The purchasing power of money remains the same in 2012 and 2023
+
+:::: {.callout-note collapse="true" title="Solution"}
+Real wage $=\dfrac{\text{money wage}}{\text{CPI}}\times100=\dfrac{8000}{200}\times100=₹4{,}000$ (a true). A rupee in 2023 buys $100/200=50$ paise of 2012 (b false); ₹6,000 real in 2012 $>$ ₹4,000 real in 2023, so the standard is not maintained (c false); CPI doubled, so purchasing power halved (d false).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::

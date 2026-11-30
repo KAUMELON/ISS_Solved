@@ -1,0 +1,1123 @@
+# ISS 2020 (Paper I) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.
+:::
+
+**1.** The value of the Kolmogorov–Smirnov statistic to test whether $0.32, 0.16, 0.98, 0.16, 0.08$ arise from $U(0,2)$ is
+
+(a) 0.16 (b) 0.52 (c) 0.64 (d) 0.76
+
+:::: {.callout-note collapse="true" title="Solution"}
+$F(x)=x/2$. Sorting and comparing the empirical CDF step heights $\{0.2,0.6,0.8,1.0\}$ with $F=\{0.04,0.08,0.16,0.49\}$ gives the largest gap at $x=0.32$: $0.8-0.16=0.64$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**2.** Contingency table (Leaked row totals 200; Not-leaked 400) with column totals for C and D equal. Then $X_1,X_2,Y$ are
+
+(a) 66, 34, 18 (b) 34, 66, 18 (c) 70, 30, 20 (d) 30, 70, 20
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X_1+X_2=200-(36+22+42)=100$; $Y=400-(90+46+78+168)=18$; column equality $X_1+46=X_2+78\Rightarrow X_1-X_2=32$. Solving: $X_1=66,\ X_2=34,\ Y=18$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**3.** Creams A and B applied to the two arms of each of $n$ persons (continuous response). The test is
+
+(a) two-sample KS test (b) two-sample $t$-test if normal (c) paired $t$-test if normal (d) test for randomness
+
+:::: {.callout-note collapse="true" title="Solution"}
+The two arms of the same person give **paired** observations; under normality the paired $t$-test applies.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**4.** $X\sim F(5,10)$: (1) $E(X)>1$; (2) Mode of $X>1$.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X)=\frac{10}{10-2}=1.25>1$ (true). Mode $=\frac{d_1-2}{d_1}\cdot\frac{d_2}{d_2+2}=\frac35\cdot\frac{10}{12}=0.5<1$ (false).
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**5.** Number of runs in the given sequence of 30 tosses.
+
+(a) 30 (b) 22 (c) 20 (d) 28
+
+:::: {.callout-note collapse="true" title="Solution"}
+Counting the maximal blocks of identical symbols in the 30-length H/T sequence gives **22** runs.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**6.** To verify a claim that lifetime exceeds 250 hours from 24 observed lifetimes, which test?
+
+(a) Sign test (b) Mann–Whitney U (c) Median test (d) KS test
+
+:::: {.callout-note collapse="true" title="Solution"}
+A one-sample test of whether the median (location) exceeds 250 — the **sign test**.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**7.** $X_{(r)}$ is the $r$-th order statistic from a continuous cdf $F$. Then $F(X_{(r)})$ is the $r$-th order statistic from the
+
+(a) Uniform $(-1,1)$ (b) Uniform $(0,1)$ (c) Normal (d) Exponential
+
+:::: {.callout-note collapse="true" title="Solution"}
+By the probability integral transform $F(X)\sim U(0,1)$, so $F(X_{(r)})$ is the $r$-th order statistic from $U(0,1)$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**8.** $r_{12}=\sin^2\theta$, $r_{13}=\cos\theta$, $r_{23}=\sin\theta$. The partial correlation $r_{12\cdot3}$ is
+
+(a) $2\csc2\theta$ (b) $-2\csc2\theta$ (c) $\tan\theta-1$ (d) $2\cot2\theta$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$r_{12\cdot3}=\dfrac{\sin^2\theta-\cos\theta\sin\theta}{\sqrt{\sin^2\theta\cos^2\theta}}=\dfrac{\sin\theta(\sin\theta-\cos\theta)}{\sin\theta\cos\theta}=\tan\theta-1.$
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**9.** Two judges rank two individuals. Spearman's rank correlation can take
+
+(a) $-1,0$ only (b) $-1,1$ only (c) $0,1$ only (d) $-1,0,1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $n=2$, $\rho=1-\sum d^2$ gives only $+1$ (identical) or $-1$ (reversed).
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**10.** pdf of the sample median of 5 iid observations with cdf $F$, pdf $f$:
+
+(a) $5[F]^4f$ (b) $5[1-F]^4f$ (c) $5[1-F]^2[F]^2f$ (d) $30[1-F]^2[F]^2f$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Median $=X_{(3)}$: $f_{(3)}=\dfrac{5!}{2!\,2!}[F]^2[1-F]^2f=30[1-F]^2[F]^2f$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**11.** (1) Multiply scores by a constant $\Rightarrow$ mean and SD multiplied by the same constant; (2) SD multiplied by the absolute constant; (3) adding a constant leaves SD unchanged.
+
+(a) 1,2 only (b) 2,3 only (c) 1,3 only (d) 1,2,3
+
+:::: {.callout-note collapse="true" title="Solution"}
+SD scales by the **absolute** value, so (1) is imprecise; (2) and (3) are correct.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**12.** Which relations among attributes indicate **inconsistency**? (1) $(AB)>(A)$; (2) $(AB)<(A)+(B)-N$; (3) $(ABC)>(AB)+(AC)+(BC)-(A)-(B)-(C)+N$.
+
+(a) 1,2 only (b) 2,3 only (c) 1,3 only (d) 1,2,3
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(AB)\le(A)$ always and $(AB)\ge(A)+(B)-N$ always, so (1) and (2) are impossible for consistent data (inconsistency). Relation (3) with "$>$" is the consistency lower bound, not inconsistency.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**13.** If $D=X-Y$ and $S_D^2=S_X^2+S_Y^2$, then $r$ between $X$ and $Y$ is
+
+(a) $>0$ but $\ne1$ (b) $<0$ (c) $=0$ (d) $=1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$S_D^2=S_X^2+S_Y^2-2rS_XS_Y$; equating gives $r=0$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**14.** $Y=20-X$. The coefficient of correlation between $X$ and $(X+Y)X$ is
+
+(a) $-1$ (b) 0 (c) $1/20$ (d) 1
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X+Y=20$, so $(X+Y)X=20X$, and $\mathrm{corr}(X,20X)=1$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**15.** $r=0.7$: (1) % variation explained is 49; (2) both regression coefficients positive; (3) both negative.
+
+(a) 1 only (b) 1 and 2 (c) 1 and 3 (d) 2 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+$r^2=0.49$ (true); both regression coefficients share the sign of $r$ ($>0$), so (2) true, (3) false.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**16.** In a trivariate distribution with $r_{12}=r_{23}=r_{31}=\rho\ (\ne1)$, $R_{1.23}$ is
+
+(a) $\dfrac{\rho}{\sqrt{1+\rho}}$ (b) $\dfrac1{\sqrt{1+\rho}}$ (c) $\dfrac1{1+\rho}$ (d) $\dfrac{\sqrt2\,\rho}{\sqrt{1+\rho}}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$R_{1.23}^2=\dfrac{2\rho^2-2\rho^3}{1-\rho^2}=\dfrac{2\rho^2}{1+\rho}$, so $R_{1.23}=\dfrac{\sqrt2\,\rho}{\sqrt{1+\rho}}$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**17.** $X,Y$ iid standard normal. The distribution of $U=\left(\dfrac{X-Y}{X+Y}\right)^2$ is
+
+(a) $\chi^2_2$ (b) $\chi^2_1$ (c) $F_{2,2}$ (d) $F_{1,1}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X-Y$ and $X+Y$ are independent $N(0,2)$, so $(X-Y)/(X+Y)$ is standard Cauchy $=t_1$, and its square is $F_{1,1}$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**18.** Degrees of freedom of the $F$-statistic for equality of two normal variances, samples of sizes 20 and 37:
+
+(a) 18, 35 (b) 19, 36 (c) 20, 37 (d) 21, 38
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(n_1-1, n_2-1)=(19,36)$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**19.** Sign test for "upper 60th percentile $\le25$", $n=10$, reject if the number of observations $>25$ is $\ge7$. The size is approximately
+
+(a) 0.04 (b) 0.05 (c) 0.10 (d) 0.38
+
+:::: {.callout-note collapse="true" title="Solution"}
+Under $H_0$, $P(X_i>25)=0.4$; size $=P(\mathrm{Bin}(10,0.4)\ge7)=0.055\approx0.05$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**20.** 10 runners, finishing times iid $U(10,11)$. Expected time of the winner (minimum):
+
+(a) $10\tfrac1{11}$ (b) $10\tfrac1{10}$ (c) $10\tfrac19$ (d) $10\tfrac12$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(\min)=10+\dfrac1{n+1}=10+\dfrac1{11}$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**21.** (1) Ordered samples of size $r$ without replacement from $n$ elements number $n(n-1)\cdots(n-r+1)$; (2) placing $n$ distinguishable balls in $n$ cells, $P(\text{each cell occupied})=1$.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) true ($={}^nP_r$); (2) false — the probability is $n!/n^n\ne1$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**22.** Loaded die (odd faces twice as likely as even). $A=\{>3\}$, $B=\{\text{perfect square}\}$. (1) $P(B)=1/3$; (2) $P(B\mid A)=1/2$.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(\text{even})=1/9,\ P(\text{odd})=2/9$. $B=\{1,4\}$: $P(B)=2/9+1/9=1/3$ (true). $A=\{4,5,6\}$: $P(A)=4/9$, $P(B\cap A)=P(4)=1/9$, so $P(B\mid A)=1/4\ne1/2$ (false).
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**23.** $p(x)=kp^x$, $0<p<1$, $x=0,2,4,6,\dots$. For a valid pmf, $k=$
+
+(a) $1-p$ (b) $p$ (c) $1-p^2$ (d) $p^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$k\sum_{x=0,2,4,\dots}p^x=k\cdot\dfrac1{1-p^2}=1\Rightarrow k=1-p^2$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**24.** $X\sim N(1,9)$, $Y\sim N(2,16)$ independent, $Z=X-Y$: (1) median and SD of $Z$ are $-1$ and 5; (2) $P(Z+1<0)=0.5$.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+$Z\sim N(-1,25)$: median $-1$, SD 5 (true); $P(Z<-1)=0.5$ (true).
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**25.** Distributions possessing the lack-of-memory property:
+
+(a) Gamma and Beta (b) Beta and Geometric (c) Geometric and Exponential (d) Exponential and Cauchy
+
+:::: {.callout-note collapse="true" title="Solution"}
+Memorylessness holds for the **geometric** (discrete) and **exponential** (continuous).
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**26.** $f(x,y)=6(1-x-y)$ on $x,y>0,\ x+y<1$. $P(X\ge0.4)=$
+
+(a) 0.21 (b) 0.25 (c) 0.31 (d) 0.35
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f_X(x)=3(1-x)^2$; $P(X\ge0.4)=\int_{0.4}^1 3(1-x)^2dx=(0.6)^3=0.216$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**27.** $f(x)=12x^2(1-x)$, $0\le x\le1$. The mean is
+
+(a) 0.5 (b) 0.6 (c) 0.7 (d) 0.8
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X)=12\int_0^1(x^3-x^4)dx=12(\tfrac14-\tfrac15)=0.6$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**28.** $f(y)=e^y$ for $y<0$. The MGF $M_Y(t)$ is
+
+(a) $\dfrac1{1-t},\ t<1$ (b) $\dfrac1{1-|t|}$ (c) $\dfrac1{1+t},\ t>-1$ (d) $\dfrac1{1+|t|}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$M_Y(t)=\int_{-\infty}^0 e^{(t+1)y}dy=\dfrac1{1+t}$ for $t>-1$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**29.** $X\ge0$, $E(X)=\mu$. For every $t>0$:
+
+(a) $P(X\ge t\mu)\ge1/(t\mu)$ (b) $P(X\ge t\mu)\le1/t$ (c) $P(X\le t\mu)\le1/(t\mu)$ (d) $P(X\le t\mu)\ge1/t$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Markov's inequality: $P(X\ge t\mu)\le\dfrac{E(X)}{t\mu}=\dfrac1t$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**30.** $P(A)=1/4$, $P(B\mid A)=1/2$, $P(A\mid B)=1/4$; $X=\mathbf1_A$, $Y=\mathbf1_B$. (1) $P(X^2+Y^2=1)=1/4$; (2) $P(XY=X^2Y^2)=1$.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(A\cap B)=1/8$, $P(B)=1/2$; $P(\text{exactly one})=1/2\ne1/4$ (1 false). Since $X,Y\in\{0,1\}$, $X^2Y^2=XY$ always, so (2) true.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**31.** Bivariate normal $(X,Y)$, $V(X)=2,V(Y)=3,\mathrm{Cov}=\alpha$ has **no** density. Then
+
+(a) $\alpha=0$ (b) $\alpha=\pm\sqrt6$ (c) $|\alpha|<\sqrt6$ (d) $|\alpha|>6$
+
+:::: {.callout-note collapse="true" title="Solution"}
+No density $\Leftrightarrow$ singular covariance $\Leftrightarrow 2\cdot3-\alpha^2=0\Rightarrow\alpha=\pm\sqrt6$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**32.** $U\sim U(0,1)$, $X_n=\sqrt n$ if $0<U<1/n^2$ (else 0). $X_n$ converges
+
+(a) both w.p. 1 and in m.s. (b) w.p. 1 but not m.s. (c) m.s. but not w.p. 1 (d) neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(X_n\ne0)=1/n^2$, $\sum1/n^2<\infty$ (Borel–Cantelli $\Rightarrow$ a.s.); $E(X_n^2)=1/n\to0$ (m.s.). Both hold.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**33.** $F(x)=0\,(x<0),\ x/2\,(0\le x<1),\ (1-\alpha)x+2\alpha-1\,(1\le x<2),\ 1\,(x\ge2)$ is a distribution function iff
+
+(a) $0<\alpha<\tfrac12$ (b) $\tfrac12\le\alpha\le1$ (c) $0\le\alpha\le1$ (d) $\alpha=\tfrac12$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Non-decreasing needs no downward jump at $x=1$: right value $\alpha\ge$ left value $1/2$, and slope $1-\alpha\ge0$, giving $\tfrac12\le\alpha\le1$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**34.** The maximum probability an exponential (arbitrary parameter) can assign to $[3,6]$ is
+
+(a) $1/2$ (b) $1/3$ (c) $1/4$ (d) $2/3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P=e^{-3\lambda}-e^{-6\lambda}$; maximised where $e^{-3\lambda}=1/2$, giving $P=\tfrac12-\tfrac14=\tfrac14$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**35.** A Poisson PGF equals $e^{-1}$ at $s=2/3$. The mean is
+
+(a) $e^{-2/3}$ (b) $2/3$ (c) $3/2$ (d) 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+$e^{\lambda(2/3-1)}=e^{-1}\Rightarrow\lambda/3=1\Rightarrow\lambda=3$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**36.** $F(x)=0\,(x<0),\ x/3\,(0\le x<2),\ (1-\alpha)x+3\alpha-2\,(2\le x<3),\ 1\,(x\ge3)$ is a **continuous** rv's distribution function
+
+(a) for all $\alpha\in(0,1)$ (b) for all $\alpha\in(\tfrac23,1)$ (c) for all $\alpha\in[\tfrac23,1]$ (d) iff $\alpha=\tfrac23$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Continuity at $x=2$ requires left $2/3=$ right $\alpha$, so $\alpha=\tfrac23$ exactly.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**37.** $F(x,y)=\alpha$ if $x,y>0,\ x+y<1$; $1$ if $x,y>0,\ x+y\ge1$; $0$ otherwise, is the cdf of a random vector
+
+(a) for no real value of $\alpha$ (b) iff $0<\alpha<1$ (c) iff $0\le\alpha<1$ (d) iff $0<\alpha\le1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$F$ is not right-continuous along the axes (it jumps from 0), and for $\alpha<1$ a rectangle straddling $x+y=1$ gets negative mass ($\alpha-1$). No value of $\alpha$ yields a valid cdf.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**38.** $(X,Y,Z)$ has density $f$. The density $g$ of $\left(\tfrac{X+Y}2,\tfrac{Y+Z}2,\tfrac{Z+X}2\right)$ is
+
+(a) $f(u-v+w,\dots)$ (b) $4f(u-v+w,\ u+v-w,\ -u+v+w)$ (c) $4f(\tfrac{u-v+w}2,\dots)$ (d) $8f(\tfrac{u-v+w}2,\dots)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Inverting: $x=u-v+w,\ y=u+v-w,\ z=-u+v+w$; the Jacobian is 4, so $g=4f(u-v+w,u+v-w,-u+v+w)$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**39.** $X\sim\mathrm{Bin}(3,1/3)$. $E\left(\dfrac{X}{X+1}\right)=$
+
+(a) $43/108$ (b) $5/12$ (c) $47/108$ (d) $49/108$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sum_{x=0}^3\dfrac{x}{x+1}P(X=x)=0+\tfrac12\cdot\tfrac{12}{27}+\tfrac23\cdot\tfrac6{27}+\tfrac34\cdot\tfrac1{27}=\dfrac{43}{108}$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**40.** Factories A (40%, 2% def), B (35%, 4% def), C (25%, 3% def). $P(A\mid\text{defective})=$
+
+(a) 0.20 (b) 0.25 (c) 0.27 (d) 0.47
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(A\mid D)=\dfrac{0.40(0.02)}{0.40(0.02)+0.35(0.04)+0.25(0.03)}=\dfrac{0.008}{0.0295}=0.271$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**41.** Devices paired to form a terminal:
+
+(a) Keyboard and display monitor (b) Keyboard and printer (c) Printer and monitor (d) Projector and printer
+
+:::: {.callout-note collapse="true" title="Solution"}
+A terminal pairs a **keyboard (input) and display monitor (output)**.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**42.** Correct rules for an expression: (1) $+$ and $-$ must be followed by an operand; (2) two arithmetic operators must not appear side by side; (3) number of left brackets $=$ right brackets.
+
+(a) 1,3 only (b) 1,2 only (c) 2,3 only (d) 1,2,3
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three are standard syntactic rules for a well-formed arithmetic expression.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**43.** Weighted codes among: (1) BCD (2) GRAY (3) ASCII (4) 8421.
+
+(a) 1,3 only (b) 1,4 only (c) 3,4 only (d) 2,3 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+BCD (8421) and 8421 are weighted; Gray and ASCII are not.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**44.** Which is **not** an application-layer protocol?
+
+(a) ARP (b) FTP (c) DNS (d) SNMP
+
+:::: {.callout-note collapse="true" title="Solution"}
+ARP operates at the link/network layer, not the application layer.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**45.** Most popular representation of negative numbers:
+
+(a) One's complement (b) Signed magnitude (c) Two's complement (d) Floating point
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Two's complement** is standard.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**46.** Optical character recognition devices: (1) OCR (2) OMR (3) MICR.
+
+(a) 1,2 only (b) 2,3 only (c) 1,3 only (d) 1,2,3
+
+:::: {.callout-note collapse="true" title="Solution"}
+OCR and OMR are optical; MICR is magnetic.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**47.** Language designed for Microsoft's .NET platform:
+
+(a) Python (b) Visual Basic (c) Java (d) C#
+
+:::: {.callout-note collapse="true" title="Solution"}
+**C#** was designed for .NET.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**48.** Main function of an input device:
+
+(a) receiving data from a computer (b) providing data to a computer (c) storing data (d) processing data
+
+:::: {.callout-note collapse="true" title="Solution"}
+An input device **provides data to the computer**.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**49.** Internal components of a CRT monitor: (1) Electron gun (2) Electromagnetic coils (3) Screen.
+
+(a) 1,2 only (b) 2,3 only (c) 1,3 only (d) 1,2,3
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three are internal CRT components.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**50.** $(111110111.110101)_2$ in hexadecimal is
+
+(a) $(2F7.C4)_{16}$ (b) $(1F7.D5)_{16}$ (c) $(1F7.D4)_{16}$ (d) $(2F7.D4)_{16}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Integer $0001\,1111\,0111=1F7$; fraction $1101\,0100=D4$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**51.** 8421 BCD $010100100001.0110$ is the decimal
+
+(a) 573.4 (b) 531.6 (c) 521.6 (d) 421.6
+
+:::: {.callout-note collapse="true" title="Solution"}
+$0101\,0010\,0001.0110=521.6$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**52.** Technology to hide information inside a picture:
+
+(a) Root kits (b) Bit mapping (c) Steganography (d) Image rendering
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Steganography**.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**53.** Which is **not** a web browser?
+
+(a) Google Chrome (b) Internet Explorer (c) Apple iOS (d) Mozilla Firefox
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Apple iOS** is a mobile operating system.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**54.** Programs stored in which memory **cannot** be erased?
+
+(a) RAM (b) ROM (c) Virtual memory (d) Cache memory
+
+:::: {.callout-note collapse="true" title="Solution"}
+**ROM** is non-volatile and (in the classic sense) non-erasable.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**55.** One Giga Byte (GB) equals
+
+(a) $1024\times1024$ MB (b) $1024\times1024$ TB (c) $1024\times1024$ B (d) $1024\times1024$ KB
+
+:::: {.callout-note collapse="true" title="Solution"}
+$1\,\text{GB}=1024\,\text{MB}=1024\times1024\,\text{KB}$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**56.** ISO 27001 is a standard for
+
+(a) Quality Management (b) Information Security Management (c) Environmental Management (d) Health Management
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Information Security Management**.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**57.** Wireless technology standard:
+
+(a) IEEE 803.11b (b) IEEE 803.11e (c) IEEE 801.11c (d) IEEE 802.11b
+
+:::: {.callout-note collapse="true" title="Solution"}
+**IEEE 802.11b**.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**58.** A sequential circuit storing 1 bit is a
+
+(a) Register (b) Flip-flop (c) Counter (d) Semiconductor
+
+:::: {.callout-note collapse="true" title="Solution"}
+A **flip-flop** stores one bit.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**59.** Which is **not** a valid hexadecimal number?
+
+(a) 12345 (b) 1AB9F (c) 15F6G (d) 1A3BC
+
+:::: {.callout-note collapse="true" title="Solution"}
+**15F6G** — 'G' is not a hex digit.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**60.** Used to store data permanently:
+
+(a) Primary memory (b) Secondary memory (c) Cache memory (d) Register
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Secondary memory**.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**61.** Best method to handle an inserted interpolation value without recalculating the whole formula:
+
+(a) Lagrange (b) Newton forward (c) Newton divided difference (d) all same
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Newton's divided difference** — a new point simply adds one term.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**62.** $\int_0^1(1+x)\,dx$ is best evaluated by
+
+(a) Trapezoidal rule (b) Simpson's 1/3 (c) Simpson's 3/8 (d) Weddle's rule
+
+:::: {.callout-note collapse="true" title="Solution"}
+The integrand is linear, for which the trapezoidal rule is exact.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**63.** $\delta^2 y_5$ equals
+
+(a) $y_6-y_5+y_4$ (b) $y_6-2y_5+y_4$ (c) $y_6+y_5$ (d) $y_6-4y_2+y_3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\delta^2 y_x=y_{x+1}-2y_x+y_{x-1}$, so $\delta^2y_5=y_6-2y_5+y_4$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**64.** $dy/dx=x+y$, $y(0)=0$, Euler in 5 steps for $y(0.5)$: the estimate belongs to
+
+(a) $(0,0.1)$ (b) $(0.1,0.2)$ (c) $(0.2,0.3)$ (d) $(0.3,0.4)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $h=0.1$, successive Euler values give $y(0.5)\approx0.1105\in(0.1,0.2)$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**65.** (1) Divided differences are symmetric in their arguments; (2) the $n$-th divided difference of a degree-$n$ polynomial is constant; (3) the divided-difference operator is linear.
+
+(a) 1,2 only (b) 2,3 only (c) 1,3 only (d) 1,2,3
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three are standard properties.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**66.** With central-difference $\delta$ and averaging $\mu$, $\mu\delta$ equals
+
+(a) $\tfrac12(\Delta+\nabla)$ (b) $\tfrac12(\Delta-\nabla)$ (c) $\Delta+\nabla$ (d) $\Delta-\nabla$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mu\delta=\tfrac12(\Delta+\nabla)$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**67.** $\dfrac1{E^2-9E+18}(12\times5^x)$ (unit interval) equals
+
+(a) $-6\times5^x$ (b) $6\times5^x$ (c) $-6^{-1}\times5^x$ (d) $6^{-1}\times5^x$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E5^x=5\cdot5^x$, so $(E^2-9E+18)5^x=(25-45+18)5^x=-2\cdot5^x$; hence $\dfrac{12\cdot5^x}{-2}=-6\cdot5^x$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**68.** The value of $(3x+8)^{(4)}$ at $x=2$ is
+
+(a) 6160 (b) 12320 (c) 13440 (d) 24024
+
+:::: {.callout-note collapse="true" title="Solution"}
+Taking the falling factorial with unit decrement on the value $3x+8=14$: $14\cdot13\cdot12\cdot11=24024$. *(verify — with a step equal to the coefficient 3, i.e. $14\cdot11\cdot8\cdot5$, the value would be 6160.)*
+
+::: {.answer}
+**✓ Correct answer: (d)** *(verify)*
+:::
+::::
+
+* * *
+
+**69.** $x:1,6,9,11$; $f:12,13,14,16$. Approximate $x$ with $f(x)=15$ (inverse interpolation):
+
+(a) 9.5 (b) 10 (c) 10.5 (d) 10.9
+
+:::: {.callout-note collapse="true" title="Solution"}
+Inverse Lagrange interpolation through all four points gives $x=10.5$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**70.** Function whose first difference is $9x^2+11x+5$ ($h=1$):
+
+(a) $x^3+x^2+x+c$ (b) $x^3+2x^2+2x+c$ (c) $3x^3+x^2+2x+c$ (d) $3x^3+x^2+x+c$
+
+:::: {.callout-note collapse="true" title="Solution"}
+In factorial form $9x^2+11x+5=9x^{(2)}+20x^{(1)}+5$; anti-differencing gives $3x^{(3)}+10x^{(2)}+5x=3x^3+x^2+x+c$ (verified $\Delta f=9x^2+11x+5$).
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**71.** Lowest-degree polynomial through values $3,12,15,-21$ at $x=3,2,1,-1$:
+
+(a) $27x^3+2x^2-4x$ (b) $x^3+2x^2-5x-27$ (c) $x^3-9x^2+17x+6$ (d) $x^3+2x^2-5x+17$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Newton's divided-difference construction gives $x^3-9x^2+17x+6$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**72.** Given $f[4]=48$, $f[4,5]=52$, $f[4,5,7]=15$, $f[4,5,7,10]=1$. $f(8)=$
+
+(a) 148 (b) 248 (c) 348 (d) 448
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f(8)=48+52(4)+15(4)(3)+1(4)(3)(1)=48+208+180+12=448$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**73.** $A=\int_0^{10}x^2dx$ by Simpson's 1/3 with 10 subdivisions (value $B$). Then $|A-B|$
+
+(a) $>10$ (b) $\in(5,10)$ (c) $\in(0,5)$ (d) is 0
+
+:::: {.callout-note collapse="true" title="Solution"}
+Simpson's 1/3 rule is exact for quadratics, so $B=A$ and $|A-B|=0$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**74.** $f(20)=512,f(30)=439,f(40)=346,f(50)=243$. (1) $f$ is a polynomial of degree $n<2$; (2) $f(10)$ and $f(60)$ by Newton–Gregory forward and backward respectively.
+
+(a) 1 only (b) 2 only (c) Both (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+Third differences are non-zero ($\Delta^3=10$) → cubic, so (1) is false; extrapolation below/above the table uses forward/backward formulae, so (2) is true.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**75.** Which is correct?
+
+(a) $\Delta\nabla\ne\nabla\Delta$ (b) $\Delta E\ne E\Delta$ (c) $\Delta-E\ne I$ (d) $E-\Delta\ne I$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Delta\nabla=\nabla\Delta$, $\Delta E=E\Delta$, and $E-\Delta=I$ — all equalities. But $\Delta-E=-I\ne I$, so (c) is the correct statement.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**76.** $\int_0^1(3x^2+25)\,dx$ by Simpson's 1/3 with $h=1/4$:
+
+(a) 23 (b) 24.56 (c) 25.33 (d) 26
+
+:::: {.callout-note collapse="true" title="Solution"}
+Simpson's 1/3 is exact for cubics, so the result equals $\int_0^1(3x^2+25)dx=26$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**77.** $\int_{-1}^1 f(x)dx=\tfrac12\big[f(-1)+c\,f(\tfrac13)\big]$. The value of $c$ for highest order is
+
+(a) 1/2 (b) 3 (c) 1 (d) $-1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Exact for $f=1$: $\tfrac12(1+c)=2\Rightarrow c=3$; this also makes $f=x$ exact.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**78.** Unique degree-2 polynomial with $p(1)=1,p(3)=27,p(4)=64$:
+
+(a) $8x^2-12x+19$ (b) $8x^2-19x+12$ (c) $12x^2-8x-19$ (d) $12x^2-19x+8$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Divided differences $f[1,3]=13$, $f[1,3,4]=8$, so $p(x)=1+13(x-1)+8(x-1)(x-3)=8x^2-19x+12$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**79.** Area under the curve ($x=1$ to $4$) by Simpson's 1/3 from the table ($h=0.5$, $y=2,2.4,2.7,2.8,3,2.6,2.1$):
+
+(a) 7.81 (b) 7.78 (c) 7.74 (d) 7.72
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\tfrac{0.5}3[2+2.1+4(2.4+2.8+2.6)+2(2.7+3)]=\tfrac{0.5}3(46.7)=7.78$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**80.** $y=a(3)^x+b(-2)^x$, $h=1$. $(\Delta^2+\Delta-6)y$ equals
+
+(a) 1 (b) 0 (c) $2x$ (d) $4x$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Delta^2+\Delta-6=E^2-E-6=(E-3)(E+2)$; $(E-3)$ annihilates $3^x$ and $(E+2)$ annihilates $(-2)^x$, so the result is $0$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
