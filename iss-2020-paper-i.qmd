@@ -1,7 +1,7 @@
 # ISS 2020 (Paper I) {.unnumbered}
 
 ::: {.callout-warning appearance="simple" icon="false"}
-Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.
+Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `pratheesh.pg@kau.in`.
 :::
 
 **1.** The value of the Kolmogorov–Smirnov statistic to test whether $0.32, 0.16, 0.98, 0.16, 0.08$ arise from $U(0,2)$ is

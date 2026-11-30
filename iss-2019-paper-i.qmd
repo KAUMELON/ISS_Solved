@@ -1,7 +1,7 @@
 # ISS 2019 (Paper I) {.unnumbered}
 
 ::: {.callout-warning appearance="simple" icon="false"}
-Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.
+Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `pratheesh.pg@kau.in`.
 :::
 
 **1.** Statements: (1) for ordinal and ratio data, median is a recommended measure of location; (2) pie and bar diagrams are recommended for nominal data; (3) for interval data, histogram and SD are recommended.

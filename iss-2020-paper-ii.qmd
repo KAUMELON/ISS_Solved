@@ -1,7 +1,7 @@
 # ISS 2020 (Paper II) {.unnumbered}
 
 ::: {.callout-warning appearance="simple" icon="false"}
-Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.
+Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `pratheesh.pg@kau.in`.
 :::
 
 **1.** pmf under $\theta_0$: $(0.01,0.04,0.50,0.45)$; under $\theta_1$: $(0.02,0.08,0.40,0.50)$ for $x=0,1,2,3$. Test $\varphi=1$ for $x=0,1$, else 0. For $H_0:\theta_0$ vs $H_1:\theta_1$, $\varphi$ is

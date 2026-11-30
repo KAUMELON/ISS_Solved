@@ -1,7 +1,7 @@
 # ISS 2023 (Paper I) {.unnumbered}
 
 ::: {.callout-warning appearance="simple" icon="false"}
-**Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.**
+**Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `pratheesh.pg@kau.in`.**
 :::
 
 **1.** A firm rents cars: 60% from Agency-1, 30% from Agency-2, 10% from Agency-3. Oil-change needed by 9% (A-1), 20% (A-2), 6% (A-3). Probability a delivered car needs an oil change?
