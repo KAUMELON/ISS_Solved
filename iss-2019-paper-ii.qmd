@@ -1,0 +1,1123 @@
+# ISS 2019 (Paper II) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.
+:::
+
+**1.** $y_1,y_2$ with $E=\theta_1+\theta_2$, $y_3,y_4$ with $E=\theta_1+\theta_3$. For $l'\theta=l_1\theta_1+l_2\theta_2+l_3\theta_3$ estimable: (1) $l_1=l_2+l_3$; (2) $l_2=l_1+l_3$; (3) $l_3=l_1+l_2$.
+
+(a) 1 only (b) 2 only (c) 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Estimable functions are spans of $\theta_1+\theta_2$ and $\theta_1+\theta_3$: $l'\theta=a(\theta_1+\theta_2)+b(\theta_1+\theta_3)$ forces $l_1=a+b=l_2+l_3$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**2.** $y\sim N(X\beta,\sigma^2I)$, $H=X(X'X)^{-1}X'$, $e=y-\hat y$. Which is **not** correct?
+
+(a) $\mathrm{rank}(H)=p$ (b) $0<h_{ii}<1$ (c) $V(\hat y)=\sigma^2H$ (d) $\mathrm{Cov}(e_i,e_j)=\sigma^2h_{ij}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Cov}(e)=\sigma^2(I-H)$, so $\mathrm{Cov}(e_i,e_j)=\sigma^2(\delta_{ij}-h_{ij})=-\sigma^2h_{ij}$ for $i\ne j$ — not $\sigma^2h_{ij}$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**3.** Model 1 linear, Model 2 adds $\gamma x_i^2$; $E=\sum(y_i-\hat y_i)^2$, $E^*=\sum(y_i-\hat y_i^*)^2$. Then
+
+(a) $E\ge E^*$ (b) $E\le E^*$ (c) $E=E^*$ (d) possible $E=0,E^*>0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Adding a regressor cannot increase the residual SS: $E\ge E^*$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**4.** $E(Y_1)=E(Y_2)=\beta_1+\beta_2+\beta_3$, $E(Y_3)=E(Y_4)=\beta_1-\beta_2$; $e_1=\tfrac1{\sqrt2}(Y_1-Y_2)$, $e_2=\tfrac1{\sqrt2}(Y_3-Y_4)$. Unbiased estimator of $\sigma^2$:
+
+(a) $\tfrac12(e_1^2-e_2^2)$ (b) $\tfrac12(e_1^2+e_2^2)$ (c) $e_1^2+e_2^2$ (d) $\tfrac14(e_1^2+e_2^2)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(e_i^2)=\mathrm{Var}(e_i)=\sigma^2$, so $\tfrac12(e_1^2+e_2^2)$ has mean $\sigma^2$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**5.** ANOVA: Treatment (df $w$, SS $x$, MS $y$, $F=5.22$), Error (df 12, MS 25), Total (df 14, SS 561). $(w,x,y,z)=$
+
+(a) 2, 261, 130.5, 300 (b) 2, 300, 150, 261 (c) 2, 250, 125, 311 (d) 2, 311, 155.5, 250
+
+:::: {.callout-note collapse="true" title="Solution"}
+$w=14-12=2$; $z=25\times12=300$; $x=561-300=261$; $y=261/2=130.5$ (and $130.5/25=5.22$).
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**6.** Most efficient estimator of the mode of a normal distribution:
+
+(a) Sample mean (b) Sample median (c) Sample mode (d) Largest observation
+
+:::: {.callout-note collapse="true" title="Solution"}
+Mode $=$ mean for a normal; the **sample mean** has the smallest variance.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**7.** iid with $E(X_i)=\mu$, $E(X_i^2)<\infty$. A consistent estimator of $\mu$:
+
+(a) $\tfrac{2i^2}{n(n+1)}\sum x_i$ (b) $\tfrac2{n(n+1)}\sum i\,x_i$ (c) $\tfrac{2i}{n(n+1)}\sum x_i$ (d) $\tfrac2{n(n+1)}\sum i^2 x_i$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Weights $w_i=\tfrac{2i}{n(n+1)}$ sum to 1, so $\sum w_ix_i$ is unbiased with $\mathrm{Var}\to0$ — consistent.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**8.** $X_i$ iid $N(\mu,\sigma^2)$. (1) $\bar X$ unbiased/consistent for $\mu$; (2) $S^2=\tfrac1{n-1}\sum(X_i-\bar X)^2$ unbiased/consistent for $\sigma^2$; (3) $S_1^2=\tfrac1n\sum(X_i-\bar X)^2$ unbiased/consistent for $\sigma^2$.
+
+(a) 1 and 2 only (b) 1 and 3 only (c) 2 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+$S_1^2$ is biased ($E=\tfrac{n-1}n\sigma^2$), so (3) is false; (1) and (2) hold.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**9.** $f(x)=\tfrac1{\Gamma(\lambda)}(\tfrac\lambda\alpha)^\lambda e^{-\lambda x/\alpha}x^{\lambda-1}$. MLEs of $\alpha$ and $\lambda$ ($\tfrac\partial{\partial\lambda}\log\Gamma(\lambda)=\log\lambda-\tfrac1{2\lambda}$):
+
+(a) $G,\ \tfrac1{2\log(\bar x/G)}$ (b) $\bar x,\ \tfrac1{2\log(G/\bar x)}$ (c) $\bar x,\ \tfrac1{2\log(\bar x/G)}$ (d) $G,\ \tfrac1{2\log(G/\bar x)}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X)=\alpha\Rightarrow\hat\alpha=\bar x$; the $\lambda$-score with the digamma approximation gives $\tfrac1{2\lambda}=\log(\bar x/G)$, so $\hat\lambda=\tfrac1{2\log(\bar x/G)}$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**10.** $X_i\sim U(\theta,\theta+1)$. Which is **not** correct?
+
+(a) $\bar X-\tfrac12$ is unbiased for $\theta$ (b) UMVUE will not exist for $\theta$ (c) any $\theta\in[X_{(n)}-1,X_{(1)}]$ is an MLE (d) $X_{(1)}$ is an MLE which is sufficient for $\theta$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$X_{(1)}$ alone is not sufficient — the minimal sufficient statistic is $(X_{(1)},X_{(n)})$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**11.** $X_i$ iid $N(\mu,\theta)$ ($\mu$ known). $T=\sum(x_i-\mu)^2$ is
+
+(a) sufficient but not complete (b) complete but not sufficient (c) both sufficient and complete (d) neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+$T$ is the natural statistic of a one-parameter exponential family in $\theta$ — both sufficient and complete.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**12.** $n=64$, $\bar x=60.4$, $\sum(x_i-\bar x)^2=6300$. 95% CI for $\mu$:
+
+(a) (58.44, 62.36) (b) (57.95, 62.85) (c) (50.4, 70.4) (d) (58.32, 62.48)
+
+:::: {.callout-note collapse="true" title="Solution"}
+$s^2=6300/63=100$, SE $=10/8=1.25$; $60.4\pm1.96(1.25)=(57.95,62.85)$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**13.** $X\sim N(\mu,\sigma^2)$, both unknown. Which is a **simple** hypothesis?
+
+(a) $\mu=\mu_0,\sigma^2\ne\sigma_0^2$ (b) $\mu=\mu_0,\sigma^2=\sigma_0^2$ (c) $\mu>\mu_0,\sigma^2=\sigma_0^2$ (d) $\mu=\mu_0,\sigma^2<\sigma_0^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+A simple hypothesis specifies the distribution completely — both parameters fixed.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**14.** $X\sim U(0,\theta)$, critical region $\{x>1\}$, $H_0:\theta=1$ vs $H_1:\theta=2$. Size:
+
+(a) 0.05 (b) 0.01 (c) 0 (d) 0.1
+
+:::: {.callout-note collapse="true" title="Solution"}
+Under $\theta=1$, $X\in(0,1)$ so $P(X>1)=0$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**15.** $X,Y$ iid $U(0,\theta)$, $H_0:\theta=1$ vs $H_1:\theta=2$, region $\{X+Y>0.75\}$. (Type-I error, power):
+
+(a) (0.65, 0.85) (b) (0.35, 0.93) (c) (0.72, 0.93) (d) (0.72, 0.85)
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\theta=1$: $1-\tfrac{0.75^2}2=0.72$; $\theta=2$: $1-\tfrac{0.75^2}8=0.93$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**16.** To obtain a critical region, we need the distribution of the test statistic
+
+(a) under $H_0$ (b) without any assumption (c) under $H_1$ (d) all of the above
+
+:::: {.callout-note collapse="true" title="Solution"}
+The cut-off is fixed from the null distribution.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**17.** (1) A UMP test is unbiased; (2) a consistent test is UMP; (3) a UMP test is biased; (4) an unbiased test need not be UMP.
+
+(a) 1 only (b) 2 and 3 only (c) 1 and 2 only (d) 1, 2 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) is true (UMP dominates the size-$\alpha$ constant test). (2),(3) are false. (4) is also true, but "1 and 4" is not an option; the key marks (1) as the correct one. *(verify.)*
+
+::: {.answer}
+**✓ Correct answer: (a)** *(verify)*
+:::
+::::
+
+* * *
+
+**18.** $X_1,X_2$ iid $U(0,\theta)$. Power of the UMP test for $H_0:\theta=2$ vs $H_1:\theta>2$:
+
+(a) $1-\left(\tfrac2{\theta_1}\right)^2(1-\alpha)$ (b) $\alpha$ (c) $1-\left(\tfrac{\theta_1}2\right)^2(1-\alpha)$ (d) $1-\alpha$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Reject when $X_{(2)}>2\sqrt{1-\alpha}$; power $=1-\left(\tfrac{2\sqrt{1-\alpha}}{\theta_1}\right)^2=1-\left(\tfrac2{\theta_1}\right)^2(1-\alpha)$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**19.** $x_i\sim N(\mu,1)$, $H_0:\mu=\mu_0$ vs $H_1:\mu=\mu_1>\mu_0$. NP best critical region:
+
+(a) $\bar x\ge\tfrac12(\mu_0+\mu_1)+\tfrac{\log k_\alpha}{n(\mu_1-\mu_0)}$ (b) $\bar x\le\dots$ (c) $\bar x\ge\tfrac12(\mu_1-\mu_0)+\dots$ (d) $\bar x\le\dots$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\log(f_1/f_0)=(\mu_1-\mu_0)\sum x_i-\tfrac n2(\mu_1^2-\mu_0^2)$; rejecting for large values gives option (a).
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**20.** $x_i\sim\mathrm{Exp}(\text{mean }\theta)$, $H_0:\theta=\theta_0$ vs $H_1:\theta=\theta_1<\theta_0$, size $\alpha$. Best critical region:
+
+(a) $\{\sum x_i>\tfrac{\theta_0}2\chi^2_{2n,\alpha}\}$ (b) $\{\sum x_i<\tfrac{\theta_0}2\chi^2_{2n,\alpha}\}$ (c) $\{\sum x_i>\tfrac{\theta_0}2\chi^2_{2n-1,\alpha}\}$ (d) None
+
+:::: {.callout-note collapse="true" title="Solution"}
+Smaller $\theta$ favours small $\sum x_i$; $2\sum x_i/\theta_0\sim\chi^2_{2n}$ gives $\{\sum x_i<\tfrac{\theta_0}2\chi^2_{2n,\alpha}\}$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**21.** $H=X(X'X)^{-1}X'$, $e$ residual vector: (1) $V(e)=V(y)+V(\hat y)$; (2) $\mathrm{Cov}(y,\hat y)=\sigma^2H$; (3) $V(e)=\sigma^2(I-H)$.
+
+(a) 1 and 2 only (b) 1 and 3 only (c) 2 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+$V(y)=V(e)+V(\hat y)$, so (1) is misstated; (2) and (3) hold.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**22.** Gauss–Markov, rank$(X)=r$, $m$ constraints; $\text{RSS}_1$ restricted, RSS unrestricted: (1) $(\text{RSS}_1-\text{RSS})/\sigma^2$ is non-central $\chi^2_m$; (2) $\text{RSS}_1/\text{RSS}\sim F_{m,n-r}$; (3) $(\text{RSS}_1-\text{RSS})$ and RSS independent.
+
+(a) 1 and 2 only (b) 1 and 3 only (c) 2 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+(2) is wrong — the $F$ ratio is $\tfrac{(\text{RSS}_1-\text{RSS})/m}{\text{RSS}/(n-r)}$, not $\text{RSS}_1/\text{RSS}$. (1) and (3) hold.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**23.** $A^-A=H$: (1) $H$ idempotent; (2) $AH=A$; (3) $\mathrm{rank}(A)=\mathrm{rank}(H)=\mathrm{trace}(H)$.
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three are standard properties of $H=A^-A$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**24.** Forms of the central limit theorem: (1) Lindeberg–Feller; (2) Lyapunov; (3) Khinchin.
+
+(a) 1 only (b) 1 and 2 (c) 1 and 3 (d) 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Khinchin's theorem is a weak law of large numbers, not a CLT; (1) and (2) are CLT forms.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**25.** $\hat\beta=(X'X)^{-1}X'y$: (1) $V(\hat\beta)=\sigma^2(X'X)^{-1}$; (2) $\hat\beta$ is BLUE; (3) residual mean square is unbiased for $\sigma^2$.
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three are standard Gauss–Markov results.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**26.** $y=\alpha+\beta x+u$ with $x,y$ in m²; reporting in ft²:
+
+(a) $\hat\alpha$ may change but $\hat\beta$ will not (b) $\hat\beta$ may change but $\hat\alpha$ will not (c) both change (d) both unchanged
+
+:::: {.callout-note collapse="true" title="Solution"}
+Scaling $y,x$ by the same factor $k$ gives $ky=k\alpha+\beta(kx)$: intercept scales ($k\alpha$), slope $\beta$ is unchanged.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**27.** $X'X\hat\beta=X'y$: (1) if $C'\beta$ estimable then $C'\hat\beta$ is BLUE; (2) all linear functions estimable iff $\mathrm{rank}(X)>p$; (3) $H_0:L\beta=\zeta$ tested by Snedecor's $F$.
+
+(a) 1 only (b) 2 only (c) 1 and 3 (d) 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+(2) is wrong ($\mathrm{rank}(X)\le p$; need $=p$). (1) and (3) hold.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**28.** 5 obs: $\sum x_i=0,\sum y_i=5,\sum x_iy_i=12,\sum x_i^2=10,\sum y_i^2=20$. Estimated error variance:
+
+(a) 0.1 (b) 0.2 (c) 0.3 (d) 1.0
+
+:::: {.callout-note collapse="true" title="Solution"}
+$S_{xx}=10,S_{xy}=12,S_{yy}=15$; $\hat\beta=1.2$, RSS $=15-1.2(12)=0.6$; $\hat\sigma^2=0.6/3=0.2$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**29.** $E(y_1)=2\beta_1+\beta_2$, $E(y_2)=\beta_1-\beta_2$, $E(y_3)=\beta_1+\alpha\beta_2$. $\alpha$ for which BLUEs of $\beta_1,\beta_2$ are uncorrelated:
+
+(a) $-1$ (b) $+1$ (c) 0 (d) $+2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Off-diagonal of $X'X$ $=2(1)+1(-1)+1(\alpha)=1+\alpha=0\Rightarrow\alpha=-1$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**30.** GML model $E(y_i)=\sum_j\alpha_{ij}\beta_j$: (1) if $\alpha_1,\dots,\alpha_p$ linearly independent ($p\le n$) the model is full rank; (2) if all $\beta$'s are fixed constants it is a fixed-effect model.
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+Both are correct.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**31.** $N(\mu,\sigma^2)$ MLEs $\hat\mu,\hat\sigma^2$: (1) $\hat\mu$ unbiased for $\mu$; (2) $\hat\sigma^2=\tfrac1n\sum(X_i-\bar X)^2$ unbiased for $\sigma^2$.
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\hat\sigma^2$ is biased ($E=\tfrac{n-1}n\sigma^2$); $\hat\mu=\bar X$ is unbiased.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**32.** $\hat\theta$ solves $\tfrac{\partial\log L}{\partial\theta}=0$; $l=\left[\tfrac{\partial^2\log L}{\partial\theta^2}\right]_{\hat\theta}$. $\hat\theta$ is a maximum if
+
+(a) $l<0$ (b) $l>0$ (c) $l=0$ (d) $l\ge0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+A maximum requires the second derivative $l<0$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**33.** $X_1,X_2,X_3$ iid $U(\theta,\theta^2)$, $\theta>1$. MLE of $\theta$:
+
+(a) $X_{(1)}^2$ (b) $\sqrt{X_{(3)}}$ (c) $\sqrt{X_{(1)}}$ (d) $\alpha X_{(1)}+(1-\alpha)X_{(3)}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$L=1/(\theta^2-\theta)^n$ is decreasing; feasibility needs $\theta\ge\sqrt{X_{(3)}}$, so $\hat\theta=\sqrt{X_{(3)}}$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**34.** $t$ unbiased for $\theta$. The minimum-variance bound is attained if
+
+(a) $\tfrac{\partial^2\log L}{\partial\theta^2}=\tfrac{t-\theta}\lambda$ (b) $\tfrac{\partial\log L}{\partial\theta}=\tfrac t\theta$ (c) $\tfrac{\partial^2\log L}{\partial\theta^2}=\tfrac{t-\theta}\theta$ (d) $\tfrac{\partial\log L}{\partial\theta}=\tfrac{t-\theta}\lambda$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The CR bound is attained iff the score is linear in $(t-\theta)$: $\tfrac{\partial\log L}{\partial\theta}=\tfrac{t-\theta}\lambda$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**35.** Estimator attaining the CR bound for the variance of $N(0,\sigma^2)$:
+
+(a) $\tfrac1{n-1}\sum(X_i-\bar X)^2$ (b) $\tfrac1n\sum(X_i-\bar X)^2$ (c) $\tfrac1n\sum X_i^2$ (d) $\tfrac1{n-1}\sum X_i^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $\mu=0$, $\tfrac1n\sum X_i^2$ is unbiased for $\sigma^2$ and attains the CRLB.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**36.** $X_i\sim U(0,\theta)$. CR lower bound for an unbiased estimator of $\theta$:
+
+(a) does not exist (b) is $X_{(n)}$ (c) is $\tfrac\theta n$ (d) is $\tfrac1\theta$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Support depends on $\theta$, so CR regularity fails and the bound does not exist.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**37.** $f(x,\theta)=\tfrac1\theta e^{-x/\theta}$. CR lower bound for the variance of an unbiased estimator of $\theta$:
+
+(a) $\tfrac\theta n$ (b) $\theta^2$ (c) $\tfrac{\theta^2}n$ (d) $\theta$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$I_1(\theta)=1/\theta^2$, so CRLB $=\theta^2/n$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**38.** $X_1,X_2$ iid $N(\theta,1)$, $\bar X=\tfrac{X_1+X_2}2$. $E(\bar X\mid X_1)=$
+
+(a) $X_1$ (b) $\theta$ (c) $X_1+\theta$ (d) $\tfrac{X_1+\theta}2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(\bar X\mid X_1)=\tfrac{X_1+E(X_2)}2=\tfrac{X_1+\theta}2$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**39.** $(X_1,X_2)$ sample of size 2 from $\mathrm{Bin}(2,\theta)$. Sufficient statistic for $\theta$:
+
+(a) $X_1-X_2$ (b) $X_1+X_2$ (c) $X_1/X_2$ (d) $X_2/X_1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sum X_i=X_1+X_2$ is sufficient.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**40.** MVUE of $\theta^2$ from $N(\theta,1)$, sample size $n$:
+
+(a) $\bar X^2-\tfrac1n$ (b) $\bar X^2+\tfrac1n$ (c) $\tfrac1n\sum(X_i-\bar X)^2$ (d) $\tfrac1{n-1}\sum(X_i-\bar X)^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(\bar X^2)=\theta^2+\tfrac1n$, so $\bar X^2-\tfrac1n$ is the UMVUE.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**41.** $X_i\sim N(\theta,\theta^2)$. $E\left[\tfrac{n\bar X^2}{n+1}-S^2\right]$ ($S^2=\tfrac{\sum(X_i-\bar X)^2}{n-1}$):
+
+(a) 0 (b) $\theta$ (c) $\theta^2$ (d) $\tfrac\theta n$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E\!\left(\tfrac{n\bar X^2}{n+1}\right)=\theta^2$ and $E(S^2)=\theta^2$, so the difference is 0.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**42.** The family $N(0,\sigma^2)$ is: (1) symmetric; (2) complete.
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+Symmetric, but **not** complete — e.g. $g(x)=x$ has $E_\sigma[g(X)]=0$ for all $\sigma$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**43.** $T_1$ sufficient for $\theta$, $T_2$ unbiased for $\theta$. An improved estimator is
+
+(a) $E(T_1T_2)$ (b) $E(T_1+T_2)$ (c) $E(T_1\mid T_2)$ (d) $E(T_2\mid T_1)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Rao–Blackwell: condition the unbiased estimator on the sufficient statistic, $E(T_2\mid T_1)$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**44.** For a simple-vs-simple test, the non-randomised Neyman–Pearson test and the LRT:
+
+(a) are one and the same (b) are equivalent (c) are exactly opposite (d) cannot say
+
+:::: {.callout-note collapse="true" title="Solution"}
+The LRT statistic is a monotone function of the NP ratio, giving the same critical region. *(verify — some keys phrase this as "equivalent".)*
+
+::: {.answer}
+**✓ Correct answer: (a)** *(verify)*
+:::
+::::
+
+* * *
+
+**45.** $X_i$ iid $f(x,\mu)=e^{-(x-\mu)}$, $x\ge\mu$. MLE of $P(X_1\ge t)$ for $t>\mu$:
+
+(a) $e^{-(t-\bar x)}$ (b) $e^{-(t-X_{(1)})}$ (c) $e^{-(t-X_{(n)})}$ (d) $e^{-(t-\frac{X_{(1)}+X_{(n)}}2)}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(X_1\ge t)=e^{-(t-\mu)}$; $\hat\mu=X_{(1)}$, so by invariance $\widehat P=e^{-(t-X_{(1)})}$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**46.** $\lim_n P(|t_n-\theta|<\varepsilon)=1$ for all $\varepsilon>0$ means $t_n$ is
+
+(a) consistent (b) unbiased (c) sufficient (d) efficient
+
+:::: {.callout-note collapse="true" title="Solution"}
+This is convergence in probability — **consistency**.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**47.** $X\sim\mathrm{Bernoulli}(p)$, $h(p)=p(1-p)$. MLE of $h(p)$:
+
+(a) $\sum X_i(1-\sum X_i)$ (b) $\tfrac{\bar X^2}{n^2}$ (c) $\bar X(1-\bar X)$ (d) $\tfrac{\bar X}n(1-\tfrac{\bar X}n)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\hat p=\bar X$; by invariance $\hat h=\bar X(1-\bar X)$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**48.** $S(X)$ complete sufficient, $T(X)$ ancillary. Then $S(X)$ and $T(X)$ are
+
+(a) distributionally dependent (b) functionally dependent (c) statistically independent (d) None
+
+:::: {.callout-note collapse="true" title="Solution"}
+By **Basu's theorem**, they are independent.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**49.** $T(x)$ is ancillary for $\theta$ if
+
+(a) $T(x)$ independent of $\theta$ (b) $T(x)$ depends on $\theta$ (c) the distribution of $T(x)$ is independent of $\theta$ (d) the distribution of $T(x)$ depends on $\theta$
+
+:::: {.callout-note collapse="true" title="Solution"}
+An ancillary statistic has a distribution free of $\theta$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**50.** $T^*$ most efficient for $\theta$, $T$ has efficiency $e$. Correlation between $T^*$ and $T$:
+
+(a) $-e$ (b) $e^2$ (c) $e^{1/2}$ (d) $e$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{corr}(T^*,T)=\sqrt{e}$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**51.** Quick snapshot of manufacturing-sector performance in India:
+
+(a) WPI (b) ASI (c) Index of Industrial Production (d) Wage Rate Index
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **IIP** gives the monthly snapshot.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**52.** In NSSO surveys, a person is "not in labour force" if he/she: (1) is not working; (2) is not seeking work; (3) is not available for work; (4) had a minor accident, could not work last 7 days.
+
+(a) 4 only (b) 1 and 2 only (c) 1, 2, 3 and 4 (d) 1, 2 and 3 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+"Not in labour force" requires all of not working, not seeking and not available; (4) is a temporary absence (still in the labour force).
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**53.** Correct regarding SDGs (UNDP): (1) came into effect January 2016; (2) adopted by more than 150 countries; (3) mandatory to follow; (4) 17 in number.
+
+(a) 1, 2 and 3 (b) 2, 3 and 4 (c) 1, 2 and 4 (d) 1, 3 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+SDGs are voluntary, so (3) is false; (1), (2), (4) are correct.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**54.** Which is **not** an activity of the CSO?
+
+(a) Compilation of National Accounts (b) Conducting Economic Census (c) Conducting Consumer Expenditure Survey (d) Training of statistical personnel
+
+:::: {.callout-note collapse="true" title="Solution"}
+The Consumer Expenditure Survey is an NSSO activity.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**55.** Which is **not** a function of the NSC?
+
+(a) To conduct NSSO surveys (b) To evolve national statistical policies/priorities (c) To evolve standard statistical concepts (d) To identify core statistics of national importance
+
+:::: {.callout-note collapse="true" title="Solution"}
+Conducting surveys is NSSO's role, not the NSC's.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**56.** Principal source of Industrial Statistics in India:
+
+(a) IIP (b) Annual Survey of Industries (ASI) (c) Economic Census (d) MSME Census
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **ASI** is the principal source of industrial statistics.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**57.** National income estimation is the responsibility of
+
+(a) NSSO (b) CSO (c) Finance Ministry (d) National Income Committee
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **CSO** (National Accounts Division) estimates national income.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**58.** Activities of the Registrar General of India: (1) population census; (2) Sample Registration System; (3) maintaining NRIC; (4) NSSO surveys; (5) Economic Census.
+
+(a) 1, 2 and 5 only (b) 1, 2 and 3 only (c) 1, 2, 3, 4 and 5 (d) 3, 4 and 5 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+RGI handles census, SRS and NRIC; NSSO surveys and the Economic Census are not RGI's.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**59.** The Indian statistical system is: (1) centralized; (2) laterally decentralized; (3) vertically decentralized.
+
+(a) 1 only (b) 2 only (c) 3 only (d) 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+It is laterally decentralized (across ministries) and vertically decentralized (Centre–States).
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**60.** Nodal Ministry of the statistical system in India:
+
+(a) Ministry of HRD (b) Ministry of Statistics and Programme Implementation (c) DES, Ministry of Agriculture (d) None
+
+:::: {.callout-note collapse="true" title="Solution"}
+**MoSPI** is the nodal ministry.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**61.** A test in which $P(\text{reject }H_0\mid H_0\text{ false})>P(\text{reject }H_0\mid H_0\text{ true})$ is
+
+(a) unbiased (b) biased (c) consistent (d) uniformly most powerful
+
+:::: {.callout-note collapse="true" title="Solution"}
+Power exceeding size is the definition of an **unbiased** test.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**62.** Single observation, $H_0:f=f_0$ vs $H_1:f=f_1$; $\varphi=1,\gamma,0$ for $f_1\gtrless kf_0$ with $\gamma>0$. Then $\varphi$ is
+
+(a) a non-randomised test (b) neither (c) a randomised test function (d) None
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\gamma\in(0,1)$ on the boundary $f_1=kf_0$ means randomisation.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**63.** $x_i\sim N(\theta,1)$. UMPU test for $H_0:\theta=\theta_0$ vs $H_1:\theta\ne\theta_0$, size $\alpha$:
+
+(a) reject if $\bar X<\theta_0-\tfrac{Z_{\alpha/2}}{\sqrt n}$ or $\bar X>\theta_0+\tfrac{Z_{\alpha/2}}{\sqrt n}$ (b) asymmetric $Z_\alpha,Z_{1-\alpha}$ (c) $/n$ instead of $/\sqrt n$ (d) $Z_{\alpha/2}/n$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The two-sided UMPU test rejects for $|\bar X-\theta_0|>\tfrac{Z_{\alpha/2}}{\sqrt n}$ — option (a).
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**64.** $X\sim\mathrm{Bernoulli}(\theta)$, $Z=\log\tfrac{f(x,\theta_1)}{f(x,\theta_0)}$. $E(Z)=$
+
+(a) $\theta\log\tfrac{\theta_1(1-\theta_0)}{\theta_0(1-\theta_1)}$ (b) $\theta\log\tfrac{1-\theta_1}{1-\theta_0}$ (c) $\theta\log\tfrac{\theta_1(1-\theta_0)}{\theta_0(1-\theta_1)}+\log\tfrac{1-\theta_1}{1-\theta_0}$ (d) $\theta\log\tfrac{\theta_1(1-\theta_0)}{\theta_0(1-\theta_1)}+\theta\log\tfrac{1-\theta_1}{1-\theta_0}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(Z)=\theta\log\tfrac{\theta_1}{\theta_0}+(1-\theta)\log\tfrac{1-\theta_1}{1-\theta_0}=\theta\log\tfrac{\theta_1(1-\theta_0)}{\theta_0(1-\theta_1)}+\log\tfrac{1-\theta_1}{1-\theta_0}$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**65.** Two samples of size 15 from $N(\mu,\sigma^2)$. Degrees of freedom for testing the difference of means:
+
+(a) 14 (b) 28 (c) 29 (d) 30
+
+:::: {.callout-note collapse="true" title="Solution"}
+$n_1+n_2-2=28$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**66.** $\bar X$ mean of size $n$, variance 1. Unbiased estimator of $\mu^2$:
+
+(a) $\bar X^2$ (b) $\bar X^2+\tfrac1n$ (c) $\bar X^2-\tfrac1n$ (d) $\left(\bar X-\tfrac1n\right)^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(\bar X^2)=\mu^2+\tfrac1n$, so $\bar X^2-\tfrac1n$ is unbiased.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**67.** iid Poisson$(\lambda)$: (1) $T=\sum x_i$ is complete sufficient for $\lambda$; (2) $T=\sum x_i$ is the MLE of $\lambda$.
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+$T$ is complete sufficient; the MLE is $\bar X=T/n$, not $T$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**68.** $X_1,X_2$ iid $N(\theta,1)$. Number of unbiased estimators of $\theta$:
+
+(a) 1 (b) 3 (c) 5 (d) Infinite
+
+:::: {.callout-note collapse="true" title="Solution"}
+Any $aX_1+(1-a)X_2$ is unbiased — infinitely many.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**69.** Cauchy$(\theta)$. The minimum-variance-bound estimator
+
+(a) is $\sum x_i$ (b) is $\bar x$ (c) is $s^2$ (d) does not exist
+
+:::: {.callout-note collapse="true" title="Solution"}
+Cauchy is not an exponential family, so no estimator attains the CR bound.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**70.** Bernoulli$(p)$. UMVUE of $1/p$:
+
+(a) $\bar x$ (b) $1/\bar x$ (c) $1/\sum x_i$ (d) does not exist
+
+:::: {.callout-note collapse="true" title="Solution"}
+No unbiased estimator of $1/p$ exists ($E[g(\sum X_i)]$ is a polynomial in $p$, cannot equal $1/p$).
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**71.** $U(\alpha,\beta)$. Sufficient statistic for $(\alpha,\beta)$:
+
+(a) $x_1,x_n$ (b) $x_{(1)},x_{(n)}$ (c) $\bar x,s^2$ (d) will not exist
+
+:::: {.callout-note collapse="true" title="Solution"}
+The order-statistic extremes $(X_{(1)},X_{(n)})$ are jointly sufficient.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**72.** $X_1,X_2$ iid Poisson$(\lambda)$. Which is correct?
+
+(a) $X_1+X_2$ is sufficient for $\lambda$ (b) $X_1+2X_2$ is sufficient (c) $X_1+X_2$ is unbiased for $\lambda$ (d) $(X_1+X_2)/2$ is not UMVUE
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sum X_i$ is sufficient; $(X_1+X_2)/2=\bar X$ is in fact the UMVUE and $X_1+X_2$ is unbiased for $2\lambda$, not $\lambda$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**73.** The UMP test for $H_0:X\sim f_0$ vs $H_1:X\sim f_1$, if it exists,
+
+(a) is unique (b) is unique but power is greater than size (c) need not be unique (d) None
+
+:::: {.callout-note collapse="true" title="Solution"}
+By the NP lemma the MP test is (essentially) unique and, since it dominates the size-$\alpha$ constant test, its power exceeds the size. *(verify — the uniqueness holds a.e.)*
+
+::: {.answer}
+**✓ Correct answer: (b)** *(verify)*
+:::
+::::
+
+* * *
+
+**74.** Bayes estimator of $\theta$ under squared-error loss:
+
+(a) mean of $f_\theta(x)$ (b) mean of the prior $\pi(\theta)$ (c) mean of the posterior $\pi(\theta\mid x)$ (d) median of the posterior
+
+:::: {.callout-note collapse="true" title="Solution"}
+Squared-error loss is minimised by the **posterior mean**.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**75.** Poisson$(\lambda)$: (1) CR bound for an unbiased estimator of $\lambda$ is $\tfrac\lambda n$; (2) $\bar X$ is a minimum-variance-bound unbiased estimator of $\lambda$.
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+$I_1(\lambda)=1/\lambda$, CRLB $=\lambda/n$; $\mathrm{Var}(\bar X)=\lambda/n$ attains it.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**76.** Which CSO division deals with Environment Statistics?
+
+(a) Economic Statistics Division (b) National Accounts Division (c) Social Statistics Division (d) Price Statistics Division
+
+:::: {.callout-note collapse="true" title="Solution"}
+Environment statistics fall under the **Social Statistics Division**.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**77.** Correctly matched actions with Fundamental Principles of Official Statistics: (1) media misinterpretation → govt correction (Prevention of Misuse, Principle 4); (2) Collection of Statistics Act (Sources, Principle 5); (3) unit-level disclosure (Confidentiality, Principle 6).
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) matches Principle 4 and (3) matches Principle 6; the Collection of Statistics Act relates to legislation (Principle 7), not Sources, so (2) is mismatched.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**78.** Subjects under the 76th round of NSS: (1) Disability; (2) Drinking water, sanitation, hygiene and housing; (3) Household consumption expenditure.
+
+(a) 1 and 2 only (b) 1 and 3 only (c) 2 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+The 76th round (2018) covered disability and drinking water/sanitation/housing; consumption expenditure was the 75th round.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**79.** Minimum Support Price (MSP) is recommended by
+
+(a) DES (b) Directorate of Marketing and Inspection (c) Commission for Agricultural Costs and Prices (CACP) (d) None
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **CACP** recommends MSPs.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**80.** Which data sources can serve as a sampling frame for another survey? (1) Population Census; (2) NFHS; (3) Situation Assessment Survey; (4) Economic Census.
+
+(a) 2 and 3 only (b) 1 and 4 only (c) 4 only (d) 1, 2 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+Complete enumerations — the Population Census and the Economic Census — provide frames; the sample surveys (NFHS, SAS) do not.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::

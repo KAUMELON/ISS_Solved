@@ -28,30 +28,45 @@ book:
     - index.qmd
     - preface.qmd
     - know-your-exam.qmd
-    - part: "Solved Papers"
+    - part: "ISS 2025"
+      chapters:
+        - iss-2025-paper-i.qmd
+        - iss-2025-paper-ii.qmd
+    - part: "ISS 2024"
+      chapters:
+        - iss-2024-paper-i.qmd
+        - iss-2024-paper-ii.qmd
+        - iss-2024-paper-iii.qmd
+        - iss-2024-paper-iv.qmd
+    - part: "ISS 2023"
+      chapters:
+        - iss-2023-paper-i.qmd
+        - iss-2023-paper-ii.qmd
+        - iss-2023-paper-iii.qmd
+        - iss-2023-paper-iv.qmd
+    - part: "ISS 2022"
+      chapters:
+        - iss-2022-paper-i.qmd
+        - iss-2022-paper-ii.qmd
+        - iss-2022-paper-iii.qmd
+        - iss-2022-paper-iv.qmd
+    - part: "ISS 2021"
       chapters:
         - iss-2021-paper-i.qmd
         - iss-2021-paper-ii.qmd
         - iss-2021-paper-iii.qmd
         - iss-2021-paper-iv.qmd
+    - part: "ISS 2020"
+      chapters:
         - iss-2020-paper-i.qmd
         - iss-2020-paper-ii.qmd
         - iss-2020-paper-iii.qmd
         - iss-2020-paper-iv.qmd
-        - iss-2025-paper-i.qmd
-        - iss-2025-paper-ii.qmd
-        - iss-2024-paper-i.qmd
-        - iss-2024-paper-ii.qmd
-        - iss-2024-paper-iii.qmd
-        - iss-2024-paper-iv.qmd
-        - iss-2023-paper-i.qmd
-        - iss-2023-paper-ii.qmd
-        - iss-2023-paper-iii.qmd
-        - iss-2023-paper-iv.qmd
-        - iss-2022-paper-i.qmd
-        - iss-2022-paper-ii.qmd
-        - iss-2022-paper-iii.qmd
-        - iss-2022-paper-iv.qmd
+    - part: "ISS 2019"
+      chapters:
+        - iss-2019-paper-i.qmd
+        - iss-2019-paper-ii.qmd
+        - iss-2019-paper-iii.qmd
   appendices:
     - references.qmd
   twitter-card:

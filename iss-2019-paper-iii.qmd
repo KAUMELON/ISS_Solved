@@ -1,0 +1,251 @@
+# ISS 2019 (Paper III) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+**This is a descriptive paper.** Model answers below are worked by the author and are being verified. Please report any discrepancy to `techasststat@gmail.com`.
+:::
+
+## Section A
+
+**Q1 (a).** Describe the cumulative-total and Lahiri's methods of sample selection; show both give probability proportional to size. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Cumulative-total method:** cumulate the sizes $X_1,X_1+X_2,\dots,\sum X_i=T$; draw a random integer $R\in\{1,\dots,T\}$ and select the unit whose cumulative total first exceeds (or equals) $R$. Unit $i$ is chosen iff $R$ falls in its block of length $X_i$, so $P(\text{select }i)=X_i/T$ — **PPS**.
+**Lahiri's method:** pick a random unit $i\in\{1,\dots,N\}$ and an independent random number $R\in\{1,\dots,M\}$ ($M=\max X_i$); accept $i$ if $R\le X_i$, else repeat. Then $P(\text{accept }i\mid\text{a trial})\propto X_i$, so after normalisation $P(\text{select }i)=X_i/T$ — again **PPS**, with no cumulation needed.
+::::
+
+* * *
+
+**Q1 (b).** For a multiple linear regression satisfying all assumptions, show the OLS estimators of $\beta$ and the error-variance estimator are unbiased, jointly sufficient and efficient. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\hat\beta=(X'X)^{-1}X'y$: $E(\hat\beta)=\beta$ (unbiased); $\hat\sigma^2=\dfrac{\text{RSS}}{n-p}$ with $E(\hat\sigma^2)=\sigma^2$ (unbiased). Under normality the likelihood factorises through $(\hat\beta,\text{RSS})$, so by the factorisation theorem they are **jointly sufficient** (and complete). By Gauss–Markov $\hat\beta$ is BLUE; its variance $\sigma^2(X'X)^{-1}$ attains the Cramér–Rao bound, and $\hat\beta\perp\hat\sigma^2$ — so both are **efficient** (MVB).
+::::
+
+* * *
+
+**Q1 (c).** $X_t=\beta_1+\beta_2 t+w_t$, $w_t\sim$ iid$(0,\sigma^2)$. (i) Is $X_t$ stationary? (ii) Show $Y_t=X_t-X_{t-1}$ is stationary. (iii) Show the moving average $v_t=\frac1{2q+1}\sum_{i=-q}^q X_{t-i}$ has mean $\beta_1+\beta_2 t$. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i)** $E(X_t)=\beta_1+\beta_2 t$ depends on $t$ → **not stationary** (deterministic trend).
+**(ii)** $Y_t=\beta_2+(w_t-w_{t-1})$: $E(Y_t)=\beta_2$ (constant), $\mathrm{Var}(Y_t)=2\sigma^2$, $\mathrm{Cov}(Y_t,Y_{t-1})=-\sigma^2$, $0$ beyond lag 1 — depends only on lag, so **stationary** (an MA(1)).
+**(iii)** $E(v_t)=\frac1{2q+1}\sum_{i=-q}^q(\beta_1+\beta_2(t-i))=\beta_1+\beta_2 t-\frac{\beta_2}{2q+1}\sum_{i=-q}^q i=\beta_1+\beta_2 t$ (the symmetric sum of $i$ is 0).
+::::
+
+* * *
+
+**Q2 (a).** Distinguish sampling and non-sampling errors; why non-response arises; the Hansen–Hurwitz sub-sampling of non-respondents and the variance of its estimator. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Sampling error** comes from observing a sample; **non-sampling errors** (coverage, response, non-response, processing) occur at all stages. **Non-response** arises from not-at-homes, refusals, and inaccessibility. **Hansen–Hurwitz:** from $n$ units, $n_1$ respond and $n_2=n-n_1$ don't; re-sample $r=n_2/k$ of the non-respondents with full effort. The unbiased mean estimator is
+$$\bar y''=\frac{n_1\bar y_1+n_2\bar y_{2r}}{n},\qquad V(\bar y'')=\frac{N-n}{Nn}S^2+\frac{W_2(k-1)}{n}S_2^2,$$
+where $W_2=N_2/N$ is the non-response stratum weight and $S_2^2$ its variance — the second term is the extra variance due to sub-sampling.
+::::
+
+* * *
+
+**Q2 (b).** Define the BLUP; obtain it for a simple linear regression and express it via the BLUE of the coefficients. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The **best linear unbiased predictor** of a new $y_0=\beta_0+\beta_1 x_0+\varepsilon_0$ (at $x_0$) is the linear function of the data minimising the prediction MSE subject to unbiasedness. For simple linear regression it is
+$$\hat y_0=\hat\beta_0+\hat\beta_1 x_0,$$
+i.e. the fitted value using the **BLUEs** $\hat\beta_0,\hat\beta_1$; its prediction variance is $\sigma^2\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]$. Since $\varepsilon_0$ is independent of the sample, the BLUP equals the estimated mean response — the BLUE evaluated at $x_0$.
+::::
+
+* * *
+
+**Q2 (c).** Demand/supply for three commodities: $d_A=64-9p_A-3p_B-3p_C,\ S_A=10+6p_A$; $d_B=12+3p_A-6p_B+3p_C,\ S_B=15+6p_B$; $d_C=21-3p_A+3p_B-5p_C,\ S_C=3+p_C$. Find equilibrium prices and supplies. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Setting $d=S$ gives the linear system
+$$5p_A+p_B+p_C=18,\quad p_A-4p_B+p_C=1,\quad p_A-p_B+2p_C=6,$$
+whose solution is $\mathbf{p_A=3,\ p_B=1,\ p_C=2}$. Hence the equilibrium supplies are
+$$S_A=10+6(3)=\mathbf{28},\quad S_B=15+6(1)=\mathbf{21},\quad S_C=3+2=\mathbf{5}.$$
+::::
+
+## Section B
+
+**Q3 (a).** Differentiate PPS and $\pi$PS schemes; the Midzuno–Sen scheme, its selection probability, and unbiasedness of the ratio estimator under it. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**PPS** selects units with probability proportional to size at each draw; **$\pi$PS** fixes the *inclusion* probabilities $\pi_i\propto X_i$. **Midzuno–Sen:** select the first unit with PPS ($p_i=X_i/X$) and the remaining $n-1$ by SRSWOR from the rest; then
+$$P(s)=\frac{\sum_{i\in s}p_i}{\binom{N-1}{n-1}},$$
+which makes $\pi_i=\dfrac{n-1}{N-1}+\dfrac{N-n}{N-1}p_i$ and, crucially, $P(s)\propto\sum_{i\in s}x_i$. Because the probability of a sample is proportional to its $x$-total, the usual **ratio estimator $\hat Y_R=\dfrac{\bar y}{\bar x}\bar X$ is exactly unbiased** under this scheme.
+::::
+
+* * *
+
+**Q3 (b).** How does cluster sampling differ from SRS? For $n$ clusters of size $M$ by SRSWOR, obtain the BLUE of the per-unit mean and show its variance is $\dfrac{N-n}{Nn}\cdot\dfrac{S^2}{M}\{1+(M-1)\rho\}$. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+In **cluster sampling** the sampling unit is a group of elements (all enumerated), whereas SRS samples elements individually. The unbiased per-unit estimator is the mean of the sampled cluster means $\bar{\bar y}=\frac1n\sum_{i\in s}\bar y_i$. Writing the between-cluster variance via the intraclass correlation $\rho$,
+$$V(\bar{\bar y})=\frac{N-n}{Nn}S_b^2,\quad S_b^2=\frac{S^2}{M}\{1+(M-1)\rho\}\ \Rightarrow\ V(\bar{\bar y})=\frac{N-n}{Nn}\cdot\frac{S^2}{M}\{1+(M-1)\rho\}.$$
+Positive $\rho$ (homogeneous clusters) inflates the variance relative to an element sample.
+::::
+
+* * *
+
+**Q3 (c).** The Horvitz–Thompson estimator, the Yates–Grundy variance and its unbiased estimator; show the latter is non-negative under Midzuno–Sen. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\hat Y_{HT}=\sum_{i\in s}\dfrac{y_i}{\pi_i}$ (unbiased for the total). **Yates–Grundy variance:**
+$$V(\hat Y_{HT})=\sum_{i<j}(\pi_i\pi_j-\pi_{ij})\Big(\frac{y_i}{\pi_i}-\frac{y_j}{\pi_j}\Big)^2,$$
+with unbiased estimator $\widehat V=\sum_{i<j\in s}\dfrac{\pi_i\pi_j-\pi_{ij}}{\pi_{ij}}\Big(\dfrac{y_i}{\pi_i}-\dfrac{y_j}{\pi_j}\Big)^2$. Under the **Midzuno–Sen** scheme $\pi_i\pi_j\ge\pi_{ij}$ for every pair (the Yates–Grundy condition holds), so each term is $\ge0$ and $\widehat V$ is **never negative**.
+::::
+
+* * *
+
+**Q4 (a).** Multicollinearity — meaning, consequences, and indicators. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Multicollinearity** is a near-linear dependence among regressors. **Consequences:** $(X'X)$ is near-singular, so OLS variances are large, estimates are unstable and sign-sensitive, and individual $t$'s are insignificant though $R^2$ is high. **Indicators:** high pairwise correlations, large Variance Inflation Factors $\text{VIF}_j=1/(1-R_j^2)$, small eigenvalues / large condition number of $X'X$, and significant $F$ with insignificant $t$'s.
+::::
+
+* * *
+
+**Q4 (b).** Define the ridge estimator; obtain its MSE; derive the range of the ridge parameter for which it dominates OLS under MSE. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Ridge: $\hat\beta_R=(X'X+kI)^{-1}X'y$ ($k>0$). Its MSE (total) is
+$$\mathrm{MSE}(\hat\beta_R)=\sigma^2\sum_j\frac{\lambda_j}{(\lambda_j+k)^2}+k^2\beta'(X'X+kI)^{-2}\beta,$$
+(variance $+$ squared bias), where $\lambda_j$ are eigenvalues of $X'X$. There exists $k>0$ (in particular for $0<k<\dfrac{2\sigma^2}{\beta_{\max}^2}$, Hoerl–Kennard) for which $\mathrm{MSE}(\hat\beta_R)<\mathrm{MSE}(\hat\beta_{OLS})$ — ridge trades a little bias for a large variance reduction and dominates OLS over that interval.
+::::
+
+* * *
+
+**Q4 (c).** Heteroscedastic regression $D(\varepsilon)=\sigma^2 V$; estimation when (i) $V$ fully known, (ii) $V$ partially known. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**(i) $V$ known:** use **generalized least squares** $\hat\beta_{GLS}=(X'V^{-1}X)^{-1}X'V^{-1}y$ — BLUE, equivalently OLS on the transformed data $V^{-1/2}y$ on $V^{-1/2}X$. **(ii) $V$ partially known** (e.g. $\mathrm{Var}(\varepsilon_i)=\sigma^2 z_i$ with $z_i$ observed, or $\propto x_i^2$): use **feasible/weighted least squares** with weights $1/\hat v_i$, estimating the variance structure first (Glejser/Breusch–Pagan auxiliary regression), then iterating FGLS.
+::::
+
+* * *
+
+**Q5 (a) (i).** With $L(p),P(p),L(q),P(q)$ the Laspeyres/Paasche price and quantity indices, show any three determine the fourth. *(part of 10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+By the **factor-reversal–type identity**, the product of a price index and the corresponding quantity index equals the value ratio $V=\dfrac{\sum p_1q_1}{\sum p_0q_0}$:
+$$L(p)\,P(q)=\frac{\sum p_1q_0}{\sum p_0q_0}\cdot\frac{\sum q_1p_1}{\sum q_0p_1}=V=P(p)\,L(q).$$
+Hence $L(p)P(q)=P(p)L(q)=V$, so knowing any three of $\{L(p),P(p),L(q),P(q)\}$ (with $V$ computable) determines the fourth.
+::::
+
+* * *
+
+**Q5 (a) (ii).** Bowley's index $x$ and Fisher's index $y$; show $L=x+\sqrt{x^2-y^2}$, $P=x-\sqrt{x^2-y^2}$ (or vice versa). *(part of 10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Bowley's index is the arithmetic mean $x=\dfrac{L+P}2$ and Fisher's is the geometric mean $y=\sqrt{LP}$. Then $L,P$ are the roots of $t^2-2xt+y^2=0$:
+$$t=x\pm\sqrt{x^2-y^2}\ \Rightarrow\ L=x+\sqrt{x^2-y^2},\ P=x-\sqrt{x^2-y^2}$$
+(and the other assignment if $P>L$). Since $L\ge P$ usually, $L$ takes the $+$ root.
+::::
+
+* * *
+
+**Q5 (b).** Advantages/disadvantages of fixed-base and chain-base indices; points in selecting a base period. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Fixed base:** simple, directly comparable across periods, but the base becomes outdated and distant comparisons lose meaning; cannot easily add/drop items. **Chain base:** flexible (items and weights revised each period), good for long/dynamic series, but not transitive and prone to cumulative drift; more computation. **Base-period selection:** choose a **normal** year (no abnormal prices, wars, disasters), not too distant, with reliable data, and revise periodically.
+::::
+
+* * *
+
+**Q5 (c).** Show $r(h)=\{1,\rho,0\}$ for $h=0,\pm1$, else is an autocovariance (correlation) function iff $|\rho|<\tfrac12$. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+$r(h)$ is a valid autocorrelation function iff its spectral density is non-negative:
+$$f(\omega)=\frac1{2\pi}\sum_h r(h)e^{-ih\omega}=\frac1{2\pi}(1+2\rho\cos\omega)\ge0\quad\forall\omega.$$
+The minimum over $\omega$ is at $\cos\omega=\mp1$, giving $1-2|\rho|\ge0$, i.e. $|\rho|\le\tfrac12$ (strictly $<\tfrac12$ for a non-degenerate MA(1), which this is).
+::::
+
+* * *
+
+**Q6 (a) (i).** Optimum allocation of $n_i$ under a fixed total cost. *(part of 15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Minimise $V(\bar y_{st})=\sum\dfrac{W_h^2S_h^2}{n_h}$ subject to $C=c_0+\sum c_hn_h$. Lagrange gives
+$$n_h\propto\frac{W_hS_h}{\sqrt{c_h}},\qquad n_h=(C-c_0)\frac{W_hS_h/\sqrt{c_h}}{\sum_k W_kS_k\sqrt{c_k}}$$
+— the optimum (cost) allocation; with equal costs it reduces to Neyman allocation $n_h\propto W_hS_h$.
+::::
+
+* * *
+
+**Q6 (a) (ii).** Size ratio of two strata $=11$, SD ratio $=9$. The general sample-size ratio is $n_1/n_2$ and the Neyman ratio $n_1'/n_2'$; the ratio of these two ratios is 2. Compare the precisions (WR within strata). *(part of 15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Neyman: $\dfrac{n_1'}{n_2'}=\dfrac{W_1S_1}{W_2S_2}=11\times9=\mathbf{99}$. The general allocation has $\dfrac{n_1}{n_2}=2\times99=\mathbf{198}$. Computing $V(\bar y_{st})=\sum\dfrac{W_h^2S_h^2}{n_h}$ for the two (total $n$ fixed): the **Neyman allocation is more precise** ($V_{\text{Neyman}}\approx0.995\,V_{\text{general}}$) — as it must be, since Neyman minimises the variance; the general allocation's excess variance here is only about $0.5\%$.
+::::
+
+* * *
+
+**Q6 (b).** Define SRSWR/SRSWOR; show $\pi_i=n/N$, $\pi_{ij}=\dfrac{n(n-1)}{N(N-1)}$. 150 boys from 6505 showed 31 deficient — estimate the proportion and its SE. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Inclusion probabilities:** $\pi_i=P(i\in s)=\dfrac{\binom{N-1}{n-1}}{\binom Nn}=\dfrac nN$; $\pi_{ij}=\dfrac{\binom{N-2}{n-2}}{\binom Nn}=\dfrac{n(n-1)}{N(N-1)}$.
+**Estimate:** $\hat p=\dfrac{31}{150}=\mathbf{0.2067}$; with finite-population correction,
+$$\text{SE}(\hat p)=\sqrt{\frac{\hat p(1-\hat p)}{n-1}\cdot\frac{N-n}{N}}=\sqrt{\frac{0.2067(0.7933)}{149}\cdot\frac{6355}{6505}}=\mathbf{0.0328}.$$
+::::
+
+* * *
+
+**Q6 (c).** Why is systematic sampling widely used? Show it is more precise than SRS when the within-sample variance exceeds the population variance; effect of positive intraclass correlation. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**Use:** easy to draw and spread evenly over an ordered population (good against trends), needs no full frame. With $N=nk$, $V(\bar y_{sy})=\dfrac{S^2}{n}\{1+(n-1)\rho_{wsy}\}$ where $\rho_{wsy}$ is the within-systematic-sample correlation. Comparing with $V_{SRS}=\dfrac{S^2}{n}\cdot\dfrac{N-1}{N}\approx\dfrac{S^2}{n}$: systematic sampling is **more precise** exactly when the within-sample mean square $S_{wsy}^2$ **exceeds** the overall $S^2$ (equivalently $\rho_{wsy}<0$). A **positive** intraclass correlation among units of the same systematic sample makes it **less precise** than SRS.
+::::
+
+* * *
+
+**Q7 (a).** Define the instrumental-variable estimator; estimate the coefficient in a first-order autocorrelated model with lagged endogenous $Y_{t-1}$. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+With a regressor correlated with the error ($Y_{t-1}$ with autocorrelated $u_t$), OLS is inconsistent. Choosing an instrument $Z$ (correlated with $Y_{t-1}$, uncorrelated with $u_t$ — e.g. $X_{t-1}$ or a further lag), the **IV estimator** is
+$$\hat\beta_{IV}=(Z'X)^{-1}Z'y,$$
+consistent and asymptotically normal. For $y_t=\beta y_{t-1}+u_t$, $u_t=\rho u_{t-1}+\varepsilon_t$, use $y_{t-2}$ (or $x_{t-1}$) as the instrument: $\hat\beta_{IV}=\dfrac{\sum z_t y_t}{\sum z_t y_{t-1}}$.
+::::
+
+* * *
+
+**Q7 (b).** Derive the rank condition for identification with zero restrictions on the structural parameters. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+Write the system $YB+X\Gamma=U$ ($G$ equations). For a given equation with exclusion (zero) restrictions, collect the columns of $[B\ \Gamma]$ corresponding to the variables **excluded** from that equation but appearing elsewhere, forming a submatrix $A^*$. The equation is **identified iff** $\mathrm{rank}(A^*)=G-1$ (the rank condition); if the rank is $<G-1$ the equation is under-identified. This is necessary and sufficient, the order condition $K-k\ge g-1$ being only necessary.
+::::
+
+* * *
+
+**Q7 (c).** Describe 2SLS; show it coincides with ILS when the equation is exactly identified. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+**2SLS:** regress each endogenous regressor on all predetermined variables (stage 1) to get fitted $\hat Y$; regress the dependent variable on $\hat Y$ and included predetermined variables (stage 2): $\hat\beta=(\hat X'\hat X)^{-1}\hat X'y$. **ILS:** estimate the reduced form by OLS and solve for structural parameters. When the equation is **exactly identified**, the reduced-form-to-structural map is one-to-one, the instrument set is exactly determined, and both methods solve the same equations — so **2SLS = ILS** (both equal the IV estimator using all predetermined variables).
+::::
+
+* * *
+
+**Q8 (a).** For an MA process with weights $\{a_1,\dots,a_m\}$ of iid $N(0,\sigma^2)$ components, obtain the correlogram; its form when the weights are equal and sum to 1. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+For $X_t=\sum_{j} a_j e_{t-j}$, $\gamma_k=\sigma^2\sum_j a_j a_{j+k}$ (zero for $|k|\ge m$), so
+$$\rho_k=\frac{\sum_j a_j a_{j+k}}{\sum_j a_j^2}\ (|k|<m),\quad\rho_k=0\ (|k|\ge m).$$
+With equal weights $a_j=\tfrac1m$ (sum 1): $\gamma_k=\dfrac{\sigma^2}{m^2}(m-|k|)$, so $\rho_k=1-\dfrac{|k|}{m}$ for $|k|<m$ — a **linearly decaying (triangular)** correlogram.
+::::
+
+* * *
+
+**Q8 (b).** Show that for a real process the spectrum can be written $h(\omega)=\dfrac{\sigma_X^2}{2\pi}+\dfrac1\pi\sum_{t=1}^\infty k(t)\cos(\omega t)$. *(10 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+The spectral density is $h(\omega)=\dfrac1{2\pi}\sum_{t=-\infty}^\infty k(t)e^{-i\omega t}$. For a real stationary process $k(-t)=k(t)$, so
+$$h(\omega)=\frac1{2\pi}\Big[k(0)+\sum_{t=1}^\infty k(t)(e^{-i\omega t}+e^{i\omega t})\Big]=\frac{k(0)}{2\pi}+\frac1\pi\sum_{t=1}^\infty k(t)\cos(\omega t),$$
+and $k(0)=\sigma_X^2$ gives the stated form.
+::::
+
+* * *
+
+**Q8 (c).** Splice the base-2001 series to the base-2003 series and shift the base to 2004. *(15 marks)*
+
+:::: {.callout-note collapse="true" title="Solution"}
+First convert the base-2001 figures to base 2003 by multiplying by $\dfrac{100}{118.75}$: $2001\to84.21,\ 2002\to105.26$. The combined base-2003 series is $84.21,105.26,100,115,124.2,130.41$ for 2001–2006. **Shifting the base to 2004** (divide by $115$, $\times100$):
+
+| Year | 2001 | 2002 | 2003 | 2004 | 2005 | 2006 |
+|---|---|---|---|---|---|---|
+| Index (2004=100) | **73.23** | **91.53** | **86.96** | **100** | **108.0** | **113.4** |
+::::
