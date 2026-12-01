@@ -1,0 +1,713 @@
+# ISS 2017 (Paper I) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+Objective paper (Test Booklet Series A), 80 items. Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `pratheesh.pg@kau.in`.
+:::
+
+**1.** Leela answers MCQs each having 5 possible answers; she knows an answer with probability $0.75$, and if she does not know she guesses correctly with probability $\tfrac15$. The probability that she **knew** the answer, given that she answered correctly, is
+
+(a) $0.25$ (b) $0.80$ (c) $0.90$ (d) $0.94$
+
+:::: {.callout-note collapse="true" title="Solution"}
+By Bayes' theorem,
+$$P(\text{knows}\mid\text{correct})=\frac{0.75}{0.75+0.25\times\tfrac15}=\frac{0.75}{0.75+0.05}=\frac{0.75}{0.80}=0.9375\approx0.94.$$
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**2.** In Bernoulli trials with success probability $\tfrac13$, let $X$ be the length of the run (of successes or of failures) starting with the first trial. Then $E(X)=$
+
+(a) $2$ (b) $2.5$ (c) $3$ (d) $3.5$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Given the first trial is a success ($p=\tfrac13$), the run length is geometric with $E=\tfrac1{q}=\tfrac1{2/3}=1.5$; given the first is a failure ($q=\tfrac23$), $E=\tfrac1{p}=3$. Hence
+$$E(X)=p\cdot\tfrac1q+q\cdot\tfrac1p=\tfrac13(1.5)+\tfrac23(3)=0.5+2=2.5.$$
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**3.** $P(\text{death by heart failure})=0.45$, $P(\text{death by cancer})=0.22$. Statements: (1) $P(\text{heart failure or cancer})=0.67$; (2) $P(\text{some other cause})=0.55$. Which is/are correct?
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+The two causes are mutually exclusive, so $P(\text{HF or cancer})=0.45+0.22=0.67$ — statement 1 is correct. Then $P(\text{other})=1-0.67=0.33\ne0.55$ — statement 2 is wrong.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**4.** $X\sim U(0,1)$. Assertions: (1) $P(X\ge0.27)=0.73$; (2) $P(0.27<X<1.27)=0.73$. Which is/are correct?
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(X\ge0.27)=1-0.27=0.73$ (1 correct). Since $X\le1$, $P(0.27<X<1.27)=P(0.27<X<1)=0.73$ (2 correct).
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**5.** $X$ (calls in business hours) and $Y$ (calls outside) are independent Poisson with means $\lambda_1\ne\lambda_2$. The conditional distribution of $X$ given $X+Y$ is
+
+(a) Binomial (b) Poisson (c) Discrete Uniform (d) Negative Binomial
+
+:::: {.callout-note collapse="true" title="Solution"}
+For independent Poissons, $X\mid X+Y=n\sim\text{Binomial}\!\left(n,\dfrac{\lambda_1}{\lambda_1+\lambda_2}\right)$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**6.** Events with $P(A)=\tfrac14$, $P(B)=\tfrac13$, $P(A\cap B)=\tfrac1{12}$. Statements: (1) $P(A\cap\bar B)=\tfrac14$; (2) $P(\bar A\cap\bar B)=\tfrac12$; (3) $P(B\mid\bar A)=\tfrac13$. Which are correct?
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Since $P(A\cap B)=\tfrac1{12}=P(A)P(B)$, $A$ and $B$ are **independent**. Then $P(A\cap\bar B)=P(A)-P(A\cap B)=\tfrac14-\tfrac1{12}=\tfrac16$ (so 1 is wrong); $P(\bar A\cap\bar B)=1-(\tfrac14+\tfrac13-\tfrac1{12})=1-\tfrac12=\tfrac12$ (2 correct); $P(B\mid\bar A)=P(B)=\tfrac13$ (3 correct).
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**7.** A fair six-sided die is tossed: if the face is $6$ the player wins ₹36, otherwise loses ₹$k^2$ where $k$ is the face shown ($k=1,2,3,4,5$). The player's expected winning is
+
+(a) $\tfrac{19}{6}$ (b) $-\tfrac{19}{6}$ (c) $\tfrac{36}{6}$ (d) $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$$E=\tfrac16(36)+\tfrac16\sum_{k=1}^{5}(-k^2)=\tfrac16\big[36-(1+4+9+16+25)\big]=\tfrac16(36-55)=-\tfrac{19}{6}.$$
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**8.** Ten bulbs with independent exponential lifetimes (same mean) are used one at a time, each replaced on failure. The distribution of the total duration is
+
+(a) Exponential (b) Normal (c) Beta (d) Gamma
+
+:::: {.callout-note collapse="true" title="Solution"}
+A sum of $10$ i.i.d. exponential$(\lambda)$ variables is Gamma$(10,\lambda)$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**9.** $f(x)=y_0\,x(2-x)$ for $0\le x\le2$ (and $0$ otherwise), $y_0$ constant. Its first moment about the origin is
+
+(a) $1$ (b) $2$ (c) $3$ (d) $4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Normalising, $y_0\int_0^2(2x-x^2)\,dx=y_0\cdot\tfrac43=1\Rightarrow y_0=\tfrac34$. Mean $=y_0\int_0^2(2x^2-x^3)\,dx=\tfrac34\big[\tfrac{16}{3}-4\big]=\tfrac34\cdot\tfrac43=1$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**10.** $X,Y$ independent, each uniform on $[-1,2]$. Then $\mathrm{Var}(X+Y)=$
+
+(a) $\tfrac32$ (b) $\tfrac52$ (c) $4$ (d) $6$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For $U[-1,2]$, $\mathrm{Var}=\dfrac{(2-(-1))^2}{12}=\dfrac9{12}=\dfrac34$. By independence $\mathrm{Var}(X+Y)=2\times\tfrac34=\tfrac32$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**11.** Marks $X,Y,Z$ (Physics, Maths, Statistics) are independent normal with means $50,52,48$ and SDs $15,12,16$. The distribution of $X+Y+Z$ is
+
+(a) $N(350,53)$ (b) $N(55,350)$ (c) $N(150,625)$ (d) $N(625,150)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Mean $=50+52+48=150$; variance $=15^2+12^2+16^2=225+144+256=625$. So $X+Y+Z\sim N(150,625)$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**12.** A drunkard steps forward with probability $p$ and backward with probability $q$ ($p+q=1$). After $11$ steps, the probability that he is one step from the start is
+
+(a) $p^6+q^6$ (b) $2(p^6+q^6)$ (c) $462\,p^6q^5$ (d) $462\,(pq)^5$
+
+:::: {.callout-note collapse="true" title="Solution"}
+One step away needs $6$ forward/$5$ back or $5$ forward/$6$ back:
+$$\binom{11}{6}p^6q^5+\binom{11}{5}p^5q^6=462\,p^5q^5(p+q)=462\,(pq)^5.$$
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**13.** For independent Poisson $X_1,\dots,X_n$ with parameters $\lambda_1,\dots,\lambda_n$ and $S_n=\sum X_i$: **Statement I:** $S_n\sim$ Poisson$\big(\sum\lambda_j\big)$. **Statement II:** the mgf of $S_n$ is $e^{\sum\lambda_i(e^t-1)}$. Which is correct?
+
+(a) Both true and II is the correct explanation of I (b) Both true, II not the explanation (c) I true, II false (d) I false, II true
+
+:::: {.callout-note collapse="true" title="Solution"}
+The mgf of $S_n$ is the product $\prod e^{\lambda_i(e^t-1)}=e^{\sum\lambda_i(e^t-1)}$, which is the mgf of Poisson$\big(\sum\lambda_i\big)$ — so both are true and II (the mgf) is exactly what establishes I.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**14.** If $F(x)=\sin x$ for $0<x<\tfrac\pi2$ is a distribution function, the density at $x=\tfrac\pi6$ is
+
+(a) $\tfrac12$ (b) $\tfrac{\sqrt3}{2}$ (c) $\tfrac1{\sqrt2}$ (d) $\tfrac13$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f(x)=F'(x)=\cos x$, so $f(\tfrac\pi6)=\cos\tfrac\pi6=\tfrac{\sqrt3}{2}$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**15.** $X,Y$ i.i.d. $N(0,\sigma^2)$. Which are correct? (1) $\tfrac{X^2+Y^2}{\sigma^2}\sim\chi^2_2$; (2) $X/Y\sim$ standard Cauchy; (3) $\tfrac{(X+Y)^2}{\sigma^2}\sim\chi^2_2$; (4) $X-Y$ and $X+Y$ are independent.
+
+(a) 1 and 2 only (b) 2, 3 and 4 only (c) 1, 2 and 4 only (d) 1 and 4 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) sum of two squared standard normals $\Rightarrow\chi^2_2$ ✓. (2) ratio of independent $N(0,\sigma^2)$ is standard Cauchy ✓. (3) $X+Y\sim N(0,2\sigma^2)$, so $(X+Y)^2/\sigma^2=2\chi^2_1\ne\chi^2_2$ ✗. (4) jointly normal and $\mathrm{Cov}(X+Y,X-Y)=\sigma^2-\sigma^2=0\Rightarrow$ independent ✓.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**16.** A '+' sign is written on a slate, passed through B, C, D in succession; each independently flips the sign (to '−') with probability $\tfrac23$. The probability the referee finally sees '+' is
+
+(a) $\tfrac{13}{27}$ (b) $\tfrac{7}{27}$ (c) $\tfrac{10}{27}$ (d) $\tfrac4{27}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The sign stays '+' iff an **even** number of the three flip: $P=\big(\tfrac13\big)^3+\binom32\big(\tfrac23\big)^2\big(\tfrac13\big)=\tfrac1{27}+\tfrac{12}{27}=\tfrac{13}{27}.$
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**17.** $P(X=0)=1-\tfrac1{k^2}$, $P(X=\pm1)=\tfrac1{2k^2}$ ($k>1$). Which is correct?
+
+(a) $P(|X|\ge k\sigma)<\tfrac1{k^2}$ (b) $P(|X|\ge k\sigma)=\tfrac1{k^2}$ (c) $P(|X|\ge k\sigma)>\tfrac1{k^2}$ (d) $P(|X-1|\ge k\sigma)=\tfrac1{k^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X)=0$, $\sigma^2=E(X^2)=\tfrac1{k^2}$, so $\sigma=\tfrac1k$ and $k\sigma=1$. Then $P(|X|\ge1)=P(X=\pm1)=\tfrac1{k^2}$ — the Chebyshev bound is attained with equality.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**18.** $\{X_k\}$ independent with $P(X_k=\pm2^k)=2^{-(2k+1)}$, $P(X_k=0)=1-2^{-2k}$. Which are **not** correct? (1) WLLN holds since $E(X_k)=0$ and $\lim B_n/n^2=0$ with $B_n=\mathrm{Var}(\sum X_i)$; (2) WLLN holds by Khinchin's theorem since $E(X_k)$ is finite; (3) WLLN holds since the $X_k$ are identically distributed.
+
+(a) 2 and 3 only (b) 1 and 2 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X_k)=0$ and $\mathrm{Var}(X_k)=2^{2k}\cdot2^{-2k}=1$, so $B_n=n$ and $B_n/n^2\to0$: Markov's condition gives the WLLN — statement 1 is **correct**. The $X_k$ are **not** identically distributed, so Khinchin's theorem does not apply (2 wrong) and statement 3 is false (3 wrong).
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**19.** Which condition is sufficient for $\mathrm{Var}(X-Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)$?
+
+(a) $X,Y$ statistically independent (b) $X,Y$ identically distributed (c) $X=Y$ (d) For any $X$ and $Y$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Var}(X-Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)-2\,\mathrm{Cov}(X,Y)$; the equality needs $\mathrm{Cov}(X,Y)=0$, for which independence is sufficient.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**20.** $U,V$ independent $U(0,1)$. The distribution of $\max(U,V)$ is
+
+(a) Beta$(1,1)$ (b) Beta$(2,2)$ (c) Beta$(1,2)$ (d) Beta$(2,1)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(\max\le t)=t^2$, density $2t$ on $(0,1)$ — this is Beta$(2,1)$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+::: {.callout-tip appearance="simple" icon="false"}
+**Items 21–23** refer to the "marks more than" distribution of 500 candidates: $(0,500),(10,460),(20,400),(30,200),(40,100),(50,30)$ — giving class frequencies $40,60,200,100,70,30$ for $0$–$10,\dots,50$–$60$.
+:::
+
+**21.** If $60\%$ of candidates pass, the minimum marks of a pass candidate is
+
+(a) $20$ (b) $25$ (c) $30$ (d) $35$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$60\%$ pass $\Rightarrow$ the top $300$ pass, i.e. the mark above which $300$ lie. Since "more than $20$" $=400$ and "more than $30$" $=200$, interpolate: $20+\dfrac{400-300}{400-200}\times10=25$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**22.** The semi-interquartile range (quartile deviation) is
+
+(a) $4.25$ (b) $8.125$ (c) $16.25$ (d) $32.5$
+
+:::: {.callout-note collapse="true" title="Solution"}
+"Less than" cumulatives: $40,100,300,400,470,500$. $Q_1$ at $125$: $20+\tfrac{125-100}{200}\times10=21.25$; $Q_3$ at $375$: $30+\tfrac{375-300}{100}\times10=37.5$. $QD=\tfrac{37.5-21.25}{2}=8.125$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**23.** The mode of the distribution is
+
+(a) $23.13$ (b) $24.43$ (c) $25.83$ (d) $26.13$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Modal class $20$–$30$ ($f=200$, $f_0=60$, $f_2=100$): $20+\dfrac{200-60}{2(200)-60-100}\times10=20+\tfrac{140}{240}\times10=25.83$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**24.** In $2n$ observations, half equal $k$ and half equal $-k$. If the SD is $2$, then $|k|$ equals
+
+(a) $\sqrt2$ (b) $2$ (c) $\sqrt{\tfrac2n}$ (d) $\tfrac1n$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Mean $=0$; variance $=\tfrac1{2n}(n k^2+n k^2)=k^2$, so SD $=|k|=2$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**25.** If $\sigma_x^2,\sigma_y^2,\sigma_{x-y}^2$ are the variances of $X,Y,X-Y$, the correlation between $X$ and $Y$ is
+
+(a) $\dfrac{\sigma_x^2+\sigma_y^2-\sigma_{x+y}^2}{2\sigma_x\sigma_y}$ (b) $\dfrac{\sigma_x^2+\sigma_y^2-\sigma_{x-y}^2}{2\sigma_x\sigma_y}$ (c) $\dfrac{\sigma_x^2+\sigma_y^2}{2\sigma_x\sigma_y}$ (d) $\dfrac{\sigma_x^2-\sigma_y^2}{2\sigma_x\sigma_y}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sigma_{x-y}^2=\sigma_x^2+\sigma_y^2-2\rho\sigma_x\sigma_y\Rightarrow\rho=\dfrac{\sigma_x^2+\sigma_y^2-\sigma_{x-y}^2}{2\sigma_x\sigma_y}$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**26.** For $10$ observations the first two moments about the origin are $3$ and $46$; later the value $12$ was found wrongly written as $22$. The corrected mean and variance are
+
+(a) $2,12$ (b) $2,8$ (c) $4,12$ (d) $4,8$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sum x=30,\ \sum x^2=460$. Correct: $\sum x=30-22+12=20\Rightarrow\bar x=2$; $\sum x^2=460-484+144=120\Rightarrow\mu_2'=12$, variance $=12-2^2=8$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**27.** $x_1,x_2$ are two independent observations from normal $P_1$ and $y_1,y_2$ from a second normal $P_2$. For $Z=\dfrac{(x_1-x_2)^2}{(y_1-y_2)^2}$ to follow $F_{1,1}$, which must hold?
+
+(a) $P_1{\sim}N(\mu_1,\sigma_1^2),P_2{\sim}N(\mu_1,\sigma_2^2)$ (b) $P_1{\sim}N(0,\sigma_1^2),P_2{\sim}N(\mu_1,\sigma_2^2)$ (c) $P_1{\sim}N(\mu_1,\sigma_1^2),P_2{\sim}N(\mu_2,\sigma_2^2)$ (d) $P_1{\sim}N(\mu,\sigma^2),P_2{\sim}N(\mu_2,\sigma^2)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$x_1-x_2\sim N(0,2\sigma_1^2)$ and $y_1-y_2\sim N(0,2\sigma_2^2)$ (means cancel automatically). Then $Z=\dfrac{\chi^2_1\cdot2\sigma_1^2}{\chi^2_1\cdot2\sigma_2^2}=\dfrac{\sigma_1^2}{\sigma_2^2}F_{1,1}$, which is $F_{1,1}$ only when $\sigma_1^2=\sigma_2^2$ — i.e. equal variances (means free).
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**28.** The probability that the sample median of a random sample of size $3$ from $f(x)=2x\ (0<x<1)$ exceeds $\tfrac12$ is
+
+(a) $\tfrac{13}{32}$ (b) $\tfrac{17}{32}$ (c) $\tfrac{27}{32}$ (d) $\tfrac{29}{32}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(X>\tfrac12)=1-\int_0^{1/2}2x\,dx=1-\tfrac14=\tfrac34$. The median (middle of 3) exceeds $\tfrac12$ iff at least $2$ of $3$ do: $\binom32(\tfrac34)^2(\tfrac14)+(\tfrac34)^3=\tfrac{27}{64}+\tfrac{27}{64}=\tfrac{27}{32}$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**29.** Statements: (1) if $F(n_1,n_2)$ is an $F$ variate then $F(n_2,n_1)\sim\tfrac1{F(n_1,n_2)}$; (2) in $F(n_1,n_2)$, as $n_2\to\infty$, $n_1F\to\chi^2_{n_1}$; (3) if $t\sim t_n$ then $t^2\sim F_{1,n}$. Which are correct?
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three are standard properties of the $F$ distribution (reciprocal, large-denominator-df limit, and $t^2=F_{1,n}$).
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**30.** $X$ has density $f(x)=\dfrac{3x^2}{\theta^3}$, $0\le x\le\theta$. The ratio of the mode to the median is
+
+(a) $2^{-1/3}$ (b) $2^{1/3}$ (c) $\dfrac{\theta}{2^{1/3}}$ (d) $\theta$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f$ increases on $[0,\theta]$, so mode $=\theta$. Median: $\dfrac{m^3}{\theta^3}=\tfrac12\Rightarrow m=\theta\,2^{-1/3}$. Ratio $=\theta/(\theta\,2^{-1/3})=2^{1/3}$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**31.** Statements on the use of the $F$-distribution: (1) equality of variances of two normal populations; (2) equality of variances of several normal populations; (3) equality of means of several normal populations with identical variance; (4) independence of two attributes in a contingency table. Which are correct?
+
+(a) 1 and 3 only (b) 2 and 3 only (c) 1 and 4 only (d) 1, 3 and 4 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+$F$ tests two variances (1 ✓) and, via ANOVA, equality of several means (3 ✓). Equality of several variances uses Bartlett's test, not $F$ (2 ✗); contingency-table independence uses $\chi^2$ (4 ✗).
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**32.** Four fitted models with residual sums of squares $\sum(Y_i-\hat Y_i)^2=19.37,5.73,4.81,11.68$ for $M_1{:}\,Y=3.77+0.92X$, $M_2{:}\,Y=1.21+0.40X+0.04X^2$, $M_3{:}\,Y=2.58X^{0.5}$, $M_4{:}\,Y=2.64e^{0.0626X}$. The best estimate of $Y$ at $X=16$ is
+
+(a) $18.49$ (b) $17.85$ (c) $10.32$ (d) $7.18$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Smallest residual SS is $M_3$ ($4.81$). $M_3$ at $X=16$: $2.58\sqrt{16}=2.58\times4=10.32$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**33.** $X_1,X_2,X_3,X_4$ are uncorrelated, each with variance $\sigma^2$. The correlation between $U=X_1+X_2+X_3$ and $V=X_1+X_2+X_4$ is
+
+(a) $0$ (b) $\tfrac13$ (c) $\tfrac23$ (d) $1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Cov}(U,V)=\mathrm{Var}(X_1)+\mathrm{Var}(X_2)=2\sigma^2$; $\mathrm{Var}(U)=\mathrm{Var}(V)=3\sigma^2$. So $\rho=\dfrac{2\sigma^2}{3\sigma^2}=\tfrac23$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**34.** $X,Y$ and $Z=X+2Y$ with $\mathrm{Var}(X)=4$, $\mathrm{Var}(Y)=3$, $\mathrm{Var}(Z)=4$. Statements: (1) $\mathrm{Cov}(X,Y)=-3$; (2) $\rho_{XY}=-\tfrac{\sqrt3}{2}$; (3) $b_{YX}=-\tfrac34$; (4) $\mathrm{Cov}(X,Z)=-2$. Which are correct?
+
+(a) 1, 2 and 3 only (b) 1, 3 and 4 only (c) 2 and 4 only (d) 1, 2, 3 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Var}(Z)=\mathrm{Var}(X)+4\mathrm{Var}(Y)+4\mathrm{Cov}(X,Y)=16+4\mathrm{Cov}(X,Y)=4\Rightarrow\mathrm{Cov}(X,Y)=-3$ (1 ✓). $\rho=\dfrac{-3}{\sqrt4\sqrt3}=-\tfrac{\sqrt3}{2}$ (2 ✓); $b_{YX}=\dfrac{-3}{4}$ (3 ✓); $\mathrm{Cov}(X,Z)=\mathrm{Var}(X)+2\mathrm{Cov}(X,Y)=4-6=-2$ (4 ✓).
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**35.** $X$ standard normal; $Y,Z$ independent $\chi^2$ with $n_1,n_2$ df. Statements: (1) $X^2\sim\chi^2_1$; (2) $\dfrac{X}{\sqrt{Y/n_1}}\sim t_{n_1}$; (3) $\dfrac{Y/n_1}{Z/n_2}\sim F_{n_1,n_2}$; (4) $Y+Z\sim$ Cauchy. Which are correct?
+
+(a) 1, 2 and 3 only (b) 2, 3 and 4 only (c) 1 and 4 only (d) 1, 2, 3 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1)–(3) are the defining constructions of $\chi^2$, $t$ and $F$. $Y+Z\sim\chi^2_{n_1+n_2}$, not Cauchy, so (4) is false.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**36.** $X\sim F(6,6)$. Statements: (1) mean $>1$; (2) median $=1$; (3) mode lies between $0$ and $1$. Which are correct?
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Mean $=\dfrac{n}{n-2}=\dfrac64=1.5>1$ (1 ✓). For $F(n,n)$, $X$ and $1/X$ are identically distributed, so median $=1$ (2 ✓). Mode $=\dfrac{m-2}{m}\cdot\dfrac{n}{n+2}=\dfrac46\cdot\dfrac68=\dfrac12\in(0,1)$ (3 ✓).
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**37.** Factory A: $50$ workers, mean wage ₹186, variance $81$. Factory B: $60$ workers, mean ₹175, variance $100$. The combined variance is
+
+(a) $101.36$ (b) $111.36$ (c) $121.36$ (d) $131.36$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Combined mean $=\dfrac{50(186)+60(175)}{110}=180$; deviations $d_A=6,d_B=-5$. Combined variance $=\dfrac{50(81+36)+60(100+25)}{110}=\dfrac{5850+7500}{110}=121.36$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**38.** The chi-square test can be applied to test: (1) goodness of fit; (2) equality of two population variances; (3) independence of attributes. Which are correct?
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\chi^2$ handles goodness of fit and independence; equality of **two** variances is an $F$-test.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**39.** $f(x,y)=Ce^{-Q/2}$ with $Q=2x^2+y^2+2xy-22x-14y+65$ is a bivariate normal density. Then $\rho=\mathrm{Corr}(X,Y)$ is
+
+(a) $1$ (b) $-1$ (c) $\tfrac12$ (d) $-\tfrac1{\sqrt2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The quadratic part has matrix $\Sigma^{-1}=\begin{pmatrix}2&1\\1&1\end{pmatrix}$, so $\Sigma=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$: $\sigma_1^2=1,\sigma_2^2=2,\sigma_{12}=-1$. Hence $\rho=\dfrac{-1}{\sqrt{1\cdot2}}=-\dfrac1{\sqrt2}$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**40.** $(X,Y)\sim$ BN$\big(1,2,16,25,\tfrac34\big)$. Then $E(X\mid Y=7)$ is
+
+(a) $1$ (b) $2$ (c) $4$ (d) $\tfrac{91}{16}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(X\mid Y=y)=\mu_1+\rho\dfrac{\sigma_1}{\sigma_2}(y-\mu_2)=1+\tfrac34\cdot\tfrac45(7-2)=1+3=4.$
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**41.** The least-degree interpolating polynomial of $(0,4),(1,5),(2,8),(3,13)$ has degree
+
+(a) $4$ (b) $3$ (c) $2$ (d) $1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Second differences are constant ($2,2$), so the polynomial is quadratic ($y=x^2+4$).
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**42.** With $x_0=2,x_1=3,x_2=5$ and $f=1,2,6$, Lagrange interpolation gives $f(4)\approx$
+
+(a) $5.66$ (b) $4.66$ (c) $3.66$ (d) $2.66$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f(4)=1\cdot\tfrac{(1)(-1)}{(-1)(-3)}+2\cdot\tfrac{(2)(-1)}{(1)(-2)}+6\cdot\tfrac{(2)(1)}{(3)(2)}=-\tfrac13+2+2=3.67.$
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**43.** With increment $h$ in $x$, $\left(\dfrac{\Delta^2}{E}\right)x^2$ equals
+
+(a) $2h$ (b) $2h^2$ (c) $2h^3$ (d) None of the above
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\dfrac{\Delta^2}{E}x^2=\Delta^2E^{-1}x^2=\Delta^2(x-h)^2=2h^2$ (the second difference of a quadratic is $2h^2$, shift-invariant).
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**44.** Statements: (1) Lagrange's formula applies only when the arguments are equispaced; (2) the sum of the Lagrangian coefficients is unity. Which is/are correct?
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+Lagrange's formula works for **unequally** spaced arguments (1 false); the coefficients $L_i(x)$ always sum to $1$ (2 true).
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**45.** Statements: (1) Simpson's one-third rule follows from Romberg's method with $n=2$; (2) Weddle's rule follows from Romberg's method with $n=4$. Which is/are correct?
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+Simpson's one-third rule is the first Richardson (Romberg) extrapolation of the trapezoidal rule (1 ✓). Weddle's rule is a 6-interval Newton–Cotes rule, not obtained from Romberg with $n=4$ (2 ✗).
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**46.** For $x=0,1,2,3,4$ with $f=5,1,9,25,55$, the Newton–Gregory estimate of $f(5)$ is
+
+(a) $71$ (b) $87.5$ (c) $95$ (d) $115$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Forward differences at $x_0=0$: $\Delta=-4,\ \Delta^2=12,\ \Delta^3=-4,\ \Delta^4=10$. With $p=5$,
+$$f(5)=5+5(-4)+10(12)+10(-4)+5(10)=5-20+120-40+50=115.$$
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**47.** The function whose first difference is $9x^2+11x+5$ (interval $1$) is
+
+(a) $x^3+2x^2-x+$const (b) $2x^3-3x^2+x+$const (c) $3x^3+x^2+x+$const (d) $9x^3+20x^2+5x+$const
+
+:::: {.callout-note collapse="true" title="Solution"}
+For $f=ax^3+bx^2+cx$, $\Delta f=3ax^2+(3a+2b)x+(a+b+c)$. Matching: $3a=9,\ 3a+2b=11,\ a+b+c=5\Rightarrow a=3,b=1,c=1$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**48.** $\Delta^3[(1-x)(1-2x)(1-3x)]$ with interval $1$ equals
+
+(a) $-36$ (b) $-12$ (c) $0$ (d) $6$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The cubic has leading term $-6x^3$; $\Delta^3$ of $ax^3$ is $6a\,h^3=6(-6)(1)=-36$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**49.** The error in evaluating $\int_1^2 x^2\,dx$ by Simpson's one-third rule with four equal parts is
+
+(a) $0$ (b) $1.5$ (c) $1.52$ (d) $1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Simpson's rule is exact for polynomials up to degree $3$, so the error for $x^2$ is $0$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**50.** Statements on numerical ODE solutions: (1) Euler's method is slow for large increment and inaccurate for small increment; (2) Modified Euler's method has error of order $h^2$; (3) Picard's method is iterative. Which are correct?
+
+(a) 1 and 3 only (b) 2 and 3 only (c) 1 and 2 only (d) 3 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+Euler is inaccurate for **large** steps and slow (many steps) for **small** ones, so (1) is worded wrongly. Modified Euler is second order, global error $O(h^2)$ (2 ✓); Picard's successive approximation is iterative (3 ✓).
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
