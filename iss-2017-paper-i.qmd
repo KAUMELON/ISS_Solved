@@ -711,3 +711,421 @@ Euler is inaccurate for **large** steps and slow (many steps) for **small** ones
 ::::
 
 * * *
+
+**51.** For $x=1,2,3,4$ with $f=46,66,81,93$, Newton's backward-difference estimate of $f(3.5)$ is
+
+(a) $86.25$ (b) $87.25$ (c) $88.25$ (d) $89.25$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Backward differences at $x_n=4$: $\nabla=12,\ \nabla^2=-3,\ \nabla^3=2$. With $p=-0.5$: $93+(-0.5)(12)+(-0.125)(-3)+(-0.0625)(2)=93-6+0.375-0.125=87.25$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**52.** For the factorial polynomial $f(x)=x^{(3)}+2x^{(2)}-4x+9$ (interval $1$), the mode (turning value) of $f$ is at
+
+(a) $-\tfrac43$ (b) $-2$ (c) $1$ (d) None of the above
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Delta f=3x^{(2)}+4x^{(1)}-4=3x^2+x-4$; $\Delta f=0\Rightarrow x=1$ or $x=-\tfrac43$. For the $+x^3$ cubic the local maximum (mode) is at the smaller root $x=-\tfrac43$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**53.** Standard-notation identities: (1) $E=1+\Delta$; (2) $E=e^{hD}$; (3) $\nabla=1-E^{-1}$. Which are correct?
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+All three are standard operator identities of the calculus of finite differences.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**54.** With $\delta$ central, $\mu$ averaging, $\Delta$ forward and $\nabla$ backward operators, $\Delta+\nabla$ equals
+
+(a) $\tfrac{\mu+\delta}{2}$ (b) $\mu+\delta$ (c) $2\mu\delta$ (d) $\mu\delta$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Delta+\nabla=(E-1)+(1-E^{-1})=E-E^{-1}=(E^{1/2}-E^{-1/2})(E^{1/2}+E^{-1/2})=\delta\cdot2\mu=2\mu\delta$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**55.** $f(3)+\Delta f(2)+\Delta^2 f(1)+\Delta^3 f(1)$ (interval unity) equals
+
+(a) $f(4)$ (b) $\Delta f(4)$ (c) $\Delta^2 f(4)$ (d) $\Delta^3 f(4)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Expanding each term in values and collecting, the $f(1),f(2),f(3)$ contributions cancel, leaving $f(4)$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**56.** Picard's method for $\dfrac{dy}{dx}=x-y$, $y(0)=1$ gives $y(0.2)$ (to 2 d.p.)
+
+(a) $0.82$ (b) $0.83$ (c) $0.84$ (d) $0.86$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Successive approximations give $y=1-x+x^2-\tfrac{x^3}{3}+\cdots$; the exact solution $y=x-1+2e^{-x}$ gives $y(0.2)=0.8375\approx0.84$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**57.** Milne's method for numerical solution of a differential equation is based on
+
+(a) Prediction only (b) Correction only (c) Both prediction and correction (d) Neither
+
+:::: {.callout-note collapse="true" title="Solution"}
+Milne's method is a predictor–corrector scheme.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**58.** The sum to $10$ terms of $\dfrac1{2\cdot3}\times2+\dfrac2{3\cdot4}\times4+\dfrac3{4\cdot5}\times8+\cdots$ is
+
+(a) $\tfrac{253}{3}$ (b) $\tfrac{256}{3}$ (c) $\tfrac{509}{3}$ (d) $\tfrac{512}{3}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The $n$-th term $\dfrac{n\,2^n}{(n+1)(n+2)}=a_n-a_{n-1}$ with $a_n=\dfrac{2^{n+1}}{n+2}$. Telescoping, $\sum_{1}^{10}=a_{10}-a_0=\dfrac{2^{11}}{12}-1=\dfrac{512}{3}-1=\dfrac{509}{3}$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**59.** A cubic polynomial has $f=1,0,1,10$ at $x=0,1,2,3$. Then $f(4)=$
+
+(a) $6$ (b) $19$ (c) $27$ (d) $33$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Forward differences: $\Delta=-1,\ \Delta^2=2,\ \Delta^3=6$. With $p=4$: $1+4(-1)+6(2)+4(6)=1-4+12+24=33$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**60.** The iterative formula for $\dfrac{dy}{dx}=f(x,y)$, $y(x_0)=y_0$ by Euler's method is
+
+(a) $y_{n+1}=y_0+hf(x_0,y_n)$ (b) $y_{n+1}=y_n+hf(x_0,y_n)$ (c) $y_{n+1}=y_0+hf(x_n,y_n)$ (d) $y_{n+1}=y_n+hf(x_n,y_n)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Euler's update uses the current point: $y_{n+1}=y_n+h\,f(x_n,y_n)$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**61.** Among (1) Break, (2) If, (3) Do-while, (4) Continue, which are jump control statements?
+
+(a) 1 and 4 only (b) 2 and 3 only (c) 1, 3 and 4 only (d) 3 and 4 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+`break` and `continue` are jump statements; `if` is selection and `do-while` is iteration.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**62.** The correct sequence of stages in problem solving is
+
+(a) Precise formulation, Analysis, Computation (b) Designing, Coding, Analysis, Debugging (c) Coding, Precise formulation, Computation, Debugging (d) Coding, Compilation, Designing, Debugging, Executing
+
+:::: {.callout-note collapse="true" title="Solution"}
+One first formulates the problem precisely, then analyses it, then computes the solution.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**63.** An operating system is crucial because it: (1) controls the hardware; (2) runs the antivirus software; (3) manages files and directories; (4) allows Google search. Which are the most crucial functions?
+
+(a) 1 and 2 only (b) 2 and 4 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Controlling the hardware and managing files/directories are core OS functions; antivirus and web search are applications, not OS functions.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**64.** The decimal equivalent of the hexadecimal number FFFE is
+
+(a) $25535$ (b) $32766$ (c) $65244$ (d) $65534$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\text{FFFF}=65535$, so $\text{FFFE}=65535-1=65534$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**65.** Statements: (1) a compiler checks the source for syntax errors and, if error-free, creates object code; (2) linking resolves library references to embed necessary routines. Which are correct?
+
+(a) 1 only (b) 2 only (c) Both 1 and 2 (d) Neither 1 nor 2
+
+:::: {.callout-note collapse="true" title="Solution"}
+Both describe the roles of the compiler and the linker correctly.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**66.** Statements: (1) a signed/unsigned number with a decimal point or exponent is a real (floating-point) constant; (2) the decimal point is always after the number; (3) a decimal point is permitted in the exponent part. Which are correct?
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 only (d) 2 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1) is the definition of a floating constant. The decimal point may be anywhere (2 wrong), and the exponent must be an integer (3 wrong).
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**67.** Among (1) Computer port, (2) Modem type, (3) Modem speed, (4) Modem size, which factors matter when using a modem for data communication?
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1 and 4 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+Modem type (modulation standard) and modem speed govern data communication; physical size is irrelevant.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**68.** The size of memory in a system is decided by
+
+(a) Number of data lines (b) Number of address lines (c) Number of bits in a single memory location (d) Number of bits in a single word
+
+:::: {.callout-note collapse="true" title="Solution"}
+The number of addressable locations is $2^{\#\text{address lines}}$, so memory size is fixed by the address lines.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**69.** The function of a firewall is: (1) to authenticate a user before access; (2) to block traffic intended for a particular IP address; (3) to prevent unauthorised network access. Which are correct?
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+A firewall filters/blocks traffic and prevents unauthorised access; user authentication is a separate mechanism.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**70.** Machine-language programs are very efficient because
+
+(a) they are easy to develop (b) their object code is very small (c) they are directly executed by the CPU (d) they are easily understood by programmers
+
+:::: {.callout-note collapse="true" title="Solution"}
+Machine code needs no translation — it is executed directly by the CPU.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**71.** Statements on a mouse: (1) controls 2-D cursor movement; (2) is usually of two types, mechanical and optical; (3) can replace the keyboard for all purposes; (4) it is an input device. Which are correct?
+
+(a) 3 and 4 only (b) 1 and 4 only (c) 1, 2 and 4 only (d) 1, 2 and 3 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+(1), (2), (4) are correct; a mouse cannot replace the keyboard for all purposes (e.g. text entry), so (3) is wrong.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**72.** The hardware component normally used to accommodate the secondary cache is
+
+(a) Motherboard (b) Processor (c) RAM (d) Any secondary storage device
+
+:::: {.callout-note collapse="true" title="Solution"}
+The L2 (secondary/external) cache is traditionally placed on the motherboard, L1 being on the processor.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**73.** The file manager is responsible for: (1) naming files; (2) saving files; (3) deleting files. Which are correct?
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Naming, saving and deleting are all file-management operations.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**74.** Collecting data and converting it into information is called
+
+(a) Compiling (b) Processing (c) Importing (d) Exporting
+
+:::: {.callout-note collapse="true" title="Solution"}
+Transforming raw data into meaningful information is data **processing**.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**75.** SSL in Linux provides: (1) password protection; (2) logging; (3) security. Which is/are correct?
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+SSL (Secure Sockets Layer) provides **security** — encryption, authentication and integrity of data in transit; logging and password management are separate services.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**76.** **Statement I:** an intranet is a private TCP/IP network of an organization. **Statement II:** with advances in security, cryptography and firewalls, the Internet is completely secure. Which holds?
+
+(a) Both true, II explains I (b) Both true, II not the explanation (c) I true, II false (d) I false, II true
+
+:::: {.callout-note collapse="true" title="Solution"}
+An intranet is indeed a private organizational TCP/IP network (I true); no system is "completely secure" (II false).
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**77.** The purpose of the Memory Address Register (MAR) is
+
+(a) to store the address of the next location in main memory (b) … in secondary memory (c) … in cache memory (d) to store the address of an output device
+
+:::: {.callout-note collapse="true" title="Solution"}
+The MAR holds the main-memory address of the location to be read from or written to.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**78.** Statements: (1) C is a high-level language; (2) C is an assembly language; (3) a compiler translates a high-level program to machine code; (4) an assembler translates an assembly program to machine code. Which are correct?
+
+(a) 1 and 3 only (b) 2, 3 and 4 only (c) 3 and 4 only (d) 1, 3 and 4 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+C is high-level (1 ✓, 2 ✗); the compiler and assembler descriptions are correct (3, 4 ✓).
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**79.** Cache memory is used to transfer data between
+
+(a) main memory and secondary memory (b) processor and an input device (c) main memory and processor (d) processor and an output device
+
+:::: {.callout-note collapse="true" title="Solution"}
+Cache is fast memory sitting between the main memory and the processor.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**80.** Statements: (1) If-then-else is a sequence structure; (2) sequence structures require decision-making; (3) If-then-else is a selection structure; (4) repetition structures execute the same statements several times; (5) do-while is a selection structure. Which are correct?
+
+(a) 1 and 2 only (b) 3 and 4 only (c) 1, 2 and 5 only (d) 3, 4 and 5 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+If-then-else is **selection** (3 ✓, 1 ✗); sequence involves no decisions (2 ✗); repetition repeats statements (4 ✓); do-while is **repetition**, not selection (5 ✗).
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
