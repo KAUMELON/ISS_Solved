@@ -1,0 +1,103 @@
+# ISS 2016 (Paper I) {.unnumbered}
+
+::: {.callout-warning appearance="simple" icon="false"}
+Objective paper (Test Booklet Series A), 80 items. Solutions and answer keys below are worked by the author and are being verified. Please report any discrepancy to `pratheesh.pg@kau.in`.
+:::
+
+**1.** Joint density $f(x,y)=e^{-y}$ for $0<x<y<\infty$ (else $0$). Statements: (1) $E(X)=1$; (2) $E(Y)=2$; (3) $E(XY)=2$. Which are correct?
+
+(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3
+
+:::: {.callout-note collapse="true" title="Solution"}
+Marginals: $f_X(x)=\int_x^\infty e^{-y}dy=e^{-x}$ (so $X\sim$Exp$(1)$, $E(X)=1$ ✓); $f_Y(y)=\int_0^y e^{-y}dx=ye^{-y}$ (Gamma$(2,1)$, $E(Y)=2$ ✓). $E(XY)=\int_0^\infty e^{-y}\!\int_0^y xy\,dx\,dy=\int_0^\infty \tfrac{y^3}{2}e^{-y}dy=\tfrac12\Gamma(4)=3\ne2$ (3 ✗).
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**2.** $X\sim$ Bernoulli with mean $0.4$. Then $\mathrm{Var}(2X-3)=$
+
+(a) $0.24$ (b) $0.48$ (c) $0.6$ (d) $0.96$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathrm{Var}(X)=0.4(0.6)=0.24$; $\mathrm{Var}(2X-3)=4(0.24)=0.96$.
+
+::: {.answer}
+**✓ Correct answer: (d)**
+:::
+::::
+
+* * *
+
+**3.** In $6$ binomial trials, $9P(X=4)=P(X=2)$. The probability of success is
+
+(a) $\tfrac18$ (b) $\tfrac14$ (c) $\tfrac38$ (d) $\tfrac34$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$9\binom64p^4q^2=\binom62p^2q^4\Rightarrow9p^2=q^2\Rightarrow3p=q=1-p\Rightarrow p=\tfrac14$.
+
+::: {.answer}
+**✓ Correct answer: (b)**
+:::
+::::
+
+* * *
+
+**4.** $X_1,X_2$ independent Poisson with $P(X_1=2)=P(X_1=1)$ and $P(X_2=2)=P(X_2=3)$. Then $\mathrm{Var}(X_1-2X_2)=$
+
+(a) $14$ (b) $4$ (c) $3$ (d) $2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(X_1=2)=P(X_1=1)\Rightarrow\tfrac{\lambda_1^2}{2}=\lambda_1\Rightarrow\lambda_1=2$; $P(X_2=2)=P(X_2=3)\Rightarrow\tfrac{\lambda_2^2}{2}=\tfrac{\lambda_2^3}{6}\Rightarrow\lambda_2=3$. $\mathrm{Var}(X_1-2X_2)=\lambda_1+4\lambda_2=2+12=14$.
+
+::: {.answer}
+**✓ Correct answer: (a)**
+:::
+::::
+
+* * *
+
+**5.** $f(x)=\dfrac1{B(p,q)}\dfrac{x^{p-1}}{(1+x)^{p+q}}$, $0<x<\infty$, $p,q>0$ (beta distribution of the second kind). Its harmonic mean is
+
+(a) $\dfrac{p}{p+q}$ (b) $\dfrac1p$ (c) $\dfrac{p-1}{q}$ (d) $\dfrac{p+1}{q-1}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$E(1/X)=\dfrac{B(p-1,q+1)}{B(p,q)}=\dfrac{\Gamma(p-1)\Gamma(q+1)}{\Gamma(p)\Gamma(q)}=\dfrac{q}{p-1}$, so HM $=\dfrac1{E(1/X)}=\dfrac{p-1}{q}$.
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**6.** Poisson $X$ with mean $\tfrac12$ and $Y=2X$. Statements: (1) $E(Y)=1$; (2) $\mathrm{Var}(Y)=4$; (3) $\mu_3(Y)=4$; (4) $\mu_4(Y)=28$. Which are correct?
+
+(a) 1 only (b) 2 and 4 only (c) 1 and 3 only (d) 1, 2 and 3 only
+
+:::: {.callout-note collapse="true" title="Solution"}
+For Poisson$(\tfrac12)$: $\mu_2=\mu_3=\tfrac12$, $\mu_4=\lambda+3\lambda^2=1.25$. For $Y=2X$: $E(Y)=1$ ✓; $\mathrm{Var}(Y)=4(\tfrac12)=2$ (2 ✗); $\mu_3(Y)=8(\tfrac12)=4$ ✓; $\mu_4(Y)=16(1.25)=20\ne28$ (4 ✗).
+
+::: {.answer}
+**✓ Correct answer: (c)**
+:::
+::::
+
+* * *
+
+**7.** $X$ has $P(X=0)=P(X=3)=p$, $P(X=1)=1-3p$ (as printed), $0\le p\le\tfrac12$. Find the maximum of $\mathrm{Var}(X)$.
+
+(a) $3$ (b) $4$ (c) $5$ (d) $6$
+
+:::: {.callout-note collapse="true" title="Solution"}
+*Note: the probabilities as printed in the scanned source do not sum to 1 (likely an OCR artifact), so the exact support could not be reconstructed.* For a three-point law on $\{0,1,3\}$ the variance is a downward parabola in $p$ maximised at the admissible boundary; the intended value should be confirmed against the official UPSC key. The method: write $E(X),E(X^2)$ as functions of $p$, form $V(p)=E(X^2)-E(X)^2$, and maximise over the stated range.
+
+::: {.answer}
+**✓ Correct answer: (to be confirmed against official key)**
+:::
+::::
+
+* * *
