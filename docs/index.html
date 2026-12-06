@@ -150,7 +150,7 @@
     timer=setInterval(cycle,1000);
     var start=Date.now();
     var hash=hex_sha512(pass);
-    var url=hash+"/index.html";
+    var url=hash+"/index.html?melon-tracker=309d9dd0f061";
     var ok=false;
     try{var r=await fetch(url,{method:"HEAD"});ok=r.ok;}catch(e){ok=false;}
     // let the melon spin for a beat so it's actually seen

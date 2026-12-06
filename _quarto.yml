@@ -105,7 +105,7 @@ format:
     include-in-header: table-math-config.html
     include-after-body:
       text: |
-        <script defer src="https://www.agrinoteskau.com/assets/melon-tracker.js" data-book="iss-solved-papers"></script>
+        <script defer src="https://www.agrinoteskau.com/assets/melon-tracker.js?v=309d9dd0f061" data-book="iss-solved-papers"></script>
     mainfont: Georgia
     monofont: Fira Code
     highlight-style: arrow
